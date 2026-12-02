@@ -70,7 +70,6 @@ export default function SimulateHub({ procedures }: { procedures?: HubProcedure[
     const tCats = useTranslations("procedureCategories");
     const [activeCategory, setActiveCategory] = useState<ProcedureCategoryKey | "all">("all");
     const [query, setQuery] = useState("");
-    const showDealsLink = true;
 
     // Localized list from the server page, or the catalogue as a floor.
     const allProcedures = procedures ?? PROCEDURES.map(toHubProcedure);
@@ -82,10 +81,10 @@ export default function SimulateHub({ procedures }: { procedures?: HubProcedure[
     const q = query.trim().toLowerCase();
     const searched = q
         ? allProcedures.filter(
-              (p) =>
-                  p.shortName.toLowerCase().includes(q) ||
-                  p.description.toLowerCase().includes(q),
-          )
+            (p) =>
+                p.shortName.toLowerCase().includes(q) ||
+                p.description.toLowerCase().includes(q),
+        )
         : allProcedures;
 
     const filtered = activeCategory === "all"
@@ -94,15 +93,15 @@ export default function SimulateHub({ procedures }: { procedures?: HubProcedure[
 
     const grouped = activeCategory === "all"
         ? VISIBLE_CATEGORIES.map((cat) => ({
-              ...cat,
-              procedures: searched.filter((p) => p.category === cat.key),
-          })).filter((group) => group.procedures.length > 0)
+            ...cat,
+            procedures: searched.filter((p) => p.category === cat.key),
+        })).filter((group) => group.procedures.length > 0)
         : null;
 
     const hasResults = filtered.length > 0;
 
     return (
-        <div className="bg-warm min-h-screen font-body pb-24">
+        <div className="bg-warm min-h-screen font-body pb-24 overflow-x-clip">
             <PageHero
                 label={t("heroLabel") || "Simulation Tools"}
                 title={
@@ -116,48 +115,54 @@ export default function SimulateHub({ procedures }: { procedures?: HubProcedure[
                 subtitle={t("heroSubtitle", { count: allProcedures.length }) || `Upload a photo and explore AI visualizations. Choose from ${allProcedures.length} simulators powered by our 468-point facial mesh.`}
             />
 
-            <MarketingSection variant="warm" className="!pt-0" noFade>
-                {/* Search */}
-                <div className="max-w-md mx-auto mb-8">
+            {/* Search */}
+            <div className="bg-warm px-5 md:px-12 pb-4">
+                <div className="max-w-md mx-auto">
                     <div className="relative">
-                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" aria-hidden="true" />
+                        <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" aria-hidden="true" />
                         <input
                             type="text"
                             aria-label={t("searchLabel") || "Search simulators..."}
                             value={query}
                             onChange={(e) => setQuery(e.target.value)}
                             placeholder={t("searchPlaceholder") || "Search simulators..."}
-                            className="w-full pl-10 pr-4 py-3 border border-slate-200 bg-white rounded-lg text-sm text-ink placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#CF4500]/30 focus:border-[#CF4500] transition-all shadow-xs"
+                            className="w-full min-h-[44px] pl-10 pr-4 py-3 border border-slate-200 bg-white rounded-lg text-sm text-ink placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#CF4500]/30 focus:border-[#CF4500] transition-all shadow-xs"
                         />
                     </div>
                 </div>
+            </div>
 
-                {/* Category Filter Tabs */}
-                <div className="flex flex-wrap justify-center gap-2 mb-12" role="group" aria-label="Filter procedures by category">
+            {/* Category Filter Tabs - single horizontal scrollable row sticky at top on mobile */}
+            <div className="sticky top-[68px] sm:top-[76px] md:static z-30 bg-warm/95 backdrop-blur-md md:bg-warm md:backdrop-blur-none border-b border-black/5 md:border-b-0 px-5 md:px-12 py-2.5 md:pt-4 md:pb-10">
+                <div
+                    className="max-w-5xl mx-auto flex flex-nowrap md:flex-wrap md:justify-center gap-2 overflow-x-auto scrollbar-none pb-0.5"
+                    role="group"
+                    aria-label="Filter procedures by category"
+                >
                     <button
+                        type="button"
                         onClick={() => setActiveCategory("all")}
                         aria-label={`Filter by ${t("all") || "All"}${activeCategory === "all" ? " (active)" : ""}`}
                         aria-pressed={activeCategory === "all"}
-                        className={`px-5 py-2 rounded-full text-sm font-semibold transition-all font-body cursor-pointer ${
-                            activeCategory === "all"
-                                ? "bg-ink text-cream shadow-xs"
-                                : "bg-white border border-slate-200 text-slate-600 hover:text-ink hover:border-[#CF4500]/40"
-                        }`}
+                        className={`shrink-0 whitespace-nowrap min-h-[44px] px-5 py-2 inline-flex items-center rounded-full text-sm font-semibold transition-all font-body cursor-pointer ${activeCategory === "all"
+                            ? "bg-ink text-cream shadow-xs"
+                            : "bg-white border border-slate-200 text-slate-600 hover:text-ink hover:border-[#CF4500]/40"
+                            }`}
                     >
                         {t("all") || "All"}
                         <span className="ml-1.5 text-xs opacity-70">({searched.length})</span>
                     </button>
                     {VISIBLE_CATEGORIES.map((cat) => (
                         <button
+                            type="button"
                             key={cat.key}
                             onClick={() => setActiveCategory(cat.key)}
                             aria-label={`Filter by ${tCats(cat.key) || cat.label}${activeCategory === cat.key ? " (active)" : ""}`}
                             aria-pressed={activeCategory === cat.key}
-                            className={`px-5 py-2 min-h-[44px] rounded-full text-sm font-semibold transition-all font-body cursor-pointer ${
-                                activeCategory === cat.key
-                                    ? "bg-ink text-cream shadow-xs"
-                                    : "bg-white border border-slate-200 text-slate-600 hover:text-ink hover:border-[#CF4500]/40"
-                            }`}
+                            className={`shrink-0 whitespace-nowrap min-h-[44px] px-5 py-2 inline-flex items-center rounded-full text-sm font-semibold transition-all font-body cursor-pointer ${activeCategory === cat.key
+                                ? "bg-ink text-cream shadow-xs"
+                                : "bg-white border border-slate-200 text-slate-600 hover:text-ink hover:border-[#CF4500]/40"
+                                }`}
                         >
                             <span className="mr-1">{cat.icon}</span> {tCats(cat.key) || cat.label}
                             <span className="ml-1.5 text-xs opacity-70">
@@ -166,6 +171,9 @@ export default function SimulateHub({ procedures }: { procedures?: HubProcedure[
                         </button>
                     ))}
                 </div>
+            </div>
+
+            <MarketingSection variant="warm" className="!pt-4" noFade>
 
                 {/* Grid */}
                 <div className="max-w-5xl mx-auto">
@@ -185,7 +193,7 @@ export default function SimulateHub({ procedures }: { procedures?: HubProcedure[
                                 </h2>
                                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
                                     {group.procedures.map((proc) => (
-                                        <SimulatorCard key={proc.slug} procedure={proc} showDealsLink={showDealsLink} />
+                                        <SimulatorCard key={proc.slug} procedure={proc} />
                                     ))}
                                 </div>
                             </div>
@@ -193,7 +201,7 @@ export default function SimulateHub({ procedures }: { procedures?: HubProcedure[
                     ) : (
                         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
                             {filtered.map((proc) => (
-                                <SimulatorCard key={proc.slug} procedure={proc} showDealsLink={showDealsLink} />
+                                <SimulatorCard key={proc.slug} procedure={proc} />
                             ))}
                         </div>
                     )}
@@ -225,13 +233,10 @@ export default function SimulateHub({ procedures }: { procedures?: HubProcedure[
 
 function SimulatorCard({
     procedure,
-    showDealsLink,
 }: {
     procedure: HubProcedure;
-    showDealsLink: boolean;
 }) {
     const t = useTranslations("Simulate");
-    const tNav = useTranslations("UI.nav");
     const colors = CATEGORY_COLORS[procedure.category] || { pill: "bg-slate-100", border: "hover:border-slate-300" };
     const isComingSoon = procedure.comingSoon;
     const isWorkInProgress = procedure.saleReady === false;
@@ -267,9 +272,8 @@ function SimulatorCard({
                 </div>
             </div>
 
-            <h3 className={`text-base font-semibold mb-2 transition-colors font-body ${
-                isComingSoon ? "text-slate-600" : "text-ink group-hover/card:text-[#CF4500]"
-            }`}>
+            <h3 className={`text-base font-semibold mb-2 transition-colors font-body ${isComingSoon ? "text-slate-600" : "text-ink group-hover/card:text-[#CF4500]"
+                }`}>
                 {procedure.shortName} {t("simulator") || "Simulator"}
             </h3>
 
@@ -278,39 +282,19 @@ function SimulatorCard({
             </p>
 
             <div className="flex items-center justify-between mt-auto pt-4">
-                <span className={`inline-flex items-center gap-1.5 text-sm font-semibold transition-all font-body ${
-                    isComingSoon
-                        ? "text-slate-600"
-                        : isWorkInProgress
-                          ? "text-slate-500 group-hover/card:gap-2.5"
-                          : "text-[#CF4500] group-hover/card:gap-2.5"
-                }`}>
+                <span className={`inline-flex items-center gap-1.5 text-sm font-semibold transition-all font-body ${isComingSoon
+                    ? "text-slate-600"
+                    : isWorkInProgress
+                        ? "text-slate-500 group-hover/card:gap-2.5"
+                        : "text-[#CF4500] group-hover/card:gap-2.5"
+                    }`}>
                     {isComingSoon
                         ? (t("comingSoonLabel") || "Coming Soon")
                         : isWorkInProgress
-                          ? (t("workInProgressCta") || "Preview only")
-                          : (t("tryNow") || "Try Now")}{" "}
+                            ? (t("workInProgressCta") || "Preview only")
+                            : (t("tryNow") || "Try Now")}{" "}
                     {!isComingSoon && <ArrowRight className="w-3.5 h-3.5" />}
                 </span>
-
-                <div className="flex items-center gap-3 relative z-10">
-                    {showDealsLink && (
-                        <Link
-                            href={`/deals?procedure=${procedure.slug}`}
-                            aria-label={`${procedure.shortName} ${tNav("deals") || "Deals"}`}
-                            className="text-[10px] text-[#CF4500] hover:underline transition-colors font-body font-semibold"
-                        >
-                            {tNav("deals") || "Deals"}
-                        </Link>
-                    )}
-                    <Link
-                        href={`/procedures/${procedure.slug}`}
-                        aria-label={`${procedure.shortName} ${t("learnMore") || "Learn More"}`}
-                        className="text-[10px] text-slate-600 hover:text-ink transition-colors font-body"
-                    >
-                        {t("learnMore") || "Learn More"}
-                    </Link>
-                </div>
             </div>
         </>
     );
@@ -328,21 +312,17 @@ function SimulatorCard({
     }
 
     return (
-        <div
-            className={`simulator-card-enter simulator-card-cv group/card relative bg-white rounded-[20px] border border-slate-200 p-6 hover:shadow-lg hover:shadow-[#CF4500]/5 hover:-translate-y-1 transition-all duration-200 h-full flex flex-col ${colors.border}`}
+        <Link
+            href={`/simulate/${procedure.simulateSlug}`}
+            aria-label={
+                isWorkInProgress
+                    ? `${procedure.shortName} ${t("simulator") || "Simulator"}: ${t("workInProgress") || "Work in Progress"}`
+                    : `${procedure.shortName} ${t("simulator") || "Simulator"}`
+            }
+            className={`simulator-card-enter simulator-card-cv group/card relative bg-white rounded-[20px] border border-slate-200 p-6 hover:shadow-lg hover:shadow-[#CF4500]/5 hover:-translate-y-1 transition-all duration-200 h-full min-h-[160px] flex flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-[#CF4500]/50 ${colors.border}`}
         >
-            <Link
-                href={`/simulate/${procedure.simulateSlug}`}
-                className="absolute inset-0 rounded-[20px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#CF4500]/50"
-                aria-label={
-                    isWorkInProgress
-                        ? `${procedure.shortName} ${t("simulator") || "Simulator"}: ${t("workInProgress") || "Work in Progress"}`
-                        : `${procedure.shortName} ${t("simulator") || "Simulator"}`
-                }
-                tabIndex={0}
-            />
             {cardBody}
-        </div>
+        </Link>
     );
 }
 

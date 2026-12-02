@@ -115,7 +115,7 @@ export default function DemoGuide({ defaultTab = "patient" }: DemoGuideProps) {
               aria-controls={`tabpanel-${tab}`}
               id={`tab-${tab}`}
               onClick={() => setActiveTab(tab)}
-              className={`dg-tab px-7 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ink ${
+              className={`dg-tab min-h-[44px] px-7 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ink ${
                 activeTab === tab
                   ? "dg-tab-active text-white"
                   : "bg-white/8 text-white/55 hover:bg-white/14 hover:text-white/85"

@@ -64,7 +64,7 @@ export default function StickyCardsSection() {
     >
       <div className="container-master max-w-[1240px] mx-auto px-6 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
         {/* Left Column: Stack of Sticky Cards */}
-        <div className="flex flex-col gap-3.5 order-2 lg:order-1 spotlight-track">
+        <div className="flex flex-col gap-3.5 order-2 lg:order-1 spotlight-track min-w-0">
           {/* Card 01 */}
           <div className="spotlight-card sticky top-[clamp(6rem,13vh,8.5rem)] origin-top h-[clamp(220px,32vh,320px)] bg-[#FCFBFA] border-[1.5px] border-[#D5D0C7] rounded-2xl shadow-level-1 overflow-hidden transition-shadow">
             <div className="spotlight-face flex flex-col justify-between h-full p-7">
@@ -138,7 +138,7 @@ export default function StickyCardsSection() {
         </div>
 
         {/* Right Column: Sticky Headline aligned with the theme */}
-        <div className="lg:sticky lg:top-[clamp(7.5rem,15vh,10.5rem)] lg:text-right order-1 lg:order-2 space-y-4">
+        <div className="lg:sticky lg:top-[clamp(7.5rem,15vh,10.5rem)] lg:text-right order-1 lg:order-2 space-y-4 min-w-0">
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight text-[#141413] leading-[1.08] font-display">
             {t('From photo to plan in')}
             <br />

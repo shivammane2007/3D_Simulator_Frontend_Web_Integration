@@ -435,8 +435,9 @@ export default function ROICalculator({ country = null, cohort = false, forceCur
                         </div>
 
                         <button
+                            type="button"
                             onClick={() => openDemoModal("roi_calculator_cta")}
-                            className="w-full py-3 bg-sage hover:bg-sage-light text-white font-semibold rounded-full text-sm flex items-center justify-center gap-2 transition-all font-body"
+                            className="w-full min-h-[48px] py-3 bg-sage hover:bg-sage-light text-white font-semibold rounded-full text-sm flex items-center justify-center gap-2 transition-all font-body cursor-pointer"
                         >
                             {t("roi.cta")} <ArrowRight className="w-4 h-4" />
                         </button>

@@ -98,9 +98,9 @@ export default function ShaderGallerySection() {
     const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
     camera.position.z = isMobile ? 15 : CONFIG.cameraZ;
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
     renderer.setClearColor(0x000000, 0);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1.5 : 2));
     renderer.setSize(width, height);
     renderer.domElement.style.position = 'absolute';
     renderer.domElement.style.top = '0';
@@ -260,6 +260,7 @@ export default function ShaderGallerySection() {
       camera.aspect = newWidth / newHeight;
       camera.position.z = isMobile ? 15 : CONFIG.cameraZ;
       camera.updateProjectionMatrix();
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1.5 : 2));
       renderer.setSize(newWidth, newHeight);
     };
 
@@ -276,21 +277,22 @@ export default function ShaderGallerySection() {
     window.addEventListener('touchmove', onPointerMove, { passive: true });
     window.addEventListener('touchend', onPointerUp);
 
-    let animationFrameId: number;
+    let animationFrameId = 0;
+    let isInViewport = true;
+    let disposed = false;
 
     function animate() {
+      if (disposed || !isInViewport) {
+        animationFrameId = 0;
+        return;
+      }
       animationFrameId = requestAnimationFrame(animate);
 
       if (!sectionRef.current) return;
       const rect = sectionRef.current.getBoundingClientRect();
       const windowHeight = window.innerHeight;
 
-      // Cull rendering when outside viewport
-      if (rect.bottom < -100 || rect.top > windowHeight + 100) {
-        return;
-      }
-
-      // Compute scroll progression across the 180vh container
+      // Compute scroll progression across the container
       const totalScrollable = sectionRef.current.offsetHeight - windowHeight;
       const currentScroll = -rect.top;
       const progress = Math.max(0, Math.min(1, currentScroll / (totalScrollable || 1)));
@@ -314,10 +316,30 @@ export default function ShaderGallerySection() {
       renderer.render(scene, camera);
     }
 
-    animate();
+    const observer =
+      typeof IntersectionObserver !== 'undefined' && sectionRef.current
+        ? new IntersectionObserver(
+            (entries) => {
+              const visibleNow = entries.some((entry) => entry.isIntersecting);
+              isInViewport = visibleNow;
+              if (visibleNow && !animationFrameId && !disposed) {
+                animationFrameId = requestAnimationFrame(animate);
+              }
+            },
+            { rootMargin: '250px 0px' }
+          )
+        : null;
+
+    if (observer && sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    animationFrameId = requestAnimationFrame(animate);
 
     return () => {
+      disposed = true;
       cancelAnimationFrame(animationFrameId);
+      if (observer) observer.disconnect();
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('mousemove', onMouseMove);
       window.removeEventListener('resize', onResize);
@@ -360,18 +382,18 @@ export default function ShaderGallerySection() {
     >
       <div
         ref={mountRef}
-        className="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center cursor-grab active:cursor-grabbing"
+        className="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center cursor-grab active:cursor-grabbing touch-pan-y"
       >
         {/* Background Editorial Typography in solid black */}
-        <div className="absolute inset-0 flex flex-col justify-between p-6 sm:p-10 md:p-16 pointer-events-none select-none z-0">
-          <div className="flex items-center justify-between text-[11px] sm:text-xs font-mono uppercase tracking-[0.25em] text-[#CF4500]">
+        <div className="absolute inset-0 flex flex-col justify-between p-5 sm:p-10 md:p-16 pointer-events-none select-none z-0">
+          <div className="flex items-center justify-between gap-2 text-[10px] sm:text-xs font-mono uppercase tracking-[0.2em] sm:tracking-[0.25em] text-[#CF4500]">
             <span>{t('• 3D PROCEDURAL SPIRAL ARCHIVE')}</span>
             <span className="hidden sm:inline text-[#141413]/70">
               {t('24 HIGH-PRECISION PREVIEWS')}
             </span>
           </div>
 
-          <h2 className="text-[clamp(2.75rem,7.5vw,10.5rem)] font-bold uppercase tracking-[-0.04em] leading-[0.85] text-[#141413] text-justify [text-align-last:justify] break-words font-display">
+          <h2 className="text-[clamp(2.1rem,7.5vw,10.5rem)] font-bold uppercase tracking-[-0.04em] leading-[0.88] sm:leading-[0.85] text-[#141413] text-justify [text-align-last:justify] break-words font-display">
             {t(
               'Somewhere between anatomy and precision new forms quietly start to emerge in harmony'
             )}

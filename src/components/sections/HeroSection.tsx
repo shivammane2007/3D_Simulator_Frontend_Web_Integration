@@ -55,8 +55,13 @@ export default function HeroSection() {
         </h1>
         <div className="below">
           <p className="sub">
-            Real-time photorealistic surgical outcome simulation on your consultation device.
-            85+ procedures, 468 facial landmarks, zero cloud uploads. Built for plastic surgeons.
+            <span className="md:hidden">
+              85+ procedures, 468 landmarks, zero cloud uploads.
+            </span>
+            <span className="hidden md:inline">
+              Real-time photorealistic surgical outcome simulation on your consultation device.
+              85+ procedures, 468 facial landmarks, zero cloud uploads. Built for plastic surgeons.
+            </span>
           </p>
           <div className="buttons">
             <ButtonWithIcon
@@ -67,7 +72,7 @@ export default function HeroSection() {
               Try the simulator
             </ButtonWithIcon>
             <Link className="link" href={routes.consultation}>
-              Book a consultation demo
+              <span>Book a consultation demo</span>
             </Link>
           </div>
           <div className="readout">

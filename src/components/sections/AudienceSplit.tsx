@@ -36,7 +36,7 @@ export default function AudienceSplit() {
             <div className="pt-4 flex items-center justify-between">
               <Link
                 href={routes.surgeons}
-                className="px-6 py-2.5 rounded-[20px] bg-[#141413] text-[#F3F0EE] text-xs font-medium tracking-tight hover:bg-[#262627] transition-all inline-flex items-center gap-2"
+                className="min-h-[44px] px-6 py-3 rounded-[20px] bg-[#141413] text-[#F3F0EE] text-xs font-medium tracking-tight hover:bg-[#262627] transition-all inline-flex items-center gap-2"
               >
                 <span>{t('Explore for Surgeons')}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -68,7 +68,7 @@ export default function AudienceSplit() {
             <div className="pt-4 flex items-center justify-between">
               <Link
                 href={routes.patients}
-                className="px-6 py-2.5 rounded-[20px] bg-white text-[#141413] border-[1.5px] border-[#141413] hover:bg-[#F3F0EE] text-xs font-medium tracking-tight transition-all inline-flex items-center gap-2"
+                className="min-h-[44px] px-6 py-3 rounded-[20px] bg-white text-[#141413] border-[1.5px] border-[#141413] hover:bg-[#F3F0EE] text-xs font-medium tracking-tight transition-all inline-flex items-center gap-2"
               >
                 <span>{t('Explore for Patients')}</span>
                 <ArrowRight className="w-3.5 h-3.5" />

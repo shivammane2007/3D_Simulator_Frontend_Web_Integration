@@ -91,7 +91,7 @@ export default function RootLayout({
         <LanguageProvider>
           <LenisProvider>
             <Navigation />
-            <main id="main-content" className="relative min-h-screen">
+            <main id="main-content" className="relative min-h-screen overflow-x-clip">
               {children}
             </main>
             <Footer />

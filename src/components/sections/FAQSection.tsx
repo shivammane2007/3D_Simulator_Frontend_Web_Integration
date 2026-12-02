@@ -36,7 +36,7 @@ export default function FAQSection() {
             <div className="pt-2">
               <Link
                 href={routes.faq}
-                className="px-6 py-2.5 rounded-[20px] bg-white text-[#141413] border-[1.5px] border-[#141413] hover:bg-[#EBE7E3] text-xs font-medium tracking-tight transition-all inline-flex items-center gap-2"
+                className="min-h-[44px] px-6 py-3 rounded-[20px] bg-white text-[#141413] border-[1.5px] border-[#141413] hover:bg-[#EBE7E3] text-xs font-medium tracking-tight transition-all inline-flex items-center gap-2"
               >
                 <span>{t('View All FAQs')}</span>
                 <ArrowRight className="w-3.5 h-3.5" />

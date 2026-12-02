@@ -68,8 +68,51 @@ export default function ComparisonSection() {
           </p>
         </div>
 
-        {/* Comparison Stadium Table */}
-        <div className="bg-[#FCFBFA] rounded-[40px] border border-black/5 shadow-level-1 overflow-hidden">
+        {/* Mobile Stacked Comparison Cards (no sideways scroll on phone) */}
+        <ul className="md:hidden space-y-4 list-none">
+          {rows.map((row, idx) => (
+            <li
+              key={idx}
+              className="bg-[#FCFBFA] rounded-[24px] border border-black/5 shadow-level-1 p-5 space-y-3"
+            >
+              <p className="text-sm font-semibold text-[#141413] tracking-tight">
+                {row.label}
+              </p>
+              <dl className="space-y-2.5 text-xs">
+                <div className="flex items-center justify-between gap-3 pt-2.5 border-t border-black/5">
+                  <dt className="font-bold uppercase tracking-wider text-[#CF4500]">
+                    Faceify Labs
+                  </dt>
+                  <dd className="font-bold text-[#141413] text-right">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white border border-black/5 shadow-xs">
+                      <Check className="w-3.5 h-3.5 text-[#CF4500] shrink-0" />
+                      <span>{competitors[0].features[row.key]}</span>
+                    </span>
+                  </dd>
+                </div>
+                <div className="flex items-center justify-between gap-3 pt-2 border-t border-black/5">
+                  <dt className="font-semibold uppercase tracking-wider text-[#696969]">
+                    Crisalix
+                  </dt>
+                  <dd className="text-[#555555] text-right">
+                    {competitors[1].features[row.key]}
+                  </dd>
+                </div>
+                <div className="flex items-center justify-between gap-3 pt-2 border-t border-black/5">
+                  <dt className="font-semibold uppercase tracking-wider text-[#696969]">
+                    Vectra
+                  </dt>
+                  <dd className="text-[#555555] text-right">
+                    {competitors[2].features[row.key]}
+                  </dd>
+                </div>
+              </dl>
+            </li>
+          ))}
+        </ul>
+
+        {/* Tablet & Desktop Comparison Stadium Table (with right-edge scroll fade hint) */}
+        <div className="hidden md:block bg-[#FCFBFA] rounded-[40px] border border-black/5 shadow-level-1 overflow-hidden relative">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse min-w-[650px]">
               <thead>
@@ -97,6 +140,10 @@ export default function ComparisonSection() {
               </tbody>
             </table>
           </div>
+          <div
+            className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#FCFBFA] to-transparent lg:hidden"
+            aria-hidden="true"
+          />
         </div>
       </div>
     </section>

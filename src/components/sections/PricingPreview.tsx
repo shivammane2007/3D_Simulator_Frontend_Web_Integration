@@ -28,11 +28,12 @@ export default function PricingPreview() {
           </p>
 
           {/* Toggle Pills (20px radius) */}
-          <div className="mt-8 inline-flex items-center gap-2 p-1 rounded-full bg-white border border-black/5 shadow-level-1">
+          <div className="mt-8 inline-flex max-w-full flex-wrap justify-center items-center gap-1.5 p-1.5 rounded-full bg-white border border-black/5 shadow-level-1">
             <button
+              type="button"
               onClick={() => setBillingCycle('monthly')}
               className={cn(
-                'px-5 py-1.5 text-xs font-medium rounded-full transition-all cursor-pointer',
+                'min-h-[44px] px-5 py-2 text-xs font-medium rounded-full transition-all cursor-pointer inline-flex items-center justify-center',
                 billingCycle === 'monthly'
                   ? 'bg-[#141413] text-[#F3F0EE]'
                   : 'text-[#555555] hover:text-[#141413]'
@@ -41,9 +42,10 @@ export default function PricingPreview() {
               {t('Monthly billing')}
             </button>
             <button
+              type="button"
               onClick={() => setBillingCycle('annual')}
               className={cn(
-                'px-5 py-1.5 text-xs font-medium rounded-full transition-all flex items-center gap-1.5 cursor-pointer',
+                'min-h-[44px] px-5 py-2 text-xs font-medium rounded-full transition-all flex items-center justify-center gap-1.5 cursor-pointer',
                 billingCycle === 'annual'
                   ? 'bg-[#141413] text-[#F3F0EE]'
                   : 'text-[#555555] hover:text-[#141413]'
@@ -126,7 +128,7 @@ export default function PricingPreview() {
                 <Link
                   href={plan.ctaHref}
                   className={cn(
-                    'w-full py-3 rounded-[20px] text-xs font-medium tracking-tight text-center transition-all inline-flex items-center justify-center gap-2',
+                    'w-full min-h-[44px] py-3 rounded-[20px] text-xs font-medium tracking-tight text-center transition-all inline-flex items-center justify-center gap-2',
                     plan.highlight
                       ? 'bg-white text-[#141413] hover:bg-[#F3F0EE]'
                       : 'bg-[#141413] text-[#F3F0EE] hover:bg-[#262627]'

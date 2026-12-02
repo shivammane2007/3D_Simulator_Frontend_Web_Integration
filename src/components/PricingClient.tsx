@@ -155,7 +155,7 @@ export default function PricingClient({
     }));
 
     return (
-        <div className="bg-warm font-body">
+        <div className="bg-warm font-body overflow-x-clip">
             {/* Hero */}
             <PageHero
                 label={t("hero.label")}
@@ -226,7 +226,7 @@ export default function PricingClient({
                         </p>
                         <p className="text-xs text-white/70 mb-5">{t("seat.priceNotice")}</p>
                         <p className="text-sm text-white/80 mb-5">{tb("annualSeatProcedures")}</p>
-                        <Link href="/surgeon/settings#billing" className="w-full py-3 bg-sage hover:bg-sage-light text-white rounded-full font-semibold text-sm flex items-center justify-center gap-2">
+                        <Link href="/surgeon/settings#billing" className="w-full min-h-[48px] py-3 bg-sage hover:bg-sage-light text-white rounded-full font-semibold text-sm flex items-center justify-center gap-2">
                             {t("seat.viewPlan")} <ArrowRight className="w-4 h-4" />
                         </Link>
                     </div>
@@ -234,10 +234,10 @@ export default function PricingClient({
                         <Building2 className="w-8 h-8 text-sage mb-4" />
                         <h2 className="text-xl font-semibold text-ink mb-2">{t("seat.clinicTitle")}</h2>
                         <p className="text-sm text-slate-600 mb-5">{t("seat.clinicDescription")}</p>
-                        <Link href="/clinic/onboard" className="w-full py-3 bg-sage hover:bg-sage-light text-white rounded-full font-semibold text-sm flex items-center justify-center gap-2">
+                        <Link href="/clinic/onboard" className="w-full min-h-[48px] py-3 bg-sage hover:bg-sage-light text-white rounded-full font-semibold text-sm flex items-center justify-center gap-2">
                             {t("seat.setupClinic")} <ArrowRight className="w-4 h-4" />
                         </Link>
-                        <a href="mailto:partners@faceifylabs.com" className="block mt-4 text-center text-sm text-sage underline">{t("seat.contactSales")}</a>
+                        <a href="mailto:partners@faceifylabs.com" className="w-full min-h-[44px] inline-flex items-center justify-center mt-2 text-center text-sm text-sage underline">{t("seat.contactSales")}</a>
                     </div>
                 </div>
 
@@ -259,8 +259,8 @@ export default function PricingClient({
 
                 <p className="text-center text-xs text-slate-600 mt-5 max-w-xl mx-auto font-body">
                     {t("footer.allPlansNote")}{" "}
-                    <Link href="/faq" className="text-sage hover:underline font-medium">{t("footer.seeFaq")}</Link>{" "}{t("footer.or")}{" "}
-                    <button type="button" onClick={() => openDemoModal("pricing_footer_chat")} className="text-sage hover:underline font-medium">{t("footer.chatWithUs")}</button>.
+                    <Link href="/faq" className="min-h-[44px] inline-flex items-center text-sage hover:underline font-medium">{t("footer.seeFaq")}</Link>{" "}{t("footer.or")}{" "}
+                    <button type="button" onClick={() => openDemoModal("pricing_footer_chat")} className="min-h-[44px] inline-flex items-center text-sage hover:underline font-medium cursor-pointer">{t("footer.chatWithUs")}</button>.
                 </p>
             </MarketingSection>
 
@@ -302,7 +302,7 @@ export default function PricingClient({
                     </div>
                     <p className="text-center text-xs text-slate-500 font-body mt-6">
                         All placement add-ons are subject to inventory availability. Redemption is self-serve via surgeon dashboard.{" "}
-                        <button type="button" onClick={() => openDemoModal("pricing_addons_learn_more")} className="text-sage hover:underline font-medium">
+                        <button type="button" onClick={() => openDemoModal("pricing_addons_learn_more")} className="min-h-[44px] inline-flex items-center text-sage hover:underline font-medium cursor-pointer">
                             Learn more
                         </button>
                     </p>
@@ -335,7 +335,7 @@ export default function PricingClient({
                                 className="relative bg-white text-ink border border-slate-200 rounded-[20px] shadow-sm hover:shadow-md transition-shadow"
                             >
                                 {tier.badge && (
-                                    <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 bg-sage text-white text-xs font-semibold rounded-full shadow-lg whitespace-nowrap font-body">
+                                    <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 max-w-[calc(100%-2rem)] truncate px-4 py-1 bg-sage text-white text-xs font-semibold rounded-full shadow-lg whitespace-nowrap font-body">
                                         {tier.badge}
                                     </div>
                                 )}
@@ -371,13 +371,13 @@ export default function PricingClient({
 
                                     <Link
                                         href="/day-pass"
-                                        className="w-full py-3 bg-sage hover:bg-sage-light text-white font-semibold rounded-full text-sm transition-all flex items-center justify-center gap-2 font-body"
+                                        className="w-full min-h-[48px] py-3 bg-sage hover:bg-sage-light text-white font-semibold rounded-full text-sm transition-all flex items-center justify-center gap-2 font-body"
                                     >
                                         {t("patientCta.getStarted")} <ArrowRight className="w-4 h-4" />
                                     </Link>
                                     <Link
                                         href="/simulate"
-                                        className="w-full mt-2 py-2.5 text-center text-sage hover:text-sage-light font-medium rounded-full text-xs transition-all font-body inline-flex items-center justify-center gap-1.5 border border-sage/20 hover:border-sage/40"
+                                        className="w-full min-h-[44px] mt-2 py-2.5 text-center text-sage hover:text-sage-light font-medium rounded-full text-xs transition-all font-body inline-flex items-center justify-center gap-1.5 border border-sage/20 hover:border-sage/40"
                                     >
                                         {t("patientCta.explore")}
                                     </Link>
@@ -521,7 +521,7 @@ export default function PricingClient({
                     <button
                         type="button"
                         onClick={() => openDemoModal("pricing_bottom_cta")}
-                        className="inline-flex items-center gap-2 px-8 py-4 bg-sage hover:bg-sage-light text-white font-semibold rounded-full text-sm transition-all font-body"
+                        className="inline-flex min-h-[48px] items-center gap-2 px-8 py-4 bg-sage hover:bg-sage-light text-white font-semibold rounded-full text-sm transition-all font-body cursor-pointer"
                     >
                         {t("bottomCta.button")} <ArrowRight className="w-4 h-4" />
                     </button>

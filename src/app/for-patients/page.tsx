@@ -226,9 +226,9 @@ export default function ForPatientsPage() {
   ];
 
   return (
-    <div className="bg-[#F3F0EE] min-h-screen">
+    <div className="bg-[#F3F0EE] min-h-screen overflow-x-clip">
       {/* ─── 1. HERO SECTION ──────────────────────────────────────────────── */}
-      <section className="pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden relative">
+      <section className="pt-24 pb-16 sm:pt-32 sm:pb-20 md:pt-40 md:pb-28 overflow-x-clip overflow-y-hidden relative">
         {/* Subtle Decorative Arc */}
         <svg
           className="absolute inset-0 w-full h-full pointer-events-none z-0"
@@ -267,10 +267,10 @@ export default function ForPatientsPage() {
           </p>
 
           {/* Primary CTAs */}
-          <div className="flex flex-wrap items-center justify-center gap-4 mb-8">
+          <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-3.5 sm:gap-4 mb-8">
             <Link
               href={routes.simulateProcedure('rhinoplasty')}
-              className="px-7 py-3.5 rounded-[20px] bg-[#141413] text-[#F3F0EE] hover:bg-[#262627] text-sm font-medium tracking-tight shadow-sm transition-all inline-flex items-center gap-2"
+              className="min-h-[48px] px-7 py-3.5 rounded-[20px] bg-[#141413] text-[#F3F0EE] hover:bg-[#262627] text-sm font-medium tracking-tight shadow-sm transition-all inline-flex items-center justify-center gap-2"
             >
               <Sparkles className="w-4 h-4 text-[#CF4500]" />
               <span>Try the Rhinoplasty Simulator</span>
@@ -278,15 +278,15 @@ export default function ForPatientsPage() {
 
             <Link
               href={routes.procedures}
-              className="px-7 py-3.5 rounded-[20px] bg-white text-[#141413] border border-black/10 hover:bg-[#EBE7E3] text-sm font-medium tracking-tight transition-all inline-flex items-center gap-2 shadow-sm"
+              className="min-h-[48px] px-7 py-3.5 rounded-[20px] bg-white text-[#141413] border border-black/10 hover:bg-[#EBE7E3] text-sm font-medium tracking-tight transition-all inline-flex items-center justify-center gap-2 shadow-sm"
             >
               <Eye className="w-4 h-4 text-[#555555]" />
               <span>Browse all simulators</span>
             </Link>
           </div>
 
-          {/* Reassurances Checkpoints */}
-          <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-xs text-[#555555] font-medium">
+          {/* Reassurances Checkpoints - short vertical list on phone, horizontal on sm+ */}
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-y-2.5 sm:gap-x-8 sm:gap-y-3 text-xs text-[#555555] font-medium">
             <div className="flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-[#CF4500]" />
               <span>First preview free</span>
@@ -341,10 +341,10 @@ export default function ForPatientsPage() {
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-black/5">
+                <div className="pt-2 border-t border-black/5">
                   <Link
                     href={st.href}
-                    className="text-xs font-semibold text-[#141413] hover:text-[#CF4500] inline-flex items-center gap-1.5 transition-colors"
+                    className="min-h-[44px] text-xs font-semibold text-[#141413] hover:text-[#CF4500] inline-flex items-center gap-1.5 transition-colors"
                   >
                     <span>{st.cta}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -442,7 +442,7 @@ export default function ForPatientsPage() {
             </div>
             <Link
               href={routes.procedures}
-              className="text-xs font-bold text-[#141413] hover:text-[#CF4500] inline-flex items-center gap-1.5 transition-colors"
+              className="min-h-[44px] text-xs font-bold text-[#141413] hover:text-[#CF4500] inline-flex items-center gap-1.5 transition-colors"
             >
               <span>View all 85+ procedures</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -472,10 +472,10 @@ export default function ForPatientsPage() {
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-black/5">
+                <div className="pt-2 border-t border-black/5">
                   <Link
                     href={routes.simulateProcedure(proc.slug)}
-                    className="text-xs font-semibold text-[#141413] group-hover:text-[#CF4500] inline-flex items-center gap-1.5 transition-colors"
+                    className="min-h-[44px] w-full text-xs font-semibold text-[#141413] group-hover:text-[#CF4500] inline-flex items-center gap-1.5 transition-colors"
                   >
                     <span>Simulate</span>
                     <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
@@ -621,7 +621,7 @@ export default function ForPatientsPage() {
         </div>
       </section>
 
-      ─── 9. AESTHETIC MARKETPLACE DEALS ───────────────────────────────────
+      {/* ─── 9. AESTHETIC MARKETPLACE DEALS ─────────────────────────────────── */}
       <section className="py-20 md:py-28 bg-white border-t border-black/5">
         <div className="container-master">
           <div className="p-8 md:p-14 rounded-[40px] bg-[#FCFBFA] border border-black/5 shadow-level-1 flex flex-col lg:flex-row lg:items-center justify-between gap-10">

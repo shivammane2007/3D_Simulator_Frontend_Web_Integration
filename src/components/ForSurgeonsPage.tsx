@@ -174,7 +174,7 @@ export default function ForSurgeonsPage() {
     });
 
     return (
-        <div className="bg-warm font-body">
+        <div className="bg-warm font-body overflow-x-clip">
             <PageHero
                 label={t("hero.label")}
                 title={t.rich("hero.title", {
@@ -272,8 +272,8 @@ export default function ForSurgeonsPage() {
             <MarketingSection variant="warm">
                 <div className="max-w-5xl mx-auto">
                     <div className="flex items-center gap-3 mb-5">                        <span className="text-[0.7rem] font-semibold tracking-[0.15em] uppercase text-sage font-body">
-                            {t("foundingPartner.label")}
-                        </span>
+                        {t("foundingPartner.label")}
+                    </span>
                     </div>
                     <div className="grid lg:grid-cols-[0.9fr_1.1fr] gap-10 items-start">
                         <div>
@@ -332,8 +332,8 @@ export default function ForSurgeonsPage() {
             <MarketingSection variant="white">
                 <div className="max-w-5xl mx-auto">
                     <div className="flex items-center gap-3 mb-5">                        <span className="text-[0.7rem] font-semibold tracking-[0.15em] uppercase text-sage font-body">
-                            {t("freeWidget.label")}
-                        </span>
+                        {t("freeWidget.label")}
+                    </span>
                     </div>
                     <div className="grid md:grid-cols-2 gap-8 items-center">
                         <div>
@@ -381,8 +381,8 @@ export default function ForSurgeonsPage() {
                     <div className="grid lg:grid-cols-[0.9fr_1.1fr] gap-10 items-center">
                         <MarketingReveal >
                             <div className="flex items-center gap-3 mb-5">                                <span className="text-[0.7rem] font-semibold tracking-[0.15em] uppercase text-sage font-body">
-                                    Aesthetic Marketplace
-                                </span>
+                                Aesthetic Marketplace
+                            </span>
                             </div>
                             <h2 className="text-balance font-headline text-[clamp(2rem,4vw,2.8rem)] font-normal text-ink mb-4 leading-tight">
                                 Grow your practice with{" "}

@@ -21,6 +21,7 @@ export default function Navigation() {
   const [scrolled, setScrolled] = useState(false);
   const [visible, setVisible] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileSectionOpen, setMobileSectionOpen] = useState<string | null>(null);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [langOpen, setLangOpen] = useState(false);
   const [user, setUser] = useState<UserSession | null>(null);
@@ -73,6 +74,7 @@ export default function Navigation() {
 
   useEffect(() => {
     setMobileOpen(false);
+    setMobileSectionOpen(null);
     setActiveDropdown(null);
     setLangOpen(false);
     setUserMenuOpen(false);
@@ -143,33 +145,62 @@ export default function Navigation() {
       {/* Floating Nav Pill Container */}
       <motion.header
         initial={{ y: 0 }}
-        animate={{ y: visible || mobileOpen ? 0 : -120 }}
+        animate={{ y: visible && !mobileOpen ? 0 : -120 }}
         transition={{ duration: 0.3, ease: [0.2, 0, 0, 1] }}
-        className="fixed top-4 md:top-6 left-0 right-0 z-50 pointer-events-none flex justify-center px-4"
+        className="fixed top-3 sm:top-4 md:top-6 inset-x-0 z-50 pointer-events-none flex justify-center px-3 sm:px-4 w-full max-w-full overflow-x-clip"
       >
-        <div className="w-full max-w-6xl flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr]">
+        {/* Mobile & Tablet Unified Pill Header (< lg) — strictly mobile/tablet only */}
+        <div className="flex lg:hidden w-full max-w-2xl min-w-0 items-center justify-between gap-2 pointer-events-auto bg-white/95 backdrop-blur-md rounded-full border border-black/5 shadow-level-1 pl-3.5 pr-1.5 py-1 transition-all duration-200">
+          <Link
+            href={routes.home}
+            aria-label="Faceify Labs homepage"
+            onClick={() => setMobileOpen(false)}
+            className="flex items-center group shrink-0 min-h-[44px]"
+          >
+            <img
+              src="/logo-light.svg"
+              alt="Faceify Labs Logo"
+              className="h-10 sm:h-11 w-auto max-w-[120px] transition-transform group-hover:scale-105"
+            />
+          </Link>
+
+          <button
+            type="button"
+            className="min-w-[44px] min-h-[44px] px-3.5 flex items-center justify-center gap-2 rounded-full bg-[#F3F0EE] hover:bg-[#EBE7E3] text-[#141413] text-xs font-semibold transition-colors cursor-pointer shrink-0"
+            onClick={() => setMobileOpen(true)}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-menu"
+            aria-label="Open menu"
+          >
+            <Menu className="w-4 h-4" />
+            <span>{t('Menu')}</span>
+          </button>
+        </div>
+
+        {/* Desktop 3-Column Layout (lg+) — untouched desktop experience */}
+        <div className="hidden lg:grid w-full max-w-6xl min-w-0 grid-cols-[1fr_auto_1fr] items-center">
           {/* Logo Mark (Outside Left) */}
-          <div className="flex justify-start">
+          <div className="flex justify-start min-w-0">
             <Link
               href={routes.home}
               aria-label="Faceify Labs homepage"
-              className="flex items-center gap-2 group shrink-0 pointer-events-auto pl-2 sm:pl-4"
+              className="flex items-center gap-2 group shrink-0 pointer-events-auto pl-4 min-h-[44px]"
             >
-              <img src="/logo-light.svg" alt="Faceify Labs Logo" className="h-16 sm:h-[76px] w-auto transition-transform group-hover:scale-105" />
+              <img src="/logo-light.svg" alt="Faceify Labs Logo" className="h-[76px] w-auto transition-transform group-hover:scale-105" />
             </Link>
           </div>
 
           <nav
             ref={navContainerRef}
             className={cn(
-              'pointer-events-auto bg-white/95 backdrop-blur-md rounded-full border border-black/5 shadow-level-1 transition-all duration-200 px-4 sm:px-7 py-2.5 flex items-center gap-4',
+              'pointer-events-auto shrink-0 bg-white/95 backdrop-blur-md rounded-full border border-black/5 shadow-level-1 transition-all duration-200 px-5 py-1.5 flex items-center gap-4',
               scrolled && 'shadow-level-2 bg-white'
             )}
             aria-label="Main navigation"
           >
 
             {/* Desktop Center Links */}
-            <div className="hidden lg:flex items-center gap-1">
+            <div className="flex items-center gap-1">
               {mainNav.map((item) => {
                 if (isDropdown(item)) {
                   const isOpen = activeDropdown === item.label;
@@ -183,7 +214,7 @@ export default function Navigation() {
                       <button
                         onClick={() => toggleDropdown(item.label)}
                         className={cn(
-                          'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium tracking-[-0.01em] text-[#141413] hover:text-[#CF4500] hover:bg-[#F3F0EE] transition-all cursor-pointer',
+                          'flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-full text-sm font-medium tracking-[-0.01em] text-[#141413] hover:text-[#CF4500] hover:bg-[#F3F0EE] transition-all cursor-pointer',
                           isOpen && 'bg-[#F3F0EE] text-[#141413]'
                         )}
                         aria-expanded={isOpen}
@@ -215,7 +246,7 @@ export default function Navigation() {
                                 onClick={() => setActiveDropdown(null)}
                                 role="menuitem"
                                 className={cn(
-                                  'flex items-center px-4 py-2.5 rounded-[14px] text-sm font-medium text-[#141413] hover:text-[#CF4500] hover:bg-[#F3F0EE] transition-colors',
+                                  'flex items-center px-4 min-h-[44px] py-2.5 rounded-[14px] text-sm font-medium text-[#141413] hover:text-[#CF4500] hover:bg-[#F3F0EE] transition-colors',
                                   pathname === subItem.href && 'bg-[#F3F0EE] text-[#CF4500] font-semibold'
                                 )}
                               >
@@ -234,7 +265,7 @@ export default function Navigation() {
                     key={item.href}
                     href={item.href}
                     className={cn(
-                      'flex items-center px-3 py-1.5 rounded-full text-sm font-medium tracking-[-0.01em] text-[#141413] hover:text-[#CF4500] hover:bg-[#F3F0EE] transition-all',
+                      'flex items-center px-3 py-2 min-h-[44px] rounded-full text-sm font-medium tracking-[-0.01em] text-[#141413] hover:text-[#CF4500] hover:bg-[#F3F0EE] transition-all',
                       pathname === item.href && 'text-[#141413] bg-[#F3F0EE] font-semibold'
                     )}
                   >
@@ -243,17 +274,6 @@ export default function Navigation() {
                 );
               })}
             </div>
-
-            {/* Mobile Hamburger Button */}
-            <button
-              className="lg:hidden p-2 rounded-full hover:bg-[#F3F0EE] text-[#141413] transition-colors cursor-pointer"
-              onClick={() => setMobileOpen(!mobileOpen)}
-              aria-expanded={mobileOpen}
-              aria-controls="mobile-menu"
-              aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-            >
-              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
           </nav>
 
           {/* Desktop Right CTA (Outside Right) */}
@@ -267,7 +287,7 @@ export default function Navigation() {
                 aria-haspopup="listbox"
                 aria-label="Select language"
                 className={cn(
-                  'flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-md hover:bg-white text-xs font-bold text-[#141413] border border-black/5 shadow-level-1 transition-all cursor-pointer',
+                  'flex items-center gap-1.5 px-3.5 min-h-[44px] py-2 rounded-full bg-white/95 backdrop-blur-md hover:bg-white text-xs font-bold text-[#141413] border border-black/5 shadow-level-1 transition-all cursor-pointer',
                   langOpen && 'ring-1 ring-black/10'
                 )}
               >
@@ -320,7 +340,7 @@ export default function Navigation() {
                 <button
                   type="button"
                   onClick={() => setUserMenuOpen(!userMenuOpen)}
-                  className="flex items-center gap-1.5 p-0.5 rounded-full hover:opacity-90 transition-opacity cursor-pointer"
+                  className="flex items-center gap-1.5 px-1.5 min-w-[44px] min-h-[44px] rounded-full hover:opacity-90 transition-opacity cursor-pointer"
                   aria-label="Account menu"
                   aria-expanded={userMenuOpen}
                 >
@@ -356,7 +376,7 @@ export default function Navigation() {
                           href="/patient/dashboard"
                           onClick={() => setUserMenuOpen(false)}
                           role="menuitem"
-                          className="flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-slate-100 hover:text-ink transition-colors"
+                          className="flex items-center gap-2.5 px-2.5 min-h-[44px] py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-slate-100 hover:text-ink transition-colors"
                         >
                           <User className="w-4 h-4 text-slate-500" />
                           <span>Dashboard</span>
@@ -366,7 +386,7 @@ export default function Navigation() {
                           href="/patient/settings"
                           onClick={() => setUserMenuOpen(false)}
                           role="menuitem"
-                          className="flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-slate-100 hover:text-ink transition-colors"
+                          className="flex items-center gap-2.5 px-2.5 min-h-[44px] py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-slate-100 hover:text-ink transition-colors"
                         >
                           <Settings className="w-4 h-4 text-slate-500" />
                           <span>Settings</span>
@@ -376,7 +396,7 @@ export default function Navigation() {
                           type="button"
                           role="menuitem"
                           onClick={handleSignOut}
-                          className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-[#CF4500] hover:bg-orange-50 transition-colors cursor-pointer text-left"
+                          className="w-full flex items-center gap-2.5 px-2.5 min-h-[44px] py-2 rounded-xl text-xs font-semibold text-[#CF4500] hover:bg-orange-50 transition-colors cursor-pointer text-left"
                         >
                           <LogOut className="w-4 h-4 text-[#CF4500]" />
                           <span>Sign Out</span>
@@ -391,13 +411,13 @@ export default function Navigation() {
               <>
                 <Link
                   href={routes.login}
-                  className="text-xs font-medium text-[#141413] hover:text-[#CF4500] transition-colors px-2"
+                  className="text-xs font-medium text-[#141413] hover:text-[#CF4500] transition-colors px-3 min-h-[44px] inline-flex items-center"
                 >
                   {t('Sign In')}
                 </Link>
                 <Link
                   href={routes.simulate}
-                  className="px-5 py-2.5 bg-[#141413] text-[#F3F0EE] border-[1.5px] border-[#141413] hover:bg-[#262627] text-xs font-medium rounded-[20px] shadow-sm transition-all inline-flex items-center gap-1.5"
+                  className="px-5 min-h-[44px] py-2.5 bg-[#141413] text-[#F3F0EE] border-[1.5px] border-[#141413] hover:bg-[#262627] text-xs font-medium rounded-[20px] shadow-sm transition-all inline-flex items-center gap-1.5"
                 >
                   <span>{t('Try Your Face')}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -408,127 +428,270 @@ export default function Navigation() {
         </div>
       </motion.header>
 
-      {/* Mobile Menu */}
+      {/* Mobile & Tablet Complete Navigation Menu (< lg only) */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
             id="mobile-menu"
+            data-lenis-prevent
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-40 bg-[#F3F0EE] flex flex-col pt-24 px-6 overflow-y-auto"
+            transition={{ duration: 0.18, ease: [0.2, 0, 0, 1] }}
+            className="fixed inset-0 z-[60] w-full h-[100dvh] bg-[#FCFBFA] flex flex-col overflow-hidden lg:hidden"
             aria-modal="true"
             role="dialog"
             aria-label="Navigation menu"
           >
-            <div className="flex flex-col gap-2 max-w-md mx-auto w-full py-6">
-              {mainNav.map((item) => {
-                if (isDropdown(item)) {
-                  return (
-                    <div key={item.label} className="border-b border-black/5 pb-2">
-                      <div className="text-xs font-bold uppercase tracking-wider text-[#696969] px-3 py-2">
-                        {t(item.label)}
-                      </div>
-                      <div className="flex flex-col gap-1 pl-3">
-                        {item.items.map((sub) => (
-                          <Link
-                            key={sub.href}
-                            href={sub.href}
-                            className="py-2 text-base font-medium text-[#141413]"
+            {/* Opaque Sticky Top Bar — prevents scrolled content colliding with logo */}
+            <div className="shrink-0 bg-[#FCFBFA]/95 backdrop-blur-md border-b border-black/5 px-4 py-3 flex items-center justify-between gap-3">
+              <Link
+                href={routes.home}
+                aria-label="Faceify Labs homepage"
+                onClick={() => {
+                  setMobileOpen(false);
+                  setMobileSectionOpen(null);
+                }}
+                className="flex items-center min-h-[44px] pl-1"
+              >
+                <img src="/logo-light.svg" alt="Faceify Labs Logo" className="h-10 w-auto" />
+              </Link>
+              <button
+                type="button"
+                onClick={() => setMobileOpen(false)}
+                aria-label="Close menu"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-[#F3F0EE] hover:bg-[#EBE7E3] text-[#141413] transition-colors cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Clean Scrollable Accordion Navigation matching mobile layout */}
+            <div className="flex-1 overflow-y-auto overscroll-contain px-4 pt-3 pb-8">
+              <div className="max-w-lg mx-auto w-full flex flex-col">
+                {/* Main Nav Items in exact order */}
+                <div className="flex flex-col gap-0.5">
+                  {mainNav.map((item) => {
+                    if (isDropdown(item)) {
+                      const isExpanded = mobileSectionOpen === item.label;
+                      return (
+                        <div key={item.label} className="flex flex-col">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setMobileSectionOpen(isExpanded ? null : item.label)
+                            }
+                            aria-expanded={isExpanded}
+                            className={cn(
+                              'w-full min-h-[48px] px-4 py-3 rounded-xl flex items-center justify-between text-[15px] font-medium transition-colors cursor-pointer text-left',
+                              isExpanded
+                                ? 'bg-[#F3F0EE] text-[#141413]'
+                                : 'text-[#141413] hover:bg-[#F3F0EE]/60'
+                            )}
                           >
-                            {t(sub.label)}
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  );
-                }
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className="py-3 px-3 text-lg font-medium text-[#141413] border-b border-black/5"
+                            <span>{t(item.label)}</span>
+                            <ChevronDown
+                              className={cn(
+                                'w-4 h-4 text-[#696969] transition-transform duration-200 shrink-0',
+                                isExpanded && 'rotate-180 text-[#141413]'
+                              )}
+                            />
+                          </button>
+
+                          <AnimatePresence initial={false}>
+                            {isExpanded && (
+                              <motion.div
+                                initial={{ height: 0, opacity: 0 }}
+                                animate={{ height: 'auto', opacity: 1 }}
+                                exit={{ height: 0, opacity: 0 }}
+                                transition={{ duration: 0.18, ease: [0.2, 0, 0, 1] }}
+                                className="overflow-hidden"
+                              >
+                                <div className="flex flex-col py-1 pl-4">
+                                  {item.items.map((sub) => {
+                                    const isActive = pathname === sub.href;
+                                    return (
+                                      <Link
+                                        key={sub.href}
+                                        href={sub.href}
+                                        onClick={() => {
+                                          setMobileOpen(false);
+                                          setMobileSectionOpen(null);
+                                        }}
+                                        className={cn(
+                                          'min-h-[44px] px-4 py-2.5 rounded-xl flex items-center text-[15px] transition-colors',
+                                          isActive
+                                            ? 'text-[#CF4500] font-semibold bg-[#FDEEE7]/60'
+                                            : 'text-[#555555] hover:text-[#141413] hover:bg-[#F3F0EE]/40'
+                                        )}
+                                      >
+                                        {t(sub.label)}
+                                      </Link>
+                                    );
+                                  })}
+                                </div>
+                              </motion.div>
+                            )}
+                          </AnimatePresence>
+                        </div>
+                      );
+                    }
+
+                    const isActive = pathname === item.href;
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={() => {
+                          setMobileOpen(false);
+                          setMobileSectionOpen(null);
+                        }}
+                        className={cn(
+                          'w-full min-h-[48px] px-4 py-3 rounded-xl flex items-center text-[15px] font-medium transition-colors',
+                          isActive
+                            ? 'text-[#CF4500] font-semibold bg-[#FDEEE7]/60'
+                            : 'text-[#141413] hover:bg-[#F3F0EE]/60'
+                        )}
+                      >
+                        {t(item.label)}
+                      </Link>
+                    );
+                  })}
+                </div>
+
+                {/* Hairline Divider */}
+                <div className="border-t border-black/10 my-3" />
+
+                {/* Expandable Language Selector Row */}
+                <div className="flex flex-col">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setMobileSectionOpen(
+                        mobileSectionOpen === '__lang__' ? null : '__lang__'
+                      )
+                    }
+                    aria-expanded={mobileSectionOpen === '__lang__'}
+                    className={cn(
+                      'w-full min-h-[48px] px-4 py-3 rounded-xl flex items-center justify-between text-[15px] font-medium transition-colors cursor-pointer text-left',
+                      mobileSectionOpen === '__lang__'
+                        ? 'bg-[#F3F0EE] text-[#141413]'
+                        : 'text-[#141413] hover:bg-[#F3F0EE]/60'
+                    )}
                   >
-                    {t(item.label)}
-                  </Link>
-                );
-              })}
-
-              {/* Mobile Language Selector */}
-              <div className="py-3 border-b border-black/5">
-                <div className="text-xs font-bold uppercase tracking-wider text-[#696969] px-3 py-1.5 flex items-center gap-2">
-                  <Globe className="w-3.5 h-3.5" />
-                  <span>{t('Language')}</span>
-                </div>
-                <div className="grid grid-cols-2 gap-2 px-3 pt-2">
-                  {languages.map((lang) => (
-                    <button
-                      key={lang.code}
-                      type="button"
-                      onClick={() => setLanguage(lang.code)}
+                    <span className="flex items-center gap-3">
+                      <Globe className="w-4 h-4 text-[#555555]" />
+                      <span>
+                        {languages.find((l) => l.code === language)?.name || 'English'}
+                      </span>
+                    </span>
+                    <ChevronDown
                       className={cn(
-                        'flex items-center justify-between px-3 py-2 rounded-[16px] text-xs transition-colors cursor-pointer',
-                        language === lang.code
-                          ? 'bg-[#141413] text-[#F3F0EE] font-bold'
-                          : 'bg-white border border-black/5 text-[#141413]'
+                        'w-4 h-4 text-[#696969] transition-transform duration-200 shrink-0',
+                        mobileSectionOpen === '__lang__' && 'rotate-180 text-[#141413]'
                       )}
-                    >
-                      <span>{lang.name}</span>
-                      {language === lang.code && <Check className="w-3.5 h-3.5" />}
-                    </button>
-                  ))}
-                </div>
-              </div>
+                    />
+                  </button>
 
-              <div className="pt-6 flex flex-col gap-3">
-                {user ? (
-                  <>
-                    <div className="p-3 bg-white rounded-xl border border-black/5">
-                      <p className="text-xs font-bold text-ink truncate">{user.name || 'Shivam Mane'}</p>
-                      <p className="text-[11px] text-slate-500 truncate">{user.email || 'shivammane2007@gmail.com'}</p>
-                    </div>
-                    <Link
-                      href="/patient/dashboard"
-                      onClick={() => setMobileOpen(false)}
-                      className="w-full py-3 bg-[#141413] text-[#F3F0EE] text-center font-medium rounded-[20px] text-sm flex items-center justify-center gap-2"
-                    >
-                      <User className="w-4 h-4" />
-                      <span>Dashboard</span>
-                    </Link>
-                    <Link
-                      href="/patient/settings"
-                      onClick={() => setMobileOpen(false)}
-                      className="w-full py-3 bg-white text-[#141413] border border-black/10 text-center font-medium rounded-[20px] text-sm flex items-center justify-center gap-2"
-                    >
-                      <Settings className="w-4 h-4" />
-                      <span>Settings</span>
-                    </Link>
-                    <button
-                      type="button"
-                      onClick={handleSignOut}
-                      className="w-full py-3 bg-white text-[#CF4500] border border-black/10 text-center font-medium rounded-[20px] text-sm flex items-center justify-center gap-2 cursor-pointer"
-                    >
-                      <LogOut className="w-4 h-4" />
-                      <span>Sign Out</span>
-                    </button>
-                  </>
-                ) : (
-                  <>
-                    <Link
-                      href={routes.simulate}
-                      className="w-full py-3.5 bg-[#141413] text-[#F3F0EE] text-center font-medium rounded-[20px] text-sm"
-                    >
-                      {t('Try Your Face')}
-                    </Link>
-                    <Link
-                      href={routes.login}
-                      className="w-full py-3.5 bg-white text-[#141413] border border-black/10 text-center font-medium rounded-[20px] text-sm"
-                    >
-                      {t('Sign In')}
-                    </Link>
-                  </>
-                )}
+                  <AnimatePresence initial={false}>
+                    {mobileSectionOpen === '__lang__' && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.18, ease: [0.2, 0, 0, 1] }}
+                        className="overflow-hidden"
+                      >
+                        <div className="flex flex-col py-1 pl-4">
+                          {languages.map((lang) => {
+                            const isSelected = language === lang.code;
+                            return (
+                              <button
+                                key={lang.code}
+                                type="button"
+                                onClick={() => {
+                                  setLanguage(lang.code);
+                                  setMobileSectionOpen(null);
+                                }}
+                                className={cn(
+                                  'w-full min-h-[44px] px-4 py-2.5 rounded-xl flex items-center justify-between text-[15px] transition-colors cursor-pointer text-left',
+                                  isSelected
+                                    ? 'text-[#CF4500] font-semibold bg-[#FDEEE7]/60'
+                                    : 'text-[#555555] hover:text-[#141413] hover:bg-[#F3F0EE]/40'
+                                )}
+                              >
+                                <span>{lang.name}</span>
+                                {isSelected && <Check className="w-4 h-4 text-[#CF4500]" />}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+
+                {/* Stacked Full-Width CTAs */}
+                <div className="mt-4 flex flex-col gap-3">
+                  {user ? (
+                    <>
+                      <div className="px-4 py-3 bg-[#F3F0EE] rounded-xl flex items-center gap-3">
+                        <div className="w-9 h-9 rounded-full bg-[#2D5548] text-white flex items-center justify-center font-bold text-xs shrink-0">
+                          {user.name ? user.name.charAt(0).toUpperCase() : 'S'}
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <p className="text-sm font-semibold text-[#141413] truncate">
+                            {user.name || 'Shivam Mane'}
+                          </p>
+                          <p className="text-xs text-[#555555] truncate">
+                            {user.email || 'shivammane2007@gmail.com'}
+                          </p>
+                        </div>
+                      </div>
+                      <Link
+                        href="/patient/dashboard"
+                        onClick={() => setMobileOpen(false)}
+                        className="w-full min-h-[48px] bg-[#CF4500] hover:bg-[#B53D00] text-white font-semibold rounded-xl text-[15px] flex items-center justify-center gap-2 transition-colors"
+                      >
+                        <User className="w-4 h-4" />
+                        <span>Dashboard</span>
+                      </Link>
+                      <Link
+                        href="/patient/settings"
+                        onClick={() => setMobileOpen(false)}
+                        className="w-full min-h-[48px] bg-white text-[#141413] border border-black/15 font-medium rounded-xl text-[15px] flex items-center justify-center gap-2"
+                      >
+                        <Settings className="w-4 h-4" />
+                        <span>Settings</span>
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={handleSignOut}
+                        className="w-full min-h-[48px] bg-white text-[#CF4500] border border-black/15 font-medium rounded-xl text-[15px] flex items-center justify-center gap-2 cursor-pointer"
+                      >
+                        <LogOut className="w-4 h-4" />
+                        <span>Sign Out</span>
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      <Link
+                        href={routes.login}
+                        onClick={() => setMobileOpen(false)}
+                        className="w-full min-h-[48px] bg-white text-[#141413] border border-black/15 hover:bg-[#F3F0EE] font-medium rounded-xl text-[15px] flex items-center justify-center transition-colors"
+                      >
+                        {t('Sign In')}
+                      </Link>
+                      <Link
+                        href={routes.simulate}
+                        onClick={() => setMobileOpen(false)}
+                        className="w-full min-h-[48px] bg-[#CF4500] hover:bg-[#B53D00] text-white font-semibold rounded-xl text-[15px] flex items-center justify-center shadow-xs transition-colors"
+                      >
+                        {t('Try Your Face')}
+                      </Link>
+                    </>
+                  )}
+                </div>
               </div>
             </div>
           </motion.div>

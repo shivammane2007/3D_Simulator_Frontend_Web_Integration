@@ -93,7 +93,7 @@ export default function BeforeAfterInteractiveSection() {
 
             {/* Procedure Pill Tabs */}
             <div
-              className="inline-flex self-start p-1 rounded-full bg-[#E8E4DF]/80 border border-black/5"
+              className="inline-flex max-w-full overflow-x-auto scrollbar-none self-start p-1 rounded-full bg-[#E8E4DF]/80 border border-black/5"
               role="tablist"
               aria-label={t('Procedure comparison options')}
             >
@@ -105,11 +105,10 @@ export default function BeforeAfterInteractiveSection() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActiveTab(proc.id)}
-                    className={`px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CF4500] ${
-                      isActive
-                        ? 'bg-[#CF4500] text-white shadow-sm'
-                        : 'text-[#555555] hover:text-[#141413] hover:bg-black/5'
-                    }`}
+                    className={`min-h-[44px] shrink-0 whitespace-nowrap px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CF4500] ${isActive
+                      ? 'bg-[#CF4500] text-white shadow-sm'
+                      : 'text-[#555555] hover:text-[#141413] hover:bg-black/5'
+                      }`}
                   >
                     {t(proc.tabLabel)}
                   </button>
@@ -141,7 +140,7 @@ export default function BeforeAfterInteractiveSection() {
             <div className="pt-2">
               <Link
                 href={activeProcedure.href}
-                className="inline-flex items-center gap-2 text-sm font-medium text-[#141413] hover:text-[#CF4500] transition-colors group"
+                className="min-h-[44px] inline-flex items-center gap-2 text-sm font-medium text-[#141413] hover:text-[#CF4500] transition-colors group"
               >
                 <span>{t('Open the simulator')}</span>
                 <ArrowRight className="w-4 h-4 text-[#CF4500] group-hover:translate-x-1 transition-transform" />

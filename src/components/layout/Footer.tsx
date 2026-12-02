@@ -47,10 +47,10 @@ export default function Footer() {
   }
 
   return (
-    <footer className="bg-[#141413] text-[#F3F0EE] pt-20 pb-16 border-t border-white/10">
+    <footer className="bg-[#141413] text-[#F3F0EE] pt-16 sm:pt-20 pb-14 sm:pb-16 border-t border-white/10 overflow-x-clip">
       <div className="container-master">
         {/* Large Conversational Headline as per DESIGN.md */}
-        <div className="max-w-2xl mb-16 space-y-4">
+        <div className="max-w-2xl mb-12 sm:mb-16 space-y-4">
           <span className="text-eyebrow-master text-eyebrow-dot text-white/60">
             {t('CONNECT WITH FACEIFY')}
           </span>
@@ -63,15 +63,15 @@ export default function Footer() {
         </div>
 
         {/* 4-Column Link Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-10 lg:gap-12 pb-16">
-          <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-white/50 mb-5">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-x-5 gap-y-8 sm:gap-10 lg:gap-12 pb-12 sm:pb-16">
+          <div className="min-w-0">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-white/50 mb-3">
               • {t('Product')}
             </h3>
-            <ul className="space-y-3">
+            <ul className="space-y-0.5">
               {footerNav.product.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="text-sm text-white/80 hover:text-white transition-colors">
+                  <Link href={item.href} className="min-h-[44px] py-2 inline-flex items-center text-sm text-white/80 hover:text-white transition-colors">
                     {t(item.label)}
                   </Link>
                 </li>
@@ -79,14 +79,14 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-white/50 mb-5">
+          <div className="min-w-0">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-white/50 mb-3">
               • {t('Explore')}
             </h3>
-            <ul className="space-y-3">
+            <ul className="space-y-0.5">
               {footerNav.explore.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="text-sm text-white/80 hover:text-white transition-colors">
+                  <Link href={item.href} className="min-h-[44px] py-2 inline-flex items-center text-sm text-white/80 hover:text-white transition-colors">
                     {t(item.label)}
                   </Link>
                 </li>
@@ -94,14 +94,14 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-white/50 mb-5">
+          <div className="min-w-0">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-white/50 mb-3">
               • {t('Company')}
             </h3>
-            <ul className="space-y-3">
+            <ul className="space-y-0.5">
               {footerNav.company.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="text-sm text-white/80 hover:text-white transition-colors">
+                  <Link href={item.href} className="min-h-[44px] py-2 inline-flex items-center text-sm text-white/80 hover:text-white transition-colors">
                     {t(item.label)}
                   </Link>
                 </li>
@@ -109,38 +109,38 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-white/50 mb-5">
+          <div className="min-w-0">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-white/50 mb-3">
               • {t('Need Help?')}
             </h3>
-            <ul className="space-y-3">
+            <ul className="space-y-0.5">
               <li>
                 <a
                   href={routes.external.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm text-white/80 hover:text-white transition-colors inline-flex items-center gap-1"
+                  className="min-h-[44px] py-2 max-w-full text-sm text-white/80 hover:text-white transition-colors inline-flex items-center gap-1"
                 >
                   <span>{t('WhatsApp Priority')}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 opacity-60" />
+                  <ArrowUpRight className="w-3.5 h-3.5 opacity-60 shrink-0" />
                 </a>
               </li>
               <li>
                 <a
                   href={routes.external.emailCeo}
-                  className="text-sm text-white/80 hover:text-white transition-colors inline-flex items-center gap-1"
+                  className="min-h-[44px] py-2 max-w-full text-sm text-white/80 hover:text-white transition-colors inline-flex items-center gap-1"
                 >
-                  <span>{siteConfig.email.ceo}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 opacity-60" />
+                  <span className="break-all sm:break-normal leading-snug">{siteConfig.email.ceo}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 opacity-60 shrink-0" />
                 </a>
               </li>
               <li>
                 <a
                   href={routes.external.emailPartners}
-                  className="text-sm text-white/80 hover:text-white transition-colors inline-flex items-center gap-1"
+                  className="min-h-[44px] py-2 max-w-full text-sm text-white/80 hover:text-white transition-colors inline-flex items-center gap-1"
                 >
-                  <span>{siteConfig.email.partners}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 opacity-60" />
+                  <span className="break-all sm:break-normal leading-snug">{siteConfig.email.partners}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 opacity-60 shrink-0" />
                 </a>
               </li>
             </ul>
@@ -155,32 +155,32 @@ export default function Footer() {
           </div>
 
           {/* Legal Links & Pill Selectors */}
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             {footerNav.legal.map((item) => (
-              <Link key={item.href} href={item.href} className="hover:text-white transition-colors">
+              <Link key={item.href} href={item.href} className="min-h-[44px] py-2 inline-flex items-center hover:text-white transition-colors">
                 {t(item.label)}
               </Link>
             ))}
 
             {/* Social Icons */}
-            <div className="flex items-center gap-2 pl-2">
+            <div className="flex items-center gap-2 pl-1">
               <a
                 href={siteConfig.social.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors"
+                className="w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors"
                 aria-label="Instagram"
               >
-                <InstagramIcon className="w-3.5 h-3.5" />
+                <InstagramIcon className="w-4 h-4" />
               </a>
               <a
                 href={siteConfig.social.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors"
+                className="w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors"
                 aria-label="LinkedIn"
               >
-                <LinkedinIcon className="w-3.5 h-3.5" />
+                <LinkedinIcon className="w-4 h-4" />
               </a>
             </div>
           </div>

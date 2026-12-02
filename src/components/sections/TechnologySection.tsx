@@ -100,7 +100,7 @@ export default function TechnologySection() {
 
           <Link
             href={routes.technology}
-            className="px-5 py-2 rounded-[20px] bg-[#141413] text-[#F3F0EE] text-xs font-medium tracking-tight hover:bg-[#262627] transition-all inline-flex items-center gap-1.5 shrink-0"
+            className="min-h-[44px] px-5 py-2.5 rounded-[20px] bg-[#141413] text-[#F3F0EE] text-xs font-medium tracking-tight hover:bg-[#262627] transition-all inline-flex items-center gap-1.5 shrink-0"
           >
             <span>{t('Read Architecture Paper')}</span>
             <ArrowRight className="w-3 h-3" />

@@ -86,9 +86,8 @@ export default function ProcedureExplorer() {
                           {bucket.live}/{bucket.total}
                         </span>
                         <ChevronDown
-                          className={`h-4 w-4 text-[#CF4500] motion-safe:transition-transform duration-200 ${
-                            isOpen ? 'rotate-180' : ''
-                          }`}
+                          className={`h-4 w-4 text-[#CF4500] motion-safe:transition-transform duration-200 ${isOpen ? 'rotate-180' : ''
+                            }`}
                           aria-hidden="true"
                         />
                       </span>
@@ -107,18 +106,17 @@ export default function ProcedureExplorer() {
                           return (
                             <li
                               key={procedure.slug}
-                              className="flex items-center justify-between gap-3 py-2 border-t border-black/[0.04]"
+                              className="flex items-center justify-between gap-3 py-0.5 border-t border-black/[0.04]"
                             >
                               <Link
                                 href={href}
-                                className="inline-flex min-h-8 items-center text-sm font-medium text-[#141413] underline decoration-black/15 underline-offset-4 hover:decoration-[#CF4500] hover:text-[#CF4500] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CF4500]"
+                                className="inline-flex min-h-[44px] py-2 items-center text-sm font-medium text-[#141413] underline decoration-black/15 underline-offset-4 hover:decoration-[#CF4500] hover:text-[#CF4500] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CF4500]"
                               >
                                 {t(procedure.shortName)}
                               </Link>
                               <span
-                                className={`shrink-0 text-[11px] font-semibold uppercase tracking-wider ${
-                                  isLive ? 'text-[#CF4500]' : 'text-[#696969]'
-                                }`}
+                                className={`shrink-0 text-[11px] font-semibold uppercase tracking-wider ${isLive ? 'text-[#CF4500]' : 'text-[#696969]'
+                                  }`}
                               >
                                 {statusLabel[status]}
                               </span>
@@ -138,7 +136,7 @@ export default function ProcedureExplorer() {
         <div className="mt-8 md:mt-10">
           <Link
             href="/procedures"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#CF4500] hover:text-[#B53D00] transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CF4500] focus-visible:ring-offset-2"
+            className="min-h-[44px] inline-flex items-center gap-2 text-sm font-semibold text-[#CF4500] hover:text-[#B53D00] transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CF4500] focus-visible:ring-offset-2"
           >
             <span>{t('See all procedures')}</span>
             <ArrowRight className="w-4 h-4 text-[#CF4500] group-hover:translate-x-1 transition-transform" />
