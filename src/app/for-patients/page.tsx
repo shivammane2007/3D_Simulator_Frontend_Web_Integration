@@ -228,7 +228,7 @@ export default function ForPatientsPage() {
   return (
     <div className="bg-[#F3F0EE] min-h-screen overflow-x-clip">
       {/* ─── 1. HERO SECTION ──────────────────────────────────────────────── */}
-      <section className="pt-24 pb-16 sm:pt-32 sm:pb-20 md:pt-40 md:pb-28 overflow-x-clip overflow-y-hidden relative">
+      <section className="pt-14 pb-16 sm:pt-16 sm:pb-20 md:pt-20 md:pb-28 overflow-x-clip overflow-y-hidden relative">
         {/* Subtle Decorative Arc */}
         <svg
           className="absolute inset-0 w-full h-full pointer-events-none z-0"

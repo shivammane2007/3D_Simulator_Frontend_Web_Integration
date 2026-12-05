@@ -39,7 +39,7 @@ export default async function UseCasesIndexPage() {
   return (
     <div className="min-h-screen bg-warm font-body">
       {/* Hero */}
-      <section className="pt-32 pb-16 border-b border-slate-200">
+      <section className="pt-14 md:pt-20 pb-16 border-b border-slate-200">
         <div className="container mx-auto px-5 md:px-8 max-w-4xl">
           <p className="text-xs font-semibold uppercase tracking-widest text-[#CF4500] mb-4">
             {t('heroEyebrow')}

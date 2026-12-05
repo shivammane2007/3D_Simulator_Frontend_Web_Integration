@@ -65,7 +65,7 @@ export default async function DirectoryPage({
     const t = await getTranslations("Directory");
 
     return (
-        <div className="bg-[#F3F0EE] min-h-screen font-body pt-28 md:pt-36">
+        <div className="bg-[#F3F0EE] min-h-screen font-body">
             <PageHero
                 label={t("pageHeroLabel") || "SURGEON DIRECTORY"}
                 title={

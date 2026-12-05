@@ -107,7 +107,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       />
 
       {/* Breadcrumbs Navigation */}
-      <div className="container-master max-w-[65ch] mx-auto px-5 pt-32 pb-4">
+      <div className="container-master max-w-[65ch] mx-auto px-5 pt-12 md:pt-16 pb-4">
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-[#696969]">
           <Link href="/blog" className="hover:text-[#141413] transition-colors font-medium">
             Blog

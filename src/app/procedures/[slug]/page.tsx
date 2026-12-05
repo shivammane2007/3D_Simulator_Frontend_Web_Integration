@@ -1105,7 +1105,7 @@ export default async function ProcedurePage({ params }: { params: Promise<{ slug
                 above and skip everything from here to the closing guard. */}
             {!explainer && <>
             {/* Breadcrumb */}
-            <div className="container mx-auto px-5 md:px-8 pt-28 pb-2">
+            <div className="container mx-auto px-5 md:px-8 pt-12 md:pt-16 pb-2">
                 <nav className="flex items-center gap-2 text-sm text-[#696969] font-body">
                     <Link href="/procedures" className="hover:text-[#CF4500] transition-colors">
                         {t('breadcrumbProcedures')}

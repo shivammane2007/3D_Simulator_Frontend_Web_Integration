@@ -24,7 +24,7 @@ export default function FoundingPartnersPage() {
   };
 
   return (
-    <div className="bg-[#F3F0EE] min-h-screen pt-32 pb-20 space-y-12">
+    <div className="bg-[#F3F0EE] min-h-screen pt-14 md:pt-20 pb-20 space-y-12">
       {/* Header Banner (Inverted Stadium Container) */}
       <div className="container-master">
         <div className="bg-[#141413] text-[#F3F0EE] rounded-[40px] p-8 md:p-14 relative overflow-hidden shadow-level-2 border border-black/10">

@@ -310,7 +310,7 @@ export default function GalleryPage() {
   });
 
   return (
-    <div className="bg-[#F3F0EE] min-h-screen pt-32 pb-24">
+    <div className="bg-[#F3F0EE] min-h-screen pt-14 md:pt-20 pb-24">
       {/* ── 1. Hero Section ── */}
       <section className="pb-12 px-4 relative overflow-hidden text-center">
         {/* Subtle decorative orbital arc */}

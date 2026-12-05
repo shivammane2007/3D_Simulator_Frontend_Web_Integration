@@ -105,9 +105,9 @@ export default function TechnologyPage() {
   ];
 
   return (
-    <div className="bg-[#F3F0EE] min-h-screen pt-28 sm:pt-32 pb-20 font-sans selection:bg-[#CF4500]/15 selection:text-[#141413]">
+    <div className="bg-[#F3F0EE] min-h-screen pt-10 sm:pt-14 md:pt-16 pb-20 font-sans selection:bg-[#CF4500]/15 selection:text-[#141413]">
       {/* ── 1. Page Hero ── */}
-      <section className="relative overflow-hidden pb-16 pt-6 sm:pt-10">
+      <section className="relative overflow-hidden pb-16 pt-4">
         {/* Decorative Trajectory Curve */}
         <svg
           className="absolute inset-0 w-full h-full pointer-events-none"

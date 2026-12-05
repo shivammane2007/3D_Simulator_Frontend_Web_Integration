@@ -141,7 +141,7 @@ export default async function UseCasePage({
       />
 
       {/* Breadcrumb */}
-      <div className="container mx-auto px-5 md:px-8 pt-28 pb-0 max-w-3xl">
+      <div className="container mx-auto px-5 md:px-8 pt-12 md:pt-16 pb-0 max-w-3xl">
         <nav className="flex items-center gap-2 text-sm text-slate-600 font-body">
           <Link href="/use-cases" className="hover:text-ink transition-colors">
             Use Cases

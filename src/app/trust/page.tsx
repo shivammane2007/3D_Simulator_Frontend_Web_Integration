@@ -198,7 +198,7 @@ function SectionDivider() {
 
 export default function TrustPage() {
   return (
-    <div className="bg-[#F3F0EE] min-h-screen pt-28 sm:pt-36 pb-24 font-sans selection:bg-[#CF4500]/15 selection:text-[#141413] relative overflow-hidden">
+    <div className="bg-[#F3F0EE] min-h-screen pt-10 sm:pt-14 md:pt-16 pb-24 font-sans selection:bg-[#CF4500]/15 selection:text-[#141413] relative overflow-hidden">
       {/* ── Background Trajectory Curve ── */}
       <svg
         className="absolute inset-0 w-full h-[700px] pointer-events-none"
@@ -216,7 +216,7 @@ export default function TrustPage() {
       </svg>
 
       {/* ── Hero Header ── */}
-      <section className="container-master relative z-10 text-center max-w-3xl mx-auto pt-6 pb-4 space-y-4">
+      <section className="container-master relative z-10 text-center max-w-3xl mx-auto pt-4 pb-4 space-y-4">
         <span className="text-eyebrow-master text-eyebrow-dot justify-center">
           01 / TRUST &amp; PRIVACY
         </span>

@@ -15,7 +15,7 @@ const SECTION = 'max-w-3xl mx-auto py-5';
 
 export default function ClinicalSafetyPage() {
   return (
-    <div className="min-h-screen bg-[#F3F0EE] pt-28 md:pt-36 pb-20 font-sans selection:bg-[#CF4500]/15 selection:text-[#141413] relative overflow-hidden">
+    <div className="min-h-screen bg-[#F3F0EE] pt-12 md:pt-16 pb-20 font-sans selection:bg-[#CF4500]/15 selection:text-[#141413] relative overflow-hidden">
       {/* ── Background Trajectory Curve ── */}
       <svg
         className="absolute inset-0 w-full h-[700px] pointer-events-none"

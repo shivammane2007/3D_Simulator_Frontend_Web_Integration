@@ -88,7 +88,7 @@ export default function ProceduresPage() {
   return (
     <div className="bg-[#F3F0EE] min-h-screen">
       {/* Hero Header */}
-      <section className="pt-36 md:pt-40 pb-10 px-5 md:px-12 text-center">
+      <section className="pt-14 md:pt-20 pb-10 px-5 md:px-12 text-center">
         <div className="max-w-[780px] mx-auto">
           <h1 className="font-serif text-[clamp(2.5rem,5vw,3.75rem)] font-normal tracking-tight text-[#141413] leading-[1.1]">
             <em className="italic font-serif not-italic">85+ procedures.</em> One platform.

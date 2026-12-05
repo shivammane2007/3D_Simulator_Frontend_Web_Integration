@@ -215,7 +215,7 @@ export default function AcneAssessmentPage() {
   }, []);
 
   return (
-    <div className="bg-[#F3F0EE] min-h-screen pt-28 sm:pt-32 pb-24 font-sans selection:bg-[#CF4500]/15 selection:text-[#141413] relative overflow-hidden">
+    <div className="bg-[#F3F0EE] min-h-screen pt-10 sm:pt-14 pb-24 font-sans selection:bg-[#CF4500]/15 selection:text-[#141413] relative overflow-hidden">
       {/* ── Background Trajectory Curve ── */}
       <svg
         className="absolute inset-0 w-full h-[600px] pointer-events-none"

@@ -23,7 +23,7 @@ export default function ConsultationPage() {
   };
 
   return (
-    <div className="bg-[#F3F0EE] min-h-screen pt-32 pb-20">
+    <div className="bg-[#F3F0EE] min-h-screen pt-14 md:pt-20 pb-20">
       {/* Header */}
       <section className="pb-16 relative overflow-hidden">
         <div className="container-master relative z-10">
