@@ -96,21 +96,21 @@ function RegionSection({ group, t }: { group: RegionGroup; t: (key: string) => s
   const severityLabel = t(SEVERITY_KEYS[worstSeverity]);
 
   return (
-    <div className="mb-4 overflow-hidden rounded-2xl border border-[#D8D0C5]/70 bg-white shadow-sm">
+    <div className="mb-4 overflow-hidden rounded-2xl border border-[#D8D0C5]/70 dark:border-white/10 bg-white dark:bg-[var(--surface)] shadow-sm">
       <button
         onClick={() => setExpanded((e) => !e)}
-        className="flex w-full items-center justify-between px-5 py-4 text-left transition-colors hover:bg-[#EDE8E0]"
+        className="flex w-full items-center justify-between px-5 py-4 text-left transition-colors hover:bg-[#EDE8E0] dark:hover:bg-[var(--surface-2)]"
       >
         <div className="flex items-center gap-3">
-          <span className="font-body font-medium text-[#2C2C2C]">{group.label}</span>
+          <span className="font-body font-medium text-[#2C2C2C] dark:text-[var(--text)]">{group.label}</span>
           <span className={`rounded-full px-2 py-0.5 font-sans text-[10px] font-semibold uppercase tracking-[0.1em] ${cfg.color}`}>
             {severityLabel}
           </span>
         </div>
         {expanded ? (
-          <ChevronUp className="h-4 w-4 text-[#8C8480]" />
+          <ChevronUp className="h-4 w-4 text-[#8C8480] dark:text-[var(--text-muted)]" />
         ) : (
-          <ChevronDown className="h-4 w-4 text-[#8C8480]" />
+          <ChevronDown className="h-4 w-4 text-[#8C8480] dark:text-[var(--text-muted)]" />
         )}
       </button>
       {expanded && (

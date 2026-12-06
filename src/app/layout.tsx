@@ -59,6 +59,7 @@ export const metadata: Metadata = {
 };
 
 import { LanguageProvider } from '@/context/LanguageContext';
+import { ThemeProvider } from '@/components/ThemeProvider';
 
 export default function RootLayout({
   children,
@@ -72,7 +73,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <meta name="theme-color" content="#FAFAF7" />
+        <meta name="theme-color" content="#FAF7F2" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
@@ -88,17 +89,19 @@ export default function RootLayout({
         className="antialiased bg-[var(--background)] text-[var(--foreground)]"
         style={{ fontFamily: 'var(--font-dm-sans), system-ui, sans-serif' }}
       >
-        <LanguageProvider>
-          <LenisProvider>
-            <Navigation />
-            <main id="main-content" className="relative min-h-screen overflow-x-clip">
-              {children}
-            </main>
-            <Footer />
-            <DemoModalWrapper />
-            <FloatingDemoCTA />
-          </LenisProvider>
-        </LanguageProvider>
+        <ThemeProvider>
+          <LanguageProvider>
+            <LenisProvider>
+              <Navigation />
+              <main id="main-content" className="relative min-h-screen overflow-x-clip">
+                {children}
+              </main>
+              <Footer />
+              <DemoModalWrapper />
+              <FloatingDemoCTA />
+            </LenisProvider>
+          </LanguageProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

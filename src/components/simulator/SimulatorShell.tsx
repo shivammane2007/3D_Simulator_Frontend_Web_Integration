@@ -41,21 +41,21 @@ export default function SimulatorShell({ initialProcedureSlug = 'rhinoplasty' }:
   };
 
   return (
-    <div className="bg-white border border-black/5 rounded-[40px] shadow-level-2 overflow-hidden">
+    <div className="bg-[var(--surface)] border border-black/5 dark:border-white/10 rounded-[40px] shadow-level-2 overflow-hidden">
       {/* Top Bar */}
-      <div className="bg-[#FCFBFA] border-b border-black/5 p-5 md:px-8 flex flex-wrap items-center justify-between gap-4">
+      <div className="bg-[var(--surface)] border-b border-black/5 dark:border-white/10 p-5 md:px-8 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <div className="w-9 h-9 rounded-full bg-[#141413] text-[#F3F0EE] flex items-center justify-center text-xs font-bold font-display">
+          <div className="w-9 h-9 rounded-full bg-[var(--brand-green)] text-[var(--on-brand-green)] flex items-center justify-center text-xs font-bold font-display">
             AI
           </div>
           <div>
-            <h2 className="text-sm font-bold text-[#141413] flex items-center gap-2">
+            <h2 className="text-sm font-bold text-[var(--text)] flex items-center gap-2">
               <span>{currentProcedure.name} Simulator</span>
-              <span className="text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#FDEEE7] text-[#CF4500] font-bold">
+              <span className="text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[var(--surface-2)] text-[var(--brand-green)] font-bold">
                 On-Device ML
               </span>
             </h2>
-            <p className="text-[11px] text-[#696969]">
+            <p className="text-[11px] text-[var(--text-muted)]">
               468 Landmarks Active • WebGL2 Latency: &lt;140ms
             </p>
           </div>
@@ -68,8 +68,8 @@ export default function SimulatorShell({ initialProcedureSlug = 'rhinoplasty' }:
             className={cn(
               'px-4 py-1.5 rounded-full text-xs font-medium border flex items-center gap-1.5 transition-all cursor-pointer',
               showMesh
-                ? 'bg-[#141413] text-[#F3F0EE] border-[#141413]'
-                : 'bg-white text-[#141413] border-black/10'
+                ? 'bg-[var(--brand-green)] text-[var(--on-brand-green)] border-[var(--brand-green)]'
+                : 'bg-[var(--surface)] text-[var(--text)] border-black/10 dark:border-white/15'
             )}
           >
             <Eye className="w-3.5 h-3.5" />
@@ -78,10 +78,10 @@ export default function SimulatorShell({ initialProcedureSlug = 'rhinoplasty' }:
 
           <button
             onClick={handleShare}
-            className="p-2 rounded-full bg-white hover:bg-[#F3F0EE] border border-black/10 text-[#141413] text-xs font-semibold transition-all cursor-pointer flex items-center gap-1"
+            className="p-2 rounded-full bg-[var(--surface)] hover:bg-[var(--surface-2)] border border-black/10 dark:border-white/15 text-[var(--text)] text-xs font-semibold transition-all cursor-pointer flex items-center gap-1"
             title="Share simulation parameters"
           >
-            {copied ? <Check className="w-3.5 h-3.5 text-[#CF4500]" /> : <Share2 className="w-3.5 h-3.5" />}
+            {copied ? <Check className="w-3.5 h-3.5 text-[var(--brand-green)]" /> : <Share2 className="w-3.5 h-3.5" />}
           </button>
         </div>
       </div>
@@ -89,7 +89,7 @@ export default function SimulatorShell({ initialProcedureSlug = 'rhinoplasty' }:
       {/* Main Workspace Layout */}
       <div className="grid lg:grid-cols-[1fr_360px] gap-0">
         {/* Left: Interactive Canvas & Comparison */}
-        <div className="p-6 md:p-8 flex flex-col justify-between bg-[#F3F0EE] relative">
+        <div className="p-6 md:p-8 flex flex-col justify-between bg-[var(--surface-2)] relative">
           <div className="relative w-full mb-6">
             <BeforeAfterSlider
               procedureTitle={`${currentProcedure.name} Preview`}
@@ -100,14 +100,14 @@ export default function SimulatorShell({ initialProcedureSlug = 'rhinoplasty' }:
             {showMesh && (
               <div className="absolute inset-0 pointer-events-none p-8 flex items-center justify-center opacity-60">
                 <svg className="w-full h-full max-h-[320px]" viewBox="0 0 400 320" fill="none">
-                  <polygon points="200,108 170,121 200,155" stroke="#F37338" strokeWidth="0.6" fill="none" opacity="0.5" />
-                  <polygon points="200,108 230,121 200,155" stroke="#F37338" strokeWidth="0.6" fill="none" opacity="0.5" />
-                  <polygon points="170,121 170,139 200,155" stroke="#F37338" strokeWidth="0.6" fill="none" opacity="0.5" />
-                  <polygon points="230,121 230,139 200,155" stroke="#F37338" strokeWidth="0.6" fill="none" opacity="0.5" />
-                  <polygon points="170,139 190,153 200,155" stroke="#F37338" strokeWidth="0.6" fill="none" opacity="0.5" />
-                  <polygon points="230,139 210,153 200,155" stroke="#F37338" strokeWidth="0.6" fill="none" opacity="0.5" />
-                  <polygon points="200,155 178,185 200,190" stroke="#F37338" strokeWidth="0.6" fill="none" opacity="0.5" />
-                  <polygon points="200,155 222,185 200,190" stroke="#F37338" strokeWidth="0.6" fill="none" opacity="0.5" />
+                  <polygon points="200,108 170,121 200,155" stroke="var(--teal-decor)" strokeWidth="0.6" fill="none" opacity="0.5" />
+                  <polygon points="200,108 230,121 200,155" stroke="var(--teal-decor)" strokeWidth="0.6" fill="none" opacity="0.5" />
+                  <polygon points="170,121 170,139 200,155" stroke="var(--teal-decor)" strokeWidth="0.6" fill="none" opacity="0.5" />
+                  <polygon points="230,121 230,139 200,155" stroke="var(--teal-decor)" strokeWidth="0.6" fill="none" opacity="0.5" />
+                  <polygon points="170,139 190,153 200,155" stroke="var(--teal-decor)" strokeWidth="0.6" fill="none" opacity="0.5" />
+                  <polygon points="230,139 210,153 200,155" stroke="var(--teal-decor)" strokeWidth="0.6" fill="none" opacity="0.5" />
+                  <polygon points="200,155 178,185 200,190" stroke="var(--teal-decor)" strokeWidth="0.6" fill="none" opacity="0.5" />
+                  <polygon points="200,155 222,185 200,190" stroke="var(--teal-decor)" strokeWidth="0.6" fill="none" opacity="0.5" />
                 </svg>
               </div>
             )}
@@ -115,7 +115,7 @@ export default function SimulatorShell({ initialProcedureSlug = 'rhinoplasty' }:
 
           {/* Quick Procedure Selector Pill Carousel */}
           <div className="space-y-2">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-[#696969]">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
               • Select Procedure
             </span>
             <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
@@ -126,8 +126,8 @@ export default function SimulatorShell({ initialProcedureSlug = 'rhinoplasty' }:
                   className={cn(
                     'px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all border cursor-pointer',
                     selectedSlug === p.slug
-                      ? 'bg-[#141413] text-[#F3F0EE] border-[#141413]'
-                      : 'bg-white text-[#141413] border-black/5 hover:bg-[#EBE7E3]'
+                      ? 'bg-[var(--brand-green)] text-[var(--on-brand-green)] border-[var(--brand-green)]'
+                      : 'bg-[var(--surface)] text-[var(--text)] border-black/5 dark:border-white/10 hover:bg-[var(--surface-2)]'
                   )}
                 >
                   {p.name}
@@ -138,25 +138,25 @@ export default function SimulatorShell({ initialProcedureSlug = 'rhinoplasty' }:
         </div>
 
         {/* Right: Parameter Controls Panel */}
-        <div className="p-6 md:p-8 bg-[#FCFBFA] border-t lg:border-t-0 lg:border-l border-black/5 flex flex-col justify-between space-y-6">
+        <div className="p-6 md:p-8 bg-[var(--surface)] border-t lg:border-t-0 lg:border-l border-black/5 dark:border-white/10 flex flex-col justify-between space-y-6">
           <div className="space-y-6">
             <div className="space-y-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#CF4500]">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--brand-green)]">
                 • PARAMETER ADJUSTMENT
               </span>
-              <h3 className="text-base font-medium tracking-tight text-[#141413] font-display">
+              <h3 className="text-base font-medium tracking-tight text-[var(--text)] font-display">
                 Clinical Vectors
               </h3>
-              <p className="text-xs text-[#555555]">
+              <p className="text-xs text-[var(--text-muted)]">
                 Anatomical safety bounds clamp transformations to realistic physiological boundaries.
               </p>
             </div>
 
             {/* Slider 1 */}
             <div className="space-y-2">
-              <div className="flex justify-between text-xs font-medium text-[#141413]">
+              <div className="flex justify-between text-xs font-medium text-[var(--text)]">
                 <span>Primary Vector Refinement</span>
-                <span className="text-[#CF4500] font-bold">{slider1}%</span>
+                <span className="text-[var(--brand-green)] font-bold">{slider1}%</span>
               </div>
               <input
                 type="range"
@@ -164,9 +164,9 @@ export default function SimulatorShell({ initialProcedureSlug = 'rhinoplasty' }:
                 max="100"
                 value={slider1}
                 onChange={(e) => setSlider1(Number(e.target.value))}
-                className="w-full accent-[#141413] h-1.5 bg-[#EBE7E3] rounded-lg appearance-none cursor-pointer"
+                className="w-full sim-slider accent-[var(--brand-green)] h-1.5 bg-[var(--disabled-bg)] rounded-lg appearance-none cursor-pointer"
               />
-              <div className="flex justify-between text-[10px] text-[#696969]">
+              <div className="flex justify-between text-[10px] text-[var(--text-muted)]">
                 <span>Conservative</span>
                 <span>Enhanced</span>
               </div>
@@ -174,9 +174,9 @@ export default function SimulatorShell({ initialProcedureSlug = 'rhinoplasty' }:
 
             {/* Slider 2 */}
             <div className="space-y-2">
-              <div className="flex justify-between text-xs font-medium text-[#141413]">
+              <div className="flex justify-between text-xs font-medium text-[var(--text)]">
                 <span>Dorsal / Contour Angle</span>
-                <span className="text-[#CF4500] font-bold">{slider2}%</span>
+                <span className="text-[var(--brand-green)] font-bold">{slider2}%</span>
               </div>
               <input
                 type="range"
@@ -184,15 +184,15 @@ export default function SimulatorShell({ initialProcedureSlug = 'rhinoplasty' }:
                 max="100"
                 value={slider2}
                 onChange={(e) => setSlider2(Number(e.target.value))}
-                className="w-full accent-[#141413] h-1.5 bg-[#EBE7E3] rounded-lg appearance-none cursor-pointer"
+                className="w-full sim-slider accent-[var(--brand-green)] h-1.5 bg-[var(--disabled-bg)] rounded-lg appearance-none cursor-pointer"
               />
             </div>
 
             {/* Slider 3 */}
             <div className="space-y-2">
-              <div className="flex justify-between text-xs font-medium text-[#141413]">
+              <div className="flex justify-between text-xs font-medium text-[var(--text)]">
                 <span>Soft Tissue Compression</span>
-                <span className="text-[#CF4500] font-bold">{slider3}%</span>
+                <span className="text-[var(--brand-green)] font-bold">{slider3}%</span>
               </div>
               <input
                 type="range"
@@ -200,7 +200,7 @@ export default function SimulatorShell({ initialProcedureSlug = 'rhinoplasty' }:
                 max="100"
                 value={slider3}
                 onChange={(e) => setSlider3(Number(e.target.value))}
-                className="w-full accent-[#141413] h-1.5 bg-[#EBE7E3] rounded-lg appearance-none cursor-pointer"
+                className="w-full sim-slider accent-[var(--brand-green)] h-1.5 bg-[var(--disabled-bg)] rounded-lg appearance-none cursor-pointer"
               />
             </div>
 
@@ -220,7 +220,7 @@ export default function SimulatorShell({ initialProcedureSlug = 'rhinoplasty' }:
                   </>
                 ) : (
                   <>
-                    <Sparkles className="w-4 h-4 text-[#F37338]" />
+                    <Sparkles className="w-4 h-4 text-white" />
                     <span>Update Real-Time Preview</span>
                   </>
                 )}
@@ -229,8 +229,8 @@ export default function SimulatorShell({ initialProcedureSlug = 'rhinoplasty' }:
           </div>
 
           {/* Clinical Disclaimer Notice */}
-          <div className="p-4 rounded-[20px] bg-white border border-black/5 text-[11px] text-[#555555] space-y-1 shadow-level-1">
-            <div className="flex items-center gap-1.5 text-[#CF4500] font-bold">
+          <div className="p-4 rounded-[20px] bg-[var(--surface-2)] border border-[var(--teal-decor)]/25 text-[11px] text-[var(--text-muted)] space-y-1 shadow-level-1">
+            <div className="flex items-center gap-1.5 text-[var(--brand-green)] font-bold">
               <ShieldAlert className="w-3.5 h-3.5 shrink-0" />
               <span>Medical Disclaimer</span>
             </div>

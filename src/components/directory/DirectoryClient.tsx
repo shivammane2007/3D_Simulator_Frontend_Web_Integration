@@ -15,7 +15,7 @@ import { trackEvent } from "@/lib/analytics";
 const SurgeonLocator = dynamic(() => import("@/components/SurgeonLocator"), {
     ssr: false,
     loading: () => (
-        <div className="w-full h-[500px] bg-slate-100 rounded-2xl animate-pulse flex items-center justify-center text-slate-400 text-sm">
+        <div className="w-full h-[500px] bg-slate-100 dark:bg-[var(--surface-2)] rounded-2xl animate-pulse flex items-center justify-center text-[var(--text-muted)] text-sm">
             Loading map…
         </div>
     ),
@@ -104,14 +104,14 @@ function DirectoryClientInner({
                     </div>
 
                     {/* View toggle */}
-                    <div className="flex items-center gap-1 p-1 bg-white border border-slate-200 rounded-xl shrink-0 self-start lg:self-auto shadow-sm">
+                    <div className="flex items-center gap-1 p-1 bg-[var(--surface)] border border-slate-200 dark:border-white/10 rounded-xl shrink-0 self-start lg:self-auto shadow-sm">
                         <button
                             onClick={() => setViewMode("list")}
                             aria-label="List view"
                             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all font-body ${
                                 viewMode === "list"
-                                    ? "bg-[#141413] text-white shadow-sm"
-                                    : "text-slate-500 hover:text-ink"
+                                    ? "bg-[var(--brand-green)] text-[var(--on-brand-green)] shadow-sm"
+                                    : "text-[var(--text-muted)] hover:text-ink"
                             }`}
                         >
                             <LayoutGrid className="w-3.5 h-3.5" />
@@ -122,8 +122,8 @@ function DirectoryClientInner({
                             aria-label="Map view"
                             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all font-body ${
                                 viewMode === "map"
-                                    ? "bg-[#141413] text-white shadow-sm"
-                                    : "text-slate-500 hover:text-ink"
+                                    ? "bg-[var(--brand-green)] text-[var(--on-brand-green)] shadow-sm"
+                                    : "text-[var(--text-muted)] hover:text-ink"
                             }`}
                         >
                             <MapPin className="w-3.5 h-3.5" />
@@ -135,8 +135,8 @@ function DirectoryClientInner({
 
             {/* Count */}
             <div className="flex items-center gap-2 mb-6">
-                <Stethoscope className="w-4 h-4 text-[#CF4500]" />
-                <p className="text-sm text-slate-500 font-body">
+                <Stethoscope className="w-4 h-4 text-[var(--brand-green)]" />
+                <p className="text-sm text-[var(--text-muted)] font-body">
                     {t("surgeonsCount", {
                         count: filteredSurgeons.length,
                         countries: uniqueCountries.size || 0,
@@ -160,16 +160,16 @@ function DirectoryClientInner({
                         </div>
                     ) : (
                         <div className="text-center py-16 max-w-md mx-auto">
-                            <div className="w-16 h-16 rounded-full bg-[#FDEEE7] flex items-center justify-center mx-auto mb-4">
-                                <Users className="w-7 h-7 text-[#CF4500]" />
+                            <div className="w-16 h-16 rounded-full bg-[var(--surface-2)] flex items-center justify-center mx-auto mb-4">
+                                <Users className="w-7 h-7 text-[var(--brand-green)]" />
                             </div>
-                            <h3 className="text-xl font-serif text-[#141413] mb-2">Directory launching soon</h3>
-                            <p className="text-sm text-[#555555] mb-6 leading-relaxed font-body">
+                            <h3 className="text-xl font-serif text-[var(--text)] mb-2">Directory launching soon</h3>
+                            <p className="text-sm text-[var(--text-muted)] mb-6 leading-relaxed font-body">
                                 We are onboarding verified surgeons and clinics. Check back soon or join as a provider.
                             </p>
                             <Link
                                 href="/for-surgeons"
-                                className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#CF4500] hover:bg-[#B53D00] text-white text-sm font-semibold rounded-full transition-colors shadow-sm"
+                                className="inline-flex items-center gap-2 px-6 py-2.5 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-sm font-semibold rounded-full transition-colors shadow-sm"
                             >
                                 Join as a Surgeon
                             </Link>
@@ -183,7 +183,7 @@ function DirectoryClientInner({
 
 export function DirectoryClient(props: DirectoryClientProps) {
     return (
-        <Suspense fallback={<div className="py-16 text-center text-slate-500">Loading...</div>}>
+        <Suspense fallback={<div className="py-16 text-center text-[var(--text-muted)]">Loading...</div>}>
             <DirectoryClientInner {...props} />
         </Suspense>
     );

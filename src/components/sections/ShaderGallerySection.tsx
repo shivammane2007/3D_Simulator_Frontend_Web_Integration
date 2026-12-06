@@ -377,7 +377,7 @@ export default function ShaderGallerySection() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full h-[180vh] md:h-[220vh] bg-[#F3F0EE] text-[#141413] overflow-visible border-y border-black/5"
+      className="relative w-full h-[180vh] md:h-[220vh] bg-[var(--surface-2)] text-[var(--text)] overflow-visible border-y border-[var(--teal-decor)]/35"
       aria-label="3D Procedural Spiral Image Gallery"
     >
       <div
@@ -386,20 +386,20 @@ export default function ShaderGallerySection() {
       >
         {/* Background Editorial Typography in solid black */}
         <div className="absolute inset-0 flex flex-col justify-between p-5 sm:p-10 md:p-16 pointer-events-none select-none z-0">
-          <div className="flex items-center justify-between gap-2 text-[10px] sm:text-xs font-mono uppercase tracking-[0.2em] sm:tracking-[0.25em] text-[#CF4500]">
+          <div className="flex items-center justify-between gap-2 text-[10px] sm:text-xs font-mono uppercase tracking-[0.2em] sm:tracking-[0.25em] text-[var(--brand-green)]">
             <span>{t('• 3D PROCEDURAL SPIRAL ARCHIVE')}</span>
-            <span className="hidden sm:inline text-[#141413]/70">
+            <span className="hidden sm:inline text-[var(--text)]/70">
               {t('24 HIGH-PRECISION PREVIEWS')}
             </span>
           </div>
 
-          <h2 className="text-[clamp(2.1rem,7.5vw,10.5rem)] font-bold uppercase tracking-[-0.04em] leading-[0.88] sm:leading-[0.85] text-[#141413] text-justify [text-align-last:justify] break-words font-display">
+          <h2 className="text-[clamp(2.1rem,7.5vw,10.5rem)] font-bold uppercase tracking-[-0.04em] leading-[0.88] sm:leading-[0.85] text-[var(--text)] text-justify [text-align-last:justify] break-words font-display">
             {t(
               'Somewhere between anatomy and precision new forms quietly start to emerge in harmony'
             )}
           </h2>
 
-          <div className="flex items-center justify-between text-[11px] sm:text-xs font-mono uppercase tracking-[0.2em] text-[#141413]/70">
+          <div className="flex items-center justify-between text-[11px] sm:text-xs font-mono uppercase tracking-[0.2em] text-[var(--text)]/70">
             <div className="flex items-center gap-3">
               <span>{t('SCROLL / DRAG TO ROTATE')}</span>
             </div>

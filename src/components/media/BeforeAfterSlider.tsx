@@ -75,7 +75,7 @@ export default function BeforeAfterSlider({
     <div
       ref={containerRef}
       className={cn(
-        'relative select-none overflow-hidden rounded-[32px] md:rounded-[40px] aspect-[4/3] bg-[#141413] shadow-level-2 border border-black/5 group cursor-ew-resize',
+        'relative select-none overflow-hidden rounded-[32px] md:rounded-[40px] aspect-[4/3] bg-[var(--dark-background)] shadow-level-2 border border-black/5 dark:border-white/10 group cursor-ew-resize',
         className
       )}
       onMouseDown={(e) => {
@@ -88,27 +88,27 @@ export default function BeforeAfterSlider({
       }}
     >
       {/* Background (After / Simulated State) */}
-      <div className="absolute inset-0 w-full h-full overflow-hidden bg-gradient-to-br from-[#1E1E1C] via-[#141413] to-[#0A0A09] flex items-center justify-center">
+      <div className="absolute inset-0 w-full h-full overflow-hidden bg-gradient-to-br from-[var(--dark-surface)] via-[var(--dark-background)] to-[var(--dark-background)] flex items-center justify-center">
         <div className="relative w-full h-full flex items-center justify-center p-8">
           <svg className="w-full h-full max-h-[320px]" viewBox="0 0 400 320" fill="none">
             {/* Refined face oval */}
-            <ellipse cx="200" cy="160" rx="80" ry="104" fill="rgba(207, 69, 0, 0.08)" stroke="#CF4500" strokeWidth="1.5" />
-            <path d="M125 160 Q200 238 275 160" stroke="#CF4500" strokeWidth="2" fill="none" />
+            <ellipse cx="200" cy="160" rx="80" ry="104" fill="rgba(0, 173, 156, 0.08)" stroke="var(--teal-decor)" strokeWidth="1.5" />
+            <path d="M125 160 Q200 238 275 160" stroke="var(--teal-decor)" strokeWidth="2" fill="none" />
             {/* Eyes */}
-            <ellipse cx="170" cy="135" rx="13" ry="8" fill="rgba(255,255,255,0.15)" stroke="#F37338" strokeWidth="1.5" />
-            <ellipse cx="230" cy="135" rx="13" ry="8" fill="rgba(255,255,255,0.15)" stroke="#F37338" strokeWidth="1.5" />
-            <circle cx="170" cy="135" r="4" fill="#CF4500" />
-            <circle cx="230" cy="135" r="4" fill="#CF4500" />
+            <ellipse cx="170" cy="135" rx="13" ry="8" fill="rgba(255,255,255,0.15)" stroke="var(--dark-brand-green)" strokeWidth="1.5" />
+            <ellipse cx="230" cy="135" rx="13" ry="8" fill="rgba(255,255,255,0.15)" stroke="var(--dark-brand-green)" strokeWidth="1.5" />
+            <circle cx="170" cy="135" r="4" fill="var(--dark-brand-green)" />
+            <circle cx="230" cy="135" r="4" fill="var(--dark-brand-green)" />
             {/* Nose Profile */}
-            <path d="M200 120 L198 152 Q200 159 202 152 L200 120" stroke="#F37338" strokeWidth="1.5" fill="none" />
+            <path d="M200 120 L198 152 Q200 159 202 152 L200 120" stroke="var(--dark-brand-green)" strokeWidth="1.5" fill="none" />
             {/* Lip Profile */}
-            <path d="M180 182 Q200 190 220 182" stroke="#CF4500" strokeWidth="2" strokeLinecap="round" fill="none" />
+            <path d="M180 182 Q200 190 220 182" stroke="var(--teal-decor)" strokeWidth="2" strokeLinecap="round" fill="none" />
           </svg>
         </div>
 
         {/* Tag on Top Right */}
-        <div className="absolute top-4 right-4 z-10 px-3.5 py-1.5 rounded-full bg-[#141413] text-white border border-white/20 text-[10px] font-bold tracking-wider uppercase shadow-sm flex items-center gap-1.5">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#CF4500]" />
+        <div className="absolute top-4 right-4 z-10 px-3.5 py-1.5 rounded-full bg-[var(--brand-panel)] text-white border border-white/20 text-[10px] font-bold tracking-wider uppercase shadow-sm flex items-center gap-1.5">
+          <span className="w-1.5 h-1.5 rounded-full bg-[var(--teal-decor)]" />
           {afterLabel}
         </div>
       </div>
@@ -146,8 +146,8 @@ export default function BeforeAfterSlider({
         className="absolute top-0 bottom-0 w-0.5 bg-white shadow-[0_0_10px_rgba(0,0,0,0.5)] z-20 pointer-events-none"
         style={{ left: `${sliderPosition}%` }}
       >
-        <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-white text-[#141413] flex items-center justify-center shadow-level-2 border border-black/10">
-          <MoveHorizontal className="w-4 h-4 text-[#CF4500]" />
+        <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-white text-[var(--surface-fixed-dark)] flex items-center justify-center shadow-level-2 border border-black/10">
+          <MoveHorizontal className="w-4 h-4 text-[var(--brand-panel-btn-text)]" />
         </div>
       </div>
 

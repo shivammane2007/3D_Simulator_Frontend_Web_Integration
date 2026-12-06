@@ -230,21 +230,21 @@ function BeforeAfterStatic({
           priority={priority}
           draggable={false}
         />
-        <div className="absolute top-3 right-3 bg-[#CF4500] text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full z-10 shadow-sm">
+        <div className="absolute top-3 right-3 bg-[var(--brand-panel)] text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full z-10 shadow-sm">
           {afterLabel}
         </div>
       </div>
 
       {/* Center Dual-Circle Divider Handle */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-white/95 shadow-md border border-black/10 flex items-center justify-center gap-0.5 pointer-events-none z-10">
-        <span className="w-1 h-1 rounded-full bg-[#141413]" />
-        <span className="w-1 h-1 rounded-full bg-[#CF4500]" />
+        <span className="w-1 h-1 rounded-full bg-[var(--surface-fixed-dark)]" />
+        <span className="w-1 h-1 rounded-full bg-[var(--brand-panel-btn-text)]" />
       </div>
 
       {/* Source Badge (Bottom Center) */}
       <div className="absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap z-10">
         {isAI ? (
-          <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#141413]/85 backdrop-blur-sm text-[#F37338] border border-white/20 shadow-sm">
+          <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-[var(--dark-surface)]/90 backdrop-blur-sm text-[var(--dark-brand-green)] border border-white/20 shadow-sm">
             AI Simulation
           </span>
         ) : (
@@ -265,13 +265,13 @@ function ComingSoonPlaceholder({
   notice: string;
 }) {
   return (
-    <div className="w-full aspect-[2/1] bg-gradient-to-br from-[#EBE7E3] via-white to-[#EBE7E3] flex items-center justify-center relative overflow-hidden">
+    <div className="w-full aspect-[2/1] bg-gradient-to-br from-[var(--surface-2)] via-[var(--surface)] to-[var(--surface-2)] flex items-center justify-center relative overflow-hidden">
       <div className="relative z-10 flex flex-col items-center gap-3 px-6 text-center">
-        <div className="w-11 h-11 rounded-xl bg-white border border-black/10 flex items-center justify-center shadow-sm">
-          <FlaskConical className="w-5 h-5 text-[#555555]" aria-hidden="true" />
+        <div className="w-11 h-11 rounded-xl bg-[var(--surface)] border border-black/10 dark:border-white/15 flex items-center justify-center shadow-sm">
+          <FlaskConical className="w-5 h-5 text-[var(--text-muted)]" aria-hidden="true" />
         </div>
-        <p className="text-sm font-semibold text-[#141413]">{procedure}</p>
-        <p className="text-[11px] text-[#696969] max-w-[260px] leading-relaxed">
+        <p className="text-sm font-semibold text-[var(--text)]">{procedure}</p>
+        <p className="text-[11px] text-[var(--text-muted)] max-w-[260px] leading-relaxed">
           {notice}
         </p>
       </div>
@@ -310,7 +310,7 @@ export default function GalleryPage() {
   });
 
   return (
-    <div className="bg-[#F3F0EE] min-h-screen pt-14 md:pt-20 pb-24">
+    <div className="bg-[var(--background)] min-h-screen pt-14 md:pt-20 pb-24">
       {/* ── 1. Hero Section ── */}
       <section className="pb-12 px-4 relative overflow-hidden text-center">
         {/* Subtle decorative orbital arc */}
@@ -323,12 +323,12 @@ export default function GalleryPage() {
         >
           <path
             d="M-100 450 C 400 550, 800 120, 1550 220"
-            stroke="#F37338"
+            stroke="var(--teal-decor)"
             strokeWidth="1.2"
             strokeDasharray="4 6"
             opacity="0.35"
           />
-          <circle cx="980" cy="200" r="3.5" fill="#CF4500" opacity="0.4" />
+          <circle cx="980" cy="200" r="3.5" fill="var(--teal-decor)" opacity="0.4" />
         </svg>
 
         <div className="container-master relative z-10 max-w-3xl mx-auto space-y-4">
@@ -336,15 +336,15 @@ export default function GalleryPage() {
             CLINICAL EVIDENCE
           </span>
 
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-normal font-display tracking-tight text-[#141413] leading-[1.1]">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-normal font-display tracking-tight text-[var(--text)] leading-[1.1]">
             Before &amp;{' '}
-            <span className="italic font-medium text-[#CF4500]">
+            <span className="italic font-medium text-[var(--brand-green)]">
               After
             </span>{' '}
             Gallery
           </h1>
 
-          <p className="pt-2 text-base sm:text-lg text-[#555555] font-normal max-w-[58ch] mx-auto leading-relaxed">
+          <p className="pt-2 text-base sm:text-lg text-[var(--text-muted)] font-normal max-w-[58ch] mx-auto leading-relaxed">
             AI simulation previews and real patient stories (where consented). Side-by-side results for each case.
           </p>
 
@@ -359,8 +359,8 @@ export default function GalleryPage() {
                   aria-pressed={isActive}
                   className={`px-5 py-2 rounded-full text-xs font-semibold tracking-tight transition-all cursor-pointer ${
                     isActive
-                      ? 'bg-[#141413] text-[#F3F0EE] shadow-sm'
-                      : 'bg-white border border-black/10 text-[#555555] hover:text-[#141413] hover:border-black/20'
+                      ? 'bg-[var(--brand-green)] text-[var(--on-brand-green)] shadow-sm'
+                      : 'bg-[var(--surface)] border border-black/10 dark:border-white/10 text-[var(--text-muted)] hover:text-[var(--text)] hover:border-black/20 dark:hover:border-white/25'
                   }`}
                 >
                   {f}
@@ -378,7 +378,7 @@ export default function GalleryPage() {
             {sorted.map((c, i) => (
               <div
                 key={c.id}
-                className="bg-white rounded-[20px] border border-black/10 overflow-hidden hover:border-[#CF4500]/40 hover:shadow-md transition-all flex flex-col justify-between"
+                className="bg-[var(--surface)] rounded-[20px] border border-black/10 dark:border-white/10 overflow-hidden hover:border-[var(--brand-green)]/45 hover:shadow-md transition-all flex flex-col justify-between"
               >
                 {/* Side-by-Side Images */}
                 {c.status === 'live' && c.beforeSrc && c.afterSrc ? (
@@ -402,40 +402,40 @@ export default function GalleryPage() {
                 <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-                      <h3 className="font-semibold text-[#141413] text-sm">
+                      <h3 className="font-semibold text-[var(--text)] text-sm">
                         {c.procedure}
                       </h3>
-                      <span className="text-[11px] text-[#696969]">
+                      <span className="text-[11px] text-[var(--text-muted)]">
                         — {c.viewLabel} · Case {c.id}
                       </span>
                       <span
                         className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
                           c.type === 'Surgical'
-                            ? 'text-[#CF4500] bg-[#CF4500]/10 border-[#CF4500]/20'
-                            : 'text-[#9A3A0A] bg-[#9A3A0A]/10 border-[#9A3A0A]/20'
+                            ? 'text-[var(--brand-green)] bg-[var(--brand-green)]/10 border-[var(--brand-green)]/25'
+                            : 'text-[var(--brand-green)] bg-[var(--surface-2)] border-[var(--brand-green)]/20'
                         }`}
                       >
                         {c.type}
                       </span>
                     </div>
 
-                    <p className="text-xs text-[#555555] mb-3 leading-relaxed">
+                    <p className="text-xs text-[var(--text-muted)] mb-3 leading-relaxed">
                       {c.description}
                     </p>
                   </div>
 
-                  <div className="flex items-center justify-between pt-2 border-t border-black/5 mt-auto">
-                    <p className="text-[11px] text-[#696969] flex items-center gap-1">
-                      <MapPin className="w-3 h-3 text-[#CF4500]" aria-hidden="true" />
+                  <div className="flex items-center justify-between pt-2 border-t border-black/5 dark:border-white/10 mt-auto">
+                    <p className="text-[11px] text-[var(--text-muted)] flex items-center gap-1">
+                      <MapPin className="w-3 h-3 text-[var(--brand-green)]" aria-hidden="true" />
                       {c.region}
                     </p>
                     {c.status === 'live' ? (
-                      <span className="text-[10px] font-bold text-[#CF4500] bg-[#CF4500]/10 px-2 py-0.5 rounded-full border border-[#CF4500]/20 flex items-center gap-1">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#CF4500] animate-pulse" />
+                      <span className="text-[10px] font-bold text-[var(--brand-green)] bg-[var(--surface-2)] px-2 py-0.5 rounded-full border border-[var(--brand-green)]/25 flex items-center gap-1">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[var(--brand-green)] animate-pulse" />
                         Live
                       </span>
                     ) : (
-                      <span className="text-[10px] font-bold text-[#696969] bg-[#EBE7E3] px-2 py-0.5 rounded-full border border-black/10">
+                      <span className="text-[10px] font-bold text-[var(--text-muted)] bg-[var(--surface-2)] px-2 py-0.5 rounded-full border border-black/10 dark:border-white/15">
                         Coming Soon
                       </span>
                     )}
@@ -446,24 +446,24 @@ export default function GalleryPage() {
           </div>
 
           {/* ── 3. Pipeline Notice ── */}
-          <div className="mt-10 flex items-center justify-center gap-3 text-xs text-[#696969]">
-            <Microscope className="w-4 h-4 text-[#CF4500]" aria-hidden="true" />
+          <div className="mt-10 flex items-center justify-center gap-3 text-xs text-[var(--text-muted)]">
+            <Microscope className="w-4 h-4 text-[var(--brand-green)]" aria-hidden="true" />
             <p>More cases being added from our clinical pilots across Bangkok, Seoul, Singapore &amp; Mumbai.</p>
           </div>
 
           {/* ── 4. Bottom CTA ── */}
-          <div className="max-w-2xl mx-auto text-center bg-[#141413] rounded-[24px] p-10 sm:p-14 relative overflow-hidden mt-16 shadow-level-2">
+          <div className="max-w-2xl mx-auto text-center bg-[var(--brand-panel)] rounded-[24px] p-10 sm:p-14 relative overflow-hidden mt-16 shadow-level-2">
             <div className="relative z-10 space-y-4">
               <h2 className="text-2xl sm:text-3xl font-display text-white font-medium">
                 Want to see Faceify in action at your practice?
               </h2>
-              <p className="text-white/70 max-w-lg mx-auto leading-relaxed text-sm">
+              <p className="text-white/80 max-w-lg mx-auto leading-relaxed text-sm">
                 Get a personalized walkthrough. We&apos;ll show you how the simulator fits into your consultation workflow.
               </p>
               <div className="pt-2">
                 <Link
                   href={routes.consultation}
-                  className="inline-flex items-center gap-2 px-8 py-3.5 bg-[#CF4500] hover:bg-[#F37338] text-white text-sm font-bold rounded-full transition-all shadow-sm"
+                  className="inline-flex items-center gap-2 px-8 py-3.5 bg-white text-[var(--brand-panel-btn-text)] hover:bg-[var(--brand-panel-btn-hover-bg)] hover:text-[var(--brand-panel-btn-hover-text)] text-sm font-bold rounded-full transition-all shadow-sm"
                 >
                   <span>Book a Demo</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />

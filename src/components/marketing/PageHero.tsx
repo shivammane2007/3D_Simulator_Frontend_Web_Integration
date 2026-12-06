@@ -20,7 +20,7 @@ export default function PageHero({
   variant?: 'warm' | 'white'
 }) {
   return (
-    <section className={`${variant === 'warm' ? 'bg-warm' : 'bg-white'} editorial-surface editorial-hero px-5 md:px-12`}>
+    <section className={`${variant === 'warm' ? 'bg-warm' : 'bg-[var(--surface)]'} editorial-surface editorial-hero px-5 md:px-12`}>
       <div className="max-w-[860px] mx-auto text-center">
         {label && <ChapterLabel text={label} className="justify-center mb-6" />}
         {typeof title === 'string' ? (

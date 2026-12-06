@@ -3,11 +3,11 @@ export default function ChapterLabel({ text, className = '', variant = 'default'
   // (`w-6 h-px bg-sage`) — read as AI-generated decoration. Keep the
   // `variant` prop API stable so existing callers don't need changes;
   // it now affects only the text color.
-  const textColor = variant === 'dark' ? 'text-[#F37338]' : 'text-[#CF4500]'
+  const textColor = variant === 'dark' ? 'text-[var(--dark-brand-green)]' : 'text-[var(--brand-green)]'
 
   return (
     <div className={`flex items-center ${className}`}>
-      <span style={variant === 'dark' ? { color: 'var(--color-sage-light)' } : undefined} className={`editorial-eyebrow text-xs font-semibold tracking-[0.15em] uppercase ${textColor} font-body`}>
+      <span className={`editorial-eyebrow text-xs font-semibold tracking-[0.15em] uppercase ${textColor} font-body`}>
         {text}
       </span>
     </div>

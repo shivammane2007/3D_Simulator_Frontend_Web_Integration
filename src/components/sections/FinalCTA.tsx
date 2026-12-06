@@ -9,12 +9,12 @@ export default function FinalCTA() {
   const { t } = useLanguage();
 
   return (
-    <section className="py-20 md:py-28 bg-[#F3F0EE] border-t border-black/5">
+    <section className="py-20 md:py-28 bg-[var(--background)] border-t border-black/5 dark:border-white/10">
       <div className="container-master">
-        {/* 40px Stadium Dark Card */}
-        <div className="bg-[#141413] text-white rounded-[40px] p-10 md:p-20 text-center shadow-level-2 relative overflow-hidden">
+        {/* 40px Stadium Brand Green Card — White button with green text (never violet on green) */}
+        <div className="bg-[var(--brand-panel)] text-white rounded-[40px] p-10 md:p-20 text-center shadow-level-2 relative overflow-hidden">
           <div className="max-w-2xl mx-auto space-y-6 relative z-10">
-            <span className="text-eyebrow-master text-eyebrow-dot text-white/60">
+            <span className="text-eyebrow-master text-eyebrow-dot text-white/80">
               {t('EXPERIENCE THE PREVIEW')}
             </span>
 
@@ -22,14 +22,14 @@ export default function FinalCTA() {
               {t('Empower your consultations with visual certainty.')}
             </h2>
 
-            <p className="text-sm sm:text-base text-white/70 leading-relaxed max-w-xl mx-auto font-normal">
+            <p className="text-sm sm:text-base text-white/85 leading-relaxed max-w-xl mx-auto font-normal">
               {t('Test 85+ procedure simulations directly in your web browser. 468 landmark tracking precision with zero software installation.')}
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
               <Link
                 href={routes.simulate}
-                className="px-8 py-3.5 bg-white text-[#141413] hover:bg-[#F3F0EE] text-sm font-medium rounded-[20px] shadow-sm transition-all inline-flex items-center gap-2"
+                className="px-8 py-3.5 bg-white text-[var(--brand-panel-btn-text)] hover:bg-[var(--brand-panel-btn-hover-bg)] hover:text-[var(--brand-panel-btn-hover-text)] text-sm font-semibold rounded-[20px] shadow-sm transition-all inline-flex items-center gap-2"
               >
                 <span>{t('Try Your Face')}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -37,7 +37,7 @@ export default function FinalCTA() {
 
               <Link
                 href={routes.consultation}
-                className="px-8 py-3.5 bg-transparent text-white border border-white/30 hover:bg-white/10 text-sm font-medium rounded-[20px] transition-all inline-flex items-center gap-2"
+                className="px-8 py-3.5 bg-transparent text-white border border-white/35 hover:bg-white/10 text-sm font-medium rounded-[20px] transition-all inline-flex items-center gap-2"
               >
                 <span>{t('Book Practice Demo')}</span>
               </Link>

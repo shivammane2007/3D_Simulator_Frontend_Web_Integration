@@ -105,11 +105,11 @@ export default function DayPassPicker({ currency: initialCurrency = "INR" }: { c
                     <h1 className="mt-4 text-4xl font-serif text-ink md:text-5xl">
                         {tc("pickerHeading", { price: priceLabel }) || `One credit: ${priceLabel} = 24 hours with one simulator`}
                     </h1>
-                    <p className="mt-3 max-w-2xl mx-auto text-sm text-slate-600">
+                    <p className="mt-3 max-w-2xl mx-auto text-sm text-[var(--text-muted)]">
                         {tc("pickerSubtitle") || "Pick the one procedure you want to explore now. Buying redeems 1 credit for instant 24-hour access to that simulator."}{" "}
                         {tc("expiryNote") || "Credits are valid for 12 months from purchase."}
                     </p>
-                    <div className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-500">
+                    <div className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-[var(--text-muted)]">
                         <span className="inline-flex items-center gap-1.5">
                             <Clock className="h-3.5 w-3.5 text-sage" /> {tc("featureAccess") || "24-hour access"}
                         </span>
@@ -150,7 +150,7 @@ export default function DayPassPicker({ currency: initialCurrency = "INR" }: { c
                     if (!items || items.length === 0) return null;
                     return (
                         <section key={cat.key} className="mb-10">
-                            <h2 className="mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-slate-500">
+                            <h2 className="mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-[var(--text-muted)]">
                                 <span className="text-lg">{cat.icon}</span>{" "}
                                 {tCats(cat.key) || cat.label}
                             </h2>
@@ -205,7 +205,7 @@ function ProcedureCard({
             initial={{ opacity: 0, y: 8 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className={`group relative flex flex-col rounded-2xl border bg-white p-5 shadow-sm transition-shadow hover:shadow-md ${isPending ? "border-sage/60 ring-2 ring-sage/40" : "border-slate-200"}`}
+            className={`group relative flex flex-col rounded-2xl border bg-[var(--surface)] p-5 shadow-sm transition-shadow hover:shadow-md ${isPending ? "border-sage/60 ring-2 ring-sage/40" : "border-slate-200 dark:border-white/10"}`}
         >
             {isPending && (
                 <span className="absolute top-2 right-2 text-[10px] px-2 py-0.5 rounded-full bg-sage/20 text-sage font-semibold">
@@ -218,7 +218,7 @@ function ProcedureCard({
                     <h3 className="text-base font-semibold text-ink line-clamp-1">
                         {procedure.name}
                     </h3>
-                    <p className="mt-1 line-clamp-2 text-xs text-slate-500 leading-relaxed">
+                    <p className="mt-1 line-clamp-2 text-xs text-[var(--text-muted)] leading-relaxed">
                         {procedure.description}
                     </p>
                 </div>
@@ -227,7 +227,7 @@ function ProcedureCard({
                 type="button"
                 onClick={onBuy}
                 disabled={loading || disabled}
-                className="mt-auto inline-flex items-center justify-center gap-2 rounded-full bg-sage px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-sage-light disabled:cursor-not-allowed disabled:opacity-50"
+                className="mt-auto inline-flex items-center justify-center gap-2 rounded-full bg-sage px-4 py-2.5 text-sm font-semibold text-[var(--on-brand-green)] shadow-sm transition-colors hover:bg-sage-light dark:hover:bg-[#95C3B5] disabled:cursor-not-allowed disabled:opacity-50"
             >
                 {loading ? (
                     <>

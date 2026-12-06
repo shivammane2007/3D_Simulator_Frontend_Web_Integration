@@ -1,6 +1,6 @@
 const variants = {
-  white: 'bg-white border border-slate-200',
-  warm: 'bg-warm border border-slate-200',
+  white: 'bg-[var(--surface)] border border-slate-200 dark:border-white/10',
+  warm: 'bg-warm border border-slate-200 dark:border-white/10',
   'glass-dark': 'bg-white/5 border border-white/[0.08] backdrop-blur-none editorial-card-dark',
 } as const
 

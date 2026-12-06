@@ -34,7 +34,7 @@ export default async function DealsPage({ searchParams }: DealsPageProps) {
     <div className="bg-warm min-h-[80vh] flex flex-col items-center justify-center px-4 py-24 sm:py-32 font-body">
       <div className="max-w-2xl mx-auto text-center flex flex-col items-center">
         {/* Tag Icon Badge */}
-        <div className="w-16 h-16 rounded-full bg-[#CF4500]/10 border border-[#CF4500]/20 flex items-center justify-center mb-6 text-[#CF4500] shadow-xs">
+        <div className="w-16 h-16 rounded-full bg-[var(--surface-2)] border border-[var(--brand-green)]/25 flex items-center justify-center mb-6 text-[var(--brand-green)] shadow-xs">
           <Tag className="w-7 h-7 stroke-[1.75]" aria-hidden="true" />
         </div>
 
@@ -44,7 +44,7 @@ export default async function DealsPage({ searchParams }: DealsPageProps) {
         </h1>
 
         {/* Subtitle */}
-        <p className="text-sm sm:text-base md:text-lg text-slate-600 max-w-xl mx-auto leading-relaxed">
+        <p className="text-sm sm:text-base md:text-lg text-[var(--text-muted)] max-w-xl mx-auto leading-relaxed">
           {t('flagOffDesc') ||
             "We're finalising clinic partnerships across Asia-Pacific. Check back here for exclusive offers on rhinoplasty, injectables, and more."}
         </p>

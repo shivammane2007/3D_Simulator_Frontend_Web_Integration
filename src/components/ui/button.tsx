@@ -11,7 +11,7 @@ const buttonVariants = cva(
       variant: {
         default: "bg-primary text-primary-foreground hover:bg-primary/90",
         // "primary" maps to site's Signal Orange theme
-        primary: "bg-[#141413] text-white hover:bg-[#CF4500] transition-colors duration-200",
+        primary: "bg-[var(--action)] text-white hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] transition-colors duration-200",
         destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
         outline: "border border-input bg-background hover:bg-accent hover:text-accent-foreground",
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
@@ -71,7 +71,7 @@ interface SatelliteButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElem
 const SatelliteButton = React.forwardRef<HTMLButtonElement, SatelliteButtonProps>(
   ({ className, children, href, ariaLabel, ...props }, ref) => {
     const classes = cn(
-      "inline-flex items-center gap-2 rounded-full bg-[#141413] px-5 py-2.5 text-sm font-medium text-white transition-all duration-200 hover:bg-[#CF4500] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2400] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+      "inline-flex items-center gap-2 rounded-full bg-[var(--action)] px-5 py-2.5 text-sm font-medium text-white transition-all duration-200 hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
       className,
     )
 

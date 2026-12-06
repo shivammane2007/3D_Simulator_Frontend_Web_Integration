@@ -215,7 +215,7 @@ export default function AcneAssessmentPage() {
   }, []);
 
   return (
-    <div className="bg-[#F3F0EE] min-h-screen pt-10 sm:pt-14 pb-24 font-sans selection:bg-[#CF4500]/15 selection:text-[#141413] relative overflow-hidden">
+    <div className="bg-[var(--background)] min-h-screen pt-10 sm:pt-14 pb-24 font-sans selection:bg-[var(--brand-green)]/15 selection:text-[var(--text)] relative overflow-hidden">
       {/* ── Background Trajectory Curve ── */}
       <svg
         className="absolute inset-0 w-full h-[600px] pointer-events-none"
@@ -224,21 +224,21 @@ export default function AcneAssessmentPage() {
       >
         <path
           d="M-100 450 C 400 550, 800 120, 1550 220"
-          stroke="#F37338"
+          stroke="var(--teal-decor)"
           strokeWidth="1.2"
           strokeDasharray="4 6"
           opacity="0.35"
         />
-        <circle cx="980" cy="200" r="3.5" fill="#CF4500" opacity="0.4" />
+        <circle cx="980" cy="200" r="3.5" fill="var(--teal-decor)" opacity="0.4" />
       </svg>
 
       {/* ── 1. Header ── */}
       <div className="relative z-10 text-center max-w-xl mx-auto pt-6 pb-6 px-4 space-y-3">
-        <h1 className="text-4xl sm:text-5xl font-display font-normal tracking-tight text-[#141413] leading-[1.15]">
+        <h1 className="text-4xl sm:text-5xl font-display font-normal tracking-tight text-[var(--text)] leading-[1.15]">
           Acne Skin Assessment
         </h1>
 
-        <p className="pt-1 text-sm sm:text-base text-[#555555] font-normal max-w-[440px] mx-auto leading-relaxed">
+        <p className="pt-1 text-sm sm:text-base text-[var(--text-muted)] font-normal max-w-[440px] mx-auto leading-relaxed">
           Get a personalised cosmetic skin assessment in seconds. All analysis runs locally in your browser: no images leave your device.
         </p>
       </div>
@@ -248,55 +248,55 @@ export default function AcneAssessmentPage() {
         {!analyzed ? (
           <div className="w-full max-w-[480px] mx-auto space-y-4">
             {/* Guide Accordion: HOW TO GET THE BEST RESULTS */}
-            <div className="bg-white rounded-[24px] border border-black/10 shadow-level-1 overflow-hidden transition-all">
+            <div className="bg-[var(--surface)] rounded-[24px] border border-black/10 dark:border-white/10 shadow-level-1 overflow-hidden transition-all">
               <button
                 type="button"
                 onClick={() => setIsGuideOpen(!isGuideOpen)}
-                className="w-full flex items-center justify-between px-6 py-4 text-left cursor-pointer hover:bg-[#FCFBFA] transition-colors"
+                className="w-full flex items-center justify-between px-6 py-4 text-left cursor-pointer hover:bg-[var(--surface)] transition-colors"
                 aria-expanded={isGuideOpen}
               >
-                <span className="text-xs font-bold text-[#141413] uppercase tracking-wider">
+                <span className="text-xs font-bold text-[var(--text)] uppercase tracking-wider">
                   HOW TO GET THE BEST RESULTS
                 </span>
                 <ChevronDown
-                  className={`w-4 h-4 text-[#696969] transition-transform duration-200 ${
-                    isGuideOpen ? 'rotate-180 text-[#CF4500]' : ''
+                  className={`w-4 h-4 text-[var(--text-muted)] transition-transform duration-200 ${
+                    isGuideOpen ? 'rotate-180 text-[var(--brand-green)]' : ''
                   }`}
                 />
               </button>
 
               {isGuideOpen && (
-                <div className="px-6 pb-6 pt-1 border-t border-black/5 space-y-6">
+                <div className="px-6 pb-6 pt-1 border-t border-black/5 dark:border-white/10 space-y-6">
                   <div className="grid sm:grid-cols-2 gap-6 pt-3">
                     {/* DO column */}
                     <div>
-                      <p className="flex items-center gap-1.5 text-xs font-bold text-[#CF4500] uppercase tracking-wider mb-3">
+                      <p className="flex items-center gap-1.5 text-xs font-bold text-[var(--brand-green)] uppercase tracking-wider mb-3">
                         <Check className="w-4 h-4" />
                         DO
                       </p>
-                      <ul className="space-y-2.5 text-xs text-[#555555]">
+                      <ul className="space-y-2.5 text-xs text-[var(--text-muted)]">
                         <li className="flex items-start gap-2">
-                          <Sun className="w-3.5 h-3.5 mt-0.5 shrink-0 text-[#CF4500]" />
+                          <Sun className="w-3.5 h-3.5 mt-0.5 shrink-0 text-[var(--brand-green)]" />
                           <span>Natural, even lighting — face a window; avoid harsh overhead light</span>
                         </li>
                         <li className="flex items-start gap-2">
-                          <User className="w-3.5 h-3.5 mt-0.5 shrink-0 text-[#CF4500]" />
+                          <User className="w-3.5 h-3.5 mt-0.5 shrink-0 text-[var(--brand-green)]" />
                           <span>Whole face in frame, straight on (forehead to chin)</span>
                         </li>
                         <li className="flex items-start gap-2">
-                          <Droplets className="w-3.5 h-3.5 mt-0.5 shrink-0 text-[#CF4500]" />
+                          <Droplets className="w-3.5 h-3.5 mt-0.5 shrink-0 text-[var(--brand-green)]" />
                           <span>Bare skin — remove makeup, concealer, and tinted SPF</span>
                         </li>
                         <li className="flex items-start gap-2">
-                          <Check className="w-3.5 h-3.5 mt-0.5 shrink-0 text-[#CF4500]" />
+                          <Check className="w-3.5 h-3.5 mt-0.5 shrink-0 text-[var(--brand-green)]" />
                           <span>Clean, dry skin; pull hair back off your face</span>
                         </li>
                         <li className="flex items-start gap-2">
-                          <Focus className="w-3.5 h-3.5 mt-0.5 shrink-0 text-[#CF4500]" />
+                          <Focus className="w-3.5 h-3.5 mt-0.5 shrink-0 text-[var(--brand-green)]" />
                           <span>Hold steady, in focus, neutral expression</span>
                         </li>
                         <li className="flex items-start gap-2">
-                          <Camera className="w-3.5 h-3.5 mt-0.5 shrink-0 text-[#CF4500]" />
+                          <Camera className="w-3.5 h-3.5 mt-0.5 shrink-0 text-[var(--brand-green)]" />
                           <span>For acne type — zoom in on your most affected area at 15–30 cm</span>
                         </li>
                       </ul>
@@ -308,7 +308,7 @@ export default function AcneAssessmentPage() {
                         <X className="w-4 h-4" />
                         AVOID
                       </p>
-                      <ul className="space-y-2.5 text-xs text-[#555555]">
+                      <ul className="space-y-2.5 text-xs text-[var(--text-muted)]">
                         <li className="flex items-start gap-2">
                           <X className="w-3.5 h-3.5 mt-0.5 shrink-0 text-red-400" />
                           <span>Beauty filters / skin-smoothing / &ldquo;portrait beautify&rdquo;</span>
@@ -330,7 +330,7 @@ export default function AcneAssessmentPage() {
                   </div>
 
                   {/* Photo guide illustration */}
-                  <div className="p-3 bg-[#FCFBFA] rounded-2xl border border-black/5 flex items-center justify-center overflow-hidden">
+                  <div className="p-3 bg-[var(--surface)] dark:bg-[var(--surface-2)] rounded-2xl border border-black/5 dark:border-white/10 flex items-center justify-center overflow-hidden">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src="/images/guides/acne-closeup-guide.svg"
@@ -343,8 +343,8 @@ export default function AcneAssessmentPage() {
             </div>
 
             {/* Tip Banner Pill */}
-            <div className="flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-[#FDEEE7] border border-[#CF4500]/20 text-[#9A3A0A] text-xs font-medium leading-relaxed">
-              <Camera className="w-4 h-4 shrink-0 text-[#CF4500]" />
+            <div className="flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-[var(--surface-2)] border border-[var(--brand-green)]/20 text-[var(--green-hover)] text-xs font-medium leading-relaxed">
+              <Camera className="w-4 h-4 shrink-0 text-[var(--brand-green)]" />
               <span>
                 Front-facing photo — or close-up of your most affected area for acne type detection
               </span>
@@ -356,13 +356,13 @@ export default function AcneAssessmentPage() {
                 type="checkbox"
                 checked={consentChecked}
                 onChange={(e) => setConsentChecked(e.target.checked)}
-                className="mt-1 h-4 w-4 rounded border-black/20 accent-[#CF4500] shrink-0 cursor-pointer"
+                className="mt-1 h-4 w-4 rounded border-black/20 dark:border-white/25 accent-[var(--brand-green)] shrink-0 cursor-pointer"
               />
-              <span className="text-[#555555] text-xs leading-relaxed font-normal">
+              <span className="text-[var(--text-muted)] text-xs leading-relaxed font-normal">
                 I consent to Faceify processing my facial or body photograph as sensitive personal data under the{' '}
                 <Link
                   href={routes.privacy}
-                  className="underline text-[#CF4500] hover:text-[#9A3A0A] font-semibold transition-colors"
+                  className="underline text-[var(--brand-green)] hover:text-[var(--green-hover)] font-semibold transition-colors"
                   target="_blank"
                 >
                   DPDP Act 2023
@@ -373,7 +373,7 @@ export default function AcneAssessmentPage() {
 
             {/* Live Camera Modal (if active) */}
             {isCameraActive && (
-              <div className="relative w-full rounded-[28px] overflow-hidden bg-[#141413] shadow-level-2 border border-black/10 p-4 text-center">
+              <div className="relative w-full rounded-[28px] overflow-hidden bg-[var(--dark-band)] shadow-level-2 border border-black/10 dark:border-white/10 p-4 text-center">
                 <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-black flex items-center justify-center">
                   <video
                     ref={videoRef}
@@ -383,7 +383,7 @@ export default function AcneAssessmentPage() {
                   />
                   {/* Oval Face Guide Overlay */}
                   <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
-                    <div className="w-56 h-72 sm:w-64 sm:h-80 rounded-[50%] border-2 border-dashed border-[#CF4500]/80 shadow-[0_0_0_9999px_rgba(0,0,0,0.5)] flex items-center justify-center">
+                    <div className="w-56 h-72 sm:w-64 sm:h-80 rounded-[50%] border-2 border-dashed border-[var(--brand-green)]/80 shadow-[0_0_0_9999px_rgba(0,0,0,0.5)] flex items-center justify-center">
                       <span className="text-[11px] font-semibold text-white/90 bg-black/60 px-3 py-1 rounded-full backdrop-blur-sm -mt-40">
                         Align Face Within Oval
                       </span>
@@ -402,7 +402,7 @@ export default function AcneAssessmentPage() {
                   <button
                     type="button"
                     onClick={capturePhoto}
-                    className="inline-flex items-center gap-2 px-7 py-2.5 rounded-full bg-[#CF4500] hover:bg-[#B33B00] text-white text-xs font-bold shadow-md transition-all hover:scale-105 active:scale-95"
+                    className="inline-flex items-center gap-2 px-7 py-2.5 rounded-full bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-xs font-bold shadow-md transition-all hover:scale-105 active:scale-95"
                   >
                     <Camera className="w-4 h-4" />
                     <span>Capture Photo</span>
@@ -419,28 +419,28 @@ export default function AcneAssessmentPage() {
                 onClick={() => consentChecked && !analyzing && fileInputRef.current?.click()}
                 onDrop={handleDrop}
                 onDragOver={(e) => e.preventDefault()}
-                className={`relative w-full border-2 border-dashed rounded-[28px] p-8 sm:p-12 text-center transition-all bg-white shadow-level-1 overflow-hidden ${
+                className={`relative w-full border-2 border-dashed rounded-[28px] p-8 sm:p-12 text-center transition-all bg-[var(--surface)] shadow-level-1 overflow-hidden ${
                   !consentChecked
-                    ? 'opacity-60 cursor-not-allowed border-black/10'
-                    : 'cursor-pointer border-black/15 hover:border-[#CF4500]/40 hover:bg-[#FCFBFA]'
+                    ? 'opacity-60 cursor-not-allowed border-black/10 dark:border-white/10'
+                    : 'cursor-pointer border-black/15 dark:border-white/20 hover:border-[var(--brand-green)]/40 hover:bg-[var(--surface)] dark:hover:bg-[var(--surface-2)]'
                 }`}
               >
                 {/* Processing Overlay */}
                 {analyzing && (
-                  <div className="absolute inset-0 z-20 bg-white/95 backdrop-blur-sm flex flex-col items-center justify-center gap-4 p-6">
-                    <div className="w-12 h-12 rounded-full border-3 border-[#FDEEE7] border-t-[#CF4500] animate-spin" />
+                  <div className="absolute inset-0 z-20 bg-[var(--surface)]/95 backdrop-blur-sm flex flex-col items-center justify-center gap-4 p-6">
+                    <div className="w-12 h-12 rounded-full border-3 border-[var(--surface-2)] border-t-[var(--brand-green)] animate-spin" />
                     <div className="space-y-1 text-center">
-                      <p className="text-sm font-bold text-[#141413]">
+                      <p className="text-sm font-bold text-[var(--text)]">
                         {progressSteps[analysisStep]}
                       </p>
-                      <p className="text-xs text-[#696969]">
+                      <p className="text-xs text-[var(--text-muted)]">
                         Step {analysisStep + 1} of {progressSteps.length} · Processing on-device
                       </p>
                     </div>
                     {/* Animated progress bar */}
-                    <div className="w-48 h-1.5 bg-black/5 rounded-full overflow-hidden">
+                    <div className="w-48 h-1.5 bg-black/5 dark:bg-white/10 rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-[#CF4500] transition-all duration-300 rounded-full"
+                        className="h-full bg-[var(--brand-green)] transition-all duration-300 rounded-full"
                         style={{ width: `${((analysisStep + 1) / progressSteps.length) * 100}%` }}
                       />
                     </div>
@@ -463,20 +463,20 @@ export default function AcneAssessmentPage() {
                   onChange={handleFileInput}
                 />
 
-                <div className="w-14 h-14 mx-auto mb-4 rounded-2xl bg-[#FDEEE7] flex items-center justify-center text-[#CF4500]">
+                <div className="w-14 h-14 mx-auto mb-4 rounded-2xl bg-[var(--surface-2)] flex items-center justify-center text-[var(--brand-green)]">
                   <Upload className="w-6 h-6" />
                 </div>
 
-                <p className="text-base font-bold text-[#141413] mb-1">
+                <p className="text-base font-bold text-[var(--text)] mb-1">
                   Upload your photo
                 </p>
-                <p className="text-xs text-[#696969] mb-1">
+                <p className="text-xs text-[var(--text-muted)] mb-1">
                   .JPG, .PNG, or WebP; max 10 MB
                 </p>
-                <p className="text-xs text-[#696969] mb-2">
+                <p className="text-xs text-[var(--text-muted)] mb-2">
                   Min 400x400px, front-facing, good lighting
                 </p>
-                <p className="text-xs text-[#CF4500] font-medium mb-6">
+                <p className="text-xs text-[var(--brand-green)] font-medium mb-6">
                   Photos processed in your browser. Nothing uploaded.
                 </p>
 
@@ -489,7 +489,7 @@ export default function AcneAssessmentPage() {
                       takePhotoInputRef.current?.click();
                     }
                   }}
-                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#141413] hover:bg-[#262627] text-white text-xs font-semibold shadow-sm transition-all hover:scale-105 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-xs font-semibold shadow-sm transition-all hover:scale-105 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                 >
                   <Camera className="w-4 h-4" />
                   <span>Take Photo</span>
@@ -504,9 +504,9 @@ export default function AcneAssessmentPage() {
                   type="button"
                   disabled={!consentChecked || analyzing}
                   onClick={startCamera}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white border border-black/15 hover:border-[#CF4500]/40 text-[#141413] text-xs font-semibold shadow-level-1 hover:shadow-level-2 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed hover:scale-[1.02] active:scale-98"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[var(--surface)] border border-[var(--brand-green)]/35 hover:border-[var(--brand-green)] text-[var(--brand-green)] text-xs font-semibold shadow-level-1 hover:shadow-level-2 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed hover:scale-[1.02] active:scale-98"
                 >
-                  <Camera className="w-4 h-4 text-[#CF4500]" />
+                  <Camera className="w-4 h-4 text-[var(--brand-green)]" />
                   <span>Use camera with face guide</span>
                 </button>
               </div>
@@ -516,25 +516,25 @@ export default function AcneAssessmentPage() {
           /* ── 3. Results Scorecard ── */
           <div className="w-full max-w-[600px] mx-auto space-y-6 animate-in fade-in duration-300">
             {/* Top Bar: Assessment Overview & Reset */}
-            <div className="bg-white border border-black/10 rounded-[28px] p-6 sm:p-8 shadow-level-1 space-y-6">
-              <div className="flex items-center justify-between border-b border-black/5 pb-4">
+            <div className="bg-[var(--surface)] border border-black/10 dark:border-white/10 rounded-[28px] p-6 sm:p-8 shadow-level-1 space-y-6">
+              <div className="flex items-center justify-between border-b border-black/5 dark:border-white/10 pb-4">
                 <div>
                   <div className="flex items-center gap-2">
-                    <h2 className="text-xl font-bold text-[#141413]">
+                    <h2 className="text-xl font-bold text-[var(--text)]">
                       Skin Assessment Report
                     </h2>
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#FDEEE7] text-[#CF4500] border border-[#CF4500]/20">
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[var(--surface-2)] text-[var(--brand-green)] border border-[var(--brand-green)]/20">
                       Mild Appearance
                     </span>
                   </div>
-                  <p className="text-xs text-[#696969] mt-0.5">
+                  <p className="text-xs text-[var(--text-muted)] mt-0.5">
                     Analyzed zone-by-zone · On-device biometric inference
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#CF4500] hover:underline cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--brand-green)] hover:underline cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>Assess Another</span>
@@ -544,7 +544,7 @@ export default function AcneAssessmentPage() {
               {/* Photo & Zone Map HUD Preview */}
               <div className="grid sm:grid-cols-2 gap-5 items-center">
                 {uploadedImageSrc && (
-                  <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-black/5 border border-black/5">
+                  <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/10">
                     <Image
                       src={uploadedImageSrc}
                       alt="Uploaded face with skin analysis"
@@ -575,29 +575,29 @@ export default function AcneAssessmentPage() {
 
                 {/* Overall Score Metrics */}
                 <div className="space-y-3">
-                  <div className="p-4 rounded-2xl bg-[#FCFBFA] border border-black/5 space-y-1">
-                    <span className="text-[10px] uppercase font-bold text-[#696969] tracking-wider">
+                  <div className="p-4 rounded-2xl bg-[var(--surface)] dark:bg-[var(--surface-2)] border border-black/5 dark:border-white/10 space-y-1">
+                    <span className="text-[10px] uppercase font-bold text-[var(--text-muted)] tracking-wider">
                       Overall Skin Clarity Score
                     </span>
                     <div className="flex items-baseline gap-2">
-                      <span className="text-3xl font-display font-bold text-[#CF4500]">
+                      <span className="text-3xl font-display font-bold text-[var(--brand-green)]">
                         82
                       </span>
-                      <span className="text-xs text-[#696969]">/ 100</span>
+                      <span className="text-xs text-[var(--text-muted)]">/ 100</span>
                     </div>
-                    <p className="text-xs text-[#555555] leading-relaxed pt-1">
+                    <p className="text-xs text-[var(--text-muted)] leading-relaxed pt-1">
                       This visualization highlights a mild appearance of blemish-prone areas.
                     </p>
                   </div>
 
-                  <div className="p-3.5 rounded-2xl bg-[#FCFBFA] border border-black/5 space-y-1">
-                    <span className="text-[10px] uppercase font-bold text-[#696969] tracking-wider">
+                  <div className="p-3.5 rounded-2xl bg-[var(--surface)] dark:bg-[var(--surface-2)] border border-black/5 dark:border-white/10 space-y-1">
+                    <span className="text-[10px] uppercase font-bold text-[var(--text-muted)] tracking-wider">
                       Predominant Appearance
                     </span>
-                    <p className="text-xs font-bold text-[#141413]">
+                    <p className="text-xs font-bold text-[var(--text)]">
                       Papules &amp; Micro-comedones
                     </p>
-                    <p className="text-[11px] text-[#696969]">
+                    <p className="text-[11px] text-[var(--text-muted)]">
                       Non-cystic superficial pattern concentrated primarily in the T-zone.
                     </p>
                   </div>
@@ -607,10 +607,10 @@ export default function AcneAssessmentPage() {
               {/* Zone Breakdown */}
               <div className="space-y-3 pt-2">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-xs font-bold text-[#141413] uppercase tracking-wider">
+                  <h3 className="text-xs font-bold text-[var(--text)] uppercase tracking-wider">
                     6-Zone Facial Breakdown
                   </h3>
-                  <span className="text-[11px] text-[#696969]">
+                  <span className="text-[11px] text-[var(--text-muted)]">
                     0 = Clear · 100 = High Activity
                   </span>
                 </div>
@@ -619,27 +619,27 @@ export default function AcneAssessmentPage() {
                   {DEFAULT_ZONES.map((zone) => (
                     <div
                       key={zone.key}
-                      className="p-3.5 rounded-2xl bg-[#FCFBFA] border border-black/5 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                      className="p-3.5 rounded-2xl bg-[var(--surface)] dark:bg-[var(--surface-2)] border border-black/5 dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
                     >
                       <div className="min-w-[140px]">
-                        <p className="text-xs font-bold text-[#141413]">{zone.name}</p>
-                        <p className="text-[11px] text-[#696969]">{zone.type}</p>
+                        <p className="text-xs font-bold text-[var(--text)]">{zone.name}</p>
+                        <p className="text-[11px] text-[var(--text-muted)]">{zone.type}</p>
                       </div>
 
                       {/* Severity Progress Bar */}
                       <div className="flex-1 max-w-xs mx-auto w-full">
-                        <div className="flex justify-between text-[10px] text-[#696969] mb-1">
+                        <div className="flex justify-between text-[10px] text-[var(--text-muted)] mb-1">
                           <span>Activity Level</span>
-                          <span className="font-semibold text-[#141413]">{zone.severity}%</span>
+                          <span className="font-semibold text-[var(--text)]">{zone.severity}%</span>
                         </div>
-                        <div className="h-2 w-full bg-black/5 rounded-full overflow-hidden">
+                        <div className="h-2 w-full bg-black/5 dark:bg-white/10 rounded-full overflow-hidden">
                           <div
                             className={`h-full rounded-full transition-all duration-500 ${
                               zone.level === 'Clear'
-                                ? 'bg-[#141413]/40'
+                                ? 'bg-[var(--text)]/40'
                                 : zone.level === 'Mild'
-                                ? 'bg-[#F37338]'
-                                : 'bg-[#CF4500]'
+                                ? 'bg-[var(--teal-decor)]'
+                                : 'bg-[var(--brand-green)]'
                             }`}
                             style={{ width: `${zone.severity}%` }}
                           />
@@ -650,10 +650,10 @@ export default function AcneAssessmentPage() {
                         <span
                           className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold ${
                             zone.level === 'Clear'
-                              ? 'bg-black/5 text-[#555555]'
+                              ? 'bg-black/5 dark:bg-white/10 text-[var(--text-muted)]'
                               : zone.level === 'Mild'
-                              ? 'bg-[#FDEEE7] text-[#CF4500]'
-                              : 'bg-[#CF4500]/15 text-[#CF4500]'
+                              ? 'bg-[var(--surface-2)] text-[var(--brand-green)]'
+                              : 'bg-[var(--brand-green)]/15 text-[var(--brand-green)]'
                           }`}
                         >
                           {zone.level}
@@ -665,12 +665,12 @@ export default function AcneAssessmentPage() {
               </div>
 
               {/* Recommendations: Areas to Discuss with a Professional */}
-              <div className="p-4 rounded-2xl bg-[#FDEEE7]/50 border border-[#CF4500]/20 space-y-2">
-                <div className="flex items-center gap-2 text-xs font-bold text-[#CF4500] uppercase tracking-wider">
+              <div className="p-4 rounded-2xl bg-[var(--surface-2)]/50 border border-[var(--brand-green)]/20 space-y-2">
+                <div className="flex items-center gap-2 text-xs font-bold text-[var(--brand-green)] uppercase tracking-wider">
                   <Sparkles className="w-4 h-4" />
                   <span>Areas to discuss with a professional</span>
                 </div>
-                <ul className="text-xs text-[#555555] space-y-1.5 list-disc list-inside">
+                <ul className="text-xs text-[var(--text-muted)] space-y-1.5 list-disc list-inside">
                   <li>Gentle salicylic acid (BHA) cleanse for T-zone and nasal comedones</li>
                   <li>Non-comedogenic barrier hydration with niacinamide to calm localized erythema</li>
                   <li>In-clinic consultation if inflammatory papules persist beyond 4–6 weeks</li>
@@ -678,10 +678,10 @@ export default function AcneAssessmentPage() {
               </div>
 
               {/* Medical & DPDP Disclaimer */}
-              <div className="p-4 rounded-2xl bg-[#FCFBFA] border border-black/5 flex items-start gap-3">
-                <Info className="w-4 h-4 text-[#CF4500] shrink-0 mt-0.5" />
-                <p className="text-[11px] text-[#696969] leading-relaxed">
-                  <span className="font-bold text-[#141413]">Important Notice: </span>
+              <div className="p-4 rounded-2xl bg-[var(--surface)] dark:bg-[var(--surface-2)] border border-black/5 dark:border-white/10 flex items-start gap-3">
+                <Info className="w-4 h-4 text-[var(--brand-green)] shrink-0 mt-0.5" />
+                <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
+                  <span className="font-bold text-[var(--text)]">Important Notice: </span>
                   This is a cosmetic skin assessment, not a medical diagnosis. Results are based on optical image analysis and are intended for cosmetic awareness purposes only. Consult a board-certified dermatologist for evaluation and treatment of acne or any other skin condition.
                 </p>
               </div>
@@ -691,7 +691,7 @@ export default function AcneAssessmentPage() {
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#141413] hover:bg-[#262627] text-white text-xs font-bold shadow-sm transition-all hover:scale-105 active:scale-95 cursor-pointer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-xs font-bold shadow-sm transition-all hover:scale-105 active:scale-95 cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>Assess Another Photo</span>
@@ -699,10 +699,10 @@ export default function AcneAssessmentPage() {
 
                 <Link
                   href={routes.analyse}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white border border-black/15 hover:border-[#CF4500]/40 text-[#141413] text-xs font-semibold shadow-level-1 hover:shadow-level-2 transition-all hover:scale-105 active:scale-95"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[var(--surface)] border border-[var(--brand-green)]/35 hover:border-[var(--brand-green)] text-[var(--brand-green)] text-xs font-semibold shadow-level-1 hover:shadow-level-2 transition-all hover:scale-105 active:scale-95"
                 >
                   <span>Explore Facial Proportions</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-[#CF4500]" />
+                  <ArrowRight className="w-3.5 h-3.5 text-[var(--brand-green)]" />
                 </Link>
               </div>
             </div>
@@ -714,7 +714,7 @@ export default function AcneAssessmentPage() {
       <div className="fixed bottom-6 right-20 z-40">
         <Link
           href={routes.simulate}
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#141413] hover:bg-[#262627] text-white text-xs font-bold shadow-level-2 border border-white/20 transition-all hover:scale-105 active:scale-95"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-xs font-bold shadow-level-2 border border-white/20 transition-all hover:scale-105 active:scale-95"
         >
           <span>Try Simulators</span>
         </Link>

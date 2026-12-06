@@ -68,13 +68,13 @@ export default function ProcedureCostEstimator({
 
     return (
         <section
-            className="bg-white py-14 md:py-20 border-y border-slate-200"
+            className="bg-[var(--surface)] py-14 md:py-20 border-y border-slate-200 dark:border-white/10"
             aria-labelledby="cost-estimator-heading"
         >
             <div className="container mx-auto px-5 md:px-8">
                 <div className="max-w-3xl mx-auto">
                     <div className="text-center mb-8">
-                        <p className="text-[0.7rem] font-body font-semibold tracking-[0.15em] uppercase text-[#CF4500] mb-3">
+                        <p className="text-[0.7rem] font-body font-semibold tracking-[0.15em] uppercase text-[var(--brand-green)] mb-3">
                             {L.eyebrow}
                         </p>
                         <h2
@@ -85,17 +85,17 @@ export default function ProcedureCostEstimator({
                         </h2>
                     </div>
 
-                    <div className="bg-warm border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
+                    <div className="bg-warm border border-slate-200 dark:border-white/10 rounded-2xl p-6 md:p-8 shadow-sm">
                         <label className="block">
-                            <span className="text-[11px] font-body font-semibold text-slate-500 uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                                <MapPin className="w-3.5 h-3.5 text-[#CF4500]" aria-hidden="true" />
+                            <span className="text-[11px] font-body font-semibold text-[var(--text-muted)] uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                                <MapPin className="w-3.5 h-3.5 text-[var(--brand-green)]" aria-hidden="true" />
                                 {L.cityLabel}
                             </span>
                             <div className="relative">
                                 <select
                                     value={city}
                                     onChange={(e) => setCity(e.target.value)}
-                                    className="w-full appearance-none bg-white border border-slate-300 rounded-xl px-4 py-3 pr-10 text-sm font-body text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#CF4500] focus-visible:border-[#CF4500] transition-colors"
+                                    className="w-full appearance-none bg-[var(--surface)] border border-slate-300 dark:border-white/15 rounded-xl px-4 py-3 pr-10 text-sm font-body text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] focus-visible:border-[var(--focus-ring)] transition-colors"
                                     aria-label={L.cityAriaLabel}
                                 >
                                     {ESTIMATOR_CITIES.map((c) => (
@@ -105,7 +105,7 @@ export default function ProcedureCostEstimator({
                                     ))}
                                 </select>
                                 <span
-                                    className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-400"
+                                    className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)]"
                                     aria-hidden="true"
                                 >
                                     ▾
@@ -113,28 +113,28 @@ export default function ProcedureCostEstimator({
                             </div>
                         </label>
 
-                        <div className="mt-6 pt-6 border-t border-slate-200">
-                            <p className="text-[11px] font-body font-semibold text-slate-500 uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                                <Wallet className="w-3.5 h-3.5 text-[#CF4500]" aria-hidden="true" />
+                        <div className="mt-6 pt-6 border-t border-slate-200 dark:border-white/10">
+                            <p className="text-[11px] font-body font-semibold text-[var(--text-muted)] uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                                <Wallet className="w-3.5 h-3.5 text-[var(--brand-green)]" aria-hidden="true" />
                                 {interpolate(L.rangeLabel, { city })}
                             </p>
-                            <p className="text-3xl md:text-4xl font-serif text-[#CF4500]" aria-live="polite">
+                            <p className="text-3xl md:text-4xl font-serif text-[var(--brand-green)]" aria-live="polite">
                                 {formatCostRange(estimate)}
                             </p>
-                            <p className="text-xs text-slate-500 font-body mt-2 leading-relaxed">
+                            <p className="text-xs text-[var(--text-muted)] font-body mt-2 leading-relaxed">
                                 {interpolate(L.rangeDisclaimer, { city })}
                             </p>
                         </div>
 
                         <Link
                             href={`/deals?city=${encodeURIComponent(city)}&procedure=${encodeURIComponent(procedureSlug)}`}
-                            className="mt-6 inline-flex w-full items-center justify-center gap-2 px-5 py-3 bg-[#CF4500] hover:bg-[#B53D00] text-white text-sm font-semibold rounded-full transition-colors font-body shadow-sm"
+                            className="mt-6 inline-flex w-full items-center justify-center gap-2 px-5 py-3 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-sm font-semibold rounded-full transition-colors font-body shadow-sm"
                         >
                             {interpolate(L.seeDeals, { city: cityCountry?.city ?? city })} <ArrowRight className="w-4 h-4" />
                         </Link>
                     </div>
 
-                    <p className="text-[11px] text-slate-400 font-body italic text-center mt-4">
+                    <p className="text-[11px] text-[var(--text-muted)] font-body italic text-center mt-4">
                         {L.sourceNote}
                     </p>
                 </div>

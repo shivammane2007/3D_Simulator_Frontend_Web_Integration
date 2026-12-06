@@ -150,20 +150,20 @@ export default function DemoRequestForm({ isOpen, onClose, source = "modal" }: D
                             role="dialog"
                             aria-modal="true"
                             aria-labelledby="demo-modal-title"
-                            className="bg-white rounded-2xl shadow-2xl w-full max-h-[90vh] overflow-y-auto focus:outline-none"
+                            className="bg-[var(--surface)] border border-black/5 dark:border-white/10 rounded-2xl shadow-2xl w-full max-h-[90vh] overflow-y-auto focus:outline-none"
                             onClick={(e) => e.stopPropagation()}
                         >
                             {/* Header */}
-                            <div className="flex items-center justify-between p-6 border-b border-slate-100">
+                            <div className="flex items-center justify-between p-6 border-b border-slate-100 dark:border-white/10">
                                 <div>
                                     <h2 id="demo-modal-title" className="text-xl font-bold text-ink">Schedule a Demo</h2>
-                                    <p className="text-sm text-slate-500 mt-0.5">We&apos;ll be in touch within 24 hours</p>
+                                    <p className="text-sm text-[var(--text-muted)] mt-0.5">We&apos;ll be in touch within 24 hours</p>
                                 </div>
                                 <button
                                     type="button"
                                     onClick={handleClose}
                                     aria-label="Close demo request form"
-                                    className="p-2 rounded-lg hover:bg-slate-100 transition-colors text-slate-400 hover:text-slate-600"
+                                    className="p-2 rounded-lg hover:bg-[var(--surface-2)] transition-colors text-[var(--text-muted)] hover:text-[var(--text)]"
                                 >
                                     <X className="w-5 h-5" aria-hidden="true" />
                                 </button>
@@ -171,17 +171,17 @@ export default function DemoRequestForm({ isOpen, onClose, source = "modal" }: D
 
                             {status === "success" ? (
                                 <div className="p-10 text-center">
-                                    <div className="w-14 h-14 mx-auto mb-4 rounded-full bg-emerald-50 flex items-center justify-center">
+                                    <div className="w-14 h-14 mx-auto mb-4 rounded-full bg-emerald-50 dark:bg-emerald-950/50 flex items-center justify-center">
                                         <CheckCircle2 className="w-7 h-7 text-emerald-500" />
                                     </div>
                                     <h3 className="text-lg font-bold text-ink mb-2">Demo Request Received</h3>
-                                    <p className="text-sm text-slate-500 mb-6">
-                                        Our clinical team will reach out to <span className="font-medium text-slate-700">{formData.email}</span> within 24 hours to schedule your personalized demo.
+                                    <p className="text-sm text-[var(--text-muted)] mb-6">
+                                        Our clinical team will reach out to <span className="font-medium text-[var(--text)]">{formData.email}</span> within 24 hours to schedule your personalized demo.
                                     </p>
                                     <button
                                         type="button"
                                         onClick={handleClose}
-                                        className="w-full px-6 py-2.5 bg-sage hover:bg-sage-light text-white font-semibold rounded-lg transition-colors text-sm"
+                                        className="w-full px-6 py-2.5 bg-sage hover:bg-sage-light dark:hover:bg-[#95C3B5] text-[var(--on-brand-green)] font-semibold rounded-lg transition-colors text-sm"
                                     >
                                         Done. We&apos;ll be in touch
                                     </button>
@@ -190,7 +190,7 @@ export default function DemoRequestForm({ isOpen, onClose, source = "modal" }: D
                                 <form onSubmit={handleSubmit} className="p-6 space-y-4">
                                     {/* Full Name */}
                                     <div>
-                                        <label htmlFor="demo-fullname" className="block text-xs font-bold text-slate-500 mb-1.5">
+                                        <label htmlFor="demo-fullname" className="block text-xs font-bold text-[var(--text-muted)] mb-1.5">
                                             Full Name <span className="text-red-400">*</span>
                                         </label>
                                         <input
@@ -200,7 +200,7 @@ export default function DemoRequestForm({ isOpen, onClose, source = "modal" }: D
                                             value={formData.fullName}
                                             onChange={(e) => setFormData((d) => ({ ...d, fullName: e.target.value }))}
                                             placeholder="Dr. Jane Smith"
-                                            className="w-full border border-slate-200 rounded-lg px-4 py-2.5 text-sm text-slate-700 placeholder:text-slate-300 focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage transition-all"
+                                            className="w-full border border-slate-200 dark:border-white/15 bg-[var(--surface)] dark:bg-[var(--surface-2)] rounded-lg px-4 py-2.5 text-sm text-[var(--text)] placeholder:text-slate-400 dark:placeholder:text-[var(--text-muted)]/60 focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage transition-all"
                                         />
                                         {submitted && !formData.fullName.trim() && (
                                             <p className="mt-1 text-xs text-red-500">Full name is required</p>
@@ -209,7 +209,7 @@ export default function DemoRequestForm({ isOpen, onClose, source = "modal" }: D
 
                                     {/* Professional Email */}
                                     <div>
-                                        <label htmlFor="demo-req-email" className="block text-xs font-bold text-slate-500 mb-1.5">
+                                        <label htmlFor="demo-req-email" className="block text-xs font-bold text-[var(--text-muted)] mb-1.5">
                                             Professional Email <span className="text-red-400">*</span>
                                         </label>
                                         <input
@@ -219,7 +219,7 @@ export default function DemoRequestForm({ isOpen, onClose, source = "modal" }: D
                                             value={formData.email}
                                             onChange={(e) => setFormData((d) => ({ ...d, email: e.target.value }))}
                                             placeholder="dr.smith@clinic.com"
-                                            className="w-full border border-slate-200 rounded-lg px-4 py-2.5 text-sm text-slate-700 placeholder:text-slate-300 focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage transition-all"
+                                            className="w-full border border-slate-200 dark:border-white/15 bg-[var(--surface)] dark:bg-[var(--surface-2)] rounded-lg px-4 py-2.5 text-sm text-[var(--text)] placeholder:text-slate-400 dark:placeholder:text-[var(--text-muted)]/60 focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage transition-all"
                                         />
                                         {submitted && !formData.email.trim() && (
                                             <p className="mt-1 text-xs text-red-500">Professional email is required</p>
@@ -228,7 +228,7 @@ export default function DemoRequestForm({ isOpen, onClose, source = "modal" }: D
 
                                     {/* Mobile / WhatsApp */}
                                     <div>
-                                        <label htmlFor="demo-phone" className="block text-xs font-bold text-slate-500 mb-1.5">
+                                        <label htmlFor="demo-phone" className="block text-xs font-bold text-[var(--text-muted)] mb-1.5">
                                             Mobile / WhatsApp <span className="text-red-400">*</span>
                                         </label>
                                         <PhoneInput
@@ -242,7 +242,7 @@ export default function DemoRequestForm({ isOpen, onClose, source = "modal" }: D
                                             }}
                                             placeholder="912 345 6789"
                                         />
-                                        <p className="mt-1 text-[11px] text-slate-400">
+                                        <p className="mt-1 text-[11px] text-[var(--text-muted)]">
                                             We use this to confirm the demo time, not for marketing.
                                         </p>
                                         {submitted && (!formData.phone.trim() || !phoneValid) && (
@@ -252,7 +252,7 @@ export default function DemoRequestForm({ isOpen, onClose, source = "modal" }: D
 
                                     {/* Practice / Clinic Name */}
                                     <div>
-                                        <label htmlFor="demo-practice" className="block text-xs font-bold text-slate-500 mb-1.5">
+                                        <label htmlFor="demo-practice" className="block text-xs font-bold text-[var(--text-muted)] mb-1.5">
                                             Practice / Clinic Name
                                         </label>
                                         <input
@@ -261,21 +261,21 @@ export default function DemoRequestForm({ isOpen, onClose, source = "modal" }: D
                                             value={formData.practiceName}
                                             onChange={(e) => setFormData((d) => ({ ...d, practiceName: e.target.value }))}
                                             placeholder="Smith Aesthetics"
-                                            className="w-full border border-slate-200 rounded-lg px-4 py-2.5 text-sm text-slate-700 placeholder:text-slate-300 focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage transition-all"
+                                            className="w-full border border-slate-200 dark:border-white/15 bg-[var(--surface)] dark:bg-[var(--surface-2)] rounded-lg px-4 py-2.5 text-sm text-[var(--text)] placeholder:text-slate-400 dark:placeholder:text-[var(--text-muted)]/60 focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage transition-all"
                                         />
                                     </div>
 
                                     {/* Role & Procedures per month */}
                                     <div className="grid grid-cols-2 gap-3">
                                         <div>
-                                            <label htmlFor="demo-role" className="block text-xs font-bold text-slate-500 mb-1.5">
+                                            <label htmlFor="demo-role" className="block text-xs font-bold text-[var(--text-muted)] mb-1.5">
                                                 Role
                                             </label>
                                             <select
                                                 id="demo-role"
                                                 value={formData.role}
                                                 onChange={(e) => setFormData((d) => ({ ...d, role: e.target.value }))}
-                                                className="w-full border border-slate-200 rounded-lg px-4 py-2.5 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage transition-all bg-white"
+                                                className="w-full border border-slate-200 dark:border-white/15 rounded-lg px-4 py-2.5 text-sm text-[var(--text)] focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage transition-all bg-[var(--surface)] dark:bg-[var(--surface-2)]"
                                             >
                                                 <option value="Surgeon">Surgeon</option>
                                                 <option value="Clinic Owner">Clinic Owner</option>
@@ -285,14 +285,14 @@ export default function DemoRequestForm({ isOpen, onClose, source = "modal" }: D
                                             </select>
                                         </div>
                                         <div>
-                                            <label htmlFor="demo-procedures" className="block text-xs font-bold text-slate-500 mb-1.5">
+                                            <label htmlFor="demo-procedures" className="block text-xs font-bold text-[var(--text-muted)] mb-1.5">
                                                 # Procedures / Month
                                             </label>
                                             <select
                                                 id="demo-procedures"
                                                 value={formData.proceduresPerMonth}
                                                 onChange={(e) => setFormData((d) => ({ ...d, proceduresPerMonth: e.target.value }))}
-                                                className="w-full border border-slate-200 rounded-lg px-4 py-2.5 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage transition-all appearance-none cursor-pointer bg-white"
+                                                className="w-full border border-slate-200 dark:border-white/15 rounded-lg px-4 py-2.5 text-sm text-[var(--text)] focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage transition-all appearance-none cursor-pointer bg-[var(--surface)] dark:bg-[var(--surface-2)]"
                                             >
                                                 <option value="">Select...</option>
                                                 <option value="1-10">1 - 10</option>
@@ -305,8 +305,8 @@ export default function DemoRequestForm({ isOpen, onClose, source = "modal" }: D
 
                                     {/* Message */}
                                     <div>
-                                        <label htmlFor="demo-message" className="block text-xs font-bold text-slate-500 mb-1.5">
-                                            Message <span className="text-slate-400 font-normal">(optional)</span>
+                                        <label htmlFor="demo-message" className="block text-xs font-bold text-[var(--text-muted)] mb-1.5">
+                                            Message <span className="text-[var(--text-muted)]/75 font-normal">(optional)</span>
                                         </label>
                                         <textarea
                                             id="demo-message"
@@ -314,7 +314,7 @@ export default function DemoRequestForm({ isOpen, onClose, source = "modal" }: D
                                             value={formData.message}
                                             onChange={(e) => setFormData((d) => ({ ...d, message: e.target.value }))}
                                             placeholder="Tell us about your practice or any specific procedures you're interested in..."
-                                            className="w-full border border-slate-200 rounded-lg px-4 py-2.5 text-sm text-slate-700 placeholder:text-slate-300 focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage transition-all resize-none"
+                                            className="w-full border border-slate-200 dark:border-white/15 bg-[var(--surface)] dark:bg-[var(--surface-2)] rounded-lg px-4 py-2.5 text-sm text-[var(--text)] placeholder:text-slate-400 dark:placeholder:text-[var(--text-muted)]/60 focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage transition-all resize-none"
                                         />
                                     </div>
 
@@ -329,7 +329,7 @@ export default function DemoRequestForm({ isOpen, onClose, source = "modal" }: D
                                         <button
                                             type="submit"
                                             disabled={status === "loading"}
-                                            className="w-full py-3 bg-sage hover:bg-sage-light text-white font-bold rounded-lg transition-all shadow-md hover:shadow-lg disabled:opacity-50 text-sm flex items-center justify-center gap-2"
+                                            className="w-full py-3 bg-sage hover:bg-sage-light dark:hover:bg-[#95C3B5] text-[var(--on-brand-green)] font-bold rounded-lg transition-all shadow-md hover:shadow-lg disabled:opacity-50 text-sm flex items-center justify-center gap-2"
                                         >
                                             {status === "loading" ? (
                                                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -347,7 +347,7 @@ export default function DemoRequestForm({ isOpen, onClose, source = "modal" }: D
                                         )}
                                     </div>
 
-                                    <p className="text-center text-xs text-slate-400">
+                                    <p className="text-center text-xs text-[var(--text-muted)]">
                                         No hardware required. Cancel anytime.
                                     </p>
                                 </form>

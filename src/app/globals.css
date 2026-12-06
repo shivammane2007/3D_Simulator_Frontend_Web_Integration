@@ -1,11 +1,12 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 @import "./originkit-section-theme.css";
 
 /* ─────────────────────────────────────────────────────────────
-   Design System: Warm Editorial Canvas & Stadium Geometry
-   Inspired by DESIGN.md: Warm cream canvas (#F3F0EE), 40px radius,
-   Ink Black (#141413), Signal Orange (#CF4500 & #F37338) orbital arcs,
-   and 20px / 999px pill buttons.
+   Design System: Agreed Palette (60% Beige, 30% Sage Green, <10% Violet Actions)
+   Light: #FAF7F2 canvas, #FFFFFF surface, #F2EDE4 surface-2, #0A0F1A text,
+   #3D6B5E sage green brand/accents, #00AD9C decorative teal, #6D28D9 violet actions.
+   Dark (Simulator): #0E1412/#151D1B/#1C2623, #F2EEE7 text, #7FB3A3 green, #7C3AED violet.
    ───────────────────────────────────────────────────────────── */
 
 @layer base {
@@ -14,64 +15,104 @@
     --font-dm-sans: "DM Sans", system-ui, sans-serif;
     --font-plus-jakarta: "Plus Jakarta Sans", system-ui, sans-serif;
 
-    /* Canvas & Surfaces */
-    --background: #F3F0EE;
+    /* Agreed Palette Tokens (60% Beige, 30% Sage Green, <10% Violet Actions) */
+    --background: #FAF7F2;
     --surface: #FFFFFF;
-    --surface-lifted: #FCFBFA;
-    --surface-muted: #EBE7E3;
-    --surface-dark: #141413;
-    --surface-dark-muted: #1E1E1C;
+    --surface-2: #F2EDE4;
+    --text: #0A0F1A;
+    --text-muted: #5B5F66;
+    --brand-green: #3D6B5E;
+    --green-hover: #2F574C;
+    --teal-decor: #00AD9C;
+    --action: #6D28D9;
+    --action-hover: #5B21B6;
+    --action-pressed: #4C1D95;
+    --action-link: #6D28D9;
+    --focus-ring: #6D28D9;
+    --disabled-bg: #E7E2D9;
+    --disabled-text: #8A8D93;
+    --brand-panel: #3D6B5E;
+    --brand-panel-hover: #2F574C;
+    --on-brand-green: #FFFFFF;
+    --brand-panel-btn-text: #3D6B5E;
+    --brand-panel-btn-hover-bg: #F2EDE4;
+    --brand-panel-btn-hover-text: #2F574C;
+    --surface-fixed-dark: #0A0F1A;
+    --dark-band: #0A0F1A;
+    --cta-neutral: #0A0F1A;
+    --cta-neutral-hover: rgba(10, 15, 26, 0.9);
+    --brand-tint-subtle: rgba(61, 107, 94, 0.04);
+    --brand-tint: rgba(61, 107, 94, 0.08);
 
-    /* Primary & Brand Colors */
-    --ink: #141413;
-    --canvas-cream: #F3F0EE;
-    --signal-orange: #CF4500;
-    --signal-orange-light: #F37338;
-    --clay-brown: #9A3A0A;
+    /* Dark Mode / Simulator Tokens */
+    --dark-background: #0E1412;
+    --dark-surface: #151D1B;
+    --dark-surface-2: #1C2623;
+    --dark-text: #F2EEE7;
+    --dark-text-muted: #A7B0AC;
+    --dark-brand-green: #7FB3A3;
+    --dark-action: #7C3AED;
+    --dark-action-hover: #6D28D9;
+    --dark-action-pressed: #5B21B6;
+    --dark-action-link: #A78BFA;
+    --dark-focus-ring: #C4B5FD;
 
-    /* Theme color aliases - aligned to website's Signal Orange & warm editorial theme */
-    --color-sage: #CF4500;
-    --color-sage-light: #F37338;
-    --color-sage-muted: #9A3A0A;
-    --color-coral: #CF4500;
-    --color-coral-soft: #FDEEE7;
-    --color-coral-text: #CF4500;
-    --color-gold: #9A6428;
-    --color-slate-hp: #555555;
-    --color-mist: rgba(20, 20, 19, 0.08);
-    --color-ink: #141413;
-    --color-warm: #F3F0EE;
-    --color-cream: #FCFBFA;
+    /* Semantic Canvas & Surface Aliases */
+    --surface-lifted: var(--surface);
+    --surface-muted: var(--surface-2);
+    --surface-dark: var(--brand-green);
+    --surface-dark-muted: var(--green-hover);
+
+    /* Semantic Brand Aliases */
+    --ink: var(--text);
+    --canvas-cream: var(--background);
+    --signal-orange: var(--action);
+    --signal-orange-light: var(--brand-green);
+    --clay-brown: var(--green-hover);
+
+    /* Theme color aliases - aligned to 60% Beige, 30% Sage Green, <10% Violet palette */
+    --color-sage: var(--brand-green);
+    --color-sage-light: var(--dark-brand-green);
+    --color-sage-muted: var(--text-muted);
+    --color-coral: var(--brand-green);
+    --color-coral-soft: rgba(61, 107, 94, 0.10);
+    --color-coral-text: var(--brand-green);
+    --color-gold: var(--teal-decor);
+    --color-slate-hp: var(--text-muted);
+    --color-mist: var(--disabled-bg);
+    --color-ink: var(--text);
+    --color-warm: var(--background);
+    --color-cream: var(--surface-2);
 
     /* Simulator Dark Workspace Palette */
-    --color-sim-shell: #0f0f0f;
-    --color-sim-bg: #0c1018;
-    --color-sim-surface: #141a24;
-    --color-sim-elevated: #1a2230;
-    --color-sim-fg: #ffffff;
+    --color-sim-shell: var(--dark-background);
+    --color-sim-bg: var(--dark-background);
+    --color-sim-surface: var(--dark-surface);
+    --color-sim-elevated: var(--dark-surface-2);
+    --color-sim-fg: var(--dark-text);
 
     /* UI Mapping */
-    --accent: #141413;
-    --accent-hover: #262627;
-    --accent-orange: #CF4500;
-    --accent-orange-light: #F37338;
-    --accent-soft: #FDEEE7;
-    --accent-subtle: #F37338;
+    --accent: var(--action);
+    --accent-hover: var(--action-hover);
+    --accent-orange: var(--action);
+    --accent-orange-light: var(--brand-green);
+    --accent-soft: var(--surface-2);
+    --accent-subtle: var(--brand-green);
 
     /* Typography */
-    --foreground: #141413;
-    --foreground-muted: #555555;
-    --foreground-subtle: #696969;
+    --foreground: var(--text);
+    --foreground-muted: var(--text-muted);
+    --foreground-subtle: var(--text-muted);
     --foreground-on-dark: #FFFFFF;
-    --foreground-muted-on-dark: rgba(255, 255, 255, 0.7);
+    --foreground-muted-on-dark: rgba(255, 255, 255, 0.78);
 
     /* Ghost Watermark Text */
-    --watermark-text: #E5DFD7;
+    --watermark-text: #E7E2D9;
 
     /* Borders */
-    --border: rgba(20, 20, 19, 0.08);
-    --border-strong: rgba(20, 20, 19, 0.16);
-    --border-on-dark: rgba(255, 255, 255, 0.15);
+    --border: rgba(10, 15, 26, 0.08);
+    --border-strong: rgba(10, 15, 26, 0.16);
+    --border-on-dark: rgba(255, 255, 255, 0.18);
 
     /* Shadows: Large spread, atmospheric cushioning */
     --shadow-level-1: 0px 4px 24px 0px rgba(0, 0, 0, 0.04);
@@ -94,6 +135,65 @@
     --transition-fast: 140ms cubic-bezier(0.2, 0, 0, 1);
     --transition-base: 220ms cubic-bezier(0.2, 0, 0, 1);
     --transition-spring: 350ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .dark {
+    /* Dark Mode Agreed Palette Tokens */
+    --background: #0E1412;
+    --surface: #151D1B;
+    --surface-2: #1C2623;
+    --text: #F2EEE7;
+    --text-muted: #A7B0AC;
+    --brand-green: #7FB3A3;
+    --green-hover: #6BA392;
+    --teal-decor: #00AD9C;
+    --action: #7C3AED;
+    --action-hover: #6D28D9;
+    --action-pressed: #5B21B6;
+    --action-link: #A78BFA;
+    --focus-ring: #C4B5FD;
+    --disabled-bg: #1C2623;
+    --disabled-text: #7A8580;
+    --brand-panel: #26483E;
+    --brand-panel-hover: #1E3A32;
+    --on-brand-green: #0E1412;
+    --brand-panel-btn-text: #244239;
+    --brand-panel-btn-hover-bg: #F2EDE4;
+    --brand-panel-btn-hover-text: #1A332B;
+    --surface-fixed-dark: #0A0F1A;
+    --dark-band: var(--surface-2);
+    --cta-neutral: var(--action);
+    --cta-neutral-hover: var(--action-hover);
+    --brand-tint-subtle: rgba(127, 179, 163, 0.08);
+    --brand-tint: rgba(127, 179, 163, 0.14);
+
+    --surface-lifted: var(--surface);
+    --surface-muted: var(--surface-2);
+    --surface-dark: var(--brand-panel);
+    --surface-dark-muted: var(--brand-panel-hover);
+
+    --ink: var(--text);
+    --canvas-cream: var(--background);
+    --signal-orange: var(--action);
+    --signal-orange-light: var(--brand-green);
+    --clay-brown: var(--green-hover);
+
+    --color-coral-soft: rgba(127, 179, 163, 0.14);
+    --color-scrim: rgba(14, 20, 18, 0.78);
+    --foreground-on-dark: #F2EEE7;
+    --foreground-muted-on-dark: rgba(242, 238, 231, 0.75);
+    --watermark-text: #1C2623;
+
+    --border: rgba(242, 238, 231, 0.10);
+    --border-strong: rgba(242, 238, 231, 0.20);
+    --border-on-dark: rgba(242, 238, 231, 0.16);
+
+    --shadow-level-1: 0px 4px 24px 0px rgba(0, 0, 0, 0.30);
+    --shadow-level-2: 0px 24px 48px 0px rgba(0, 0, 0, 0.45);
+    --shadow-level-3: 0px 70px 110px 0px rgba(0, 0, 0, 0.55);
+    --shadow-nav: 0px 4px 24px 0px rgba(0, 0, 0, 0.35);
+
+    color-scheme: dark;
   }
 }
 
@@ -229,19 +329,50 @@
 }
 
 @theme {
-  --color-warm: #F3F0EE;
-  --color-cream: #FCFBFA;
-  --color-sage: #CF4500;
-  --color-sage-light: #F37338;
-  --color-sage-muted: #9A3A0A;
-  --color-coral: #CF4500;
-  --color-coral-soft: #FDEEE7;
-  --color-coral-text: #CF4500;
-  --color-gold: #9A6428;
-  --color-slate-hp: #555555;
-  --color-mist: rgba(20, 20, 19, 0.08);
-  --color-ink: #141413;
-  --color-scrim: rgba(20, 20, 19, 0.65);
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-brand-green: var(--brand-green);
+  --color-green-hover: var(--green-hover);
+  --color-teal-decor: var(--teal-decor);
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
+  --color-action-pressed: var(--action-pressed);
+  --color-action-link: var(--action-link);
+  --color-brand-panel: var(--brand-panel);
+  --color-on-brand-green: var(--on-brand-green);
+  --color-dark-action: var(--dark-action);
+  --color-focus-ring: var(--focus-ring);
+  --color-disabled-bg: var(--disabled-bg);
+  --color-disabled-text: var(--disabled-text);
+
+  --color-warm: var(--background);
+  --color-cream: var(--surface-2);
+  --color-sage: var(--brand-green);
+  --color-sage-hover: var(--green-hover);
+  --color-sage-light: var(--dark-brand-green);
+  --color-sage-muted: var(--text-muted);
+  --color-coral: var(--brand-green);
+  --color-coral-soft: rgba(61, 107, 94, 0.10);
+  --color-coral-text: var(--brand-green);
+  --color-gold: var(--teal-decor);
+  --color-slate-hp: var(--text-muted);
+  --color-mist: var(--disabled-bg);
+  --color-ink: var(--text);
+  --color-scrim: rgba(10, 15, 26, 0.65);
+
+  /* Simulator Dark Workspace & Dual-Theme Tokens */
+  --color-sim-bg: var(--dark-background);
+  --color-sim-surface: var(--dark-surface);
+  --color-sim-elevated: var(--dark-surface-2);
+  --color-sim-text: var(--dark-text);
+  --color-sim-text-secondary: var(--dark-text-muted);
+  --color-sim-text-muted: var(--dark-text-muted);
+  --color-sim-accent: var(--dark-brand-green);
+  --color-sim-action: var(--dark-action);
+  --color-sim-action-link: var(--dark-action-link);
 
   --font-headline: var(--font-playfair), "Newsreader", Georgia, serif;
   --font-body: var(--font-plus-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
@@ -279,11 +410,66 @@
   line-height: 1.5;
 }
 .editorial-primary {
-  background-color: var(--color-sage);
+  background-color: var(--action);
   color: #ffffff;
 }
 .editorial-primary:hover {
-  background-color: #B53D00;
+  background-color: var(--action-hover);
+}
+.editorial-primary:active {
+  background-color: var(--action-pressed);
 }
 .editorial-stats { font-family: var(--font-instrument-serif), Georgia, serif; font-variant-numeric: tabular-nums; }
+
+/* Accessible keyboard focus ring (#6D28D9 light, #C4B5FD dark, 2px, 2px offset) */
+@layer base {
+  :where(a, button, input, select, textarea, summary, [role="button"], [tabindex]):focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Simulator workspace light/dark theme scopes */
+[data-sim-theme="light"] {
+  --sim-canvas: var(--background);
+  --sim-panel: var(--surface);
+  --sim-chip: var(--surface-2);
+  --sim-fg: var(--text);
+  --sim-fg-muted: var(--text-muted);
+  --sim-green: var(--brand-green);
+  --sim-action: var(--action);
+  --sim-action-hover: var(--action-hover);
+  --sim-action-pressed: var(--action-pressed);
+  --focus-ring: var(--focus-ring);
+  accent-color: var(--brand-green);
+}
+
+[data-sim-theme="dark"] {
+  --sim-canvas: var(--dark-background);
+  --sim-panel: var(--dark-surface);
+  --sim-chip: var(--dark-surface-2);
+  --sim-fg: var(--dark-text);
+  --sim-fg-muted: var(--dark-text-muted);
+  --sim-green: var(--dark-brand-green);
+  --sim-action: var(--dark-action);
+  --sim-action-hover: var(--dark-action-hover);
+  --sim-action-pressed: var(--dark-action-pressed);
+  --sim-action-link: var(--dark-action-link);
+  --focus-ring: var(--dark-focus-ring);
+  accent-color: var(--dark-brand-green);
+}
+
+.dark .editorial-paper {
+  border-color: rgba(242, 238, 231, 0.12);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25), 0 16px 40px -24px rgba(0, 0, 0, 0.5);
+}
+
+input[type="range"].sim-slider {
+  accent-color: var(--brand-green);
+}
+
+.dark input[type="range"].sim-slider,
+[data-sim-theme="dark"] input[type="range"].sim-slider {
+  accent-color: var(--dark-brand-green);
+}
 

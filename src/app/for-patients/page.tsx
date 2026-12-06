@@ -42,7 +42,7 @@ export default function ForPatientsPage() {
       desc: 'A clear, front-facing or 3/4-angle photo. Metadata stripped immediately. Your photo is never shown to other users.',
       cta: 'Try the simulator',
       href: routes.simulateProcedure('rhinoplasty'),
-      icon: <Upload className="w-5 h-5 text-[#CF4500]" />,
+      icon: <Upload className="w-5 h-5 text-[var(--brand-green)]" />,
     },
     {
       step: '02',
@@ -50,7 +50,7 @@ export default function ForPatientsPage() {
       desc: 'AI renders a photoreal preview on your actual photo in about 30 seconds. First result is free, fully visible — no blur.',
       cta: 'Try free',
       href: routes.simulateProcedure('rhinoplasty'),
-      icon: <Sparkles className="w-5 h-5 text-[#CF4500]" />,
+      icon: <Sparkles className="w-5 h-5 text-[var(--brand-green)]" />,
     },
     {
       step: '03',
@@ -58,7 +58,7 @@ export default function ForPatientsPage() {
       desc: "When you're ready, a surgeon can review and approve your preview. Their name attaches only if they sign off.",
       cta: 'Find a surgeon',
       href: routes.directory,
-      icon: <UserCheck className="w-5 h-5 text-[#CF4500]" />,
+      icon: <UserCheck className="w-5 h-5 text-[var(--brand-green)]" />,
     },
   ];
 
@@ -66,17 +66,17 @@ export default function ForPatientsPage() {
     {
       title: 'Stop the mental projection loop',
       desc: "Three to nine months of saving other people's before-and-afters doesn't show you a visualization on your own face. Faceify does.",
-      icon: <Layers className="w-5 h-5 text-[#CF4500]" />,
+      icon: <Layers className="w-5 h-5 text-[var(--brand-green)]" />,
     },
     {
       title: 'Decide if a consult is worth booking',
       desc: 'A paid consultation is a real commitment: time off work, family questions, anxiety. Explore a visualization privately first, then decide.',
-      icon: <Calendar className="w-5 h-5 text-[#CF4500]" />,
+      icon: <Calendar className="w-5 h-5 text-[var(--brand-green)]" />,
     },
     {
       title: 'Have something to show one trusted person',
       desc: 'Not a public post. A preview you can send on WhatsApp to your best friend and ask: be honest, does this look better?',
-      icon: <MessageSquare className="w-5 h-5 text-[#CF4500]" />,
+      icon: <MessageSquare className="w-5 h-5 text-[var(--brand-green)]" />,
     },
   ];
 
@@ -84,32 +84,32 @@ export default function ForPatientsPage() {
     {
       title: 'Photoreal of your face, not a 3D mannequin',
       desc: 'We render a photoreal AI preview using your actual photo — your skin, your lighting, your identity. Not a clay model you can spin.',
-      icon: <Eye className="w-5 h-5 text-[#141413]" />,
+      icon: <Eye className="w-5 h-5 text-[var(--text)]" />,
     },
     {
       title: 'A real surgeon reviews your visualization',
       desc: 'Every photoreal render is reviewed by a board-certified surgeon before it carries their name.',
-      icon: <Stethoscope className="w-5 h-5 text-[#141413]" />,
+      icon: <Stethoscope className="w-5 h-5 text-[var(--text)]" />,
     },
     {
       title: 'First preview free. No blur, no paywall.',
       desc: 'Your first result is fully visible — no watermark, no blurred reveal. $19 unlocks 24 hours of unlimited previews. One-time, not a subscription.',
-      icon: <Coins className="w-5 h-5 text-[#141413]" />,
+      icon: <Coins className="w-5 h-5 text-[var(--text)]" />,
     },
     {
       title: 'Private. Your photo is never shared.',
       desc: 'Metadata stripped before processing. Cached for one hour then deleted. Never used to train AI. Never shown to other users.',
-      icon: <Lock className="w-5 h-5 text-[#141413]" />,
+      icon: <Lock className="w-5 h-5 text-[var(--text)]" />,
     },
     {
       title: 'Any phone, any browser',
       desc: 'Works on Android and iPhone. No app download. No account required for your first preview. 5 languages: English, Korean, Thai, Japanese, Portuguese.',
-      icon: <Smartphone className="w-5 h-5 text-[#141413]" />,
+      icon: <Smartphone className="w-5 h-5 text-[var(--text)]" />,
     },
     {
       title: 'Recovery time and cost context',
       desc: 'Every procedure comes with honest cost ranges and recovery time estimates. Information first; surgeon recommendation only when you ask.',
-      icon: <Clock className="w-5 h-5 text-[#141413]" />,
+      icon: <Clock className="w-5 h-5 text-[var(--text)]" />,
     },
   ];
 
@@ -191,22 +191,22 @@ export default function ForPatientsPage() {
     {
       title: 'Metadata stripped before processing',
       desc: 'Location, device, and timestamp data removed before your photo touches any server. We do not use your photo to train AI.',
-      icon: <ShieldCheck className="w-5 h-5 text-[#CF4500]" />,
+      icon: <ShieldCheck className="w-5 h-5 text-[var(--brand-green)]" />,
     },
     {
       title: 'Cached 1 hour, then deleted',
       desc: 'Your photo is held only as long as the render takes. After one hour it is gone. No archive, no long-term storage.',
-      icon: <Clock className="w-5 h-5 text-[#CF4500]" />,
+      icon: <Clock className="w-5 h-5 text-[var(--brand-green)]" />,
     },
     {
       title: 'Email-only sign-up for your first session',
       desc: 'No Google sign-in. No phone number. No LinkedIn. Your rhinoplasty research stays separate from your work email and social accounts.',
-      icon: <Lock className="w-5 h-5 text-[#CF4500]" />,
+      icon: <Lock className="w-5 h-5 text-[var(--brand-green)]" />,
     },
     {
       title: 'One-time charge, not a subscription',
       desc: '$19 unlocks 24 hours of unlimited previews. It auto-expires. No recurring charge, no stealth subscription.',
-      icon: <Coins className="w-5 h-5 text-[#CF4500]" />,
+      icon: <Coins className="w-5 h-5 text-[var(--brand-green)]" />,
     },
   ];
 
@@ -226,7 +226,7 @@ export default function ForPatientsPage() {
   ];
 
   return (
-    <div className="bg-[#F3F0EE] min-h-screen overflow-x-clip">
+    <div className="bg-[var(--background)] min-h-screen overflow-x-clip">
       {/* ─── 1. HERO SECTION ──────────────────────────────────────────────── */}
       <section className="pt-14 pb-16 sm:pt-16 sm:pb-20 md:pt-20 md:pb-28 overflow-x-clip overflow-y-hidden relative">
         {/* Subtle Decorative Arc */}
@@ -239,30 +239,30 @@ export default function ForPatientsPage() {
         >
           <path
             d="M-100 650 C 400 750, 800 200, 1550 320"
-            stroke="#F37338"
+            stroke="var(--teal-decor)"
             strokeWidth="1.2"
             strokeDasharray="4 6"
             opacity="0.35"
           />
-          <circle cx="980" cy="300" r="3.5" fill="#CF4500" opacity="0.6" />
+          <circle cx="980" cy="300" r="3.5" fill="var(--teal-decor)" opacity="0.6" />
         </svg>
 
         <div className="container-master relative z-10 text-center max-w-4xl mx-auto">
           {/* Chapter Label */}
-          <span className="text-eyebrow-master text-eyebrow-dot uppercase tracking-wider text-[#696969] text-xs font-semibold">
+          <span className="text-eyebrow-master text-eyebrow-dot uppercase tracking-wider text-[var(--text-muted)] text-xs font-semibold">
             FOR PATIENTS
           </span>
 
           {/* Main Title */}
-          <h1 className="text-4xl sm:text-6xl md:text-7xl font-normal tracking-tight text-[#141413] font-display text-balance leading-[1.08] mt-6 mb-6">
+          <h1 className="text-4xl sm:text-6xl md:text-7xl font-normal tracking-tight text-[var(--text)] font-display text-balance leading-[1.08] mt-6 mb-6">
             See your face.{' '}
-            <span className="italic font-medium text-[#CF4500]">
+            <span className="italic font-medium text-[var(--brand-green)]">
               Not someone else&apos;s.
             </span>
           </h1>
 
           {/* Subtitle */}
-          <p className="text-base sm:text-lg text-[#555555] leading-relaxed max-w-2xl mx-auto font-normal mb-8">
+          <p className="text-base sm:text-lg text-[var(--text-muted)] leading-relaxed max-w-2xl mx-auto font-normal mb-8">
             A photoreal AI visualization of rhinoplasty on your own photo, reviewed by a real surgeon for your discussion. First preview free. No app download.
           </p>
 
@@ -270,33 +270,33 @@ export default function ForPatientsPage() {
           <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-3.5 sm:gap-4 mb-8">
             <Link
               href={routes.simulateProcedure('rhinoplasty')}
-              className="min-h-[48px] px-7 py-3.5 rounded-[20px] bg-[#141413] text-[#F3F0EE] hover:bg-[#262627] text-sm font-medium tracking-tight shadow-sm transition-all inline-flex items-center justify-center gap-2"
+              className="min-h-[48px] px-7 py-3.5 rounded-[20px] bg-[var(--action)] text-white hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-sm font-medium tracking-tight shadow-sm transition-all inline-flex items-center justify-center gap-2"
             >
-              <Sparkles className="w-4 h-4 text-[#CF4500]" />
+              <Sparkles className="w-4 h-4 text-white" />
               <span>Try the Rhinoplasty Simulator</span>
             </Link>
 
             <Link
               href={routes.procedures}
-              className="min-h-[48px] px-7 py-3.5 rounded-[20px] bg-white text-[#141413] border border-black/10 hover:bg-[#EBE7E3] text-sm font-medium tracking-tight transition-all inline-flex items-center justify-center gap-2 shadow-sm"
+              className="min-h-[48px] px-7 py-3.5 rounded-[20px] bg-[var(--surface)] text-[var(--brand-green)] border border-[var(--brand-green)]/35 hover:bg-[var(--surface-2)] text-sm font-medium tracking-tight transition-all inline-flex items-center justify-center gap-2 shadow-sm"
             >
-              <Eye className="w-4 h-4 text-[#555555]" />
+              <Eye className="w-4 h-4 text-[var(--brand-green)]" />
               <span>Browse all simulators</span>
             </Link>
           </div>
 
           {/* Reassurances Checkpoints - short vertical list on phone, horizontal on sm+ */}
-          <div className="flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-y-2.5 sm:gap-x-8 sm:gap-y-3 text-xs text-[#555555] font-medium">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-y-2.5 sm:gap-x-8 sm:gap-y-3 text-xs text-[var(--text-muted)] font-medium">
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#CF4500]" />
+              <CheckCircle2 className="w-4 h-4 text-[var(--brand-green)]" />
               <span>First preview free</span>
             </div>
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#CF4500]" />
+              <CheckCircle2 className="w-4 h-4 text-[var(--brand-green)]" />
               <span>No app download</span>
             </div>
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#CF4500]" />
+              <CheckCircle2 className="w-4 h-4 text-[var(--brand-green)]" />
               <span>Photo stripped and deleted after 1 hour</span>
             </div>
           </div>
@@ -304,16 +304,16 @@ export default function ForPatientsPage() {
       </section>
 
       {/* ─── 2. YOUR JOURNEY (How It Works) ─────────────────────────────────── */}
-      <section className="py-20 md:py-28 bg-[#FCFBFA] border-t border-black/5">
+      <section className="py-20 md:py-28 bg-[var(--surface)] border-t border-black/5 dark:border-white/10">
         <div className="container-master">
           <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
             <span className="text-eyebrow-master text-eyebrow-dot">
               YOUR JOURNEY
             </span>
-            <h2 className="text-h2-section text-[#141413]">
+            <h2 className="text-h2-section text-[var(--text)]">
               Preview. Review. Decide.
             </h2>
-            <p className="text-sm sm:text-base text-[#555555]">
+            <p className="text-sm sm:text-base text-[var(--text-muted)]">
               Three steps, under 5 minutes, on any phone.
             </p>
           </div>
@@ -322,29 +322,29 @@ export default function ForPatientsPage() {
             {steps.map((st) => (
               <div
                 key={st.step}
-                className="bg-white rounded-[32px] p-8 border border-black/5 shadow-level-1 flex flex-col justify-between space-y-6 hover:shadow-level-2 transition-all relative"
+                className="bg-[var(--surface)] dark:bg-[var(--surface-2)] rounded-[32px] p-8 border border-black/5 dark:border-white/10 shadow-level-1 flex flex-col justify-between space-y-6 hover:shadow-level-2 transition-all relative"
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-mono font-bold px-3 py-1 rounded-full bg-[#F3F0EE] text-[#141413]">
+                    <span className="text-xs font-mono font-bold px-3 py-1 rounded-full bg-[var(--background)] text-[var(--text)]">
                       Step {st.step}
                     </span>
-                    <div className="w-10 h-10 rounded-full bg-[#EBE7E3]/60 flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-full bg-[var(--surface-2)]/60 dark:bg-[var(--surface)] flex items-center justify-center">
                       {st.icon}
                     </div>
                   </div>
-                  <h3 className="text-xl font-medium text-[#141413] tracking-tight">
+                  <h3 className="text-xl font-medium text-[var(--text)] tracking-tight">
                     {st.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#555555] leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
                     {st.desc}
                   </p>
                 </div>
 
-                <div className="pt-2 border-t border-black/5">
+                <div className="pt-2 border-t border-black/5 dark:border-white/10">
                   <Link
                     href={st.href}
-                    className="min-h-[44px] text-xs font-semibold text-[#141413] hover:text-[#CF4500] inline-flex items-center gap-1.5 transition-colors"
+                    className="min-h-[44px] text-xs font-semibold text-[var(--text)] hover:text-[var(--brand-green)] inline-flex items-center gap-1.5 transition-colors"
                   >
                     <span>{st.cta}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -357,16 +357,16 @@ export default function ForPatientsPage() {
       </section>
 
       {/* ─── 3. WHAT YOU ACTUALLY NEED (JTBD) ───────────────────────────────── */}
-      <section className="py-20 md:py-28 bg-[#F3F0EE] border-t border-black/5">
+      <section className="py-20 md:py-28 bg-[var(--background)] border-t border-black/5 dark:border-white/10">
         <div className="container-master">
           <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
             <span className="text-eyebrow-master text-eyebrow-dot">
               WHAT YOU ACTUALLY NEED
             </span>
-            <h2 className="text-h2-section text-[#141413]">
+            <h2 className="text-h2-section text-[var(--text)]">
               Before you book a consult, you want to know what your face would look like.
             </h2>
-            <p className="text-sm sm:text-base text-[#555555]">
+            <p className="text-sm sm:text-base text-[var(--text-muted)]">
               Not someone else&apos;s before-and-after. Not a 3D mannequin. Your face, after the procedure your surgeon would actually do.
             </p>
           </div>
@@ -375,15 +375,15 @@ export default function ForPatientsPage() {
             {jtbdCards.map((card, idx) => (
               <div
                 key={idx}
-                className="bg-[#FCFBFA] p-8 rounded-[32px] border border-black/5 shadow-level-1 space-y-5 hover:shadow-level-2 transition-all"
+                className="bg-[var(--surface)] p-8 rounded-[32px] border border-black/5 dark:border-white/10 shadow-level-1 space-y-5 hover:shadow-level-2 transition-all"
               >
-                <div className="w-11 h-11 rounded-full bg-white flex items-center justify-center shadow-sm">
+                <div className="w-11 h-11 rounded-full bg-[var(--surface)] dark:bg-[var(--surface-2)] flex items-center justify-center shadow-sm">
                   {card.icon}
                 </div>
-                <h3 className="text-lg font-medium text-[#141413] tracking-tight">
+                <h3 className="text-lg font-medium text-[var(--text)] tracking-tight">
                   {card.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-[#555555] leading-relaxed">
+                <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
                   {card.desc}
                 </p>
               </div>
@@ -393,13 +393,13 @@ export default function ForPatientsPage() {
       </section>
 
       {/* ─── 4. WHAT WE DELIVER (Six Things We Get Right) ────────────────────── */}
-      <section className="py-20 md:py-28 bg-white border-t border-black/5">
+      <section className="py-20 md:py-28 bg-[var(--surface)] border-t border-black/5 dark:border-white/10">
         <div className="container-master">
           <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
             <span className="text-eyebrow-master text-eyebrow-dot">
               WHAT WE DELIVER
             </span>
-            <h2 className="text-h2-section text-[#141413]">
+            <h2 className="text-h2-section text-[var(--text)]">
               Six things we get right.
             </h2>
           </div>
@@ -408,15 +408,15 @@ export default function ForPatientsPage() {
             {deliverItems.map((item, idx) => (
               <div
                 key={idx}
-                className="bg-[#FCFBFA] rounded-[32px] p-7 border border-black/5 shadow-level-1 space-y-4 hover:shadow-level-2 transition-all"
+                className="bg-[var(--surface)] dark:bg-[var(--surface-2)] rounded-[32px] p-7 border border-black/5 dark:border-white/10 shadow-level-1 space-y-4 hover:shadow-level-2 transition-all"
               >
-                <div className="w-10 h-10 rounded-full bg-[#EBE7E3]/60 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-full bg-[var(--surface-2)]/60 dark:bg-[var(--surface)] flex items-center justify-center">
                   {item.icon}
                 </div>
-                <h3 className="text-base font-semibold text-[#141413] tracking-tight">
+                <h3 className="text-base font-semibold text-[var(--text)] tracking-tight">
                   {item.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-[#555555] leading-relaxed">
+                <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
                   {item.desc}
                 </p>
               </div>
@@ -426,23 +426,23 @@ export default function ForPatientsPage() {
       </section>
 
       {/* ─── 5. EXPLORE PROCEDURES ─────────────────────────────────────────── */}
-      <section className="py-20 md:py-28 bg-[#F3F0EE] border-t border-black/5">
+      <section className="py-20 md:py-28 bg-[var(--background)] border-t border-black/5 dark:border-white/10">
         <div className="container-master">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div className="max-w-xl space-y-3">
               <span className="text-eyebrow-master text-eyebrow-dot">
                 EXPLORE PROCEDURES
               </span>
-              <h2 className="text-h2-section text-[#141413]">
+              <h2 className="text-h2-section text-[var(--text)]">
                 What would you like to explore?
               </h2>
-              <p className="text-sm text-[#555555]">
+              <p className="text-sm text-[var(--text-muted)]">
                 Pick a procedure and explore a visualization on your own photo.
               </p>
             </div>
             <Link
               href={routes.procedures}
-              className="min-h-[44px] text-xs font-bold text-[#141413] hover:text-[#CF4500] inline-flex items-center gap-1.5 transition-colors"
+              className="min-h-[44px] text-xs font-bold text-[var(--text)] hover:text-[var(--brand-green)] inline-flex items-center gap-1.5 transition-colors"
             >
               <span>View all 85+ procedures</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -453,29 +453,29 @@ export default function ForPatientsPage() {
             {sampleProcedures.map((proc) => (
               <div
                 key={proc.slug}
-                className="bg-[#FCFBFA] rounded-[28px] p-6 border border-black/5 shadow-level-1 flex flex-col justify-between space-y-5 hover:shadow-level-2 transition-all group"
+                className="bg-[var(--surface)] rounded-[28px] p-6 border border-black/5 dark:border-white/10 shadow-level-1 flex flex-col justify-between space-y-5 hover:shadow-level-2 transition-all group"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-[#EBE7E3] text-[#555555]">
+                    <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-[var(--surface-2)] text-[var(--text-muted)]">
                       {proc.recoveryTime}
                     </span>
-                    <span className="text-[11px] font-mono font-medium text-[#CF4500]">
+                    <span className="text-[11px] font-mono font-medium text-[var(--brand-green)]">
                       {proc.costRange}
                     </span>
                   </div>
-                  <h3 className="text-lg font-medium text-[#141413] group-hover:text-[#CF4500] transition-colors">
+                  <h3 className="text-lg font-medium text-[var(--text)] group-hover:text-[var(--brand-green)] transition-colors">
                     {proc.name}
                   </h3>
-                  <p className="text-xs text-[#555555] leading-relaxed">
+                  <p className="text-xs text-[var(--text-muted)] leading-relaxed">
                     {proc.tagline}
                   </p>
                 </div>
 
-                <div className="pt-2 border-t border-black/5">
+                <div className="pt-2 border-t border-black/5 dark:border-white/10">
                   <Link
                     href={routes.simulateProcedure(proc.slug)}
-                    className="min-h-[44px] w-full text-xs font-semibold text-[#141413] group-hover:text-[#CF4500] inline-flex items-center gap-1.5 transition-colors"
+                    className="min-h-[44px] w-full text-xs font-semibold text-[var(--text)] group-hover:text-[var(--brand-green)] inline-flex items-center gap-1.5 transition-colors"
                   >
                     <span>Simulate</span>
                     <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
@@ -488,9 +488,9 @@ export default function ForPatientsPage() {
       </section>
 
       {/* ─── 6. WHAT SURPRISES PATIENTS (Dark Stadium Card) ────────────────── */}
-      <section className="py-20 md:py-28 bg-[#F3F0EE]">
+      <section className="py-20 md:py-28 bg-[var(--background)]">
         <div className="container-master">
-          <div className="bg-[#141413] text-white rounded-[40px] p-10 md:p-16 shadow-level-2 space-y-12">
+          <div className="bg-[var(--brand-panel)] text-white rounded-[40px] p-10 md:p-16 shadow-level-2 space-y-12">
             <div className="max-w-2xl space-y-3">
               <span className="text-eyebrow-master text-eyebrow-dot text-white/60">
                 WHAT SURPRISES PATIENTS
@@ -506,7 +506,7 @@ export default function ForPatientsPage() {
                   key={i}
                   className="space-y-3 border-l border-white/15 pl-6"
                 >
-                  <div className="text-xs font-mono font-bold text-[#F37338]">
+                  <div className="text-xs font-mono font-bold text-white/85">
                     0{i + 1}
                   </div>
                   <h3 className="text-lg font-medium text-white tracking-tight">
@@ -523,16 +523,16 @@ export default function ForPatientsPage() {
       </section>
 
       {/* ─── 7. PRIVACY BY DESIGN ─────────────────────────────────────────── */}
-      <section className="py-20 md:py-28 bg-white border-t border-black/5">
+      <section className="py-20 md:py-28 bg-[var(--surface)] border-t border-black/5 dark:border-white/10">
         <div className="container-master">
           <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
             <span className="text-eyebrow-master text-eyebrow-dot">
               PRIVACY BY DESIGN
             </span>
-            <h2 className="text-h2-section text-[#141413]">
+            <h2 className="text-h2-section text-[var(--text)]">
               Your face belongs to you.
             </h2>
-            <p className="text-sm sm:text-base text-[#555555]">
+            <p className="text-sm sm:text-base text-[var(--text-muted)]">
               We built the privacy rules into the architecture — not the policy document.
             </p>
           </div>
@@ -541,15 +541,15 @@ export default function ForPatientsPage() {
             {privacyPoints.map((pp, idx) => (
               <div
                 key={idx}
-                className="bg-[#FCFBFA] rounded-[32px] p-7 border border-black/5 shadow-level-1 space-y-4 hover:shadow-level-2 transition-all"
+                className="bg-[var(--surface)] dark:bg-[var(--surface-2)] rounded-[32px] p-7 border border-black/5 dark:border-white/10 shadow-level-1 space-y-4 hover:shadow-level-2 transition-all"
               >
-                <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm">
+                <div className="w-10 h-10 rounded-full bg-[var(--surface)] dark:bg-[var(--surface)] flex items-center justify-center shadow-sm">
                   {pp.icon}
                 </div>
-                <h3 className="text-base font-semibold text-[#141413] tracking-tight">
+                <h3 className="text-base font-semibold text-[var(--text)] tracking-tight">
                   {pp.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-[#555555] leading-relaxed">
+                <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
                   {pp.desc}
                 </p>
               </div>
@@ -559,17 +559,17 @@ export default function ForPatientsPage() {
       </section>
 
       {/* ─── 8. PATIENT VOICE & MEDICAL HONESTY ────────────────────────────── */}
-      <section className="py-20 md:py-28 bg-[#F3F0EE] border-t border-black/5">
+      <section className="py-20 md:py-28 bg-[var(--background)] border-t border-black/5 dark:border-white/10">
         <div className="container-master space-y-16">
           {/* Patient Quote Card */}
-          <div className="p-8 md:p-12 rounded-[36px] bg-[#FCFBFA] border border-black/5 shadow-level-1 text-center max-w-3xl mx-auto space-y-4">
+          <div className="p-8 md:p-12 rounded-[36px] bg-[var(--surface)] border border-black/5 dark:border-white/10 shadow-level-1 text-center max-w-3xl mx-auto space-y-4">
             <span className="text-eyebrow-master text-eyebrow-dot">
               IN PATIENTS&apos; OWN WORDS
             </span>
-            <p className="text-lg sm:text-2xl font-serif italic text-[#141413] leading-relaxed">
+            <p className="text-lg sm:text-2xl font-serif italic text-[var(--text)] leading-relaxed">
               &ldquo;Every other tool showed someone else&apos;s face. This one actually looked like me — and a real surgeon reviewed it before I saw the final.&rdquo;
             </p>
-            <p className="text-xs text-[#696969] font-medium pt-2">
+            <p className="text-xs text-[var(--text-muted)] font-medium pt-2">
               Composite from patient research: r/Rhinoplasty and RealSelf consultation threads
             </p>
           </div>
@@ -580,17 +580,17 @@ export default function ForPatientsPage() {
               <span className="text-eyebrow-master text-eyebrow-dot">
                 WHAT WE DON&apos;T PROMISE
               </span>
-              <h2 className="text-h2-section text-[#141413]">
+              <h2 className="text-h2-section text-[var(--text)]">
                 Honest about what AI can and can&apos;t do.
               </h2>
-              <p className="text-sm text-[#555555]">
+              <p className="text-sm text-[var(--text-muted)]">
                 Faceify is a research tool, not a medical device. Every preview carries this disclaimer — verbatim from surgeon comments patients have been reading on RealSelf for years.
               </p>
             </div>
 
             {/* Official Disclaimer Box */}
-            <div className="p-6 md:p-8 rounded-[28px] bg-white border-l-4 border-l-[#CF4500] border border-black/5 shadow-sm max-w-3xl mx-auto text-center">
-              <p className="text-xs sm:text-sm font-medium text-[#141413] italic leading-relaxed">
+            <div className="p-6 md:p-8 rounded-[28px] bg-[var(--surface)] border-l-4 border-l-[var(--brand-green)] border border-black/5 dark:border-white/10 shadow-sm max-w-3xl mx-auto text-center">
+              <p className="text-xs sm:text-sm font-medium text-[var(--text)] italic leading-relaxed">
                 &ldquo;Computer simulations are not meant to predict or guarantee an outcome after rhinoplasty. They are a means of visual communication to support the consultation.&rdquo;
               </p>
             </div>
@@ -600,18 +600,18 @@ export default function ForPatientsPage() {
               {honestyCards.map((hc, idx) => (
                 <div
                   key={idx}
-                  className="bg-[#FCFBFA] p-7 rounded-[28px] border border-black/5 shadow-level-1 space-y-3 hover:shadow-level-2 transition-all"
+                  className="bg-[var(--surface)] p-7 rounded-[28px] border border-black/5 dark:border-white/10 shadow-level-1 space-y-3 hover:shadow-level-2 transition-all"
                 >
-                  <div className="flex items-center gap-2 text-[#CF4500]">
+                  <div className="flex items-center gap-2 text-[var(--brand-green)]">
                     <AlertCircle className="w-4 h-4" />
                     <span className="text-xs font-bold uppercase tracking-wider">
                       Reality Check 0{idx + 1}
                     </span>
                   </div>
-                  <h3 className="text-base font-semibold text-[#141413]">
+                  <h3 className="text-base font-semibold text-[var(--text)]">
                     {hc.title}
                   </h3>
-                  <p className="text-xs text-[#555555] leading-relaxed">
+                  <p className="text-xs text-[var(--text-muted)] leading-relaxed">
                     {hc.desc}
                   </p>
                 </div>
@@ -622,35 +622,35 @@ export default function ForPatientsPage() {
       </section>
 
       {/* ─── 9. AESTHETIC MARKETPLACE DEALS ─────────────────────────────────── */}
-      <section className="py-20 md:py-28 bg-white border-t border-black/5">
+      <section className="py-20 md:py-28 bg-[var(--surface)] border-t border-black/5 dark:border-white/10">
         <div className="container-master">
-          <div className="p-8 md:p-14 rounded-[40px] bg-[#FCFBFA] border border-black/5 shadow-level-1 flex flex-col lg:flex-row lg:items-center justify-between gap-10">
+          <div className="p-8 md:p-14 rounded-[40px] bg-[var(--surface)] dark:bg-[var(--surface-2)] border border-black/5 dark:border-white/10 shadow-level-1 flex flex-col lg:flex-row lg:items-center justify-between gap-10">
             <div className="space-y-4 max-w-xl">
               <span className="text-eyebrow-master text-eyebrow-dot">
                 AESTHETIC MARKETPLACE
               </span>
-              <h2 className="text-3xl sm:text-4xl font-medium tracking-tight text-[#141413] font-display">
+              <h2 className="text-3xl sm:text-4xl font-medium tracking-tight text-[var(--text)] font-display">
                 Save up to{' '}
-                <span className="italic font-medium text-[#CF4500]">
+                <span className="italic font-medium text-[var(--brand-green)]">
                   80%
                 </span>{' '}
                 on top procedures
               </h2>
-              <p className="text-sm sm:text-base text-[#555555] leading-relaxed">
+              <p className="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
                 Exclusive deals from verified clinics across Asia-Pacific. Browse rhinoplasty, fillers, and 85+ procedures at unbeatable prices.
               </p>
 
               <div className="flex flex-wrap items-center gap-4 pt-2">
-                <span className="text-xs font-medium px-3.5 py-1.5 rounded-full bg-[#EBE7E3] text-[#141413] inline-flex items-center gap-1.5">
-                  <Tag className="w-3.5 h-3.5 text-[#CF4500]" />
+                <span className="text-xs font-medium px-3.5 py-1.5 rounded-full bg-[var(--surface-2)] text-[var(--text)] inline-flex items-center gap-1.5">
+                  <Tag className="w-3.5 h-3.5 text-[var(--brand-green)]" />
                   Up to 80% savings
                 </span>
-                <span className="text-xs font-medium px-3.5 py-1.5 rounded-full bg-[#EBE7E3] text-[#141413] inline-flex items-center gap-1.5">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#CF4500]" />
+                <span className="text-xs font-medium px-3.5 py-1.5 rounded-full bg-[var(--surface-2)] text-[var(--text)] inline-flex items-center gap-1.5">
+                  <ShieldCheck className="w-3.5 h-3.5 text-[var(--brand-green)]" />
                   Verified clinics only
                 </span>
-                <span className="text-xs font-medium px-3.5 py-1.5 rounded-full bg-[#EBE7E3] text-[#141413] inline-flex items-center gap-1.5">
-                  <Globe2 className="w-3.5 h-3.5 text-[#CF4500]" />
+                <span className="text-xs font-medium px-3.5 py-1.5 rounded-full bg-[var(--surface-2)] text-[var(--text)] inline-flex items-center gap-1.5">
+                  <Globe2 className="w-3.5 h-3.5 text-[var(--brand-green)]" />
                   Asia-Pacific wide
                 </span>
               </div>
@@ -659,7 +659,7 @@ export default function ForPatientsPage() {
             <div className="shrink-0">
               <Link
                 href={routes.consultation}
-                className="px-8 py-3.5 rounded-[20px] bg-[#141413] text-white hover:bg-[#262627] text-sm font-medium tracking-tight shadow-sm transition-all inline-flex items-center gap-2"
+                className="px-8 py-3.5 rounded-[20px] bg-[var(--action)] text-white hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-sm font-medium tracking-tight shadow-sm transition-all inline-flex items-center gap-2"
               >
                 <span>Browse All Deals</span>
                 <ArrowRight className="w-4 h-4" />
@@ -670,31 +670,31 @@ export default function ForPatientsPage() {
       </section>
 
       {/* ─── 10. FINAL CTA ─────────────────────────────────────────────────── */}
-      <section className="py-20 md:py-28 bg-[#F3F0EE] border-t border-black/5">
+      <section className="py-20 md:py-28 bg-[var(--background)] border-t border-black/5 dark:border-white/10">
         <div className="container-master">
-          <div className="bg-[#141413] text-white rounded-[40px] p-10 md:p-20 text-center shadow-level-2 relative overflow-hidden">
+          <div className="bg-[var(--brand-panel)] text-white rounded-[40px] p-10 md:p-20 text-center shadow-level-2 relative overflow-hidden">
             <div className="max-w-2xl mx-auto space-y-6 relative z-10">
-              <span className="text-eyebrow-master text-eyebrow-dot text-white/60">
+              <span className="text-eyebrow-master text-eyebrow-dot text-white/80">
                 READY TO SEE YOUR FACE?
               </span>
 
               <h2 className="text-3xl sm:text-5xl font-medium tracking-tight text-white font-display text-balance">
                 Stop scrolling other people&apos;s noses.{' '}
-                <span className="italic font-medium text-[#F37338]">
+                <span className="italic font-medium text-white underline decoration-[var(--teal-decor)] underline-offset-4">
                   See yours.
                 </span>
               </h2>
 
-              <p className="text-sm sm:text-base text-white/70 leading-relaxed max-w-xl mx-auto font-normal">
+              <p className="text-sm sm:text-base text-white/85 leading-relaxed max-w-xl mx-auto font-normal">
                 First preview free. No app download. No account to start. $19 unlocks 24 hours of unlimited previews.
               </p>
 
               <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
                 <Link
                   href={routes.simulateProcedure('rhinoplasty')}
-                  className="px-8 py-3.5 bg-white text-[#141413] hover:bg-[#F3F0EE] text-sm font-medium rounded-[20px] shadow-sm transition-all inline-flex items-center gap-2"
+                  className="px-8 py-3.5 bg-white text-[var(--brand-panel-btn-text)] hover:bg-[var(--brand-panel-btn-hover-bg)] hover:text-[var(--brand-panel-btn-hover-text)] text-sm font-semibold rounded-[20px] shadow-sm transition-all inline-flex items-center gap-2"
                 >
-                  <Sparkles className="w-4 h-4 text-[#CF4500]" />
+                  <Sparkles className="w-4 h-4 text-[var(--brand-panel-btn-text)]" />
                   <span>Try the Rhinoplasty Simulator</span>
                 </Link>
 

@@ -66,14 +66,14 @@ export function DirectoryFilters({ cities, countries, specialties }: DirectoryFi
         <div className="flex flex-col sm:flex-row flex-wrap gap-2.5 items-stretch sm:items-center w-full">
             {/* Search */}
             <div className="relative flex-1 min-w-[220px]">
-                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--text-muted)]" />
                 <input
                     type="text"
                     aria-label="Search surgeons"
                     placeholder={t("searchPlaceholder") || "Search by name or clinic..."}
                     value={searchValue}
                     onChange={(e) => setSearchValue(e.target.value)}
-                    className="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm text-ink placeholder:text-slate-400 focus:outline-none focus:border-[#CF4500]/40 focus:ring-1 focus:ring-[#CF4500]/20 font-body shadow-sm transition-all"
+                    className="w-full pl-10 pr-4 py-2.5 bg-[var(--surface)] border border-slate-200 dark:border-white/15 rounded-xl text-sm text-ink placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--focus-ring)] focus:ring-1 focus:ring-[var(--focus-ring)]/20 font-body shadow-sm transition-all"
                 />
             </div>
 
@@ -81,7 +81,7 @@ export function DirectoryFilters({ cities, countries, specialties }: DirectoryFi
             <select
                 value={searchParams.get("city") || ""}
                 onChange={(e) => updateParam("city", e.target.value)}
-                className="px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm text-ink focus:outline-none focus:border-[#CF4500]/40 font-body shadow-sm cursor-pointer"
+                className="px-3.5 py-2.5 bg-[var(--surface)] border border-slate-200 dark:border-white/15 rounded-xl text-sm text-ink focus:outline-none focus:border-[var(--focus-ring)] font-body shadow-sm cursor-pointer"
             >
                 <option value="">{t("allCities") || "All Cities"}</option>
                 {cities.map((city) => (
@@ -95,7 +95,7 @@ export function DirectoryFilters({ cities, countries, specialties }: DirectoryFi
             <select
                 value={searchParams.get("country") || ""}
                 onChange={(e) => updateParam("country", e.target.value)}
-                className="px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm text-ink focus:outline-none focus:border-[#CF4500]/40 font-body shadow-sm cursor-pointer"
+                className="px-3.5 py-2.5 bg-[var(--surface)] border border-slate-200 dark:border-white/15 rounded-xl text-sm text-ink focus:outline-none focus:border-[var(--focus-ring)] font-body shadow-sm cursor-pointer"
             >
                 <option value="">{t("allCountries") || "All Countries"}</option>
                 {countries.map((country) => (
@@ -109,7 +109,7 @@ export function DirectoryFilters({ cities, countries, specialties }: DirectoryFi
             <select
                 value={searchParams.get("specialty") || ""}
                 onChange={(e) => updateParam("specialty", e.target.value)}
-                className="px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm text-ink focus:outline-none focus:border-[#CF4500]/40 font-body shadow-sm cursor-pointer"
+                className="px-3.5 py-2.5 bg-[var(--surface)] border border-slate-200 dark:border-white/15 rounded-xl text-sm text-ink focus:outline-none focus:border-[var(--focus-ring)] font-body shadow-sm cursor-pointer"
             >
                 <option value="">{t("allSpecialties") || "All Specialties"}</option>
                 {specialties.map((slug) => (
@@ -126,7 +126,7 @@ export function DirectoryFilters({ cities, countries, specialties }: DirectoryFi
             <select
                 value={searchParams.get("tier") || ""}
                 onChange={(e) => updateParam("tier", e.target.value)}
-                className="px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm text-ink focus:outline-none focus:border-[#CF4500]/40 font-body shadow-sm cursor-pointer"
+                className="px-3.5 py-2.5 bg-[var(--surface)] border border-slate-200 dark:border-white/15 rounded-xl text-sm text-ink focus:outline-none focus:border-[var(--focus-ring)] font-body shadow-sm cursor-pointer"
                 aria-label="Filter by tier"
             >
                 <option value="">{t("allTiers") || "All Tiers"}</option>

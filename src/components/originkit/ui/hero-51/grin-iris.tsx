@@ -46,7 +46,7 @@ const SHARED = { glanceX: 0, glanceY: 0, nextAt: 0 }
 const DEFAULTS = {
     background: "#000000",
     scale: 110,
-    irisColor: "#FF2400",
+    irisColor: "#3D6B5E",
     scleraColor: "#FFFFFF",
     pupilSize: 0,
     follow: "frame",

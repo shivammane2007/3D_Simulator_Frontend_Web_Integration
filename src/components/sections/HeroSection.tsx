@@ -18,7 +18,8 @@ export default function HeroSection() {
           AI Surgical Simulation · Clinical Precision
         </p>
         <h1 aria-label="Show them how they look.">
-          <span className="soft">Show them how</span>
+          <span className="soft">Show them </span>
+          <span className="accent">how</span>
           <br />
           they l
           <span className="eye" data-grin-iris="" aria-hidden="true">
@@ -26,7 +27,7 @@ export default function HeroSection() {
               background="transparent"
               advanced={{ maxTurn: 30 }}
               scale={138}
-              irisColor="#FF2400"
+              irisColor="#3D6B5E"
               scleraColor="#FFFFFF"
               pupilSize={0}
               follow="page"
@@ -41,7 +42,7 @@ export default function HeroSection() {
               background="transparent"
               advanced={{ maxTurn: 30 }}
               scale={138}
-              irisColor="#FF2400"
+              irisColor="#3D6B5E"
               scleraColor="#FFFFFF"
               pupilSize={0}
               follow="page"
@@ -66,10 +67,10 @@ export default function HeroSection() {
           <div className="buttons">
             <ButtonWithIcon
               href={routes.simulate}
-              className="bg-[#FF2400] hover:bg-[#15110E] text-white h-[52px] text-sm sm:text-base font-semibold shadow-level-1 transition-all duration-500 border-0"
-              iconClassName="w-10 h-10 bg-white text-[#FF2400]"
+              className="bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white h-[52px] text-sm sm:text-base font-semibold shadow-level-1 transition-all duration-500 border-0"
+              iconClassName="w-10 h-10 bg-white text-[var(--action)]"
             >
-              Try the simulator
+              Try it free on your photo
             </ButtonWithIcon>
             <Link className="link" href={routes.consultation}>
               <span>Book a consultation demo</span>

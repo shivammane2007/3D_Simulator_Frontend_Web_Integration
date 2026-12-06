@@ -18,10 +18,10 @@ export default function ErrorBanner({ message, onDismiss, variant = "error" }: E
     }, [message, onDismiss]);
 
     const colors = variant === "error"
-        ? "bg-red-50 border-red-200 text-red-700"
-        : "bg-amber-50 border-amber-200 text-amber-700";
+        ? "bg-red-50 dark:bg-red-950/50 border-red-200 dark:border-red-500/30 text-red-700 dark:text-red-300"
+        : "bg-[var(--surface-2)] border-[var(--brand-green)]/30 text-[var(--text)]";
 
-    const iconColor = variant === "error" ? "text-red-500" : "text-amber-500";
+    const iconColor = variant === "error" ? "text-red-500" : "text-[var(--brand-green)]";
 
     return (
         <AnimatePresence>
@@ -41,7 +41,7 @@ export default function ErrorBanner({ message, onDismiss, variant = "error" }: E
                             type="button"
                             onClick={onDismiss}
                             aria-label="Dismiss error"
-                            className="p-0.5 rounded hover:bg-black/5 transition-colors shrink-0"
+                            className="p-0.5 rounded hover:bg-black/5 dark:hover:bg-white/10 transition-colors shrink-0"
                         >
                             <X className="w-3.5 h-3.5" />
                         </button>

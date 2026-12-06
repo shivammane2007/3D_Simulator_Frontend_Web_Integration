@@ -162,26 +162,26 @@ export default function PatientProfilePage() {
     <div className="space-y-8 pb-12 font-sans">
       {/* Page Header */}
       <div>
-        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0A0F1A] font-sans mb-1">
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)] font-sans mb-1">
           My Profile
         </h1>
-        <p className="text-sm text-slate-500 font-sans max-w-2xl">
+        <p className="text-sm text-[var(--text-muted)] font-sans max-w-2xl">
           Your personal space on Faceify Labs. Share what you&apos;re comfortable with; surgeons use this to serve you better.
         </p>
       </div>
 
       {/* Card 1: Identity Card */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-xs">
+      <div className="bg-[var(--surface)] rounded-2xl border border-slate-200 dark:border-white/10 p-6 sm:p-7 shadow-xs">
         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
           {/* Avatar Box with Camera Badge */}
           <div className="relative shrink-0">
-            <div className="w-20 h-20 rounded-2xl bg-[#305A4F] text-white flex items-center justify-center font-bold text-3xl shadow-sm">
+            <div className="w-20 h-20 rounded-2xl bg-[var(--brand-green)] text-[var(--on-brand-green)] flex items-center justify-center font-bold text-3xl shadow-sm">
               {userInitial}
             </div>
             <button 
               type="button"
               title="Update photo"
-              className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-[#305A4F] hover:bg-[#25453C] text-white flex items-center justify-center shadow-md hover:scale-105 transition-all cursor-pointer"
+              className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-[var(--brand-green)] hover:bg-[var(--green-hover)] text-[var(--on-brand-green)] flex items-center justify-center shadow-md hover:scale-105 transition-all cursor-pointer"
             >
               <Camera className="w-3.5 h-3.5" />
             </button>
@@ -189,45 +189,45 @@ export default function PatientProfilePage() {
 
           {/* Details */}
           <div className="space-y-1 font-sans">
-            <h2 className="text-lg font-bold text-[#0A0F1A]">{user.name || 'Shivam Mane'}</h2>
-            <div className="flex items-center gap-1.5 text-xs text-slate-500">
-              <Mail className="w-3.5 h-3.5 text-slate-400" />
+            <h2 className="text-lg font-bold text-[var(--text)]">{user.name || 'Shivam Mane'}</h2>
+            <div className="flex items-center gap-1.5 text-xs text-[var(--text-muted)]">
+              <Mail className="w-3.5 h-3.5 text-[var(--text-muted)]" />
               <span>{user.email || 'shivammane2007@gmail.com'}</span>
-              <CheckCircle2 className="w-3.5 h-3.5 text-green-600" />
-              <span className="text-[11px] text-green-600 font-medium">Email verified</span>
+              <CheckCircle2 className="w-3.5 h-3.5 text-green-600 dark:text-emerald-400" />
+              <span className="text-[11px] text-green-600 dark:text-emerald-400 font-medium">Email verified</span>
             </div>
-            <div className="flex items-center gap-1.5 text-xs text-slate-400 pt-0.5">
+            <div className="flex items-center gap-1.5 text-xs text-[var(--text-muted)] pt-0.5">
               <Calendar className="w-3.5 h-3.5" />
               <span>Member since {user.createdAt || 'August 2026'}</span>
             </div>
           </div>
         </div>
 
-        <div className="mt-5 pt-4 border-t border-slate-100 text-xs text-slate-500 font-sans">
+        <div className="mt-5 pt-4 border-t border-slate-100 dark:border-white/10 text-xs text-[var(--text-muted)] font-sans">
           To update your display name, visit{' '}
-          <Link href="/patient/settings" className="font-semibold text-[#305A4F] hover:underline">
+          <Link href="/patient/settings" className="font-semibold text-[var(--brand-green)] hover:underline">
             Settings
           </Link>
         </div>
       </div>
 
       {/* Card 2: Form: About You */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-xs">
+      <div className="bg-[var(--surface)] rounded-2xl border border-slate-200 dark:border-white/10 p-6 sm:p-7 shadow-xs">
         <div className="flex items-center gap-3 mb-2">
-          <div className="w-9 h-9 rounded-xl bg-[#305A4F]/10 text-[#305A4F] flex items-center justify-center">
+          <div className="w-9 h-9 rounded-xl bg-[var(--brand-green)]/10 text-[var(--brand-green)] flex items-center justify-center">
             <User className="w-4 h-4" />
           </div>
-          <h2 className="text-base font-bold text-[#0A0F1A] font-sans">About You</h2>
+          <h2 className="text-base font-bold text-[var(--text)] font-sans">About You</h2>
         </div>
-        <p className="text-xs text-[#555555] mb-6 font-normal">
+        <p className="text-xs text-[var(--text-muted)] mb-6 font-normal">
           All fields are optional. Sharing helps surgeons match you with the right specialist and currency.
         </p>
 
         <form onSubmit={handleSaveAbout} className="space-y-4 max-w-xl">
           {/* Date of Birth */}
           <div>
-            <label className="text-xs font-medium text-[#141413] block mb-1.5">
-              Date of birth <span className="text-[#696969] font-normal">(optional)</span>
+            <label className="text-xs font-medium text-[var(--text)] block mb-1.5">
+              Date of birth <span className="text-[var(--text-muted)] font-normal">(optional)</span>
             </label>
             <div className="relative">
               <input
@@ -235,21 +235,21 @@ export default function PatientProfilePage() {
                 placeholder="dd-mm-yyyy"
                 value={dob}
                 onChange={(e) => setDob(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-[16px] border border-black/10 text-sm text-[#141413] bg-white placeholder:text-[#696969] focus:outline-none focus:border-[#CF4500] focus:ring-1 focus:ring-[#CF4500]/20 transition-all"
+                className="w-full px-4 py-2.5 rounded-[16px] border border-black/10 dark:border-white/15 text-sm text-[var(--text)] bg-[var(--surface)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--focus-ring)] focus:ring-1 focus:ring-[var(--focus-ring)]/20 transition-all"
               />
-              <Calendar className="w-4 h-4 text-[#696969] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Calendar className="w-4 h-4 text-[var(--text-muted)] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             </div>
           </div>
 
           {/* Gender */}
           <div>
-            <label className="text-xs font-medium text-[#141413] block mb-1.5">
-              Gender <span className="text-[#696969] font-normal">(optional)</span>
+            <label className="text-xs font-medium text-[var(--text)] block mb-1.5">
+              Gender <span className="text-[var(--text-muted)] font-normal">(optional)</span>
             </label>
             <select
               value={gender}
               onChange={(e) => setGender(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-[16px] border border-black/10 text-sm text-[#141413] bg-white focus:outline-none focus:border-[#CF4500] focus:ring-1 focus:ring-[#CF4500]/20 transition-all cursor-pointer"
+              className="w-full px-4 py-2.5 rounded-[16px] border border-black/10 dark:border-white/15 text-sm text-[var(--text)] bg-[var(--surface)] focus:outline-none focus:border-[var(--focus-ring)] focus:ring-1 focus:ring-[var(--focus-ring)]/20 transition-all cursor-pointer"
             >
               <option value="">Select gender..</option>
               <option value="female">Female</option>
@@ -261,36 +261,36 @@ export default function PatientProfilePage() {
 
           {/* Country */}
           <div>
-            <label className="text-xs font-medium text-[#141413] block mb-1.5">
-              Country <span className="text-[#696969] font-normal">(optional)</span>
+            <label className="text-xs font-medium text-[var(--text)] block mb-1.5">
+              Country <span className="text-[var(--text-muted)] font-normal">(optional)</span>
             </label>
             <div className="relative">
-              <MapPin className="w-4 h-4 text-[#696969] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <MapPin className="w-4 h-4 text-[var(--text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 placeholder="E.G. IN, TH, SG"
                 value={country}
                 onChange={(e) => setCountry(e.target.value.toUpperCase())}
                 maxLength={3}
-                className="w-full pl-10 pr-4 py-2.5 rounded-[16px] border border-black/10 text-sm text-[#141413] bg-white placeholder:text-[#696969] focus:outline-none focus:border-[#CF4500] focus:ring-1 focus:ring-[#CF4500]/20 transition-all uppercase"
+                className="w-full pl-10 pr-4 py-2.5 rounded-[16px] border border-black/10 dark:border-white/15 text-sm text-[var(--text)] bg-[var(--surface)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--focus-ring)] focus:ring-1 focus:ring-[var(--focus-ring)]/20 transition-all uppercase"
               />
             </div>
-            <p className="text-[11px] text-[#696969] mt-1 font-normal">
+            <p className="text-[11px] text-[var(--text-muted)] mt-1 font-normal">
               2-letter ISO code (e.g. IN for India, TH for Thailand, SG for Singapore)
             </p>
           </div>
 
           {/* City */}
           <div>
-            <label className="text-xs font-medium text-[#141413] block mb-1.5">
-              City <span className="text-[#696969] font-normal">(optional)</span>
+            <label className="text-xs font-medium text-[var(--text)] block mb-1.5">
+              City <span className="text-[var(--text-muted)] font-normal">(optional)</span>
             </label>
             <input
               type="text"
               placeholder="e.g. Mumbai, Bangkok, Singapore"
               value={city}
               onChange={(e) => setCity(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-[16px] border border-black/10 text-sm text-[#141413] bg-white placeholder:text-[#696969] focus:outline-none focus:border-[#CF4500] focus:ring-1 focus:ring-[#CF4500]/20 transition-all"
+              className="w-full px-4 py-2.5 rounded-[16px] border border-black/10 dark:border-white/15 text-sm text-[var(--text)] bg-[var(--surface)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--focus-ring)] focus:ring-1 focus:ring-[var(--focus-ring)]/20 transition-all"
             />
           </div>
 
@@ -299,14 +299,14 @@ export default function PatientProfilePage() {
             <button
               type="submit"
               disabled={isSaving}
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#305A4F] hover:bg-[#25453C] text-white text-xs font-bold transition-all cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-xs font-bold transition-all cursor-pointer disabled:opacity-50"
             >
               {isSaving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
               <span>Save Changes</span>
             </button>
 
             {saveSuccess && (
-              <span className="text-xs text-green-600 font-medium flex items-center gap-1 font-sans">
+              <span className="text-xs text-green-600 dark:text-emerald-400 font-medium flex items-center gap-1 font-sans">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 <span>Profile updated successfully</span>
               </span>
@@ -316,20 +316,20 @@ export default function PatientProfilePage() {
       </div>
 
       {/* Card 3: Notification Preferences (Matches Screenshot 2) */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-xs">
+      <div className="bg-[var(--surface)] rounded-2xl border border-slate-200 dark:border-white/10 p-6 sm:p-7 shadow-xs">
         <div className="flex items-center gap-3 mb-5">
-          <div className="w-9 h-9 rounded-xl bg-[#305A4F]/10 text-[#305A4F] flex items-center justify-center">
+          <div className="w-9 h-9 rounded-xl bg-[var(--brand-green)]/10 text-[var(--brand-green)] flex items-center justify-center">
             <Bell className="w-4 h-4" />
           </div>
-          <h2 className="text-base font-bold text-[#0A0F1A] font-sans">Notification Preferences</h2>
+          <h2 className="text-base font-bold text-[var(--text)] font-sans">Notification Preferences</h2>
         </div>
 
         <div className="space-y-5 max-w-xl">
           {/* Toggle 1: Consultation confirmed */}
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-sm font-medium text-[#141413]">Consultation confirmed</p>
-              <p className="text-xs text-[#555555] mt-0.5 font-normal">
+              <p className="text-sm font-medium text-[var(--text)]">Consultation confirmed</p>
+              <p className="text-xs text-[var(--text-muted)] mt-0.5 font-normal">
                 Email me when a surgeon confirms my consultation request
               </p>
             </div>
@@ -339,24 +339,24 @@ export default function PatientProfilePage() {
               aria-checked={notifConsultations}
               onClick={() => handleToggleNotif('consultations', !notifConsultations)}
               className={`shrink-0 relative w-11 h-6 rounded-full transition-colors focus:outline-none cursor-pointer ${
-                notifConsultations ? 'bg-[#23493F]' : 'bg-black/15'
+                notifConsultations ? 'bg-[#23493F] dark:bg-[var(--brand-green)]' : 'bg-black/15 dark:bg-white/20'
               }`}
             >
               <span
                 className={`absolute top-1 w-4 h-4 rounded-full bg-white shadow-sm transition-transform ${
-                  notifConsultations ? 'translate-x-6' : 'translate-x-1'
+                  notifConsultations ? 'translate-x-6 dark:bg-[var(--on-brand-green)]' : 'translate-x-1'
                 }`}
               />
             </button>
           </div>
 
-          <div className="border-t border-black/5" />
+          <div className="border-t border-black/5 dark:border-white/10" />
 
           {/* Toggle 2: Simulation shared with me */}
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-sm font-medium text-[#141413]">Simulation shared with me</p>
-              <p className="text-xs text-[#555555] mt-0.5 font-normal">
+              <p className="text-sm font-medium text-[var(--text)]">Simulation shared with me</p>
+              <p className="text-xs text-[var(--text-muted)] mt-0.5 font-normal">
                 Email me when a surgeon shares a simulation result with me
               </p>
             </div>
@@ -366,24 +366,24 @@ export default function PatientProfilePage() {
               aria-checked={notifSimulations}
               onClick={() => handleToggleNotif('simulations', !notifSimulations)}
               className={`shrink-0 relative w-11 h-6 rounded-full transition-colors focus:outline-none cursor-pointer ${
-                notifSimulations ? 'bg-[#23493F]' : 'bg-black/15'
+                notifSimulations ? 'bg-[#23493F] dark:bg-[var(--brand-green)]' : 'bg-black/15 dark:bg-white/20'
               }`}
             >
               <span
                 className={`absolute top-1 w-4 h-4 rounded-full bg-white shadow-sm transition-transform ${
-                  notifSimulations ? 'translate-x-6' : 'translate-x-1'
+                  notifSimulations ? 'translate-x-6 dark:bg-[var(--on-brand-green)]' : 'translate-x-1'
                 }`}
               />
             </button>
           </div>
 
-          <div className="border-t border-black/5" />
+          <div className="border-t border-black/5 dark:border-white/10" />
 
           {/* Toggle 3: Product updates */}
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-sm font-medium text-[#141413]">Product updates</p>
-              <p className="text-xs text-[#555555] mt-0.5 font-normal">
+              <p className="text-sm font-medium text-[var(--text)]">Product updates</p>
+              <p className="text-xs text-[var(--text-muted)] mt-0.5 font-normal">
                 Occasional emails about new procedures, features, and promotions
               </p>
             </div>
@@ -393,12 +393,12 @@ export default function PatientProfilePage() {
               aria-checked={notifUpdates}
               onClick={() => handleToggleNotif('updates', !notifUpdates)}
               className={`shrink-0 relative w-11 h-6 rounded-full transition-colors focus:outline-none cursor-pointer ${
-                notifUpdates ? 'bg-[#23493F]' : 'bg-black/15'
+                notifUpdates ? 'bg-[#23493F] dark:bg-[var(--brand-green)]' : 'bg-black/15 dark:bg-white/20'
               }`}
             >
               <span
                 className={`absolute top-1 w-4 h-4 rounded-full bg-white shadow-sm transition-transform ${
-                  notifUpdates ? 'translate-x-6' : 'translate-x-1'
+                  notifUpdates ? 'translate-x-6 dark:bg-[var(--on-brand-green)]' : 'translate-x-1'
                 }`}
               />
             </button>
@@ -407,12 +407,12 @@ export default function PatientProfilePage() {
       </div>
 
       {/* Card 4: Privacy & Data (Matches Screenshot 2) */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-xs">
+      <div className="bg-[var(--surface)] rounded-2xl border border-slate-200 dark:border-white/10 p-6 sm:p-7 shadow-xs">
         <div className="flex items-center gap-3 mb-5">
-          <div className="w-9 h-9 rounded-xl bg-[#305A4F]/10 text-[#305A4F] flex items-center justify-center">
+          <div className="w-9 h-9 rounded-xl bg-[var(--brand-green)]/10 text-[var(--brand-green)] flex items-center justify-center">
             <Shield className="w-4 h-4" />
           </div>
-          <h2 className="text-base font-bold text-[#0A0F1A] font-sans">Privacy & Data</h2>
+          <h2 className="text-base font-bold text-[var(--text)] font-sans">Privacy & Data</h2>
         </div>
 
         <div className="space-y-4 max-w-xl">
@@ -420,36 +420,36 @@ export default function PatientProfilePage() {
           <button
             type="button"
             onClick={handleDownloadData}
-            className="w-full flex items-center justify-between p-3.5 rounded-[16px] border border-black/5 hover:border-black/15 bg-[#FCFBFA] hover:bg-[#F3F0EE] transition-all text-left cursor-pointer group"
+            className="w-full flex items-center justify-between p-3.5 rounded-[16px] border border-black/5 dark:border-white/10 hover:border-black/15 dark:hover:border-white/20 bg-[var(--surface)] dark:bg-[var(--surface-2)]/60 hover:bg-[var(--surface-2)] transition-all text-left cursor-pointer group"
           >
             <div className="flex items-center gap-3">
-              <Download className="w-4 h-4 text-[#CF4500]" />
-              <span className="text-sm font-medium text-[#141413]">Download my data</span>
+              <Download className="w-4 h-4 text-[var(--brand-green)]" />
+              <span className="text-sm font-medium text-[var(--text)]">Download my data</span>
             </div>
-            <span className="text-xs text-[#696969] group-hover:text-[#CF4500] transition-colors">JSON export</span>
+            <span className="text-xs text-[var(--text-muted)] group-hover:text-[var(--action-link)] transition-colors">JSON export</span>
           </button>
 
           {/* Action 2: Privacy controls & AI photo consent */}
           <Link
             href="/patient/settings"
-            className="w-full flex items-center justify-between p-3.5 rounded-[16px] border border-black/5 hover:border-black/15 bg-[#FCFBFA] hover:bg-[#F3F0EE] transition-all text-left group"
+            className="w-full flex items-center justify-between p-3.5 rounded-[16px] border border-black/5 dark:border-white/10 hover:border-black/15 dark:hover:border-white/20 bg-[var(--surface)] dark:bg-[var(--surface-2)]/60 hover:bg-[var(--surface-2)] transition-all text-left group"
           >
             <div className="flex items-center gap-3">
-              <Shield className="w-4 h-4 text-[#CF4500]" />
-              <span className="text-sm font-medium text-[#141413]">Privacy controls & AI photo consent</span>
+              <Shield className="w-4 h-4 text-[var(--brand-green)]" />
+              <span className="text-sm font-medium text-[var(--text)]">Privacy controls & AI photo consent</span>
             </div>
-            <span className="text-xs text-[#696969] group-hover:text-[#CF4500] transition-colors">Settings →</span>
+            <span className="text-xs text-[var(--text-muted)] group-hover:text-[var(--action-link)] transition-colors">Settings →</span>
           </Link>
 
           {/* Danger Zone: Delete my account */}
-          <div className="pt-4 border-t border-black/5">
-            <p className="text-xs text-[#555555] mb-3 leading-relaxed">
+          <div className="pt-4 border-t border-black/5 dark:border-white/10">
+            <p className="text-xs text-[var(--text-muted)] mb-3 leading-relaxed">
               Permanently delete your account and all data. This action cannot be undone.
             </p>
             <button
               type="button"
               onClick={() => setDeleteModalOpen(true)}
-              className="px-5 py-2 rounded-[16px] border border-red-200 bg-red-50 hover:bg-red-100 text-red-600 text-xs font-semibold transition-all cursor-pointer"
+              className="px-5 py-2 rounded-[16px] border border-red-200 dark:border-red-500/30 bg-red-50 dark:bg-red-950/50 hover:bg-red-100 dark:hover:bg-red-950/80 text-red-600 dark:text-red-400 text-xs font-semibold transition-all cursor-pointer"
             >
               Delete my account
             </button>
@@ -459,25 +459,25 @@ export default function PatientProfilePage() {
 
       {/* Delete Account Modal */}
       {deleteModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs">
-          <div className="bg-white rounded-[24px] border border-black/10 p-6 sm:p-7 max-w-md w-full shadow-level-3 space-y-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 dark:bg-black/65 backdrop-blur-xs">
+          <div className="bg-[var(--surface)] rounded-[24px] border border-black/10 dark:border-white/15 p-6 sm:p-7 max-w-md w-full shadow-level-3 space-y-4">
             <div className="flex items-start justify-between">
-              <div className="w-10 h-10 rounded-full bg-red-50 text-red-600 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-full bg-red-50 dark:bg-red-950/50 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
                 <AlertTriangle className="w-5 h-5" />
               </div>
               <button
                 type="button"
                 onClick={() => setDeleteModalOpen(false)}
-                className="p-1 rounded-lg text-slate-400 hover:text-ink hover:bg-slate-100"
+                className="p-1 rounded-lg text-slate-400 dark:text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-slate-100 dark:hover:bg-white/10"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <div>
-              <h3 className="text-lg font-medium text-[#141413]">Delete Account</h3>
-              <p className="text-xs text-[#555555] mt-1 leading-relaxed">
-                This will immediately delete all your simulation results, notifications, and profile details. Type <span className="font-bold text-red-600 font-mono">DELETE</span> below to confirm.
+              <h3 className="text-lg font-medium text-[var(--text)]">Delete Account</h3>
+              <p className="text-xs text-[var(--text-muted)] mt-1 leading-relaxed">
+                This will immediately delete all your simulation results, notifications, and profile details. Type <span className="font-bold text-red-600 dark:text-red-400 font-mono">DELETE</span> below to confirm.
               </p>
             </div>
 
@@ -487,7 +487,7 @@ export default function PatientProfilePage() {
                 placeholder="Type DELETE"
                 value={deleteConfirmText}
                 onChange={(e) => setDeleteConfirmText(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-[16px] border border-black/15 text-sm text-[#141413] focus:outline-none focus:border-red-500 font-mono uppercase"
+                className="w-full px-4 py-2.5 rounded-[16px] border border-black/15 dark:border-white/20 bg-[var(--surface)] text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-red-500 font-mono uppercase"
               />
             </div>
 
@@ -495,7 +495,7 @@ export default function PatientProfilePage() {
               <button
                 type="button"
                 onClick={() => setDeleteModalOpen(false)}
-                className="px-5 py-2.5 rounded-[20px] border border-black/10 text-xs font-medium text-[#555555] hover:bg-black/5"
+                className="px-5 py-2.5 rounded-[20px] border border-black/10 dark:border-white/15 text-xs font-medium text-[var(--text-muted)] hover:bg-black/5 dark:hover:bg-white/5"
               >
                 Cancel
               </button>

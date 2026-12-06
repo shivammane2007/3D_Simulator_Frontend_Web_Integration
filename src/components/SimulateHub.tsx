@@ -12,24 +12,24 @@ import { useTranslations } from "@/i18n/messages";
 
 const CATEGORY_COLORS: Record<ProcedureCategoryKey, { pill: string; border: string }> = {
     surgical: {
-        pill: "bg-[#CF4500]/10 text-[#CF4500] border-[#CF4500]/20",
-        border: "hover:border-[#CF4500]/40",
+        pill: "bg-[var(--surface-2)] text-[var(--brand-green)] border-[var(--brand-green)]/25",
+        border: "hover:border-[var(--brand-green)]/50",
     },
     "non-surgical": {
         pill: "bg-gold/10 text-gold border-gold/20",
         border: "hover:border-gold/40",
     },
     injectable: {
-        pill: "bg-[#CF4500]/10 text-[#CF4500] border-[#CF4500]/20",
-        border: "hover:border-[#CF4500]/40",
+        pill: "bg-[var(--surface-2)] text-[var(--brand-green)] border-[var(--brand-green)]/25",
+        border: "hover:border-[var(--brand-green)]/50",
     },
     dental: {
-        pill: "bg-slate-hp/10 text-slate-hp border-slate-hp/20",
-        border: "hover:border-slate-hp/40",
+        pill: "bg-[var(--text-muted)]/10 text-[var(--text-muted)] border-[var(--disabled-bg)]",
+        border: "hover:border-[var(--brand-green)]/40",
     },
     "body-contouring": {
-        pill: "bg-[#CF4500]/10 text-[#CF4500] border-[#CF4500]/20",
-        border: "hover:border-[#CF4500]/40",
+        pill: "bg-[var(--surface-2)] text-[var(--brand-green)] border-[var(--brand-green)]/25",
+        border: "hover:border-[var(--brand-green)]/50",
     },
     "hair-restoration": {
         pill: "bg-gold/10 text-gold border-gold/20",
@@ -107,7 +107,7 @@ export default function SimulateHub({ procedures }: { procedures?: HubProcedure[
                 title={
                     <>
                         Preview any procedure,<br className="hidden sm:inline" />{" "}
-                        <em className="font-serif not-italic italic text-[#CF4500] inline-block whitespace-nowrap">
+                        <em className="font-serif not-italic italic text-[var(--brand-green)] inline-block whitespace-nowrap">
                             in seconds.
                         </em>
                     </>
@@ -119,21 +119,21 @@ export default function SimulateHub({ procedures }: { procedures?: HubProcedure[
             <div className="bg-warm px-5 md:px-12 pb-4">
                 <div className="max-w-md mx-auto">
                     <div className="relative">
-                        <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" aria-hidden="true" />
+                        <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--text-muted)]" aria-hidden="true" />
                         <input
                             type="text"
                             aria-label={t("searchLabel") || "Search simulators..."}
                             value={query}
                             onChange={(e) => setQuery(e.target.value)}
                             placeholder={t("searchPlaceholder") || "Search simulators..."}
-                            className="w-full min-h-[44px] pl-10 pr-4 py-3 border border-slate-200 bg-white rounded-lg text-sm text-ink placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#CF4500]/30 focus:border-[#CF4500] transition-all shadow-xs"
+                            className="w-full min-h-[44px] pl-10 pr-4 py-3 border border-[var(--disabled-bg)] dark:border-white/15 bg-[var(--surface)] rounded-lg text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring)]/30 focus:border-[var(--focus-ring)] transition-all shadow-xs"
                         />
                     </div>
                 </div>
             </div>
 
             {/* Category Filter Tabs - single horizontal scrollable row sticky at top on mobile */}
-            <div className="sticky top-[68px] sm:top-[76px] md:static z-30 bg-warm/95 backdrop-blur-md md:bg-warm md:backdrop-blur-none border-b border-black/5 md:border-b-0 px-5 md:px-12 py-2.5 md:pt-4 md:pb-10">
+            <div className="sticky top-[68px] sm:top-[76px] md:static z-30 bg-warm/95 backdrop-blur-md md:bg-warm md:backdrop-blur-none border-b border-black/5 dark:border-white/10 md:border-b-0 px-5 md:px-12 py-2.5 md:pt-4 md:pb-10">
                 <div
                     className="max-w-5xl mx-auto flex flex-nowrap md:flex-wrap md:justify-center gap-2 overflow-x-auto scrollbar-none pb-0.5"
                     role="group"
@@ -145,8 +145,8 @@ export default function SimulateHub({ procedures }: { procedures?: HubProcedure[
                         aria-label={`Filter by ${t("all") || "All"}${activeCategory === "all" ? " (active)" : ""}`}
                         aria-pressed={activeCategory === "all"}
                         className={`shrink-0 whitespace-nowrap min-h-[44px] px-5 py-2 inline-flex items-center rounded-full text-sm font-semibold transition-all font-body cursor-pointer ${activeCategory === "all"
-                            ? "bg-ink text-cream shadow-xs"
-                            : "bg-white border border-slate-200 text-slate-600 hover:text-ink hover:border-[#CF4500]/40"
+                            ? "bg-[var(--brand-green)] text-[var(--on-brand-green)] shadow-xs"
+                            : "bg-[var(--surface)] border border-[var(--disabled-bg)] dark:border-white/10 text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--brand-green)]/50"
                             }`}
                     >
                         {t("all") || "All"}
@@ -160,8 +160,8 @@ export default function SimulateHub({ procedures }: { procedures?: HubProcedure[
                             aria-label={`Filter by ${tCats(cat.key) || cat.label}${activeCategory === cat.key ? " (active)" : ""}`}
                             aria-pressed={activeCategory === cat.key}
                             className={`shrink-0 whitespace-nowrap min-h-[44px] px-5 py-2 inline-flex items-center rounded-full text-sm font-semibold transition-all font-body cursor-pointer ${activeCategory === cat.key
-                                ? "bg-ink text-cream shadow-xs"
-                                : "bg-white border border-slate-200 text-slate-600 hover:text-ink hover:border-[#CF4500]/40"
+                                ? "bg-[var(--brand-green)] text-[var(--on-brand-green)] shadow-xs"
+                                : "bg-[var(--surface)] border border-[var(--disabled-bg)] dark:border-white/10 text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--brand-green)]/50"
                                 }`}
                         >
                             <span className="mr-1">{cat.icon}</span> {tCats(cat.key) || cat.label}
@@ -178,7 +178,7 @@ export default function SimulateHub({ procedures }: { procedures?: HubProcedure[
                 {/* Grid */}
                 <div className="max-w-5xl mx-auto">
                     {!hasResults ? (
-                        <p className="text-center text-slate-500 py-16 font-body" role="status">
+                        <p className="text-center text-[var(--text-muted)] py-16 font-body" role="status">
                             {t("noResults", { query: query.trim() }) || `No simulators matching "${query.trim()}"`}
                         </p>
                     ) : grouped ? (
@@ -187,7 +187,7 @@ export default function SimulateHub({ procedures }: { procedures?: HubProcedure[
                                 <h2 className="text-xl font-serif text-ink mb-5 flex items-center gap-2">
                                     <span>{group.icon}</span>
                                     {tCats(group.key) || group.label}
-                                    <span className="text-xs font-body font-normal text-slate-600">
+                                    <span className="text-xs font-body font-normal text-[var(--text-muted)]">
                                         ({group.procedures.length})
                                     </span>
                                 </h2>
@@ -247,24 +247,24 @@ function SimulatorCard({
                 <ProcedureIcon slug={procedure.slug} size={40} category={procedure.category} />
                 <div className="flex items-center gap-2">
                     {procedure.popularity === 'high' && !isComingSoon && (
-                        <span className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-[#FDEEE7] text-[#CF4500] border border-[#CF4500]/20 font-body">
+                        <span className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-[var(--surface-2)] text-[var(--brand-green)] border border-[var(--brand-green)]/25 font-body">
                             POPULAR
                         </span>
                     )}
                     {procedure.isNew && (
-                        <span className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-[#CF4500]/10 text-[#CF4500] border border-[#CF4500]/20 font-body">
+                        <span className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-[var(--brand-green)]/10 text-[var(--brand-green)] border border-[var(--brand-green)]/25 font-body">
                             NEW
                         </span>
                     )}
                     {isComingSoon && (
-                        <span className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-slate-100 text-slate-600 border border-slate-200 font-body">
+                        <span className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-[var(--surface-2)] text-[var(--text-muted)] border border-[var(--disabled-bg)] dark:border-white/10 font-body">
                             {t("comingSoon") || "COMING SOON"}
                         </span>
                     )}
                     {isWorkInProgress && !isComingSoon && (
                         <span
                             title={t("workInProgressTitle") || "Work in Progress"}
-                            className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-slate-100 text-slate-500 border border-slate-300 font-body cursor-help"
+                            className="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-[var(--surface-2)] text-[var(--text-muted)] border border-[var(--disabled-bg)] dark:border-white/10 font-body cursor-help"
                         >
                             {t("workInProgress") || "Work in Progress"}
                         </span>
@@ -272,21 +272,21 @@ function SimulatorCard({
                 </div>
             </div>
 
-            <h3 className={`text-base font-semibold mb-2 transition-colors font-body ${isComingSoon ? "text-slate-600" : "text-ink group-hover/card:text-[#CF4500]"
+            <h3 className={`text-base font-semibold mb-2 transition-colors font-body ${isComingSoon ? "text-[var(--text-muted)]" : "text-[var(--text)] group-hover/card:text-[var(--brand-green)]"
                 }`}>
                 {procedure.shortName} {t("simulator") || "Simulator"}
             </h3>
 
-            <p className="text-sm text-slate-500 leading-relaxed line-clamp-2 font-body">
+            <p className="text-sm text-[var(--text-muted)] leading-relaxed line-clamp-2 font-body">
                 {procedure.description}
             </p>
 
             <div className="flex items-center justify-between mt-auto pt-4">
                 <span className={`inline-flex items-center gap-1.5 text-sm font-semibold transition-all font-body ${isComingSoon
-                    ? "text-slate-600"
+                    ? "text-[var(--text-muted)]"
                     : isWorkInProgress
-                        ? "text-slate-500 group-hover/card:gap-2.5"
-                        : "text-[#CF4500] group-hover/card:gap-2.5"
+                        ? "text-[var(--text-muted)] group-hover/card:gap-2.5"
+                        : "text-[var(--action-link)] group-hover/card:text-[var(--action-hover)] group-hover/card:gap-2.5"
                     }`}>
                     {isComingSoon
                         ? (t("comingSoonLabel") || "Coming Soon")
@@ -304,7 +304,7 @@ function SimulatorCard({
             <div
                 aria-disabled="true"
                 title={t("comingSoonTitle") || "Coming Soon"}
-                className="simulator-card-enter simulator-card-cv bg-white/60 rounded-[20px] border border-slate-200 p-6 opacity-70 h-full cursor-not-allowed flex flex-col"
+                className="simulator-card-enter simulator-card-cv bg-[var(--surface)]/60 rounded-[20px] border border-[var(--disabled-bg)] dark:border-white/10 p-6 opacity-70 h-full cursor-not-allowed flex flex-col"
             >
                 {cardBody}
             </div>
@@ -319,7 +319,7 @@ function SimulatorCard({
                     ? `${procedure.shortName} ${t("simulator") || "Simulator"}: ${t("workInProgress") || "Work in Progress"}`
                     : `${procedure.shortName} ${t("simulator") || "Simulator"}`
             }
-            className={`simulator-card-enter simulator-card-cv group/card relative bg-white rounded-[20px] border border-slate-200 p-6 hover:shadow-lg hover:shadow-[#CF4500]/5 hover:-translate-y-1 transition-all duration-200 h-full min-h-[160px] flex flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-[#CF4500]/50 ${colors.border}`}
+            className={`simulator-card-enter simulator-card-cv group/card relative bg-[var(--surface)] rounded-[20px] border border-[var(--disabled-bg)] dark:border-white/10 p-6 hover:shadow-lg hover:shadow-brand-green/5 dark:hover:shadow-brand-green/10 hover:-translate-y-1 transition-all duration-200 h-full min-h-[160px] flex flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] ${colors.border}`}
         >
             {cardBody}
         </Link>

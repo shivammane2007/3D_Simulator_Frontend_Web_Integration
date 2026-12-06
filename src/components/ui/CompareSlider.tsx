@@ -117,7 +117,7 @@ export default function CompareSlider({
       >
         <span className="pointer-events-none absolute inset-y-0 w-px -translate-x-1/2 bg-white shadow-[0_0_3px] shadow-ink/40" style={{ left: `${position}%` }} />
         <span
-          className={`pointer-events-none absolute flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-ink shadow-sm ${dragging && !reducedMotion ? 'scale-110' : ''}`}
+          className={`pointer-events-none absolute flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[var(--surface-fixed-dark)] shadow-sm ${dragging && !reducedMotion ? 'scale-110' : ''}`}
           style={{ left: `clamp(${HANDLE_INSET}, ${position}%, calc(100% - ${HANDLE_INSET}))`, top: `min(${handleTop}%, calc(100% - 4rem))` }}
         >
           <svg width="18" height="14" viewBox="0 0 18 14" fill="none" aria-hidden="true">

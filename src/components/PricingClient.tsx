@@ -68,7 +68,7 @@ function FAQItem({ q, a, id }: { q: string; a: string; id: string }) {
     const panelId = `pricing-panel-${id}`;
     const buttonId = `pricing-btn-${id}`;
     return (
-        <div className="border border-slate-200 rounded-2xl overflow-hidden">
+        <div className="border border-slate-200 dark:border-white/10 rounded-2xl overflow-hidden">
             <button id={buttonId} className="w-full flex items-center justify-between px-6 py-4 text-left hover:bg-warm transition-colors" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls={panelId}>
                 <span className="font-body font-semibold text-ink text-sm pr-4">{q}</span>
                 <ChevronDown className={`w-4 h-4 text-sage shrink-0 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
@@ -76,7 +76,7 @@ function FAQItem({ q, a, id }: { q: string; a: string; id: string }) {
             <AnimatePresence>
                 {open && (
                     <motion.div id={panelId} role="region" aria-labelledby={buttonId} initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.2 }} className="overflow-hidden">
-                        <p className="px-6 pb-4 text-sm text-slate-600 font-body leading-relaxed">{a}</p>
+                        <p className="px-6 pb-4 text-sm text-[var(--text-muted)] font-body leading-relaxed">{a}</p>
                     </motion.div>
                 )}
             </AnimatePresence>
@@ -164,27 +164,27 @@ export default function PricingClient({
                 })}
                 subtitle={t("hero.subtitle")}
             >
-                <p className="text-xs text-slate-600 mt-1 font-body">{t("billing.annualNote")}</p>
+                <p className="text-xs text-[var(--text-muted)] mt-1 font-body">{t("billing.annualNote")}</p>
             </PageHero>
 
             {/* General Founding Partner cohort banner */}
             <MarketingSection variant="warm" className="!pt-4 !pb-0" noFade>
                 <div
                     data-testid="founding-partner-banner"
-                    className="max-w-3xl mx-auto rounded-[20px] bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-300/50 px-6 py-5"
+                    className="max-w-3xl mx-auto rounded-[20px] bg-[var(--surface-2)] border border-[var(--brand-green)]/25 px-6 py-5"
                 >
                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                         <div>
-                            <p className="text-xs font-body font-semibold text-amber-700 uppercase tracking-wider mb-1">
+                            <p className="text-xs font-body font-semibold text-[var(--brand-green)] uppercase tracking-wider mb-1">
                                 {t("foundingPartner.cohortLabel")}
                             </p>
-                            <p className="text-sm font-body text-slate-700 max-w-lg leading-relaxed">
+                            <p className="text-sm font-body text-[var(--text)] max-w-lg leading-relaxed">
                                 {t("foundingPartner.perks")}
                             </p>
                             <ul className="mt-2 space-y-0.5">
                                 {(["perksPricelock", "perksInstagram", "perksRoadmap", "perksPage"] as const).map((key) => (
-                                    <li key={key} className="flex items-center gap-1.5 text-xs font-body text-slate-600">
-                                        <Check className="w-3 h-3 text-amber-600 shrink-0" />
+                                    <li key={key} className="flex items-center gap-1.5 text-xs font-body text-[var(--text-muted)]">
+                                        <Check className="w-3 h-3 text-[var(--brand-green)] shrink-0" />
                                         {t(`foundingPartner.${key}`)}
                                     </li>
                                 ))}
@@ -195,15 +195,15 @@ export default function PricingClient({
                             className="shrink-0 text-center sm:text-right"
                         >
                             {isCohortFull ? (
-                                <p className="text-sm font-body font-semibold text-amber-700">
+                                <p className="text-sm font-body font-semibold text-[var(--brand-green)]">
                                     {t("foundingPartner.spotsLabelFull")}
                                 </p>
                             ) : (
                                 <>
-                                    <p className="text-3xl font-serif text-amber-700 font-bold">
+                                    <p className="text-3xl font-serif text-[var(--brand-green)] font-bold">
                                         {foundingPartnerSpotsRemaining}
                                     </p>
-                                    <p className="text-xs font-body text-slate-500">
+                                    <p className="text-xs font-body text-[var(--text-muted)]">
                                         {t("foundingPartner.spotsLabel", { spots: foundingPartnerSpotsRemaining })}
                                     </p>
                                 </>
@@ -216,33 +216,33 @@ export default function PricingClient({
             {/* Pricing Cards */}
             <MarketingSection variant="warm" className="!pt-6 !pb-10" noFade>
                 <div className="max-w-3xl mx-auto grid md:grid-cols-2 gap-5 items-start">
-                    <div data-testid="pricing-card-annual" className="rounded-[20px] bg-ink text-white p-6 shadow-xl ring-2 ring-sage/40">
-                        {!isCohortFull && <p data-testid="founding-partner-badge" className="text-xs text-amber-300 mb-3">{t("foundingPartner.badgeLabel")}</p>}
-                        <Sparkles className="w-8 h-8 text-sage-light mb-4" />
-                        <h2 className="text-xl font-semibold mb-2">{tb("annualSeatName")}</h2>
-                        <p className="text-sm text-white/80 mb-5">{tb("annualSeatDescription")}</p>
-                        <p className="text-3xl font-serif text-sage-light mb-2">
+                    <div data-testid="pricing-card-annual" className="rounded-[20px] bg-[var(--brand-tint-subtle)] border-2 border-[var(--brand-green)] text-[var(--text)] p-6 shadow-md">
+                        {!isCohortFull && <p data-testid="founding-partner-badge" className="text-xs font-semibold text-[var(--brand-green)] mb-3">{t("foundingPartner.badgeLabel")}</p>}
+                        <Sparkles className="w-8 h-8 text-[var(--brand-green)] mb-4" />
+                        <h2 className="text-xl font-semibold text-[var(--text)] mb-2">{tb("annualSeatName")}</h2>
+                        <p className="text-sm text-[var(--text-muted)] mb-5">{tb("annualSeatDescription")}</p>
+                        <p className="text-3xl font-serif text-[var(--brand-green)] mb-2">
                             {annualPriceLabel ? tClinic("annualPrice", { price: annualPriceLabel }) : t("seat.signInForPrice")}
                         </p>
-                        <p className="text-xs text-white/70 mb-5">{t("seat.priceNotice")}</p>
-                        <p className="text-sm text-white/80 mb-5">{tb("annualSeatProcedures")}</p>
-                        <Link href="/surgeon/settings#billing" className="w-full min-h-[48px] py-3 bg-sage hover:bg-sage-light text-white rounded-full font-semibold text-sm flex items-center justify-center gap-2">
+                        <p className="text-xs text-[var(--text-muted)] mb-5">{t("seat.priceNotice")}</p>
+                        <p className="text-sm text-[var(--text-muted)] mb-5">{tb("annualSeatProcedures")}</p>
+                        <Link href="/surgeon/settings#billing" className="w-full min-h-[48px] py-3 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white rounded-full font-semibold text-sm flex items-center justify-center gap-2 transition-colors">
                             {t("seat.viewPlan")} <ArrowRight className="w-4 h-4" />
                         </Link>
                     </div>
-                    <div data-testid="pricing-card-clinic-setup" className="rounded-[20px] bg-white border border-slate-200 p-6 shadow-sm">
-                        <Building2 className="w-8 h-8 text-sage mb-4" />
-                        <h2 className="text-xl font-semibold text-ink mb-2">{t("seat.clinicTitle")}</h2>
-                        <p className="text-sm text-slate-600 mb-5">{t("seat.clinicDescription")}</p>
-                        <Link href="/clinic/onboard" className="w-full min-h-[48px] py-3 bg-sage hover:bg-sage-light text-white rounded-full font-semibold text-sm flex items-center justify-center gap-2">
+                    <div data-testid="pricing-card-clinic-setup" className="rounded-[20px] bg-[var(--surface)] border border-[var(--disabled-bg)] dark:border-white/10 p-6 shadow-sm">
+                        <Building2 className="w-8 h-8 text-[var(--brand-green)] mb-4" />
+                        <h2 className="text-xl font-semibold text-[var(--text)] mb-2">{t("seat.clinicTitle")}</h2>
+                        <p className="text-sm text-[var(--text-muted)] mb-5">{t("seat.clinicDescription")}</p>
+                        <Link href="/clinic/onboard" className="w-full min-h-[48px] py-3 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white rounded-full font-semibold text-sm flex items-center justify-center gap-2 transition-colors">
                             {t("seat.setupClinic")} <ArrowRight className="w-4 h-4" />
                         </Link>
-                        <a href="mailto:partners@faceifylabs.com" className="w-full min-h-[44px] inline-flex items-center justify-center mt-2 text-center text-sm text-sage underline">{t("seat.contactSales")}</a>
+                        <a href="mailto:partners@faceifylabs.com" className="w-full min-h-[44px] inline-flex items-center justify-center mt-2 text-center text-sm text-[var(--brand-green)] underline">{t("seat.contactSales")}</a>
                     </div>
                 </div>
 
                 {/* Trust strip */}
-                <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-600 font-body">
+                <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-[var(--text-muted)] font-body">
                     <span className="inline-flex items-center gap-1.5">
                         <Check className="w-3.5 h-3.5 text-sage" /> No contracts
                     </span>
@@ -257,7 +257,7 @@ export default function PricingClient({
                     </span>
                 </div>
 
-                <p className="text-center text-xs text-slate-600 mt-5 max-w-xl mx-auto font-body">
+                <p className="text-center text-xs text-[var(--text-muted)] mt-5 max-w-xl mx-auto font-body">
                     {t("footer.allPlansNote")}{" "}
                     <Link href="/faq" className="min-h-[44px] inline-flex items-center text-sage hover:underline font-medium">{t("footer.seeFaq")}</Link>{" "}{t("footer.or")}{" "}
                     <button type="button" onClick={() => openDemoModal("pricing_footer_chat")} className="min-h-[44px] inline-flex items-center text-sage hover:underline font-medium cursor-pointer">{t("footer.chatWithUs")}</button>.
@@ -288,19 +288,19 @@ export default function PricingClient({
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true }}
                                     transition={{ delay: index * 0.06, duration: 0.35 }}
-                                    className="bg-white border border-slate-200 rounded-[18px] p-5 hover:shadow-md transition-shadow"
+                                    className="bg-[var(--surface)] border border-slate-200 dark:border-white/10 rounded-[18px] p-5 hover:shadow-md transition-shadow"
                                 >
                                     <div className="w-9 h-9 rounded-xl bg-warm flex items-center justify-center mb-3">
                                         <Icon className="w-4 h-4 text-sage" />
                                     </div>
                                     <h4 className="text-sm font-semibold text-ink font-body mb-1">{name}</h4>
-                                    <p className="text-xs text-slate-500 font-body leading-relaxed mb-3">{description}</p>
-                                    <p className="text-[11px] text-slate-400 font-body italic">{t("addOns.availabilityLabel")}: {inventory}</p>
+                                    <p className="text-xs text-[var(--text-muted)] font-body leading-relaxed mb-3">{description}</p>
+                                    <p className="text-[11px] text-[var(--text-muted)]/80 font-body italic">{t("addOns.availabilityLabel")}: {inventory}</p>
                                 </motion.div>
                             );
                         })}
                     </div>
-                    <p className="text-center text-xs text-slate-500 font-body mt-6">
+                    <p className="text-center text-xs text-[var(--text-muted)] font-body mt-6">
                         All placement add-ons are subject to inventory availability. Redemption is self-serve via surgeon dashboard.{" "}
                         <button type="button" onClick={() => openDemoModal("pricing_addons_learn_more")} className="min-h-[44px] inline-flex items-center text-sage hover:underline font-medium cursor-pointer">
                             Learn more
@@ -332,10 +332,10 @@ export default function PricingClient({
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: index * 0.1, duration: 0.4 }}
-                                className="relative bg-white text-ink border border-slate-200 rounded-[20px] shadow-sm hover:shadow-md transition-shadow"
+                                className="relative bg-[var(--surface)] text-ink border border-slate-200 dark:border-white/10 rounded-[20px] shadow-sm hover:shadow-md transition-shadow"
                             >
                                 {tier.badge && (
-                                    <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 max-w-[calc(100%-2rem)] truncate px-4 py-1 bg-sage text-white text-xs font-semibold rounded-full shadow-lg whitespace-nowrap font-body">
+                                    <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 max-w-[calc(100%-2rem)] truncate px-4 py-1 bg-sage text-[var(--on-brand-green)] text-xs font-semibold rounded-full shadow-lg whitespace-nowrap font-body">
                                         {tier.badge}
                                     </div>
                                 )}
@@ -345,7 +345,7 @@ export default function PricingClient({
                                             <tier.icon className="w-5 h-5 text-sage" />
                                         </div>
                                         <h3 className="text-xl font-semibold mb-1 font-body text-ink">{tier.name}</h3>
-                                        <p className="text-xs text-slate-500 font-body">{tier.description}</p>
+                                        <p className="text-xs text-[var(--text-muted)] font-body">{tier.description}</p>
                                     </div>
 
                                     <div className="mb-6">
@@ -353,9 +353,9 @@ export default function PricingClient({
                                             the former Free/3-day branch was unreachable and removed. */}
                                         <div className="flex items-end gap-1">
                                             <span className="text-4xl font-serif text-sage">{creditPrice}</span>
-                                            <span className="text-sm mb-1.5 font-body text-slate-600">{t("patientPrice.oneTime")}</span>
+                                            <span className="text-sm mb-1.5 font-body text-[var(--text-muted)]">{t("patientPrice.oneTime")}</span>
                                         </div>
-                                        <p className="text-xs mt-1 font-body text-slate-600">
+                                        <p className="text-xs mt-1 font-body text-[var(--text-muted)]">
                                             {t("patientPrice.unlimited")}
                                         </p>
                                     </div>
@@ -364,20 +364,20 @@ export default function PricingClient({
                                         {tier.features.map((f) => (
                                             <li key={f} className="flex items-start gap-2.5 text-sm font-body">
                                                 <Check className="w-4 h-4 mt-0.5 shrink-0 text-sage" />
-                                                <span className="text-slate-600">{f}</span>
+                                                <span className="text-[var(--text-muted)]">{f}</span>
                                             </li>
                                         ))}
                                     </ul>
 
                                     <Link
                                         href="/day-pass"
-                                        className="w-full min-h-[48px] py-3 bg-sage hover:bg-sage-light text-white font-semibold rounded-full text-sm transition-all flex items-center justify-center gap-2 font-body"
+                                        className="w-full min-h-[48px] py-3 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white font-semibold rounded-full text-sm transition-all flex items-center justify-center gap-2 font-body"
                                     >
                                         {t("patientCta.getStarted")} <ArrowRight className="w-4 h-4" />
                                     </Link>
                                     <Link
                                         href="/simulate"
-                                        className="w-full min-h-[44px] mt-2 py-2.5 text-center text-sage hover:text-sage-light font-medium rounded-full text-xs transition-all font-body inline-flex items-center justify-center gap-1.5 border border-sage/20 hover:border-sage/40"
+                                        className="w-full min-h-[44px] mt-2 py-2.5 text-center text-[var(--brand-green)] hover:bg-[var(--surface-2)] font-medium rounded-full text-xs transition-all font-body inline-flex items-center justify-center gap-1.5 border border-[var(--brand-green)]/30 hover:border-[var(--brand-green)]"
                                     >
                                         {t("patientCta.explore")}
                                     </Link>
@@ -400,21 +400,21 @@ export default function PricingClient({
 
                     {/* Desktop table */}
                     <div className="hidden md:block overflow-x-auto">
-                        <table className="w-full text-sm bg-white rounded-2xl border border-slate-200 overflow-hidden">
+                        <table className="w-full text-sm bg-[var(--surface)] rounded-2xl border border-slate-200 dark:border-white/10 overflow-hidden">
                             <thead>
-                                <tr className="border-b border-slate-200 bg-warm/40">
-                                    <th className="text-left px-5 py-4 font-body text-xs font-semibold text-slate-500 uppercase tracking-wider w-[28%]">Vendor</th>
-                                    <th className="text-left px-4 py-4 font-body text-xs font-semibold text-slate-500 uppercase tracking-wider w-[18%]">Price (per surgeon)</th>
-                                    <th className="text-center px-3 py-4 font-body text-xs font-semibold text-slate-500 uppercase tracking-wider">Browser-only</th>
-                                    <th className="text-center px-3 py-4 font-body text-xs font-semibold text-slate-500 uppercase tracking-wider">On-device privacy</th>
-                                    <th className="text-center px-3 py-4 font-body text-xs font-semibold text-slate-500 uppercase tracking-wider">Marketplace</th>
-                                    <th className="text-center px-3 py-4 font-body text-xs font-semibold text-slate-500 uppercase tracking-wider">Multi-language</th>
+                                <tr className="border-b border-slate-200 dark:border-white/10 bg-warm/40">
+                                    <th className="text-left px-5 py-4 font-body text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider w-[28%]">Vendor</th>
+                                    <th className="text-left px-4 py-4 font-body text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider w-[18%]">Price (per surgeon)</th>
+                                    <th className="text-center px-3 py-4 font-body text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider">Browser-only</th>
+                                    <th className="text-center px-3 py-4 font-body text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider">On-device privacy</th>
+                                    <th className="text-center px-3 py-4 font-body text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider">Marketplace</th>
+                                    <th className="text-center px-3 py-4 font-body text-xs font-semibold text-[var(--text-muted)] uppercase tracking-wider">Multi-language</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr className="bg-sage/5 border-b border-sage/20">
+                                <tr className="bg-sage/5 dark:bg-sage/10 border-b border-sage/20">
                                     <td className="px-5 py-3.5 font-bold text-sage">Faceify Labs</td>
-                                    <td className="px-4 py-3.5"><span className="text-ink font-bold">{t("seat.comparisonPrice")}</span><span className="block text-[11px] text-slate-500">{t("billing.annualNote")}</span></td>
+                                    <td className="px-4 py-3.5"><span className="text-ink font-bold">{t("seat.comparisonPrice")}</span><span className="block text-[11px] text-[var(--text-muted)]">{t("billing.annualNote")}</span></td>
                                     <td className="px-3 py-3.5 text-center text-sage">&#10003;</td>
                                     <td className="px-3 py-3.5 text-center text-sage">&#10003;</td>
                                     <td className="px-3 py-3.5 text-center text-sage">&#10003;</td>
@@ -428,27 +428,27 @@ export default function PricingClient({
                                     { name: "TouchMD", price: "$250–450/mo", priceNote: "+ setup fee", notes: ["-", "-", "-", "English"] },
                                     { name: "FaceTouchUp", price: faceTouchUpPrice, priceNote: "demo to get price", notes: ["✓", "-", "-", "English"] },
                                 ].map((c) => (
-                                    <tr key={c.name} className="border-b border-slate-100 hover:bg-slate-50/50 transition-colors">
-                                        <td className="px-5 py-3.5 text-slate-700">{c.name}</td>
-                                        <td className="px-4 py-3.5 text-slate-600">{c.price}{c.priceNote && <span className="block text-[11px] text-slate-400">{c.priceNote}</span>}</td>
-                                        {c.notes.map((n, ni) => <td key={ni} className="px-3 py-3.5 text-center text-slate-400">{n}</td>)}
+                                    <tr key={c.name} className="border-b border-slate-100 dark:border-white/10 hover:bg-slate-50/50 dark:hover:bg-white/[0.04] transition-colors">
+                                        <td className="px-5 py-3.5 text-[var(--text)]">{c.name}</td>
+                                        <td className="px-4 py-3.5 text-[var(--text-muted)]">{c.price}{c.priceNote && <span className="block text-[11px] text-[var(--text-muted)]/75">{c.priceNote}</span>}</td>
+                                        {c.notes.map((n, ni) => <td key={ni} className="px-3 py-3.5 text-center text-[var(--text-muted)]/80">{n}</td>)}
                                     </tr>
                                 ))}
                             </tbody>
                         </table>
-                        <p className="text-[11px] text-slate-400 mt-3 text-center font-body">
+                        <p className="text-[11px] text-[var(--text-muted)] mt-3 text-center font-body">
                             Competitor pricing as of May 2026, sourced from public pricing pages + sales-confirmed quotes. Refresh annually.
                         </p>
                     </div>
 
                     {/* Mobile compact view */}
                     <div className="md:hidden space-y-2">
-                        <div className="bg-sage/5 border border-sage/30 rounded-xl p-4">
+                        <div className="bg-sage/5 dark:bg-sage/10 border border-sage/30 rounded-xl p-4">
                             <div className="flex items-baseline justify-between">
                                 <span className="font-bold text-sage">Faceify Labs</span>
                                 <span className="font-bold text-ink">{t("seat.comparisonPrice")}</span>
                             </div>
-                            <p className="text-xs text-slate-500 mt-0.5">No contract · 5 languages · marketplace · on-device privacy</p>
+                            <p className="text-xs text-[var(--text-muted)] mt-0.5">No contract · 5 languages · marketplace · on-device privacy</p>
                         </div>
                         {[
                             { name: "Crisalix", price: "up to $20,000/yr" },
@@ -458,9 +458,9 @@ export default function PricingClient({
                             { name: "TouchMD", price: "$250–450/mo + setup" },
                             { name: "FaceTouchUp", price: faceTouchUpPrice },
                         ].map((c) => (
-                            <div key={c.name} className="bg-white border border-slate-200 rounded-xl p-3 flex items-baseline justify-between">
-                                <span className="text-slate-700 text-sm">{c.name}</span>
-                                <span className="text-slate-600 text-xs text-right">{c.price}</span>
+                            <div key={c.name} className="bg-[var(--surface)] border border-slate-200 dark:border-white/10 rounded-xl p-3 flex items-baseline justify-between">
+                                <span className="text-[var(--text)] text-sm">{c.name}</span>
+                                <span className="text-[var(--text-muted)] text-xs text-right">{c.price}</span>
                             </div>
                         ))}
                     </div>
@@ -482,17 +482,17 @@ export default function PricingClient({
                     <div className="grid md:grid-cols-3 gap-6">
                         {testimonials.map((testimonial, i) => (
                             <motion.div key={i} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
-                                className="bg-white border border-slate-200 rounded-[20px] p-6"
+                                className="bg-[var(--surface)] border border-slate-200 dark:border-white/10 rounded-[20px] p-6"
                             >
                                 <div className="flex gap-0.5 mb-3">
                                     {Array.from({ length: testimonial.stars }).map((_, j) => (
                                         <Star key={j} className="w-3.5 h-3.5 fill-gold text-gold" />
                                     ))}
                                 </div>
-                                <p className="text-sm text-slate-700 font-body leading-relaxed mb-4">&ldquo;{testimonial.quote}&rdquo;</p>
+                                <p className="text-sm text-[var(--text)]/90 font-body leading-relaxed mb-4">&ldquo;{testimonial.quote}&rdquo;</p>
                                 <div>
                                     <p className="text-sm font-semibold text-ink font-body">{testimonial.name}</p>
-                                    <p className="text-xs text-slate-600 font-body">{testimonial.title}</p>
+                                    <p className="text-xs text-[var(--text-muted)] font-body">{testimonial.title}</p>
                                 </div>
                             </motion.div>
                         ))}
@@ -511,21 +511,21 @@ export default function PricingClient({
             </MarketingSection>
 
             {/* Bottom CTA */}
-            <MarketingSection variant="dark">
+            <MarketingSection variant="sage">
                 <div className="text-center">
-                    <MessageCircle className="w-8 h-8 text-sage-light mx-auto mb-4" />
+                    <MessageCircle className="w-8 h-8 text-white mx-auto mb-4" />
                     <h2 className="text-3xl font-serif text-white mb-3">{t("bottomCta.heading")}</h2>
-                    <p className="text-white/80 mb-8 max-w-md mx-auto font-body">
+                    <p className="text-white/85 mb-8 max-w-md mx-auto font-body">
                         {t("bottomCta.body")}
                     </p>
                     <button
                         type="button"
                         onClick={() => openDemoModal("pricing_bottom_cta")}
-                        className="inline-flex min-h-[48px] items-center gap-2 px-8 py-4 bg-sage hover:bg-sage-light text-white font-semibold rounded-full text-sm transition-all font-body cursor-pointer"
+                        className="inline-flex min-h-[48px] items-center gap-2 px-8 py-4 bg-white text-[var(--brand-panel-btn-text)] hover:bg-[var(--brand-panel-btn-hover-bg)] hover:text-[var(--brand-panel-btn-hover-text)] font-semibold rounded-full text-sm transition-all font-body cursor-pointer"
                     >
                         {t("bottomCta.button")} <ArrowRight className="w-4 h-4" />
                     </button>
-                    <p className="text-white/80 text-xs mt-3 font-body">{t("bottomCta.note")}</p>
+                    <p className="text-white/85 text-xs mt-3 font-body">{t("bottomCta.note")}</p>
                 </div>
             </MarketingSection>
         </div>

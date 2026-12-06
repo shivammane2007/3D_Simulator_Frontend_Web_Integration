@@ -43,7 +43,7 @@ interface ConcernMapperProps {
 export default function ConcernMapper({ slug }: ConcernMapperProps = {}) {
     const concerns = slug && BODY_PROCEDURE_SLUGS.has(slug) ? BODY_CONCERNS : FACE_CONCERNS;
     return (
-        <section className="py-14 bg-warm border-t border-slate-200">
+        <section className="py-14 bg-warm border-t border-slate-200 dark:border-white/10">
             <div className="container mx-auto px-5 md:px-8 max-w-3xl">
                 <h2 className="text-xl md:text-2xl font-body font-semibold text-ink mb-8 text-center">
                     Common Patient Questions
@@ -56,10 +56,10 @@ export default function ConcernMapper({ slug }: ConcernMapperProps = {}) {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: i * 0.08, duration: 0.3 }}
-                            className="rounded-2xl bg-white border border-slate-200 p-5"
+                            className="rounded-2xl bg-[var(--surface)] border border-slate-200 dark:border-white/10 p-5"
                         >
                             <h3 className="font-body font-semibold text-ink text-sm mb-2">{c.label}</h3>
-                            <p className="text-slate-500 font-body text-sm leading-relaxed">{c.answer}</p>
+                            <p className="text-[var(--text-muted)] font-body text-sm leading-relaxed">{c.answer}</p>
                         </motion.div>
                     ))}
                 </div>

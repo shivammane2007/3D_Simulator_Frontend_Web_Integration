@@ -34,17 +34,17 @@ export default function HowItWorks() {
   ];
 
   return (
-    <section className="py-20 md:py-28 bg-[#F3F0EE] border-t border-black/5 relative overflow-hidden">
+    <section className="py-20 md:py-28 bg-[var(--background)] border-t border-black/5 dark:border-white/10 relative overflow-hidden">
       <div className="container-master relative z-10">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
           <span className="text-eyebrow-master text-eyebrow-dot">
             {t('THE 60-SECOND PROTOCOL')}
           </span>
-          <h2 className="text-h2-section text-[#141413]">
+          <h2 className="text-h2-section text-[var(--text)]">
             {t('From photo to preview in 60 seconds.')}
           </h2>
-          <p className="text-sm text-[#555555]">
+          <p className="text-sm text-[var(--text-muted)]">
             {t('Four steps. One consultation. 100% browser-native inference.')}
           </p>
         </div>
@@ -54,22 +54,22 @@ export default function HowItWorks() {
           {steps.map((step) => (
             <div
               key={step.number}
-              className="bg-[#FCFBFA] rounded-[32px] p-7 border border-black/5 shadow-level-1 flex flex-col justify-between space-y-6 hover:shadow-level-2 transition-all"
+              className="bg-[var(--surface)] rounded-[32px] p-7 border border-black/5 dark:border-white/10 shadow-level-1 flex flex-col justify-between space-y-6 hover:shadow-level-2 transition-all"
             >
               <div className="flex items-center justify-between">
-                <div className="w-10 h-10 rounded-full bg-white text-[#141413] shadow-level-1 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-full bg-[var(--surface-2)] text-[var(--brand-green)] shadow-level-1 flex items-center justify-center">
                   {step.icon}
                 </div>
-                <span className="text-xs font-bold tracking-widest text-[#696969]">
+                <span className="text-xs font-bold tracking-widest text-[var(--brand-green)]">
                   {step.number}
                 </span>
               </div>
 
               <div className="space-y-2">
-                <h3 className="text-lg font-medium tracking-tight text-[#141413] font-display">
+                <h3 className="text-lg font-medium tracking-tight text-[var(--text)] font-display">
                   {step.title}
                 </h3>
-                <p className="text-xs text-[#555555] leading-relaxed">
+                <p className="text-xs text-[var(--text-muted)] leading-relaxed">
                   {step.description}
                 </p>
               </div>

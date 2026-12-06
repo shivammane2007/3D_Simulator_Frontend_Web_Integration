@@ -14,9 +14,9 @@ export default function IntendedUseNotice({ className = "" }: IntendedUseNoticeP
     <p
       role="note"
       aria-label="Intended use"
-      className={`flex items-start gap-1.5 text-xs text-slate-500 leading-relaxed ${className}`}
+      className={`flex items-start gap-1.5 text-xs text-[var(--text-muted)] leading-relaxed ${className}`}
     >
-      <ShieldCheck className="w-3.5 h-3.5 mt-0.5 shrink-0 text-slate-400" aria-hidden="true" />
+      <ShieldCheck className="w-3.5 h-3.5 mt-0.5 shrink-0 text-[var(--text-muted)]" aria-hidden="true" />
       {t("notice")}
     </p>
   );

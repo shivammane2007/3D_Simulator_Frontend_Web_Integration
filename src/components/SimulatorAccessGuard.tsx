@@ -37,7 +37,7 @@ export default function SimulatorAccessGuard({
   const [isUnlocked, setIsUnlocked] = useState<boolean>(false);
   const [isChecking, setIsChecking] = useState<boolean>(true);
   const [userEmail, setUserEmail] = useState<string>("shivammane2007@gmail.com");
-  
+
   // Paywall state
   const [selectedQty, setSelectedQty] = useState<number>(1);
   const [creditBalance, setCreditBalance] = useState<number>(0);
@@ -135,10 +135,10 @@ export default function SimulatorAccessGuard({
 
   if (isChecking) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#0c1018]">
+      <div className="min-h-screen flex items-center justify-center bg-[var(--background)]">
         <div className="flex flex-col items-center gap-3">
-          <Loader2 className="w-6 h-6 text-[#F37338] animate-spin" />
-          <p className="text-slate-500 text-xs">Loading simulator...</p>
+          <Loader2 className="w-6 h-6 text-[var(--brand-green)] animate-spin" />
+          <p className="text-[var(--text-muted)] text-xs">Loading simulator...</p>
         </div>
       </div>
     );
@@ -147,33 +147,33 @@ export default function SimulatorAccessGuard({
   // If simulator is NOT unlocked, show the Paywall Card styled with our Signal Orange theme
   if (!isUnlocked) {
     const overlay = (
-      <div className="fixed inset-0 z-[75] flex items-center justify-center px-4 py-8 bg-black/80 backdrop-blur-md overflow-y-auto">
+      <div className="fixed inset-0 z-[75] flex items-center justify-center px-4 py-8 bg-[var(--background)]/85 backdrop-blur-md overflow-y-auto">
         <div
           ref={gateRef}
           role="dialog"
           aria-modal="true"
           aria-labelledby="gate-title"
           tabIndex={-1}
-          className="max-w-[440px] w-full text-center bg-[#111317]/95 backdrop-blur-xl rounded-[28px] p-7 sm:p-9 border border-white/[0.08] shadow-2xl shadow-[#CF4500]/5 focus:outline-none animate-in fade-in zoom-in-95 duration-200"
+          className="max-w-[440px] w-full text-center bg-[var(--surface)] rounded-[28px] p-7 sm:p-9 border border-[var(--disabled-bg)] dark:border-white/10 shadow-2xl shadow-black/10 dark:shadow-black/50 focus:outline-none animate-in fade-in zoom-in-95 duration-200"
         >
-          {/* Top Orange Icon (Sparkles) */}
-          <div className="w-14 h-14 mx-auto mb-5 rounded-2xl bg-[#28130B] border border-[#5A2512] flex items-center justify-center text-[#F37338] shadow-inner shadow-[#CF4500]/20">
+          {/* Top Brand Green Icon (Sparkles) */}
+          <div className="w-14 h-14 mx-auto mb-5 rounded-2xl bg-[var(--surface-2)] border border-[var(--brand-green)]/25 flex items-center justify-center text-[var(--brand-green)]">
             <Sparkles className="w-6 h-6" />
           </div>
 
           {/* Heading */}
-          <h2 id="gate-title" className="text-2xl font-bold text-white mb-2 tracking-tight">
+          <h2 id="gate-title" className="text-2xl font-bold text-[var(--text)] mb-2 tracking-tight">
             Unlock this simulator
           </h2>
 
-          {/* Subtitle with Orange price accent */}
-          <p className="text-xs text-slate-400 mb-6 leading-relaxed max-w-xs mx-auto">
-            Redeem a credit for 24-hour access, or buy credits · <span className="text-[#FF8A4C] font-semibold">₹1,999 each</span>.
+          {/* Subtitle with Brand Green price accent */}
+          <p className="text-xs text-[var(--text-muted)] mb-6 leading-relaxed max-w-xs mx-auto">
+            Redeem a credit for 24-hour access, or buy credits · <span className="text-[var(--brand-green)] font-semibold">₹1,999 each</span>.
           </p>
 
           {/* HOW MANY CREDITS? */}
           <div className="mb-5">
-            <p className="text-[10px] font-bold tracking-widest text-[#F37338]/90 uppercase mb-3">
+            <p className="text-[10px] font-bold tracking-widest text-[var(--brand-green)] uppercase mb-3">
               HOW MANY CREDITS?
             </p>
 
@@ -189,8 +189,8 @@ export default function SimulatorAccessGuard({
                       onClick={() => setSelectedQty(tier.qty)}
                       className={`flex-1 py-2.5 px-3 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
                         isSelected
-                          ? "border-[#CF4500] bg-[#28130B] text-[#FF8A4C] shadow-sm shadow-[#CF4500]/25"
-                          : "border-white/10 bg-[#161B22] text-slate-400 hover:border-[#CF4500]/40 hover:text-white"
+                          ? "border-2 border-[var(--brand-green)] bg-[var(--brand-tint)] text-[var(--brand-green)] shadow-xs"
+                          : "border-[var(--disabled-bg)] dark:border-white/15 bg-[var(--surface)] text-[var(--text-muted)] hover:border-[var(--brand-green)]/45 hover:text-[var(--text)]"
                       }`}
                     >
                       {tier.label}
@@ -209,8 +209,8 @@ export default function SimulatorAccessGuard({
                       onClick={() => setSelectedQty(tier.qty)}
                       className={`w-full max-w-[210px] py-2.5 px-3 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
                         isSelected
-                          ? "border-[#CF4500] bg-[#28130B] text-[#FF8A4C] shadow-sm shadow-[#CF4500]/25"
-                          : "border-white/10 bg-[#161B22] text-slate-400 hover:border-[#CF4500]/40 hover:text-white"
+                          ? "border-2 border-[var(--brand-green)] bg-[var(--brand-tint)] text-[var(--brand-green)] shadow-xs"
+                          : "border-[var(--disabled-bg)] dark:border-white/15 bg-[var(--surface)] text-[var(--text-muted)] hover:border-[var(--brand-green)]/45 hover:text-[var(--text)]"
                       }`}
                     >
                       {tier.label}
@@ -223,8 +223,8 @@ export default function SimulatorAccessGuard({
 
           {/* Action Notice when access is attempted */}
           {actionNotice && (
-            <div className="mb-4 p-3 rounded-xl bg-[#28130B] border border-[#CF4500]/40 text-[#FF8A4C] text-xs font-medium text-left flex items-start gap-2 animate-in fade-in">
-              <AlertCircle className="w-4 h-4 text-[#F37338] shrink-0 mt-0.5" />
+            <div className="mb-4 p-3 rounded-xl bg-[var(--surface-2)] border border-[var(--brand-green)]/30 text-[var(--text)] text-xs font-medium text-left flex items-start gap-2 animate-in fade-in">
+              <AlertCircle className="w-4 h-4 text-[var(--brand-green)] shrink-0 mt-0.5" />
               <span>{actionNotice}</span>
             </div>
           )}
@@ -235,7 +235,7 @@ export default function SimulatorAccessGuard({
               type="button"
               disabled={isProcessing}
               onClick={handleRedeemCredit}
-              className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#CF4500] to-[#E35414] hover:from-[#B83D00] hover:to-[#CF4500] text-white text-sm font-bold transition-all shadow-lg shadow-[#CF4500]/25 hover:shadow-[#CF4500]/35 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+              className="w-full py-3.5 px-4 rounded-xl bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-sm font-bold transition-all shadow-lg shadow-action/20 hover:shadow-action/30 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
             >
               {isProcessing ? (
                 <>
@@ -254,7 +254,7 @@ export default function SimulatorAccessGuard({
               type="button"
               disabled={isProcessing}
               onClick={handleBuyAndUnlock}
-              className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#CF4500] to-[#E35414] hover:from-[#B83D00] hover:to-[#CF4500] text-white text-sm font-bold transition-all shadow-lg shadow-[#CF4500]/25 hover:shadow-[#CF4500]/35 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+              className="w-full py-3.5 px-4 rounded-xl bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-sm font-bold transition-all shadow-lg shadow-action/20 hover:shadow-action/30 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
             >
               {isProcessing ? (
                 <>
@@ -279,19 +279,19 @@ export default function SimulatorAccessGuard({
                   placeholder="Enter voucher / invite code"
                   value={voucherCode}
                   onChange={(e) => setVoucherCode(e.target.value)}
-                  className="flex-1 px-3.5 py-2.5 text-xs bg-[#161B22] border border-white/10 rounded-xl text-white placeholder:text-slate-500 focus:outline-none focus:border-[#CF4500] focus:ring-1 focus:ring-[#CF4500]/30 uppercase font-mono tracking-wider"
+                  className="flex-1 px-3.5 py-2.5 text-xs bg-[var(--background)] border border-[var(--disabled-bg)] dark:border-white/15 rounded-xl text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--focus-ring)] focus:ring-1 focus:ring-[var(--focus-ring)]/30 uppercase font-mono tracking-wider"
                 />
                 <button
                   type="submit"
                   disabled={isProcessing}
-                  className="px-4 py-2.5 bg-[#CF4500] hover:bg-[#B83D00] text-white text-xs font-semibold rounded-xl transition-colors cursor-pointer disabled:opacity-50"
+                  className="px-4 py-2.5 bg-[var(--action)] hover:bg-[var(--action-hover)] text-white text-xs font-semibold rounded-xl transition-colors cursor-pointer disabled:opacity-50"
                 >
                   Apply
                 </button>
               </div>
-              {voucherError && <p className="text-[11px] text-red-400 text-left">{voucherError}</p>}
+              {voucherError && <p className="text-[11px] text-red-600 dark:text-red-400 text-left">{voucherError}</p>}
               {voucherSuccess && (
-                <p className="text-[11px] text-[#FF8A4C] text-left flex items-center gap-1">
+                <p className="text-[11px] text-[var(--brand-green)] text-left flex items-center gap-1">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>{voucherSuccess}</span>
                 </p>
@@ -301,9 +301,9 @@ export default function SimulatorAccessGuard({
             <button
               type="button"
               onClick={() => setShowVoucherInput(true)}
-              className="w-full py-3 px-4 rounded-xl border border-white/10 hover:border-[#CF4500]/40 hover:bg-white/5 text-slate-300 font-medium text-xs transition-all flex items-center justify-center gap-2 mt-3 cursor-pointer"
+              className="w-full py-3 px-4 rounded-xl border border-[var(--disabled-bg)] dark:border-white/15 bg-[var(--surface)] hover:border-[var(--brand-green)]/45 hover:bg-[var(--surface-2)] text-[var(--text)] font-medium text-xs transition-all flex items-center justify-center gap-2 mt-3 cursor-pointer"
             >
-              <Ticket className="w-3.5 h-3.5 text-[#F37338]" />
+              <Ticket className="w-3.5 h-3.5 text-[var(--brand-green)]" />
               <span>Enter Voucher Code</span>
             </button>
           )}
@@ -312,26 +312,26 @@ export default function SimulatorAccessGuard({
           <button
             type="button"
             onClick={() => router.push("/procedures")}
-            className="w-full py-3 px-4 rounded-xl border border-white/10 hover:border-[#CF4500]/30 hover:bg-white/5 text-slate-400 hover:text-white font-medium text-xs transition-all flex items-center justify-center gap-2 mt-2.5 cursor-pointer"
+            className="w-full py-3 px-4 rounded-xl border border-[var(--disabled-bg)] dark:border-white/15 bg-[var(--surface)] hover:border-[var(--brand-green)]/45 hover:bg-[var(--surface-2)] text-[var(--text-muted)] hover:text-[var(--text)] font-medium text-xs transition-all flex items-center justify-center gap-2 mt-2.5 cursor-pointer"
           >
             <span>Browse Procedures</span>
           </button>
 
           {/* User Sign-In Status */}
-          <div className="text-[11px] text-slate-500 mt-5 mb-4">
+          <div className="text-[11px] text-[var(--text-muted)] mt-5 mb-4">
             <span>Signed in as {userEmail} · </span>
             <button
               type="button"
               onClick={handleSignOut}
-              className="underline text-slate-400 hover:text-[#FF8A4C] transition-colors cursor-pointer"
+              className="underline text-[var(--text)] hover:text-[var(--action-link)] transition-colors cursor-pointer"
             >
               Sign out
             </button>
           </div>
 
           {/* Clinical Disclaimer */}
-          <div className="pt-3 border-t border-white/[0.06] flex items-start gap-1.5 text-left text-[10px] text-slate-500 leading-normal">
-            <Shield className="w-3.5 h-3.5 mt-0.5 shrink-0 text-slate-500" />
+          <div className="pt-3 border-t border-[var(--disabled-bg)] dark:border-white/10 flex items-start gap-1.5 text-left text-[10px] text-[var(--text-muted)] leading-normal">
+            <Shield className="w-3.5 h-3.5 mt-0.5 shrink-0 text-[var(--brand-green)]" />
             <p>
               Visualization aid only, not medical advice, and not a substitute for professional consultation. Your surgeon makes all clinical decisions.
             </p>
@@ -341,7 +341,7 @@ export default function SimulatorAccessGuard({
     );
 
     return (
-      <div className="relative min-h-screen bg-[#0c1018]">
+      <div className="relative min-h-screen bg-[var(--background)]">
         {/* Blurred Teaser Behind Paywall */}
         <SimulatorAccessContext.Provider value={false}>
           <div

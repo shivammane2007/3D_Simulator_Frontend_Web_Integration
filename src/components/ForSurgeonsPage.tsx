@@ -85,7 +85,7 @@ function CompCell({ value }: { value: string | boolean | "partial" }) {
     // cells to anyone not rendering SVG (Comet QA P1-4 false-positive).
     if (value === true) return (
         <span className="inline-flex items-center justify-center">
-            <CheckCircle2 className="w-5 h-5 text-[#CF4500]" aria-hidden="true" />
+            <CheckCircle2 className="w-5 h-5 text-[var(--brand-green)]" aria-hidden="true" />
             <span className="sr-only">Yes</span>
         </span>
     );
@@ -178,7 +178,7 @@ export default function ForSurgeonsPage() {
             <PageHero
                 label={t("hero.label")}
                 title={t.rich("hero.title", {
-                    em: (chunks: React.ReactNode) => <em className="font-headline text-[#CF4500] not-italic italic">{chunks}</em>,
+                    em: (chunks: React.ReactNode) => <em className="font-headline text-[var(--brand-green)] not-italic italic">{chunks}</em>,
                 })}
                 subtitle={t("hero.subtitle")}
             />
@@ -188,7 +188,7 @@ export default function ForSurgeonsPage() {
                 <div className="flex flex-wrap flex-col sm:flex-row items-center justify-center gap-4">
                     <Link
                         href="/founding-partners"
-                        className="editorial-button px-8 py-3.5 bg-[#CF4500] hover:bg-[#B53D00] text-white text-sm font-bold rounded-full transition-all flex items-center gap-2 font-body shadow-sm"
+                        className="editorial-button px-8 py-3.5 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-sm font-bold rounded-full transition-all flex items-center gap-2 font-body shadow-sm"
                         data-testid="founding-partner-cta"
                     >
                         <Star className="w-4 h-4" />
@@ -196,14 +196,14 @@ export default function ForSurgeonsPage() {
                     </Link>
                     <Link
                         href={`/login?callbackUrl=${encodeURIComponent("/onboarding")}`}
-                        className="editorial-button px-8 py-3.5 border border-mist hover:border-[#CF4500]/40 text-ink text-sm font-bold rounded-full transition-all hover:bg-white font-body flex items-center gap-2"
+                        className="editorial-button px-8 py-3.5 border border-[var(--disabled-bg)] hover:border-[var(--brand-green)] text-[var(--text)] text-sm font-bold rounded-full transition-all hover:bg-[var(--surface-2)] font-body flex items-center gap-2"
                         data-testid="free-embed-widget-cta"
                     >
                         {t("cta.getStarted")} <ArrowRight className="w-4 h-4" />
                     </Link>
                     <button
                         onClick={() => openDemoModal("for_surgeons_hero")}
-                        className="editorial-button px-8 py-3.5 border border-mist hover:border-[#CF4500]/40 text-ink text-sm font-bold rounded-full transition-all hover:bg-white font-body"
+                        className="editorial-button px-8 py-3.5 border border-[var(--disabled-bg)] hover:border-[var(--brand-green)] text-[var(--text)] text-sm font-bold rounded-full transition-all hover:bg-[var(--surface-2)] font-body"
                     >
                         {t("cta.bookDemo")}
                     </button>
@@ -222,7 +222,7 @@ export default function ForSurgeonsPage() {
                     {painPoints.map((p, i) => (
                         <MarketingReveal key={p.title} delay={Math.min(i * 0.04, 0.16)}>
                             <MarketingCard>
-                                <p.icon className="w-7 h-7 text-[#CF4500] mb-4" />
+                                <p.icon className="w-7 h-7 text-[var(--brand-green)] mb-4" />
                                 <h3 className="text-xl font-normal text-ink mb-2 font-headline">{p.title}</h3>
                                 <p className="text-sm text-slate-hp leading-relaxed font-body">{p.desc}</p>
                             </MarketingCard>
@@ -238,8 +238,8 @@ export default function ForSurgeonsPage() {
                     {solutionPoints.map((s, i) => (
                         <MarketingReveal key={s.title} delay={Math.min(i * 0.04, 0.16)}>
                             <MarketingCard hover>
-                                <div className="w-10 h-10 rounded-xl bg-[#CF4500]/10 flex items-center justify-center mb-4">
-                                    <s.icon className="w-5 h-5 text-[#CF4500]" />
+                                <div className="w-10 h-10 rounded-xl bg-[var(--brand-green)]/10 flex items-center justify-center mb-4">
+                                    <s.icon className="w-5 h-5 text-[var(--brand-green)]" />
                                 </div>
                                 <h3 className="text-xl font-normal text-ink mb-1.5 font-headline">{s.title}</h3>
                                 <p className="text-sm text-slate-hp leading-relaxed font-body">{s.desc}</p>
@@ -286,7 +286,7 @@ export default function ForSurgeonsPage() {
                             <div className="flex flex-wrap gap-3 mt-4">
                                 <Link
                                     href="/founding-partners"
-                                    className="editorial-button inline-flex items-center gap-2 px-6 py-3 bg-sage editorial-primary hover:bg-sage text-white text-sm font-bold rounded-full transition-colors font-body"
+                                    className="editorial-button inline-flex items-center gap-2 px-6 py-3 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-sm font-bold rounded-full transition-colors font-body"
                                     data-testid="founding-partner-link"
                                 >
                                     <Star className="w-4 h-4" />
@@ -294,7 +294,7 @@ export default function ForSurgeonsPage() {
                                 </Link>
                                 <Link
                                     href="/founding-partners"
-                                    className="editorial-button inline-flex items-center gap-2 px-6 py-3 border border-mist hover:border-sage/40 text-ink text-sm font-bold rounded-full transition-colors hover:bg-white font-body"
+                                    className="editorial-button inline-flex items-center gap-2 px-6 py-3 border border-mist dark:border-white/15 hover:border-sage/40 text-ink text-sm font-bold rounded-full transition-colors hover:bg-[var(--surface)] font-body"
                                 >
                                     {t("foundingPartner.ctaView")} <ArrowRight className="w-4 h-4" />
                                 </Link>
@@ -309,7 +309,7 @@ export default function ForSurgeonsPage() {
                                     <MarketingReveal
                                         key={key}
                                         delay={Math.min(i * 0.04, 0.16)}
-                                        className="bg-white border border-mist rounded-xl p-4"
+                                        className="bg-[var(--surface)] border border-mist dark:border-white/10 rounded-xl p-4"
                                     >
                                         <div className="w-8 h-8 rounded-lg bg-sage/10 flex items-center justify-center mb-3">
                                             <Icon className="w-4 h-4 text-sage" />
@@ -345,7 +345,7 @@ export default function ForSurgeonsPage() {
                             </p>
                             <Link
                                 href={`/login?callbackUrl=${encodeURIComponent("/onboarding")}`}
-                                className="editorial-button inline-flex items-center gap-2 px-6 py-3 bg-sage editorial-primary hover:bg-sage text-white text-sm font-bold rounded-full transition-colors font-body"
+                                className="editorial-button inline-flex items-center gap-2 px-6 py-3 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-sm font-bold rounded-full transition-colors font-body"
                                 data-testid="free-widget-link"
                             >
                                 {t("freeWidget.cta")} <ArrowRight className="w-4 h-4" />
@@ -413,7 +413,7 @@ export default function ForSurgeonsPage() {
                                 {FEATURE_FLAGS.MARKETPLACE_DEALS_ENABLED ? (
                                     <Link
                                         href="/deals"
-                                        className="editorial-button inline-flex items-center gap-2 px-6 py-3 bg-sage editorial-primary hover:bg-sage text-white text-sm font-bold rounded-full transition-colors font-body"
+                                        className="editorial-button inline-flex items-center gap-2 px-6 py-3 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-sm font-bold rounded-full transition-colors font-body"
                                     >
                                         <Tag className="w-4 h-4" />
                                         View Marketplace
@@ -426,7 +426,7 @@ export default function ForSurgeonsPage() {
                                 )}
                                 <button
                                     onClick={() => openDemoModal("marketplace_section")}
-                                    className="editorial-button inline-flex items-center gap-2 px-6 py-3 border border-mist hover:border-sage/40 text-ink text-sm font-bold rounded-full transition-colors hover:bg-white font-body"
+                                    className="editorial-button inline-flex items-center gap-2 px-6 py-3 border border-mist dark:border-white/15 hover:border-sage/40 text-ink text-sm font-bold rounded-full transition-colors hover:bg-[var(--surface)] font-body"
                                 >
                                     Learn How It Works
                                 </button>
@@ -434,10 +434,10 @@ export default function ForSurgeonsPage() {
                         </MarketingReveal>
 
                         <MarketingReveal
-                            className="bg-white rounded-2xl border border-mist p-6 editorial-paper"
+                            className="bg-[var(--surface)] rounded-2xl border border-mist dark:border-white/10 p-6 editorial-paper"
                             delay={0.12}
                         >
-                            <div className="flex items-center gap-3 mb-5 pb-4 border-b border-mist">
+                            <div className="flex items-center gap-3 mb-5 pb-4 border-b border-mist dark:border-white/10">
                                 <div className="w-10 h-10 rounded-full bg-sage/10 flex items-center justify-center">
                                     <Users className="w-5 h-5 text-sage" />
                                 </div>
@@ -453,7 +453,7 @@ export default function ForSurgeonsPage() {
                                     { step: "3", label: "Books consultation", desc: "Pre-qualified, ready to buy" },
                                 ].map((item, i) => (
                                     <div key={item.step} className="flex items-start gap-3">
-                                        <div className="w-7 h-7 rounded-full bg-sage text-white text-xs font-bold flex items-center justify-center shrink-0">
+                                        <div className="w-7 h-7 rounded-full bg-sage text-[var(--on-brand-green)] text-xs font-bold flex items-center justify-center shrink-0">
                                             {item.step}
                                         </div>
                                         <div className="flex-1 pt-0.5">
@@ -461,7 +461,7 @@ export default function ForSurgeonsPage() {
                                             <p className="text-sm text-slate-hp font-body">{item.desc}</p>
                                         </div>
                                         {i < 2 && (
-                                            <div className="w-px h-8 bg-slate-200 ml-3 mt-7 -mb-4" />
+                                            <div className="w-px h-8 bg-slate-200 dark:bg-white/10 ml-3 mt-7 -mb-4" />
                                         )}
                                     </div>
                                 ))}
@@ -527,7 +527,7 @@ export default function ForSurgeonsPage() {
                     {procedures.map((p, i) => (
                         <MarketingReveal
                             key={p.name}
-                            className="bg-white border border-mist rounded-xl px-4 py-3.5 flex items-center gap-3 hover:border-sage/40 transition-colors"
+                            className="bg-[var(--surface)] border border-mist dark:border-white/10 rounded-xl px-4 py-3.5 flex items-center gap-3 hover:border-sage/40 transition-colors"
                             delay={Math.min(i * 0.04, 0.16)}
                         >
                             <p.icon className="w-4 h-4 text-sage shrink-0" />
@@ -564,7 +564,7 @@ export default function ForSurgeonsPage() {
                     */}
                     <ul className="md:hidden space-y-3 list-none">
                         {comparisonRows.map((row) => (
-                            <li key={row.feature} className="bg-white rounded-2xl border border-mist p-4">
+                            <li key={row.feature} className="bg-[var(--surface)] rounded-2xl border border-mist dark:border-white/10 p-4">
                                 <p className="text-xs font-body font-semibold text-ink mb-3">{row.feature}</p>
                                 <dl className="space-y-2">
                                     <div className="flex items-center justify-between gap-4 border-t border-mist pt-2">
@@ -595,7 +595,7 @@ export default function ForSurgeonsPage() {
                             </li>
                         ))}
                     </ul>
-                    <table className="hidden md:table w-full text-sm bg-white rounded-[20px] border border-mist overflow-hidden">
+                    <table className="hidden md:table w-full text-sm bg-[var(--surface)] rounded-[20px] border border-mist dark:border-white/10 overflow-hidden">
                         <thead>
                             <tr className="border-b border-mist">
                                 <th className="text-left py-4 px-5 text-xs font-body font-semibold text-slate-hp uppercase tracking-wider w-[35%]">
@@ -643,7 +643,7 @@ export default function ForSurgeonsPage() {
             {/* Final CTA */}
             <MarketingSection variant="white">
                 <MarketingReveal
-                    className="max-w-3xl mx-auto text-center bg-ink rounded-[24px] p-6 sm:p-12 lg:p-16 relative overflow-hidden"
+                    className="max-w-3xl mx-auto text-center bg-[var(--dark-band)] dark:border dark:border-white/10 rounded-[24px] p-6 sm:p-12 lg:p-16 relative overflow-hidden"
 
                 >
                     <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[400px] h-[200px] bg-sage/20 rounded-full blur-[80px] pointer-events-none" />
@@ -660,7 +660,7 @@ export default function ForSurgeonsPage() {
                         <div className="flex flex-wrap flex-col sm:flex-row items-center justify-center gap-4">
                             <Link
                                 href="/founding-partners"
-                                className="editorial-button px-8 py-3.5 bg-sage editorial-primary hover:bg-sage text-white text-sm font-bold rounded-full transition-all flex items-center gap-2 font-body"
+                                className="editorial-button px-8 py-3.5 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-sm font-bold rounded-full transition-all flex items-center gap-2 font-body"
                                 data-testid="final-founding-partner-cta"
                             >
                                 <Star className="w-4 h-4" />

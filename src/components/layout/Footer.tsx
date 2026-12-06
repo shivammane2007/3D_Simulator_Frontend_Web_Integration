@@ -47,17 +47,17 @@ export default function Footer() {
   }
 
   return (
-    <footer className="bg-[#141413] text-[#F3F0EE] pt-16 sm:pt-20 pb-14 sm:pb-16 border-t border-white/10 overflow-x-clip">
+    <footer className="bg-[var(--brand-panel)] text-white pt-16 sm:pt-20 pb-14 sm:pb-16 border-t border-white/15 overflow-x-clip">
       <div className="container-master">
         {/* Large Conversational Headline as per DESIGN.md */}
         <div className="max-w-2xl mb-12 sm:mb-16 space-y-4">
-          <span className="text-eyebrow-master text-eyebrow-dot text-white/60">
+          <span className="text-eyebrow-master text-eyebrow-dot text-white/80">
             {t('CONNECT WITH FACEIFY')}
           </span>
           <h2 className="text-3xl sm:text-4xl font-medium tracking-tight text-white font-display">
             {t("We're always here when you need us.")}
           </h2>
-          <p className="text-sm text-white/70 leading-relaxed max-w-xl">
+          <p className="text-sm text-white/85 leading-relaxed max-w-xl">
             {t('Empowering aesthetic surgeons and patients worldwide with privacy-first visual planning tools.')}
           </p>
         </div>
@@ -65,13 +65,13 @@ export default function Footer() {
         {/* 4-Column Link Grid */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-x-5 gap-y-8 sm:gap-10 lg:gap-12 pb-12 sm:pb-16">
           <div className="min-w-0">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-white/50 mb-3">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-white/75 mb-3">
               • {t('Product')}
             </h3>
             <ul className="space-y-0.5">
               {footerNav.product.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="min-h-[44px] py-2 inline-flex items-center text-sm text-white/80 hover:text-white transition-colors">
+                  <Link href={item.href} className="min-h-[44px] py-2 inline-flex items-center text-sm text-white/90 hover:text-white transition-colors">
                     {t(item.label)}
                   </Link>
                 </li>
@@ -80,13 +80,13 @@ export default function Footer() {
           </div>
 
           <div className="min-w-0">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-white/50 mb-3">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-white/75 mb-3">
               • {t('Explore')}
             </h3>
             <ul className="space-y-0.5">
               {footerNav.explore.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="min-h-[44px] py-2 inline-flex items-center text-sm text-white/80 hover:text-white transition-colors">
+                  <Link href={item.href} className="min-h-[44px] py-2 inline-flex items-center text-sm text-white/90 hover:text-white transition-colors">
                     {t(item.label)}
                   </Link>
                 </li>
@@ -95,13 +95,13 @@ export default function Footer() {
           </div>
 
           <div className="min-w-0">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-white/50 mb-3">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-white/75 mb-3">
               • {t('Company')}
             </h3>
             <ul className="space-y-0.5">
               {footerNav.company.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="min-h-[44px] py-2 inline-flex items-center text-sm text-white/80 hover:text-white transition-colors">
+                  <Link href={item.href} className="min-h-[44px] py-2 inline-flex items-center text-sm text-white/90 hover:text-white transition-colors">
                     {t(item.label)}
                   </Link>
                 </li>
@@ -110,7 +110,7 @@ export default function Footer() {
           </div>
 
           <div className="min-w-0">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-white/50 mb-3">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-white/75 mb-3">
               • {t('Need Help?')}
             </h3>
             <ul className="space-y-0.5">
@@ -119,7 +119,7 @@ export default function Footer() {
                   href={routes.external.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="min-h-[44px] py-2 max-w-full text-sm text-white/80 hover:text-white transition-colors inline-flex items-center gap-1"
+                  className="min-h-[44px] py-2 max-w-full text-sm text-white/90 hover:text-white transition-colors inline-flex items-center gap-1"
                 >
                   <span>{t('WhatsApp Priority')}</span>
                   <ArrowUpRight className="w-3.5 h-3.5 opacity-60 shrink-0" />
@@ -128,7 +128,7 @@ export default function Footer() {
               <li>
                 <a
                   href={routes.external.emailCeo}
-                  className="min-h-[44px] py-2 max-w-full text-sm text-white/80 hover:text-white transition-colors inline-flex items-center gap-1"
+                  className="min-h-[44px] py-2 max-w-full text-sm text-white/90 hover:text-white transition-colors inline-flex items-center gap-1"
                 >
                   <span className="break-all sm:break-normal leading-snug">{siteConfig.email.ceo}</span>
                   <ArrowUpRight className="w-3.5 h-3.5 opacity-60 shrink-0" />
@@ -137,7 +137,7 @@ export default function Footer() {
               <li>
                 <a
                   href={routes.external.emailPartners}
-                  className="min-h-[44px] py-2 max-w-full text-sm text-white/80 hover:text-white transition-colors inline-flex items-center gap-1"
+                  className="min-h-[44px] py-2 max-w-full text-sm text-white/90 hover:text-white transition-colors inline-flex items-center gap-1"
                 >
                   <span className="break-all sm:break-normal leading-snug">{siteConfig.email.partners}</span>
                   <ArrowUpRight className="w-3.5 h-3.5 opacity-60 shrink-0" />
@@ -148,7 +148,7 @@ export default function Footer() {
         </div>
 
         {/* 1px White-at-Opacity Divider */}
-        <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 text-xs text-white/60">
+        <div className="border-t border-white/15 pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 text-xs text-white/80">
           <div>
             <p>{siteConfig.copyright}</p>
             <p className="mt-0.5 opacity-60">{siteConfig.legalName} • Operating as Faceify Labs.</p>
@@ -187,7 +187,7 @@ export default function Footer() {
         </div>
 
         {/* Regulatory Disclaimer */}
-        <div className="mt-8 pt-6 border-t border-white/10 text-[11px] text-white/40 leading-relaxed max-w-4xl">
+        <div className="mt-8 pt-6 border-t border-white/15 text-[11px] text-white/75 leading-relaxed max-w-4xl">
           {siteConfig.compliance.medicalDisclaimer} Faceify Labs is an educational visual planning tool and not regulated as a medical device. Previews are directional approximations.
         </div>
       </div>

@@ -187,7 +187,7 @@ export default function IdealFacePreview({
         </div>
 
         {/* Labels */}
-        <div className="pointer-events-none absolute left-3 top-3 rounded-full border border-[#D8D0C5]/50 bg-white/60 px-2.5 py-1 font-sans text-[10px] font-semibold uppercase tracking-[0.12em] text-[#6C6460] backdrop-blur-md">
+        <div className="pointer-events-none absolute left-3 top-3 rounded-full border border-[#D8D0C5]/50 dark:border-white/20 bg-[var(--surface)]/60 dark:bg-[var(--surface)]/80 px-2.5 py-1 font-sans text-[10px] font-semibold uppercase tracking-[0.12em] text-[#6C6460] dark:text-[var(--text)] backdrop-blur-md">
           {t('labelBefore')}
         </div>
         <div className="pointer-events-none absolute right-3 top-3 rounded-full bg-[#7C9082] px-2.5 py-1 font-sans text-[10px] font-semibold uppercase tracking-[0.12em] text-white backdrop-blur-md">
@@ -197,7 +197,7 @@ export default function IdealFacePreview({
         {/* Recompute overlay */}
         {isRecomputing && (
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-[#2C2C2C]/15 backdrop-blur-[1px]">
-            <span className="flex items-center gap-2 rounded-full border border-[#D8D0C5]/60 bg-white/80 px-3 py-1.5 font-sans text-[11px] font-semibold text-[#6C6460] backdrop-blur-md">
+            <span className="flex items-center gap-2 rounded-full border border-[#D8D0C5]/60 dark:border-white/15 bg-[var(--surface)]/80 dark:bg-[var(--surface)]/90 px-3 py-1.5 font-sans text-[11px] font-semibold text-[#6C6460] dark:text-[var(--text)] backdrop-blur-md">
               <span className="h-3 w-3 animate-spin rounded-full border-2 border-[#D8D0C5] border-t-[#7C9082]" />
               {t('updating')}
             </span>
@@ -208,10 +208,10 @@ export default function IdealFacePreview({
       {/* Intensity slider */}
       <div className="mx-auto mt-5 max-w-md">
         <div className="mb-2 flex items-center justify-between">
-          <span className="font-sans text-[11px] font-medium uppercase tracking-[0.12em] text-[#6C6460]/80">
+          <span className="font-sans text-[11px] font-medium uppercase tracking-[0.12em] text-[#6C6460]/80 dark:text-[var(--text-muted)]">
             {t('morphIntensity')}
           </span>
-          <span className="font-sans text-xs font-bold tabular-nums text-[#7C9082]">{intensity}%</span>
+          <span className="font-sans text-xs font-bold tabular-nums text-[#7C9082] dark:text-[var(--brand-green)]">{intensity}%</span>
         </div>
         <input
           type="range"
@@ -220,7 +220,7 @@ export default function IdealFacePreview({
           value={intensity}
           aria-label={t('morphIntensity')}
           onChange={(e) => handleIntensityChange(Number(e.target.value))}
-          className="w-full h-0.5 appearance-none bg-transparent cursor-pointer [&::-webkit-slider-runnable-track]:h-0.5 [&::-webkit-slider-runnable-track]:rounded-full [&::-webkit-slider-runnable-track]:bg-[#D8D0C5] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:-mt-[7px] [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[#7C9082] [&::-webkit-slider-thumb]:shadow-sm [&::-webkit-slider-thumb]:transition-transform [&::-webkit-slider-thumb]:hover:scale-110 [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-[#7C9082]"
+          className="w-full h-0.5 appearance-none bg-transparent cursor-pointer [&::-webkit-slider-runnable-track]:h-0.5 [&::-webkit-slider-runnable-track]:rounded-full [&::-webkit-slider-runnable-track]:bg-[#D8D0C5] dark:[&::-webkit-slider-runnable-track]:bg-white/20 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:-mt-[7px] [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[#7C9082] [&::-webkit-slider-thumb]:shadow-sm [&::-webkit-slider-thumb]:transition-transform [&::-webkit-slider-thumb]:hover:scale-110 [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-[#7C9082]"
         />
       </div>
 
@@ -230,12 +230,12 @@ export default function IdealFacePreview({
           <HudLabel className="mb-3">{t('appliedAdjustments')}</HudLabel>
           <div className="mt-3 space-y-2">
             {transformation.changes.map((c, i) => (
-              <div key={i} className="flex items-start gap-3 rounded-xl border border-[#D8D0C5]/70 bg-white p-3">
-                <span className="mt-1 font-sans text-[10px] font-semibold tabular-nums text-[#7C9082]">[{i + 1}]</span>
+              <div key={i} className="flex items-start gap-3 rounded-xl border border-[#D8D0C5]/70 dark:border-white/10 bg-white dark:bg-[var(--surface)] p-3">
+                <span className="mt-1 font-sans text-[10px] font-semibold tabular-nums text-[#7C9082] dark:text-[var(--brand-green)]">[{i + 1}]</span>
                 <div>
-                  <span className="font-body text-xs font-semibold text-[#2C2C2C]">{c.regionKey ? t(c.regionKey as Parameters<typeof t>[0]) : c.region}: </span>
-                  <span className="font-body text-xs text-[#6C6460]">{c.descriptionKey ? t(c.descriptionKey as Parameters<typeof t>[0]) : c.description}</span>
-                  <p className="mt-0.5 font-body text-[10px] text-[#8C8480]">{t('viaPrefix')} {c.procedureKey ? t(c.procedureKey as Parameters<typeof t>[0]) : c.procedureToAchieve} {t('viaSuffix')}</p>
+                  <span className="font-body text-xs font-semibold text-[#2C2C2C] dark:text-[var(--text)]">{c.regionKey ? t(c.regionKey as Parameters<typeof t>[0]) : c.region}: </span>
+                  <span className="font-body text-xs text-[#6C6460] dark:text-[var(--text-muted)]">{c.descriptionKey ? t(c.descriptionKey as Parameters<typeof t>[0]) : c.description}</span>
+                  <p className="mt-0.5 font-body text-[10px] text-[#8C8480] dark:text-[var(--text-muted)]">{t('viaPrefix')} {c.procedureKey ? t(c.procedureKey as Parameters<typeof t>[0]) : c.procedureToAchieve} {t('viaSuffix')}</p>
                 </div>
               </div>
             ))}

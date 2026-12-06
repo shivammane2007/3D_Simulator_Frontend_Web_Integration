@@ -23,7 +23,7 @@ export function SectionHero() {
               background="transparent"
               advanced={{ maxTurn: 30 }}
               scale={138}
-              irisColor="#FF2400"
+              irisColor="#3D6B5E"
               scleraColor="#FFFFFF"
               pupilSize={0}
               follow="page"
@@ -38,7 +38,7 @@ export function SectionHero() {
               background="transparent"
               advanced={{ maxTurn: 30 }}
               scale={138}
-              irisColor="#FF2400"
+              irisColor="#3D6B5E"
               scleraColor="#FFFFFF"
               pupilSize={0}
               follow="page"

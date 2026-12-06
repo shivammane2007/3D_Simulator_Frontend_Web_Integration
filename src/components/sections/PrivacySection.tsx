@@ -9,7 +9,7 @@ export default function PrivacySection() {
   const { t } = useLanguage();
 
   return (
-    <section className="py-20 md:py-28 bg-[#F3F0EE] border-t border-black/5">
+    <section className="py-20 md:py-28 bg-[var(--background)] border-t border-black/5 dark:border-white/10">
       <div className="container-master">
         <div className="grid lg:grid-cols-2 gap-14 items-center">
           {/* Left Column */}
@@ -17,30 +17,30 @@ export default function PrivacySection() {
             <span className="text-eyebrow-master text-eyebrow-dot">
               {t('PRIVACY ARCHITECTURE')}
             </span>
-            <h2 className="text-h2-section text-[#141413]">
+            <h2 className="text-h2-section text-[var(--text)]">
               {t('What happens to your photo.')}
             </h2>
-            <p className="text-sm text-[#555555] leading-relaxed">
+            <p className="text-sm text-[var(--text-muted)] leading-relaxed">
               {t('The real-time simulator runs entirely on-device inside your web browser. Zero patient photos are uploaded or stored on any remote cloud server during simulation.')}
             </p>
 
             <div className="space-y-4 pt-2">
-              <div className="p-6 rounded-[24px] bg-[#FCFBFA] border border-black/5 shadow-level-1 space-y-2">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#141413]">
-                  <Monitor className="w-4 h-4 text-[#CF4500]" />
+              <div className="p-6 rounded-[24px] bg-[var(--surface)] border border-black/5 dark:border-white/10 shadow-level-1 space-y-2">
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--text)]">
+                  <Monitor className="w-4 h-4 text-[var(--brand-green)]" />
                   <span>{t('On-Device Execution (Always)')}</span>
                 </div>
-                <p className="text-xs text-[#555555] leading-relaxed">
+                <p className="text-xs text-[var(--text-muted)] leading-relaxed">
                   {t('Landmark tracking (468 points), 3D mesh deformation, before/after slider comparison, and parameter adjustments run 100% locally.')}
                 </p>
               </div>
 
-              <div className="p-6 rounded-[24px] bg-white border border-black/5 shadow-level-1 space-y-2">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#141413]">
-                  <Lock className="w-4 h-4 text-[#CF4500]" />
+              <div className="p-6 rounded-[24px] bg-[var(--surface)] border border-black/5 dark:border-white/10 shadow-level-1 space-y-2">
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--text)]">
+                  <Lock className="w-4 h-4 text-[var(--brand-green)]" />
                   <span>{t('Permanent Zero-Training Commitment')}</span>
                 </div>
-                <p className="text-xs text-[#555555] leading-relaxed">
+                <p className="text-xs text-[var(--text-muted)] leading-relaxed">
                   {t('We never use patient photos to train machine learning models.')}
                 </p>
               </div>
@@ -49,7 +49,7 @@ export default function PrivacySection() {
             <div className="pt-2">
               <Link
                 href={routes.trust}
-                className="min-h-[44px] px-6 py-3 rounded-[20px] bg-[#141413] text-[#F3F0EE] hover:bg-[#262627] text-xs font-medium tracking-tight transition-all inline-flex items-center gap-2"
+                className="min-h-[44px] px-6 py-3 rounded-[20px] bg-[var(--action)] text-white hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-xs font-medium tracking-tight transition-all inline-flex items-center gap-2"
               >
                 <span>{t('Read Full Privacy Commitment')}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -58,12 +58,12 @@ export default function PrivacySection() {
           </div>
 
           {/* Right Column: Stadium Card Diagram */}
-          <div className="bg-[#FCFBFA] rounded-[40px] p-8 md:p-10 border border-black/5 shadow-level-2 space-y-6">
+          <div className="bg-[var(--surface)] rounded-[40px] p-8 md:p-10 border border-black/5 dark:border-white/10 shadow-level-2 space-y-6">
             <div className="text-center space-y-1">
-              <span className="text-[10px] font-bold uppercase tracking-widest text-[#CF4500]">
+              <span className="text-[10px] font-bold uppercase tracking-widest text-[var(--brand-green)]">
                 {t('ZERO DATA EGRESS')}
               </span>
-              <h3 className="text-xl font-medium tracking-tight text-[#141413] font-display">
+              <h3 className="text-xl font-medium tracking-tight text-[var(--text)] font-display">
                 {t('Device Isolation Boundary')}
               </h3>
             </div>
@@ -78,9 +78,9 @@ export default function PrivacySection() {
               ].map((step, idx) => (
                 <div
                   key={idx}
-                  className="p-3.5 rounded-[16px] bg-white border border-black/5 text-xs font-medium text-[#141413] flex items-center gap-3 shadow-level-1"
+                  className="p-3.5 rounded-[16px] bg-[var(--surface)] dark:bg-[var(--surface-2)] border border-black/5 dark:border-white/10 text-xs font-medium text-[var(--text)] flex items-center gap-3 shadow-level-1"
                 >
-                  <span className="w-2 h-2 rounded-full bg-[#CF4500] shrink-0" />
+                  <span className="w-2 h-2 rounded-full bg-[var(--brand-green)] shrink-0" />
                   <span>{step}</span>
                 </div>
               ))}

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function AnalysePage() {
   return (
-    <div className="min-h-screen bg-[#FDF8F0] pt-12 md:pt-16 pb-20 font-sans selection:bg-[#305A4F]/15">
+    <div className="min-h-screen bg-[var(--background)] pt-12 md:pt-16 pb-20 font-sans selection:bg-[var(--brand-green)]/15">
       <FaceAnalyser />
       <AnalyseHubLinks />
     </div>

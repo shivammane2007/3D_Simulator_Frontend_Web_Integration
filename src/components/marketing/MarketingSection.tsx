@@ -5,10 +5,10 @@ import MarketingReveal from './MarketingReveal'
 
 const bgVariants = {
   warm: 'bg-warm',
-  white: 'bg-white',
-  dark: 'bg-ink text-white',
+  white: 'bg-[var(--surface)]',
+  dark: 'bg-[var(--dark-band)] text-white dark:text-[var(--text)]',
   cream: 'bg-cream',
-  sage: 'bg-sage text-white',
+  sage: 'bg-[var(--brand-panel)] text-white',
 } as const
 
 export default function MarketingSection({ children, variant = 'warm', className = '', id, noFade }: {

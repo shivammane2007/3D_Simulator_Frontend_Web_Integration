@@ -58,15 +58,15 @@ function ScoreCard({ harmony, proportionsScore, symmetry, faceShape, t }: ScoreC
       {gauges.map(({ label, value, index }) => (
         <div
           key={label}
-          className="flex flex-col items-center gap-3 rounded-2xl border border-[#EDE8E0] bg-white p-4 text-center shadow-sm"
+          className="flex flex-col items-center gap-3 rounded-2xl border border-[#EDE8E0] dark:border-white/10 bg-white dark:bg-[var(--surface)] p-4 text-center shadow-sm"
         >
           <RadialGauge value={value} label={label} suffix={t('outOf100')} color={gaugeColor(value)} />
           <HudLabel index={index}>{label}</HudLabel>
         </div>
       ))}
-      <div className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-[#EDE8E0] bg-white p-4 text-center shadow-sm">
+      <div className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-[#EDE8E0] dark:border-white/10 bg-white dark:bg-[var(--surface)] p-4 text-center shadow-sm">
         <HudLabel index={4}>{t('faceShape')}</HudLabel>
-        <p className="font-serif text-2xl font-bold text-[#2C2C2C]">
+        <p className="font-serif text-2xl font-bold text-[#2C2C2C] dark:text-[var(--text)]">
           {faceShapeLabels[faceShape]}
         </p>
       </div>
@@ -381,8 +381,8 @@ export function FaceAnalyser() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex-1 py-2 px-3 text-xs font-semibold rounded-lg transition-all ${
                   activeTab === tab.id
-                    ? 'bg-white text-[#2C2C2C] shadow-sm'
-                    : 'text-[#6C6460] hover:text-[#2C2C2C]'
+                    ? 'bg-white dark:bg-[var(--surface-2)] text-[#2C2C2C] dark:text-[var(--text)] shadow-sm'
+                    : 'text-[#6C6460] dark:text-[var(--text-muted)] hover:text-[#2C2C2C] dark:hover:text-[var(--text)]'
                 }`}
               >
                 {tab.label}
@@ -434,7 +434,7 @@ export function FaceAnalyser() {
           <div className="mt-10 flex flex-col sm:flex-row gap-3">
             <button
               onClick={handleReset}
-              className="flex-1 py-3 px-6 rounded-full border-2 border-[#D8D0C5] text-[#4C4848] text-sm font-semibold hover:border-[#7C9082] hover:text-[#7C9082] transition-colors"
+              className="flex-1 py-3 px-6 rounded-full border-2 border-[#D8D0C5] dark:border-white/15 text-[#4C4848] dark:text-[var(--text)] text-sm font-semibold hover:border-[#7C9082] hover:text-[#7C9082] transition-colors"
             >
               {t('analyzeAnother')}
             </button>

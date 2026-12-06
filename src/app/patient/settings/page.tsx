@@ -150,38 +150,38 @@ export default function PatientSettingsPage() {
     <div className="space-y-6 max-w-3xl pb-16 font-sans">
       {/* Toast Feedback */}
       {exportFeedback && (
-        <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium flex items-center gap-2 shadow-xs animate-in fade-in">
-          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+        <div className="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-500/30 text-emerald-800 dark:text-emerald-200 text-xs font-medium flex items-center gap-2 shadow-xs animate-in fade-in">
+          <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
           <span>{exportFeedback}</span>
         </div>
       )}
 
       {/* ── 1. Profile Section ── */}
-      <section className="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-7 shadow-xs">
+      <section className="bg-[var(--surface)] rounded-2xl border border-slate-200/80 dark:border-white/10 p-6 sm:p-7 shadow-xs">
         <div className="flex items-center gap-3 mb-5">
-          <div className="w-9 h-9 rounded-xl bg-[#7C9082]/10 text-[#7C9082] flex items-center justify-center">
+          <div className="w-9 h-9 rounded-xl bg-[#7C9082]/10 dark:bg-[var(--brand-green)]/15 text-[#7C9082] dark:text-[var(--brand-green)] flex items-center justify-center">
             <User className="w-4.5 h-4.5" />
           </div>
-          <h2 className="text-base font-bold text-[#0A0F1A]">Profile</h2>
+          <h2 className="text-base font-bold text-[var(--text)]">Profile</h2>
         </div>
 
         <div className="space-y-4 max-w-xl">
           {/* Email */}
           <div>
-            <label className="text-xs font-semibold text-slate-500 block mb-1.5">
+            <label className="text-xs font-semibold text-[var(--text-muted)] block mb-1.5">
               Email
             </label>
             <input
               type="email"
               disabled
               value={user.email || 'shivammane2007@gmail.com'}
-              className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-500 bg-slate-50 cursor-not-allowed"
+              className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 text-sm text-slate-500 dark:text-[var(--text-muted)] bg-slate-50 dark:bg-[var(--surface-2)] cursor-not-allowed"
             />
           </div>
 
           {/* Name */}
           <div>
-            <label className="text-xs font-semibold text-slate-700 block mb-1.5">
+            <label className="text-xs font-semibold text-slate-700 dark:text-[var(--text)] block mb-1.5">
               Name
             </label>
             <form onSubmit={handleSaveName} className="flex gap-2">
@@ -189,19 +189,19 @@ export default function PatientSettingsPage() {
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 text-sm text-[#0A0F1A] bg-white placeholder:text-slate-400 focus:outline-none focus:border-[#7C9082] focus:ring-1 focus:ring-[#7C9082]/30 transition-all"
+                className="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/15 text-sm text-[var(--text)] bg-[var(--surface)] placeholder:text-slate-400 dark:placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[#7C9082] dark:focus:border-[var(--brand-green)] focus:ring-1 focus:ring-[#7C9082]/30 dark:focus:ring-[var(--brand-green)]/30 transition-all"
               />
               <button
                 type="submit"
                 disabled={isSaving}
-                className="px-5 py-2.5 rounded-xl bg-[#7C9082] hover:bg-[#6A7D70] text-white text-xs font-semibold transition-all cursor-pointer shrink-0 disabled:opacity-50"
+                className="px-5 py-2.5 rounded-xl bg-[#7C9082] dark:bg-[var(--brand-green)] hover:bg-[#6A7D70] dark:hover:bg-[var(--green-hover)] text-white dark:text-[var(--on-brand-green)] text-xs font-semibold transition-all cursor-pointer shrink-0 disabled:opacity-50"
               >
                 {isSaving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : 'Save'}
               </button>
             </form>
             {savedSuccess && (
-              <p className="text-xs text-emerald-600 font-medium mt-1.5 flex items-center gap-1">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+              <p className="text-xs text-emerald-600 dark:text-emerald-400 font-medium mt-1.5 flex items-center gap-1">
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                 <span>Name updated successfully</span>
               </p>
             )}
@@ -210,18 +210,18 @@ export default function PatientSettingsPage() {
       </section>
 
       {/* ── 2. Privacy & Data Section (Image 1) ── */}
-      <section className="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-7 shadow-xs">
+      <section className="bg-[var(--surface)] rounded-2xl border border-slate-200/80 dark:border-white/10 p-6 sm:p-7 shadow-xs">
         <div className="flex items-center gap-3 mb-5">
-          <div className="w-9 h-9 rounded-xl bg-[#7C9082]/10 text-[#7C9082] flex items-center justify-center">
+          <div className="w-9 h-9 rounded-xl bg-[#7C9082]/10 dark:bg-[var(--brand-green)]/15 text-[#7C9082] dark:text-[var(--brand-green)] flex items-center justify-center">
             <Shield className="w-4.5 h-4.5" />
           </div>
-          <h2 className="text-base font-bold text-[#0A0F1A]">Privacy &amp; Data</h2>
+          <h2 className="text-base font-bold text-[var(--text)]">Privacy &amp; Data</h2>
         </div>
 
         <div className="space-y-5">
           {/* Clinical privacy callout */}
-          <div className="p-4 rounded-xl bg-slate-50/80 border border-slate-200/60 text-xs text-slate-600 leading-relaxed flex items-start gap-3">
-            <Shield className="w-4 h-4 text-[#7C9082] shrink-0 mt-0.5" />
+          <div className="p-4 rounded-xl bg-slate-50/80 dark:bg-[var(--surface-2)] border border-slate-200/60 dark:border-white/10 text-xs text-slate-600 dark:text-[var(--text-muted)] leading-relaxed flex items-start gap-3">
+            <Shield className="w-4 h-4 text-[#7C9082] dark:text-[var(--brand-green)] shrink-0 mt-0.5" />
             <p>
               Real-time simulations run in your browser. Your photo is sent off your device only if you turn on the optional AI photoreal preview or choose to save a simulation to your account, and is never used to train any model.
             </p>
@@ -230,8 +230,8 @@ export default function PatientSettingsPage() {
           {/* Local Simulation Data row */}
           <div className="flex items-center justify-between pt-1">
             <div>
-              <p className="text-sm font-semibold text-[#0A0F1A]">Local Simulation Data</p>
-              <p className="text-xs text-slate-500 mt-0.5 font-normal">
+              <p className="text-sm font-semibold text-[var(--text)]">Local Simulation Data</p>
+              <p className="text-xs text-[var(--text-muted)] mt-0.5 font-normal">
                 {simCount} simulation{simCount === 1 ? '' : 's'} stored locally
               </p>
             </div>
@@ -240,7 +240,7 @@ export default function PatientSettingsPage() {
               type="button"
               onClick={handleClearData}
               disabled={simCount === 0 && !dataCleared}
-              className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-red-600 transition-colors cursor-pointer font-medium disabled:opacity-40 disabled:cursor-not-allowed"
+              className="inline-flex items-center gap-1.5 text-xs text-slate-400 dark:text-[var(--text-muted)] hover:text-red-600 dark:hover:text-red-400 transition-colors cursor-pointer font-medium disabled:opacity-40 disabled:cursor-not-allowed"
             >
               <Trash2 className="w-3.5 h-3.5" />
               <span>{dataCleared ? 'Data Cleared' : 'Clear Data'}</span>
@@ -250,21 +250,21 @@ export default function PatientSettingsPage() {
       </section>
 
       {/* ── 3. Security Section (Image 1) ── */}
-      <section className="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-7 shadow-xs">
+      <section className="bg-[var(--surface)] rounded-2xl border border-slate-200/80 dark:border-white/10 p-6 sm:p-7 shadow-xs">
         <div className="flex items-center gap-3 mb-5">
-          <div className="w-9 h-9 rounded-xl bg-[#7C9082]/10 text-[#7C9082] flex items-center justify-center">
+          <div className="w-9 h-9 rounded-xl bg-[#7C9082]/10 dark:bg-[var(--brand-green)]/15 text-[#7C9082] dark:text-[var(--brand-green)] flex items-center justify-center">
             <KeyRound className="w-4.5 h-4.5" />
           </div>
-          <h2 className="text-base font-bold text-[#0A0F1A]">Security</h2>
+          <h2 className="text-base font-bold text-[var(--text)]">Security</h2>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
           {/* Change password button -> navigates to /account/password (Image 3) */}
           <Link
             href="/account/password"
-            className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-[#0A0F1A] hover:bg-slate-50 rounded-xl border border-slate-200 transition-colors shadow-2xs"
+            className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-[var(--text)] hover:bg-slate-50 dark:hover:bg-white/5 rounded-xl border border-slate-200 dark:border-white/15 transition-colors shadow-2xs"
           >
-            <KeyRound className="w-4 h-4 text-slate-500" />
+            <KeyRound className="w-4 h-4 text-[var(--text-muted)]" />
             <span>Change password</span>
           </Link>
 
@@ -272,23 +272,23 @@ export default function PatientSettingsPage() {
           <button
             type="button"
             onClick={() => setWhatsAppModalOpen(true)}
-            className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-[#0A0F1A] hover:bg-slate-50 rounded-xl border border-slate-200 transition-colors shadow-2xs cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-[var(--text)] hover:bg-slate-50 dark:hover:bg-white/5 rounded-xl border border-slate-200 dark:border-white/15 transition-colors shadow-2xs cursor-pointer"
           >
-            <MessageCircle className="w-4 h-4 text-slate-500" />
+            <MessageCircle className="w-4 h-4 text-[var(--text-muted)]" />
             <span>WhatsApp sign-in</span>
           </button>
         </div>
       </section>
 
       {/* ── 4. Data Export & Sign Out Section (Image 1) ── */}
-      <section className="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-7 shadow-xs space-y-2">
+      <section className="bg-[var(--surface)] rounded-2xl border border-slate-200/80 dark:border-white/10 p-6 sm:p-7 shadow-xs space-y-2">
         <div>
           <button
             type="button"
             onClick={handleDownloadMyData}
-            className="inline-flex items-center gap-2 px-2 py-2 text-sm font-medium text-[#305A4F] hover:text-[#1F3D35] hover:bg-slate-50 rounded-xl transition-colors cursor-pointer w-full text-left sm:w-auto"
+            className="inline-flex items-center gap-2 px-2 py-2 text-sm font-medium text-[var(--action-link)] hover:text-[var(--action-hover)] dark:hover:text-[var(--focus-ring)] hover:bg-[var(--surface-2)] rounded-xl transition-colors cursor-pointer w-full text-left sm:w-auto"
           >
-            <Download className="w-4 h-4 text-[#305A4F]" />
+            <Download className="w-4 h-4 text-[var(--action-link)]" />
             <span>Download my data</span>
           </button>
         </div>
@@ -297,9 +297,9 @@ export default function PatientSettingsPage() {
           <button
             type="button"
             onClick={handleRequestFullCrmExport}
-            className="inline-flex items-center gap-2 px-2 py-2 text-sm font-medium text-[#305A4F] hover:text-[#1F3D35] hover:bg-slate-50 rounded-xl transition-colors cursor-pointer w-full text-left sm:w-auto"
+            className="inline-flex items-center gap-2 px-2 py-2 text-sm font-medium text-[var(--action-link)] hover:text-[var(--action-hover)] dark:hover:text-[var(--focus-ring)] hover:bg-[var(--surface-2)] rounded-xl transition-colors cursor-pointer w-full text-left sm:w-auto"
           >
-            <Download className="w-4 h-4 text-[#305A4F]" />
+            <Download className="w-4 h-4 text-[var(--action-link)]" />
             <span>Request full data export (CRM + clinic records)</span>
           </button>
         </div>
@@ -308,34 +308,34 @@ export default function PatientSettingsPage() {
           <button
             type="button"
             onClick={handleSignOut}
-            className="inline-flex items-center gap-2 px-2 py-2 text-sm font-medium text-red-600 hover:text-red-700 hover:bg-red-50/60 rounded-xl transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 px-2 py-2 text-sm font-medium text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 hover:bg-red-50/60 dark:hover:bg-red-950/40 rounded-xl transition-colors cursor-pointer"
           >
-            <LogOut className="w-4 h-4 text-red-600" />
+            <LogOut className="w-4 h-4 text-red-600 dark:text-red-400" />
             <span>Sign Out</span>
           </button>
         </div>
       </section>
 
       {/* ── 5. Danger Zone (Image 1) ── */}
-      <section id="danger" className="bg-white rounded-2xl border border-red-200/80 p-6 sm:p-7 shadow-xs">
+      <section id="danger" className="bg-[var(--surface)] rounded-2xl border border-red-200/80 dark:border-red-500/30 p-6 sm:p-7 shadow-xs">
         <div className="flex items-center gap-3 mb-3">
-          <div className="w-9 h-9 rounded-xl bg-red-50 text-red-500 flex items-center justify-center">
+          <div className="w-9 h-9 rounded-xl bg-red-50 dark:bg-red-950/50 text-red-500 dark:text-red-400 flex items-center justify-center">
             <AlertTriangle className="w-4.5 h-4.5" />
           </div>
-          <h2 className="text-base font-bold text-red-600">Danger Zone</h2>
+          <h2 className="text-base font-bold text-red-600 dark:text-red-400">Danger Zone</h2>
         </div>
 
         <div className="space-y-4">
-          <p className="text-xs sm:text-sm text-slate-500 font-normal leading-relaxed">
+          <p className="text-xs sm:text-sm text-[var(--text-muted)] font-normal leading-relaxed">
             Permanently erase your account and all associated data. This action cannot be undone.
           </p>
 
           <button
             type="button"
             onClick={() => setDeleteModalOpen(true)}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-red-200 bg-white hover:bg-red-50 text-red-600 text-xs font-semibold transition-all cursor-pointer shadow-2xs"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-red-200 dark:border-red-500/30 bg-[var(--surface)] hover:bg-red-50 dark:hover:bg-red-950/50 text-red-600 dark:text-red-400 text-xs font-semibold transition-all cursor-pointer shadow-2xs"
           >
-            <Trash2 className="w-3.5 h-3.5 text-red-600" />
+            <Trash2 className="w-3.5 h-3.5 text-red-600 dark:text-red-400" />
             <span>Delete Account</span>
           </button>
         </div>
@@ -343,41 +343,41 @@ export default function PatientSettingsPage() {
 
       {/* ── WhatsApp Sign-In Modal ── */}
       {whatsAppModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs">
-          <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 max-w-md w-full shadow-xl space-y-5 animate-in fade-in">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 dark:bg-black/65 backdrop-blur-xs">
+          <div className="bg-[var(--surface)] rounded-3xl border border-slate-200 dark:border-white/15 p-6 sm:p-8 max-w-md w-full shadow-xl space-y-5 animate-in fade-in">
             <div className="flex items-start justify-between">
-              <div className="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+              <div className="w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
                 <MessageCircle className="w-5 h-5" />
               </div>
               <button
                 type="button"
                 onClick={() => setWhatsAppModalOpen(false)}
-                className="p-1 rounded-lg text-slate-400 hover:text-slate-700"
+                className="p-1 rounded-lg text-slate-400 dark:text-[var(--text-muted)] hover:text-slate-700 dark:hover:text-[var(--text)]"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <div>
-              <h3 className="text-lg font-bold text-[#0A0F1A]">WhatsApp Instant Sign-in</h3>
-              <p className="text-xs text-slate-500 mt-1.5 leading-relaxed">
+              <h3 className="text-lg font-bold text-[var(--text)]">WhatsApp Instant Sign-in</h3>
+              <p className="text-xs text-[var(--text-muted)] mt-1.5 leading-relaxed">
                 Connect your WhatsApp number to receive one-tap login links and consultation booking updates directly.
               </p>
             </div>
 
             <div className="space-y-3">
-              <label className="text-xs font-semibold text-slate-700 block">
+              <label className="text-xs font-semibold text-slate-700 dark:text-[var(--text)] block">
                 Mobile Number
               </label>
               <div className="flex gap-2">
-                <span className="inline-flex items-center px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-500 bg-slate-50 font-medium">
+                <span className="inline-flex items-center px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-white/15 text-sm text-[var(--text-muted)] bg-slate-50 dark:bg-[var(--surface-2)] font-medium">
                   +91
                 </span>
                 <input
                   type="tel"
                   placeholder="98765 43210"
                   defaultValue="98230 12345"
-                  className="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 text-sm text-[#0A0F1A] focus:outline-none focus:border-[#7C9082] focus:ring-1 focus:ring-[#7C9082]/30"
+                  className="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/15 bg-[var(--surface)] text-sm text-[var(--text)] focus:outline-none focus:border-[#7C9082] dark:focus:border-[var(--brand-green)] focus:ring-1 focus:ring-[#7C9082]/30 dark:focus:ring-[var(--brand-green)]/30"
                 />
               </div>
             </div>
@@ -386,7 +386,7 @@ export default function PatientSettingsPage() {
               <button
                 type="button"
                 onClick={() => setWhatsAppModalOpen(false)}
-                className="px-5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50"
+                className="px-5 py-2.5 rounded-xl border border-slate-200 dark:border-white/15 text-xs font-semibold text-slate-600 dark:text-[var(--text-muted)] hover:bg-slate-50 dark:hover:bg-white/5"
               >
                 Cancel
               </button>
@@ -397,7 +397,7 @@ export default function PatientSettingsPage() {
                   setExportFeedback('WhatsApp sign-in verification link sent.');
                   setTimeout(() => setExportFeedback(null), 3000);
                 }}
-                className="px-5 py-2.5 rounded-xl bg-[#305A4F] hover:bg-[#25453C] text-white text-xs font-semibold transition-all cursor-pointer"
+                className="px-5 py-2.5 rounded-xl bg-[var(--action)] hover:bg-[var(--action-hover)] text-white text-xs font-semibold transition-all cursor-pointer"
               >
                 Send Verification Link
               </button>
@@ -408,25 +408,25 @@ export default function PatientSettingsPage() {
 
       {/* ── Delete Account Confirmation Modal ── */}
       {deleteModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs">
-          <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 max-w-md w-full shadow-xl space-y-4 animate-in fade-in">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 dark:bg-black/65 backdrop-blur-xs">
+          <div className="bg-[var(--surface)] rounded-3xl border border-slate-200 dark:border-white/15 p-6 sm:p-8 max-w-md w-full shadow-xl space-y-4 animate-in fade-in">
             <div className="flex items-start justify-between">
-              <div className="w-11 h-11 rounded-2xl bg-red-50 text-red-500 flex items-center justify-center">
+              <div className="w-11 h-11 rounded-2xl bg-red-50 dark:bg-red-950/50 text-red-500 dark:text-red-400 flex items-center justify-center">
                 <AlertTriangle className="w-5 h-5" />
               </div>
               <button
                 type="button"
                 onClick={() => setDeleteModalOpen(false)}
-                className="p-1 rounded-lg text-slate-400 hover:text-slate-700"
+                className="p-1 rounded-lg text-slate-400 dark:text-[var(--text-muted)] hover:text-slate-700 dark:hover:text-[var(--text)]"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <div>
-              <h3 className="text-lg font-bold text-[#0A0F1A]">Delete Account</h3>
-              <p className="text-xs text-slate-500 mt-1 leading-relaxed">
-                Permanently erase your account and all associated data. This action cannot be undone. Type <span className="font-bold text-red-600 font-mono">DELETE</span> below to confirm.
+              <h3 className="text-lg font-bold text-[var(--text)]">Delete Account</h3>
+              <p className="text-xs text-[var(--text-muted)] mt-1 leading-relaxed">
+                Permanently erase your account and all associated data. This action cannot be undone. Type <span className="font-bold text-red-600 dark:text-red-400 font-mono">DELETE</span> below to confirm.
               </p>
             </div>
 
@@ -436,10 +436,10 @@ export default function PatientSettingsPage() {
                 placeholder="Type DELETE here"
                 value={deleteConfirmInput}
                 onChange={(e) => setDeleteConfirmInput(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm text-[#0A0F1A] focus:outline-none focus:border-red-500 font-mono uppercase"
+                className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/15 bg-[var(--surface)] text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-red-500 font-mono uppercase"
               />
               {deleteError && (
-                <p className="text-xs text-red-500 mt-1.5">{deleteError}</p>
+                <p className="text-xs text-red-500 dark:text-red-400 mt-1.5">{deleteError}</p>
               )}
             </div>
 
@@ -447,7 +447,7 @@ export default function PatientSettingsPage() {
               <button
                 type="button"
                 onClick={() => setDeleteModalOpen(false)}
-                className="px-5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50"
+                className="px-5 py-2.5 rounded-xl border border-slate-200 dark:border-white/15 text-xs font-semibold text-slate-600 dark:text-[var(--text-muted)] hover:bg-slate-50 dark:hover:bg-white/5"
               >
                 Cancel
               </button>

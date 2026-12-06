@@ -33,13 +33,13 @@ export default function ProcedureBeforeAfter({
 
     return (
         <section
-            className="bg-warm py-14 md:py-20 border-y border-slate-200"
+            className="bg-warm py-14 md:py-20 border-y border-slate-200 dark:border-white/10"
             aria-labelledby={`procedure-ba-${procedureSlug}-heading`}
         >
             <div className="container mx-auto px-5 md:px-8">
                 <div className="max-w-4xl mx-auto">
                     <div className="text-center mb-8 md:mb-10">
-                        <p className="text-[0.7rem] font-body font-semibold tracking-[0.15em] uppercase text-[#CF4500] mb-3">
+                        <p className="text-[0.7rem] font-body font-semibold tracking-[0.15em] uppercase text-[var(--brand-green)] mb-3">
                             Example simulation
                         </p>
                         <h2
@@ -47,9 +47,9 @@ export default function ProcedureBeforeAfter({
                             className="text-2xl md:text-3xl font-body font-semibold text-ink leading-tight"
                         >
                             Drag to reveal a simulated{" "}
-                            <span className="text-[#CF4500]">{procedureName.toLowerCase()}</span> outcome
+                            <span className="text-[var(--brand-green)]">{procedureName.toLowerCase()}</span> outcome
                         </h2>
-                        <p className="mt-3 text-sm text-slate-600 font-body max-w-xl mx-auto">
+                        <p className="mt-3 text-sm text-[var(--text-muted)] font-body max-w-xl mx-auto">
                             Simulated preview on an example face. The same facial mesh runs on your own photo.
                         </p>
                     </div>
@@ -67,35 +67,35 @@ export default function ProcedureBeforeAfter({
                                 initialPosition={initialPosition}
                                 aspectClassName="aspect-[3/4] sm:aspect-[4/5]"
                             />
-                            <p className="mt-3 text-center text-[11px] text-slate-500 font-body">
+                            <p className="mt-3 text-center text-[11px] text-[var(--text-muted)] font-body">
                                 Drag the handle, or use the arrow keys
                                 {subjectCaption ? ` · ${subjectCaption}` : ""}
                             </p>
                         </div>
 
                         <div className="md:w-72 md:pt-2 space-y-4">
-                            <div className="space-y-3 text-sm text-slate-600 font-body">
+                            <div className="space-y-3 text-sm text-[var(--text-muted)] font-body">
                                 <p>
                                     Adjustments use a 468-point anatomical mesh; proportions stay anchored to the patient&apos;s actual face.
                                 </p>
                                 <ul className="space-y-1.5 text-xs">
                                     <li className="flex items-start gap-2">
-                                        <span className="text-[#CF4500] shrink-0">✓</span>
+                                        <span className="text-[var(--brand-green)] shrink-0">✓</span>
                                         Simulation runs in your browser
                                     </li>
                                     <li className="flex items-start gap-2">
-                                        <span className="text-[#CF4500] shrink-0">✓</span>
+                                        <span className="text-[var(--brand-green)] shrink-0">✓</span>
                                         Adjustable parameters update in real time
                                     </li>
                                     <li className="flex items-start gap-2">
-                                        <span className="text-[#CF4500] shrink-0">✓</span>
+                                        <span className="text-[var(--brand-green)] shrink-0">✓</span>
                                         Educational preview, not a clinical guarantee
                                     </li>
                                 </ul>
                             </div>
                             <Link
                                 href={`/simulate/${procedureSlug}`}
-                                className="inline-flex w-full items-center justify-center gap-2 px-5 py-3 bg-[#CF4500] hover:bg-[#B53D00] text-white text-sm font-semibold rounded-full transition-colors font-body shadow-sm"
+                                className="inline-flex w-full items-center justify-center gap-2 px-5 py-3 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-sm font-semibold rounded-full transition-colors font-body shadow-sm"
                             >
                                 Try this on your face <ArrowRight className="w-4 h-4" />
                             </Link>

@@ -84,18 +84,18 @@ export default function ForSurgeonsGuidePage() {
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                     <Link
                         href="/login"
-                        className="px-8 py-3.5 bg-sage hover:bg-sage-light text-white text-sm font-bold rounded-full transition-all flex items-center gap-2 font-body"
+                        className="px-8 py-3.5 bg-sage hover:bg-sage-light dark:hover:bg-[#95C3B5] text-[var(--on-brand-green)] text-sm font-bold rounded-full transition-all flex items-center gap-2 font-body"
                     >
                         {t("hero.cta.trial")} <ArrowRight className="w-4 h-4" />
                     </Link>
                     <button
                         onClick={() => openDemoModal("guide_hero")}
-                        className="px-8 py-3.5 border border-mist hover:border-sage/40 text-ink text-sm font-bold rounded-full transition-all hover:bg-white font-body"
+                        className="px-8 py-3.5 border border-mist dark:border-white/15 hover:border-sage/40 text-ink text-sm font-bold rounded-full transition-all hover:bg-[var(--surface)] font-body"
                     >
                         {t("hero.cta.walkthrough")}
                     </button>
                 </div>
-                <p className="text-xs text-slate-600 mt-4 text-center font-body">
+                <p className="text-xs text-[var(--text-muted)] mt-4 text-center font-body">
                     {t("hero.cta.sub")}
                 </p>
             </MarketingSection>
@@ -178,12 +178,12 @@ export default function ForSurgeonsGuidePage() {
                                             </h3>
                                         </div>
                                     </div>
-                                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-warm border border-mist text-xs font-semibold text-slate-600 font-body shrink-0">
+                                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-warm border border-mist dark:border-white/10 text-xs font-semibold text-[var(--text-muted)] font-body shrink-0">
                                         <Clock className="w-3.5 h-3.5 text-sage" />
                                         {step.time}
                                     </span>
                                 </div>
-                                <p className="text-sm text-slate-600 font-body leading-relaxed pl-0 sm:pl-14">
+                                <p className="text-sm text-[var(--text-muted)] font-body leading-relaxed pl-0 sm:pl-14">
                                     {step.desc}
                                 </p>
                             </MarketingCard>
@@ -208,7 +208,7 @@ export default function ForSurgeonsGuidePage() {
                                 <h3 className="text-lg font-normal text-ink mb-2 font-serif">
                                     {scenario.title}
                                 </h3>
-                                <p className="text-sm text-slate-600 font-body leading-relaxed">
+                                <p className="text-sm text-[var(--text-muted)] font-body leading-relaxed">
                                     {scenario.desc}
                                 </p>
                             </MarketingCard>
@@ -226,7 +226,7 @@ export default function ForSurgeonsGuidePage() {
                 <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
                     {/* IS */}
                     <motion.div {...stagger(0)}>
-                        <MarketingCard className="h-full bg-sage/5 border-sage/30">
+                        <MarketingCard className="h-full bg-sage/5 dark:bg-sage/10 border-sage/30">
                             <div className="flex items-center gap-3 mb-5">
                                 <CheckCircle2 className="w-6 h-6 text-sage shrink-0" />
                                 <h3 className="text-base font-semibold text-ink font-body">
@@ -237,7 +237,7 @@ export default function ForSurgeonsGuidePage() {
                                 {isItems.map((item, i) => (
                                     <li key={i} className="flex items-start gap-3">
                                         <CheckCircle2 className="w-4 h-4 text-sage mt-0.5 shrink-0" />
-                                        <span className="text-sm text-slate-700 font-body leading-relaxed">
+                                        <span className="text-sm text-[var(--text)]/90 font-body leading-relaxed">
                                             {item}
                                         </span>
                                     </li>
@@ -248,7 +248,7 @@ export default function ForSurgeonsGuidePage() {
 
                     {/* ISN'T */}
                     <motion.div {...stagger(1)}>
-                        <MarketingCard className="h-full bg-warm border-slate-200">
+                        <MarketingCard className="h-full bg-warm border-slate-200 dark:border-white/10">
                             <div className="flex items-center gap-3 mb-5">
                                 <XCircle className="w-6 h-6 text-red-400 shrink-0" />
                                 <h3 className="text-base font-semibold text-ink font-body">
@@ -259,7 +259,7 @@ export default function ForSurgeonsGuidePage() {
                                 {isntItems.map((item, i) => (
                                     <li key={i} className="flex items-start gap-3">
                                         <XCircle className="w-4 h-4 text-red-300 mt-0.5 shrink-0" />
-                                        <span className="text-sm text-slate-600 font-body leading-relaxed">
+                                        <span className="text-sm text-[var(--text-muted)] font-body leading-relaxed">
                                             {item}
                                         </span>
                                     </li>
@@ -270,7 +270,7 @@ export default function ForSurgeonsGuidePage() {
                 </div>
 
                 <motion.p
-                    className="text-xs text-slate-400 text-center mt-8 max-w-2xl mx-auto font-body"
+                    className="text-xs text-[var(--text-muted)] text-center mt-8 max-w-2xl mx-auto font-body"
                     {...fadeUp}
                     transition={{ duration: 0.5, delay: 0.3 }}
                 >
@@ -291,7 +291,7 @@ export default function ForSurgeonsGuidePage() {
                     <h2 className="text-2xl sm:text-3xl font-serif text-ink mb-4">
                         {t("device.title")}
                     </h2>
-                    <p className="text-base text-slate-600 font-body leading-relaxed max-w-xl mx-auto">
+                    <p className="text-base text-[var(--text-muted)] font-body leading-relaxed max-w-xl mx-auto">
                         {t("device.body")}
                     </p>
                 </motion.div>
@@ -300,7 +300,7 @@ export default function ForSurgeonsGuidePage() {
             {/* Final CTA */}
             <MarketingSection variant="white">
                 <motion.div
-                    className="max-w-3xl mx-auto text-center bg-ink rounded-[24px] p-12 sm:p-16 relative overflow-hidden"
+                    className="max-w-3xl mx-auto text-center bg-[var(--dark-band)] dark:border dark:border-white/10 rounded-[24px] p-12 sm:p-16 relative overflow-hidden"
                     {...fadeUp}
                 >
                     <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[400px] h-[200px] bg-sage/20 rounded-full blur-[80px] pointer-events-none" />
@@ -316,7 +316,7 @@ export default function ForSurgeonsGuidePage() {
                         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                             <Link
                                 href="/login"
-                                className="px-8 py-3.5 bg-sage hover:bg-sage-light text-white text-sm font-bold rounded-full transition-all flex items-center gap-2 font-body"
+                                className="px-8 py-3.5 bg-sage hover:bg-sage-light dark:hover:bg-[#95C3B5] text-[var(--on-brand-green)] text-sm font-bold rounded-full transition-all flex items-center gap-2 font-body"
                             >
                                 {t("cta.trial")} <ArrowRight className="w-4 h-4" />
                             </Link>

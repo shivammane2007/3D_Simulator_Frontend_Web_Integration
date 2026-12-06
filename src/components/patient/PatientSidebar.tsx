@@ -36,13 +36,13 @@ export default function PatientSidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="hidden lg:flex flex-col w-56 bg-white border-r border-[#E8E2D8] shrink-0 min-h-[calc(100vh-4rem)]">
+    <aside className="hidden lg:flex flex-col w-56 bg-[var(--surface)] border-r border-[var(--disabled-bg)] dark:border-white/10 shrink-0 min-h-[calc(100vh-4rem)]">
       {/* Header with Title and Bell */}
       <div className="px-5 pt-6 pb-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="block w-4 h-px bg-[#305A4F]" />
-            <p className="text-[10px] font-semibold tracking-[0.15em] uppercase text-[#305A4F]">
+            <span className="block w-4 h-px bg-[var(--brand-green)]" />
+            <p className="text-[10px] font-semibold tracking-[0.15em] uppercase text-[var(--brand-green)]">
               PATIENT PORTAL
             </p>
           </div>
@@ -64,8 +64,8 @@ export default function PatientSidebar() {
               href={item.href}
               className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
                 isActive
-                  ? 'bg-[#305A4F]/10 text-[#305A4F] font-semibold border border-[#305A4F]/20'
-                  : 'text-slate-500 hover:bg-[#EBE7E3]/50 hover:text-[#0A0F1A] border border-transparent'
+                  ? 'bg-[var(--brand-green)]/10 text-[var(--brand-green)] font-semibold border border-[var(--brand-green)]/25'
+                  : 'text-[var(--text-muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)] border border-transparent'
               }`}
             >
               <Icon className="w-4 h-4 shrink-0" />

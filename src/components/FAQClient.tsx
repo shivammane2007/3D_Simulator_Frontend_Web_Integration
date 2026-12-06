@@ -47,7 +47,7 @@ function FAQItem({
     const panelId = `panel-${id}`;
     const buttonId = `btn-${id}`;
     return (
-        <div className={`border rounded-2xl overflow-hidden transition-colors ${isOpen ? "border-sage/40 shadow-sm" : "border-slate-200"}`}>
+        <div className={`border rounded-2xl overflow-hidden transition-colors ${isOpen ? "border-sage/40 shadow-sm" : "border-slate-200 dark:border-white/10"}`}>
             <button
                 id={buttonId}
                 className="w-full flex items-center justify-between px-6 py-4 text-left hover:bg-warm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage/60 focus-visible:ring-inset"
@@ -71,7 +71,7 @@ function FAQItem({
                         transition={{ duration: 0.2 }}
                         className="overflow-hidden"
                     >
-                        <p className="px-6 pb-5 text-sm text-slate-600 font-body leading-relaxed">{a}</p>
+                        <p className="px-6 pb-5 text-sm text-[var(--text-muted)] font-body leading-relaxed">{a}</p>
                     </motion.div>
                 )}
             </AnimatePresence>
@@ -139,13 +139,13 @@ export default function FAQClient() {
                 </div>
             </MarketingSection>
             <MarketingSection variant="warm" className="!py-16">
-                <div className="max-w-lg mx-auto text-center bg-white rounded-[20px] border border-slate-200 p-8 shadow-sm">
+                <div className="max-w-lg mx-auto text-center bg-[var(--surface)] rounded-[20px] border border-slate-200 dark:border-white/10 p-8 shadow-sm">
                     <h3 className="font-serif text-2xl text-ink mb-3">{t("ctaHeading") || "Ready to see it in action?"}</h3>
-                    <p className="text-sm text-slate-600 font-body mb-6">{t("ctaDescription") || "Schedule a personalized demo and we'll show you how Faceify fits your practice."}</p>
+                    <p className="text-sm text-[var(--text-muted)] font-body mb-6">{t("ctaDescription") || "Schedule a personalized demo and we'll show you how Faceify fits your practice."}</p>
                     <button
                         type="button"
                         onClick={() => openDemoModal("faq")}
-                        className="inline-flex items-center gap-2 px-8 py-3 bg-sage hover:bg-sage-light text-white font-semibold rounded-full text-sm transition-all font-body shadow-sm"
+                        className="inline-flex items-center gap-2 px-8 py-3 bg-sage hover:bg-sage-light dark:hover:bg-[#95C3B5] text-[var(--on-brand-green)] font-semibold rounded-full text-sm transition-all font-body shadow-sm"
                     >
                         {t("ctaButton") || "Schedule a Demo"} <ArrowRight className="w-4 h-4" />
                     </button>

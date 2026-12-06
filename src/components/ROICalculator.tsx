@@ -180,7 +180,7 @@ function SliderInput({
                 aria-label={label}
                 className="w-full h-1.5 rounded-full appearance-none cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-sage [&::-webkit-slider-thumb]:cursor-pointer [&::-webkit-slider-thumb]:shadow-lg"
                 style={{
-                    background: `linear-gradient(to right, #4a7c6f ${pct}%, rgba(255,255,255,0.15) ${pct}%)`,
+                    background: `linear-gradient(to right, var(--brand-green) ${pct}%, rgba(255,255,255,0.18) ${pct}%)`,
                 }}
             />
             {footnote && <p className="text-xs text-white/65 mt-1.5 font-body">{footnote}</p>}
@@ -291,7 +291,7 @@ export default function ROICalculator({ country = null, cohort = false, forceCur
     }, [annualExtraRevenue, cfg]);
 
     return (
-        <div className="bg-ink rounded-[20px] overflow-hidden shadow-lg">
+        <div className="bg-[var(--dark-band)] dark:border dark:border-white/10 rounded-[20px] overflow-hidden shadow-lg">
             {/* Header */}
             <div className="px-8 pt-10 pb-6 border-b border-white/10">
                 <div className="flex items-center gap-3 mb-3">
@@ -437,7 +437,7 @@ export default function ROICalculator({ country = null, cohort = false, forceCur
                         <button
                             type="button"
                             onClick={() => openDemoModal("roi_calculator_cta")}
-                            className="w-full min-h-[48px] py-3 bg-sage hover:bg-sage-light text-white font-semibold rounded-full text-sm flex items-center justify-center gap-2 transition-all font-body cursor-pointer"
+                            className="w-full min-h-[48px] py-3 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white font-semibold rounded-full text-sm flex items-center justify-center gap-2 transition-all font-body cursor-pointer"
                         >
                             {t("roi.cta")} <ArrowRight className="w-4 h-4" />
                         </button>

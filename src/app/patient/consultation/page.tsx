@@ -173,7 +173,7 @@ export default function PatientConsultationPage() {
       {/* 7-Step Progress Stepper (Matches Image 9 & 10) */}
       <div className="py-4">
         <div className="relative flex items-center justify-between max-w-2xl mx-auto">
-          <div className="absolute left-4 right-4 top-1/2 -translate-y-1/2 h-0.5 bg-slate-200 -z-0" />
+          <div className="absolute left-4 right-4 top-1/2 -translate-y-1/2 h-0.5 bg-slate-200 dark:bg-white/15 -z-0" />
           {STEPS.map((step) => {
             const isCompleted = step.id < currentStep;
             const isCurrent = step.id === currentStep;
@@ -184,10 +184,10 @@ export default function PatientConsultationPage() {
                   onClick={() => setCurrentStep(step.id)}
                   className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-xs font-semibold transition-all cursor-pointer ${
                     isCurrent
-                      ? 'bg-[#305A4F] text-white shadow-sm ring-4 ring-[#305A4F]/20'
+                      ? 'bg-[var(--brand-green)] text-[var(--on-brand-green)] shadow-sm ring-4 ring-[var(--brand-green)]/20'
                       : isCompleted
-                      ? 'bg-[#141413] text-white'
-                      : 'bg-slate-100 text-slate-400 border border-slate-200'
+                      ? 'bg-[var(--text)] text-white dark:text-[var(--background)]'
+                      : 'bg-slate-100 dark:bg-[var(--surface-2)] text-slate-400 dark:text-[var(--text-muted)] border border-slate-200 dark:border-white/10'
                   }`}
                   aria-label={`Step ${step.id}: ${step.label}`}
                 >
@@ -201,30 +201,30 @@ export default function PatientConsultationPage() {
 
       {/* Step 1: Welcome Screen */}
       {currentStep === 1 && (
-        <div className="bg-white rounded-3xl border border-slate-200 p-8 sm:p-14 text-center max-w-2xl mx-auto shadow-xs">
-          <div className="w-16 h-16 rounded-2xl bg-[#305A4F]/10 text-[#305A4F] flex items-center justify-center mx-auto mb-6">
+        <div className="bg-[var(--surface)] rounded-3xl border border-slate-200 dark:border-white/10 p-8 sm:p-14 text-center max-w-2xl mx-auto shadow-xs">
+          <div className="w-16 h-16 rounded-2xl bg-[var(--brand-green)]/10 text-[var(--brand-green)] flex items-center justify-center mx-auto mb-6">
             <Sparkles className="w-8 h-8" />
           </div>
 
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0A0F1A] font-sans mb-2">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)] font-sans mb-2">
             Welcome to Your Virtual Consultation
           </h1>
-          <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-slate-400 mb-4 font-sans">
+          <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--text-muted)] mb-4 font-sans">
             POWERED BY FACEIFY LABS
           </p>
 
-          <p className="text-sm text-slate-500 max-w-lg mx-auto leading-relaxed mb-8 font-sans">
+          <p className="text-sm text-[var(--text-muted)] max-w-lg mx-auto leading-relaxed mb-8 font-sans">
             This guided experience helps you explore procedures and explore AI visualizations, all before your first appointment.
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-4 text-xs text-slate-500 mb-8 font-sans">
+          <div className="flex flex-wrap items-center justify-center gap-4 text-xs text-[var(--text-muted)] mb-8 font-sans">
             <span className="flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5 text-slate-400" />
+              <Clock className="w-3.5 h-3.5 text-[var(--text-muted)]" />
               <span>Takes about 3 minutes</span>
             </span>
-            <span className="inline-block w-1 h-1 rounded-full bg-slate-300" />
+            <span className="inline-block w-1 h-1 rounded-full bg-slate-300 dark:bg-white/25" />
             <span className="flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#305A4F]" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--brand-green)]" />
               <span>Real-time simulation runs in your browser</span>
             </span>
           </div>
@@ -232,7 +232,7 @@ export default function PatientConsultationPage() {
           <button
             type="button"
             onClick={() => setCurrentStep(2)}
-            className="inline-flex items-center justify-center gap-2 px-8 py-3 bg-[#305A4F] hover:bg-[#25453C] text-white text-sm font-bold rounded-xl transition-all cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 px-8 py-3 bg-[var(--action)] hover:bg-[var(--action-hover)] text-white text-sm font-bold rounded-xl transition-all cursor-pointer"
           >
             <span>Begin Consultation</span>
             <ArrowRight className="w-4 h-4" />
@@ -245,10 +245,10 @@ export default function PatientConsultationPage() {
         <div>
           {/* Header */}
           <div className="text-center mb-8">
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0A0F1A] font-sans">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)] font-sans">
               What area would you like to explore?
             </h1>
-            <p className="text-sm text-slate-400 mt-1 font-sans">
+            <p className="text-sm text-[var(--text-muted)] mt-1 font-sans">
               Select the area you&apos;re most interested in
             </p>
           </div>
@@ -265,30 +265,30 @@ export default function PatientConsultationPage() {
                   onClick={() => setSelectedRegion(region.id)}
                   className={`p-6 sm:p-7 rounded-2xl border-2 transition-all cursor-pointer flex flex-col items-center justify-center text-center ${
                     isSelected
-                      ? 'border-[#305A4F] bg-[#305A4F]/[0.05] shadow-xs'
-                      : 'border-slate-200 hover:border-slate-300 bg-white'
+                      ? 'border-[var(--brand-green)] bg-[var(--brand-green)]/[0.05] shadow-xs'
+                      : 'border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 bg-[var(--surface)]'
                   }`}
                 >
                   {/* Icon Container */}
                   <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-3 transition-colors ${
-                    isSelected ? 'bg-[#305A4F]/10 text-[#305A4F]' : 'bg-slate-100 text-slate-400'
+                    isSelected ? 'bg-[var(--brand-green)]/10 text-[var(--brand-green)]' : 'bg-slate-100 dark:bg-[var(--surface-2)] text-slate-400 dark:text-[var(--text-muted)]'
                   }`}>
                     <Icon className="w-6 h-6" />
                   </div>
 
                   {/* Title */}
-                  <h3 className="text-base font-bold text-[#0A0F1A] font-sans">
+                  <h3 className="text-base font-bold text-[var(--text)] font-sans">
                     {region.name}
                   </h3>
 
                   {/* Description */}
-                  <p className="text-xs text-slate-500 mt-1 font-sans">
+                  <p className="text-xs text-[var(--text-muted)] mt-1 font-sans">
                     {region.desc}
                   </p>
 
                   {/* Checkmark when selected */}
                   {isSelected && (
-                    <div className="w-5 h-5 rounded-full bg-[#305A4F] text-white flex items-center justify-center mt-3">
+                    <div className="w-5 h-5 rounded-full bg-[var(--brand-green)] text-[var(--on-brand-green)] flex items-center justify-center mt-3">
                       <Check className="w-3 h-3 stroke-[3]" />
                     </div>
                   )}
@@ -302,7 +302,7 @@ export default function PatientConsultationPage() {
             <button
               type="button"
               onClick={() => setCurrentStep(1)}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-400 hover:text-slate-600 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--text-muted)] hover:text-slate-600 dark:hover:text-[var(--text)] transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back</span>
@@ -311,7 +311,7 @@ export default function PatientConsultationPage() {
             <button
               type="button"
               onClick={() => setCurrentStep(3)}
-              className="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-[#305A4F] hover:bg-[#25453C] text-white text-sm font-bold rounded-xl transition-all cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-[var(--action)] hover:bg-[var(--action-hover)] text-white text-sm font-bold rounded-xl transition-all cursor-pointer"
             >
               <span>Next</span>
               <ArrowRight className="w-4 h-4" />
@@ -324,10 +324,10 @@ export default function PatientConsultationPage() {
       {currentStep === 3 && (
         <div>
           <div className="text-center mb-8">
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0A0F1A] font-sans">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)] font-sans">
               Choose a procedure
             </h1>
-            <p className="text-sm text-slate-400 mt-1 font-sans">
+            <p className="text-sm text-[var(--text-muted)] mt-1 font-sans">
               Select the procedure you&apos;d like to preview
             </p>
           </div>
@@ -342,20 +342,20 @@ export default function PatientConsultationPage() {
                   onClick={() => setSelectedProcedure(proc.id)}
                   className={`p-6 rounded-2xl border-2 transition-all cursor-pointer flex flex-col text-left ${
                     isSelected
-                      ? 'border-[#305A4F] bg-[#305A4F]/[0.05] shadow-xs'
-                      : 'border-slate-200 hover:border-slate-300 bg-white'
+                      ? 'border-[var(--brand-green)] bg-[var(--brand-green)]/[0.05] shadow-xs'
+                      : 'border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 bg-[var(--surface)]'
                   }`}
                 >
-                  <h3 className="text-base font-bold text-[#0A0F1A] font-sans mb-1.5">{proc.name}</h3>
-                  <p className="text-xs text-slate-500 font-sans leading-relaxed mb-4 flex-1">
+                  <h3 className="text-base font-bold text-[var(--text)] font-sans mb-1.5">{proc.name}</h3>
+                  <p className="text-xs text-[var(--text-muted)] font-sans leading-relaxed mb-4 flex-1">
                     {proc.desc}
                   </p>
                   {isSelected ? (
-                    <div className="w-5 h-5 rounded-full bg-[#305A4F] text-white flex items-center justify-center">
+                    <div className="w-5 h-5 rounded-full bg-[var(--brand-green)] text-[var(--on-brand-green)] flex items-center justify-center">
                       <Check className="w-3 h-3 stroke-[3]" />
                     </div>
                   ) : (
-                    <div className="w-5 h-5 rounded-full border border-slate-300" />
+                    <div className="w-5 h-5 rounded-full border border-slate-300 dark:border-white/20" />
                   )}
                 </button>
               );
@@ -366,7 +366,7 @@ export default function PatientConsultationPage() {
             <button
               type="button"
               onClick={() => setCurrentStep(2)}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-400 hover:text-slate-600 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--text-muted)] hover:text-slate-600 dark:hover:text-[var(--text)] transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back</span>
@@ -375,7 +375,7 @@ export default function PatientConsultationPage() {
             <button
               type="button"
               onClick={() => setCurrentStep(4)}
-              className="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-[#305A4F] hover:bg-[#25453C] text-white text-sm font-bold rounded-xl transition-all cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-[var(--action)] hover:bg-[var(--action-hover)] text-white text-sm font-bold rounded-xl transition-all cursor-pointer"
             >
               <span>Next</span>
               <ArrowRight className="w-4 h-4" />
@@ -389,16 +389,16 @@ export default function PatientConsultationPage() {
         <div className="max-w-2xl mx-auto">
           {/* Header */}
           <div className="text-center mb-8">
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0A0F1A] font-sans mb-2">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)] font-sans mb-2">
               Upload your photo
             </h1>
-            <p className="text-sm text-slate-400 font-sans">
+            <p className="text-sm text-[var(--text-muted)] font-sans">
               Upload a front-facing photo for your personalized preview
             </p>
           </div>
 
           {uploadError && (
-            <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-xl text-xs text-red-600 font-medium">
+            <div className="mb-4 p-3 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-500/30 rounded-xl text-xs text-red-600 dark:text-red-400 font-medium">
               {uploadError}
             </div>
           )}
@@ -409,7 +409,7 @@ export default function PatientConsultationPage() {
               onDrop={handleDrop}
               onDragOver={(e) => e.preventDefault()}
               onClick={() => fileInputRef.current?.click()}
-              className="border-2 border-dashed border-slate-300 hover:border-[#305A4F] rounded-2xl p-10 text-center cursor-pointer transition-all bg-white hover:bg-[#305A4F]/[0.02]"
+              className="border-2 border-dashed border-slate-300 dark:border-white/20 hover:border-[var(--brand-green)] rounded-2xl p-10 text-center cursor-pointer transition-all bg-[var(--surface)] hover:bg-[var(--brand-green)]/[0.03]"
               role="button"
               tabIndex={0}
               onKeyDown={(e) => {
@@ -429,55 +429,55 @@ export default function PatientConsultationPage() {
                   if (file) handleFileSelect(file);
                 }}
               />
-              <div className="w-14 h-14 mx-auto mb-4 rounded-xl bg-slate-100 flex items-center justify-center transition-colors">
-                <Upload className="w-6 h-6 text-slate-400" />
+              <div className="w-14 h-14 mx-auto mb-4 rounded-xl bg-slate-100 dark:bg-[var(--surface-2)] flex items-center justify-center transition-colors">
+                <Upload className="w-6 h-6 text-[var(--text-muted)]" />
               </div>
-              <p className="text-sm font-bold text-slate-700 mb-1 font-sans">
+              <p className="text-sm font-bold text-slate-700 dark:text-[var(--text)] mb-1 font-sans">
                 Drag & drop or click to upload
               </p>
-              <p className="text-xs text-slate-400 font-sans">
+              <p className="text-xs text-[var(--text-muted)] font-sans">
                 JPG, PNG, or WebP (max 10MB)
               </p>
             </div>
           ) : (
-            <div className="text-center bg-white rounded-2xl border border-slate-200 p-6">
-              <div className="relative inline-block rounded-xl overflow-hidden border border-slate-200 shadow-md mb-4 max-w-xs">
+            <div className="text-center bg-[var(--surface)] rounded-2xl border border-slate-200 dark:border-white/10 p-6">
+              <div className="relative inline-block rounded-xl overflow-hidden border border-slate-200 dark:border-white/10 shadow-md mb-4 max-w-xs">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={imageSrc} alt="Uploaded" className="max-h-64 w-auto object-cover" />
                 <button
                   type="button"
                   onClick={() => setImageSrc(null)}
-                  className="absolute top-2 right-2 w-7 h-7 rounded-full bg-white/90 backdrop-blur shadow flex items-center justify-center text-slate-500 hover:text-red-500 transition-colors text-sm font-bold"
+                  className="absolute top-2 right-2 w-7 h-7 rounded-full bg-white/90 dark:bg-black/75 backdrop-blur shadow flex items-center justify-center text-slate-500 dark:text-white/80 hover:text-red-500 dark:hover:text-red-400 transition-colors text-sm font-bold"
                   aria-label="Remove photo"
                 >
                   &times;
                 </button>
               </div>
-              <p className="text-sm text-green-600 font-medium flex items-center justify-center gap-1.5 font-sans">
-                <CheckCircle2 className="w-4 h-4 text-green-600" />
+              <p className="text-sm text-green-600 dark:text-emerald-400 font-medium flex items-center justify-center gap-1.5 font-sans">
+                <CheckCircle2 className="w-4 h-4 text-green-600 dark:text-emerald-400" />
                 <span>Photo uploaded successfully</span>
               </p>
             </div>
           )}
 
           {/* Tips for Best Results Box */}
-          <div className="mt-6 p-4 bg-slate-50 rounded-xl border border-slate-100 text-left">
-            <p className="text-xs font-bold text-slate-500 mb-2 font-sans">Tips for best results:</p>
-            <ul className="text-xs text-slate-400 space-y-1 font-sans">
+          <div className="mt-6 p-4 bg-slate-50 dark:bg-[var(--surface-2)] rounded-xl border border-slate-100 dark:border-white/10 text-left">
+            <p className="text-xs font-bold text-slate-500 dark:text-[var(--text)] mb-2 font-sans">Tips for best results:</p>
+            <ul className="text-xs text-[var(--text-muted)] space-y-1 font-sans">
               <li className="flex items-start gap-2">
-                <span className="text-[#305A4F] mt-0.5">•</span> Good, even lighting on your face
+                <span className="text-[var(--brand-green)] mt-0.5">•</span> Good, even lighting on your face
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-[#305A4F] mt-0.5">•</span> Hair pulled back from your face
+                <span className="text-[var(--brand-green)] mt-0.5">•</span> Hair pulled back from your face
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-[#305A4F] mt-0.5">•</span> Neutral expression, looking directly at camera
+                <span className="text-[var(--brand-green)] mt-0.5">•</span> Neutral expression, looking directly at camera
               </li>
             </ul>
           </div>
 
           {/* Privacy Note */}
-          <div className="mt-4 flex items-center gap-2 justify-center text-xs text-slate-400 text-center leading-relaxed font-sans">
+          <div className="mt-4 flex items-center gap-2 justify-center text-xs text-[var(--text-muted)] text-center leading-relaxed font-sans">
             <Shield className="w-3.5 h-3.5 shrink-0" />
             <span>
               Real-time simulations run in your browser. Your photo is sent off your device only if you turn on the optional AI photoreal preview or choose to save a simulation to your account, and is never used to train any model.
@@ -489,7 +489,7 @@ export default function PatientConsultationPage() {
             <button
               type="button"
               onClick={() => setCurrentStep(3)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-slate-400 hover:text-slate-600 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-[var(--text-muted)] hover:text-slate-600 dark:hover:text-[var(--text)] transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back</span>
@@ -497,7 +497,7 @@ export default function PatientConsultationPage() {
             <button
               type="button"
               onClick={() => setCurrentStep(5)}
-              className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#305A4F] hover:bg-[#25453C] text-white font-bold rounded-xl transition-all text-sm cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-2.5 bg-[var(--action)] hover:bg-[var(--action-hover)] text-white font-bold rounded-xl transition-all text-sm cursor-pointer"
             >
               <span>Generate Preview</span>
               <ArrowRight className="w-4 h-4" />
@@ -510,13 +510,13 @@ export default function PatientConsultationPage() {
       {currentStep === 5 && (
         <div className="max-w-2xl mx-auto">
           <div className="text-center mb-6">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#0A0F1A] font-sans mb-1">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--text)] font-sans mb-1">
               Your AI Preview
             </h2>
-            <p className="text-sm text-slate-400 font-sans">
+            <p className="text-sm text-[var(--text-muted)] font-sans">
               Drag the slider to compare. Adjust intensity to see subtle to dramatic outcomes.
             </p>
-            <p className="text-[10px] text-[#305A4F] font-bold mt-1 tracking-wider uppercase font-sans">
+            <p className="text-[10px] text-[var(--brand-green)] font-bold mt-1 tracking-wider uppercase font-sans">
               468-POINT FACE MESH ACTIVE
             </p>
           </div>
@@ -524,7 +524,7 @@ export default function PatientConsultationPage() {
           {/* Before / After Comparison Slider */}
           <div
             ref={containerRef}
-            className="relative rounded-2xl overflow-hidden border border-slate-200 shadow-md select-none touch-none bg-slate-900 mb-6 aspect-[4/3] max-h-[460px] mx-auto cursor-ew-resize"
+            className="relative rounded-2xl overflow-hidden border border-slate-200 dark:border-white/10 shadow-md select-none touch-none bg-slate-900 mb-6 aspect-[4/3] max-h-[460px] mx-auto cursor-ew-resize"
             onPointerDown={onPointerDown}
             onPointerUp={onPointerUp}
             onPointerLeave={onPointerUp}
@@ -558,7 +558,7 @@ export default function PatientConsultationPage() {
                 />
               ) : (
                 <div className="flex flex-col items-center text-slate-300">
-                  <Sparkles className="w-16 h-16 mb-2 text-[#305A4F]" />
+                  <Sparkles className="w-16 h-16 mb-2 text-[var(--brand-green)]" />
                   <span className="text-xs">Simulated Result</span>
                 </div>
               )}
@@ -579,19 +579,19 @@ export default function PatientConsultationPage() {
             <div className="absolute top-3 left-3 z-10 px-2.5 py-1 bg-black/60 backdrop-blur rounded-lg text-[10px] font-bold text-white pointer-events-none font-sans">
               BEFORE
             </div>
-            <div className="absolute top-3 right-3 z-10 px-2.5 py-1 bg-[#305A4F]/90 backdrop-blur rounded-lg text-[10px] font-bold text-white pointer-events-none font-sans">
+            <div className="absolute top-3 right-3 z-10 px-2.5 py-1 bg-[var(--brand-green)]/90 backdrop-blur rounded-lg text-[10px] font-bold text-[var(--on-brand-green)] pointer-events-none font-sans">
               AFTER (AI PREVIEW)
             </div>
           </div>
 
           {/* Intensity Slider */}
-          <div className="bg-white rounded-2xl border border-slate-200 p-5 mb-6 shadow-xs">
+          <div className="bg-[var(--surface)] rounded-2xl border border-slate-200 dark:border-white/10 p-5 mb-6 shadow-xs">
             <div className="flex items-center justify-between mb-2">
-              <div className="flex items-center gap-2 text-xs font-bold text-slate-600 font-sans">
-                <Sliders className="w-3.5 h-3.5 text-[#305A4F]" />
+              <div className="flex items-center gap-2 text-xs font-bold text-slate-600 dark:text-[var(--text)] font-sans">
+                <Sliders className="w-3.5 h-3.5 text-[var(--brand-green)]" />
                 <span>Simulation Intensity</span>
               </div>
-              <span className="text-xs font-mono font-bold text-[#305A4F]">{intensity}%</span>
+              <span className="text-xs font-mono font-bold text-[var(--brand-green)]">{intensity}%</span>
             </div>
             <input
               type="range"
@@ -599,9 +599,9 @@ export default function PatientConsultationPage() {
               max={100}
               value={intensity}
               onChange={(e) => setIntensity(Number(e.target.value))}
-              className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#305A4F]"
+              className="w-full h-2 bg-slate-200 dark:bg-white/15 rounded-lg appearance-none cursor-pointer accent-[var(--brand-green)]"
             />
-            <div className="flex justify-between text-[10px] text-slate-400 mt-1 font-sans">
+            <div className="flex justify-between text-[10px] text-[var(--text-muted)] mt-1 font-sans">
               <span>Subtle</span>
               <span>Moderate</span>
               <span>Dramatic</span>
@@ -613,7 +613,7 @@ export default function PatientConsultationPage() {
             <button
               type="button"
               onClick={() => setCurrentStep(4)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-slate-400 hover:text-slate-600 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-[var(--text-muted)] hover:text-slate-600 dark:hover:text-[var(--text)] transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back</span>
@@ -621,7 +621,7 @@ export default function PatientConsultationPage() {
             <button
               type="button"
               onClick={() => setCurrentStep(6)}
-              className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#305A4F] hover:bg-[#25453C] text-white font-bold rounded-xl transition-all text-sm cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-2.5 bg-[var(--action)] hover:bg-[var(--action-hover)] text-white font-bold rounded-xl transition-all text-sm cursor-pointer"
             >
               <span>View Summary</span>
               <ArrowRight className="w-4 h-4" />
@@ -635,7 +635,7 @@ export default function PatientConsultationPage() {
         <div className="max-w-3xl mx-auto">
           {/* Header without subtitle */}
           <div className="text-center mb-8">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#0A0F1A] font-sans">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--text)] font-sans">
               Your Consultation Summary
             </h2>
           </div>
@@ -643,8 +643,8 @@ export default function PatientConsultationPage() {
           {/* Side by side: Before & After (AI Preview) */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
             {/* Before Card */}
-            <div className="rounded-xl overflow-hidden border border-slate-200 bg-slate-900 shadow-xs flex flex-col">
-              <div className="px-3 py-2 bg-slate-100 text-xs font-bold text-slate-500 text-center tracking-wider font-sans">
+            <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-white/10 bg-slate-900 shadow-xs flex flex-col">
+              <div className="px-3 py-2 bg-slate-100 dark:bg-[var(--surface-2)] text-xs font-bold text-slate-500 dark:text-[var(--text-muted)] text-center tracking-wider font-sans">
                 BEFORE
               </div>
               <div className="aspect-[16/10] bg-slate-800 flex items-center justify-center overflow-hidden">
@@ -661,8 +661,8 @@ export default function PatientConsultationPage() {
             </div>
 
             {/* After (AI Preview) Card */}
-            <div className="rounded-xl overflow-hidden border border-slate-200 bg-slate-900 shadow-xs flex flex-col">
-              <div className="px-3 py-2 bg-[#1E293B] text-xs font-bold text-slate-300 text-center tracking-wider font-sans">
+            <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-white/10 bg-slate-900 shadow-xs flex flex-col">
+              <div className="px-3 py-2 bg-[#1E293B] dark:bg-[var(--brand-panel)] text-xs font-bold text-slate-300 dark:text-white text-center tracking-wider font-sans">
                 AFTER (AI PREVIEW)
               </div>
               <div className="aspect-[16/10] bg-slate-800 flex items-center justify-center overflow-hidden">
@@ -675,7 +675,7 @@ export default function PatientConsultationPage() {
                   />
                 ) : (
                   <div className="flex flex-col items-center justify-center text-slate-300 p-6 text-center">
-                    <Sparkles className="w-12 h-12 mb-2 text-[#305A4F]" />
+                    <Sparkles className="w-12 h-12 mb-2 text-[var(--brand-green)]" />
                     <span className="text-xs font-sans text-slate-400">Simulated preview</span>
                   </div>
                 )}
@@ -684,25 +684,25 @@ export default function PatientConsultationPage() {
           </div>
 
           {/* Details Card (Matches Screenshot 1 Exactly) */}
-          <div className="bg-white rounded-xl border border-slate-200 p-6 mb-6 space-y-4 shadow-xs">
+          <div className="bg-[var(--surface)] rounded-xl border border-slate-200 dark:border-white/10 p-6 mb-6 space-y-4 shadow-xs">
             <div className="flex items-center justify-between">
-              <span className="text-sm text-slate-400 font-sans">Procedure</span>
-              <span className="text-sm font-bold text-[#0A0F1A] font-sans">{activeProcObj.name}</span>
+              <span className="text-sm text-[var(--text-muted)] font-sans">Procedure</span>
+              <span className="text-sm font-bold text-[var(--text)] font-sans">{activeProcObj.name}</span>
             </div>
-            <div className="h-px bg-slate-100" />
+            <div className="h-px bg-slate-100 dark:bg-white/10" />
             <div className="flex items-center justify-between">
-              <span className="text-sm text-slate-400 font-sans">Simulation Intensity</span>
-              <span className="text-sm font-normal text-[#0A0F1A] font-sans">{intensity}%</span>
+              <span className="text-sm text-[var(--text-muted)] font-sans">Simulation Intensity</span>
+              <span className="text-sm font-normal text-[var(--text)] font-sans">{intensity}%</span>
             </div>
-            <div className="h-px bg-slate-100" />
+            <div className="h-px bg-slate-100 dark:bg-white/10" />
             <div className="flex items-center justify-between">
-              <span className="text-sm text-slate-400 font-sans">Face Detection</span>
-              <span className="text-sm font-bold text-green-600 font-sans">✓ Good</span>
+              <span className="text-sm text-[var(--text-muted)] font-sans">Face Detection</span>
+              <span className="text-sm font-bold text-green-600 dark:text-emerald-400 font-sans">✓ Good</span>
             </div>
           </div>
 
           {/* Disclaimer */}
-          <p className="text-xs text-slate-400 text-center mb-6 leading-relaxed font-sans">
+          <p className="text-xs text-[var(--text-muted)] text-center mb-6 leading-relaxed font-sans">
             This preview is an AI-generated estimation. Actual surgical results may vary based on individual anatomy and surgical technique.
           </p>
 
@@ -711,9 +711,9 @@ export default function PatientConsultationPage() {
             <button
               type="button"
               onClick={handleDownloadPreview}
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm font-bold text-slate-700 hover:bg-slate-50 hover:border-slate-300 transition-all cursor-pointer shadow-xs font-sans"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[var(--surface)] border border-slate-200 dark:border-white/15 rounded-xl text-sm font-bold text-slate-700 dark:text-[var(--text)] hover:bg-slate-50 dark:hover:bg-[var(--surface-2)] hover:border-slate-300 dark:hover:border-white/25 transition-all cursor-pointer shadow-xs font-sans"
             >
-              <Download className="w-4 h-4 text-slate-600" />
+              <Download className="w-4 h-4 text-slate-600 dark:text-[var(--text-muted)]" />
               <span>Save Preview</span>
             </button>
           </div>
@@ -723,7 +723,7 @@ export default function PatientConsultationPage() {
             <button
               type="button"
               onClick={() => setCurrentStep(5)}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-400 hover:text-slate-600 transition-colors cursor-pointer font-sans"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--text-muted)] hover:text-slate-600 dark:hover:text-[var(--text)] transition-colors cursor-pointer font-sans"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back</span>
@@ -731,7 +731,7 @@ export default function PatientConsultationPage() {
             <button
               type="button"
               onClick={() => setCurrentStep(7)}
-              className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#305A4F] hover:bg-[#25453C] text-white font-bold rounded-xl transition-all text-sm cursor-pointer shadow-xs font-sans"
+              className="inline-flex items-center gap-2 px-6 py-2.5 bg-[var(--action)] hover:bg-[var(--action-hover)] text-white font-bold rounded-xl transition-all text-sm cursor-pointer shadow-xs font-sans"
             >
               <span>Book a Consultation</span>
               <ArrowRight className="w-4 h-4" />
@@ -744,27 +744,27 @@ export default function PatientConsultationPage() {
       {currentStep === 7 && (
         <div className="max-w-3xl mx-auto">
           {bookingSubmitted ? (
-            <div className="bg-white rounded-3xl border border-slate-200 p-8 sm:p-10 text-center shadow-xs">
-              <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-green-50 text-green-600 flex items-center justify-center">
+            <div className="bg-[var(--surface)] rounded-3xl border border-slate-200 dark:border-white/10 p-8 sm:p-10 text-center shadow-xs">
+              <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-green-50 dark:bg-emerald-950/50 text-green-600 dark:text-emerald-400 flex items-center justify-center">
                 <Check className="w-8 h-8" />
               </div>
-              <h2 className="text-2xl font-bold text-[#0A0F1A] font-sans mb-2">
+              <h2 className="text-2xl font-bold text-[var(--text)] font-sans mb-2">
                 Consultation Request Submitted!
               </h2>
-              <p className="text-sm text-slate-500 font-sans leading-relaxed mb-6">
+              <p className="text-sm text-[var(--text-muted)] font-sans leading-relaxed mb-6">
                 Your AI preview and procedure details for {activeProcObj.name} have been safely saved. A specialist will review your simulation and reach out shortly.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
                 <Link
                   href="/patient/dashboard"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-[#305A4F] hover:bg-[#25453C] text-white font-bold rounded-xl text-sm transition-all"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-[var(--action)] hover:bg-[var(--action-hover)] text-white font-bold rounded-xl text-sm transition-all"
                 >
                   <span>Go to Dashboard</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
                   href="/"
-                  className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-2.5 border border-slate-200 text-slate-700 font-semibold rounded-xl text-sm hover:bg-slate-50 transition-all"
+                  className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-2.5 border border-slate-200 dark:border-white/15 text-slate-700 dark:text-[var(--text)] font-semibold rounded-xl text-sm hover:bg-slate-50 dark:hover:bg-[var(--surface-2)] transition-all"
                 >
                   Return to Homepage
                 </Link>
@@ -774,10 +774,10 @@ export default function PatientConsultationPage() {
             <div>
               {/* Header */}
               <div className="text-center mb-8">
-                <h2 className="text-2xl md:text-3xl font-bold text-[#0A0F1A] font-sans mb-2">
+                <h2 className="text-2xl md:text-3xl font-bold text-[var(--text)] font-sans mb-2">
                   Ready to take the next step?
                 </h2>
-                <p className="text-sm text-slate-400 font-sans">
+                <p className="text-sm text-[var(--text-muted)] font-sans">
                   Book a consultation with your chosen clinic. Your AI visualization will be shared with your surgeon before your appointment.
                 </p>
               </div>
@@ -785,14 +785,14 @@ export default function PatientConsultationPage() {
               {/* 2-Column Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
                 {/* Left Column: Calendar Card */}
-                <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden flex flex-col items-center justify-center text-center p-8 min-h-[380px] shadow-xs">
-                  <div className="w-12 h-12 rounded-xl bg-slate-50 flex items-center justify-center mb-3">
-                    <Calendar className="w-6 h-6 text-slate-300" />
+                <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-[var(--surface)] overflow-hidden flex flex-col items-center justify-center text-center p-8 min-h-[380px] shadow-xs">
+                  <div className="w-12 h-12 rounded-xl bg-slate-50 dark:bg-[var(--surface-2)] flex items-center justify-center mb-3">
+                    <Calendar className="w-6 h-6 text-slate-300 dark:text-[var(--text-muted)]" />
                   </div>
-                  <p className="text-sm font-bold text-slate-700 font-sans mb-1">
+                  <p className="text-sm font-bold text-slate-700 dark:text-[var(--text)] font-sans mb-1">
                     Calendar not configured
                   </p>
-                  <p className="text-xs text-slate-400 font-sans leading-relaxed max-w-xs">
+                  <p className="text-xs text-[var(--text-muted)] font-sans leading-relaxed max-w-xs">
                     Online booking isn&apos;t available yet. Please contact the clinic directly to schedule.
                   </p>
                 </div>
@@ -806,57 +806,57 @@ export default function PatientConsultationPage() {
                   className="space-y-4"
                 >
                   <div>
-                    <label className="block text-xs font-bold text-slate-500 mb-1.5 font-sans">
+                    <label className="block text-xs font-bold text-slate-500 dark:text-[var(--text-muted)] mb-1.5 font-sans">
                       Full Name
                     </label>
                     <div className="relative">
-                      <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                      <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--text-muted)]" />
                       <input
                         type="text"
                         required
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder="Jane Doe"
-                        className="w-full pl-10 pr-4 py-2.5 border border-slate-200 rounded-xl text-sm text-slate-700 placeholder:text-slate-300 focus:outline-none focus:ring-2 focus:ring-[#305A4F]/30 focus:border-[#305A4F] transition-all bg-white font-sans"
+                        className="w-full pl-10 pr-4 py-2.5 border border-slate-200 dark:border-white/15 rounded-xl text-sm text-slate-700 dark:text-[var(--text)] placeholder:text-slate-300 dark:placeholder:text-[var(--text-muted)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring)]/25 focus:border-[var(--focus-ring)] transition-all bg-[var(--surface)] font-sans"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-500 mb-1.5 font-sans">
+                    <label className="block text-xs font-bold text-slate-500 dark:text-[var(--text-muted)] mb-1.5 font-sans">
                       Email
                     </label>
                     <div className="relative">
-                      <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                      <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--text-muted)]" />
                       <input
                         type="email"
                         required
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="jane@email.com"
-                        className="w-full pl-10 pr-4 py-2.5 border border-slate-200 rounded-xl text-sm text-slate-700 placeholder:text-slate-300 focus:outline-none focus:ring-2 focus:ring-[#305A4F]/30 focus:border-[#305A4F] transition-all bg-white font-sans"
+                        className="w-full pl-10 pr-4 py-2.5 border border-slate-200 dark:border-white/15 rounded-xl text-sm text-slate-700 dark:text-[var(--text)] placeholder:text-slate-300 dark:placeholder:text-[var(--text-muted)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring)]/25 focus:border-[var(--focus-ring)] transition-all bg-[var(--surface)] font-sans"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-500 mb-1.5 font-sans">
+                    <label className="block text-xs font-bold text-slate-500 dark:text-[var(--text-muted)] mb-1.5 font-sans">
                       Phone
                     </label>
                     <div className="relative">
-                      <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                      <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--text-muted)]" />
                       <input
                         type="tel"
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         placeholder="+1 (555) 000-0000"
-                        className="w-full pl-10 pr-4 py-2.5 border border-slate-200 rounded-xl text-sm text-slate-700 placeholder:text-slate-300 focus:outline-none focus:ring-2 focus:ring-[#305A4F]/30 focus:border-[#305A4F] transition-all bg-white font-sans"
+                        className="w-full pl-10 pr-4 py-2.5 border border-slate-200 dark:border-white/15 rounded-xl text-sm text-slate-700 dark:text-[var(--text)] placeholder:text-slate-300 dark:placeholder:text-[var(--text-muted)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring)]/25 focus:border-[var(--focus-ring)] transition-all bg-[var(--surface)] font-sans"
                       />
                     </div>
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="block text-xs font-bold text-slate-500 font-sans">
+                    <label className="block text-xs font-bold text-slate-500 dark:text-[var(--text-muted)] font-sans">
                       Additional notes (optional)
                     </label>
                     <textarea
@@ -864,18 +864,18 @@ export default function PatientConsultationPage() {
                       onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
                       placeholder="Share any specific concerns or questions for the surgeon…"
                       rows={3}
-                      className="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-700 placeholder:text-slate-300 resize-none focus:outline-none focus:ring-2 focus:ring-[#305A4F]/30 focus:border-[#305A4F] transition-all bg-white font-sans"
+                      className="w-full border border-slate-200 dark:border-white/15 rounded-xl px-4 py-3 text-sm text-slate-700 dark:text-[var(--text)] placeholder:text-slate-300 dark:placeholder:text-[var(--text-muted)]/60 resize-none focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring)]/25 focus:border-[var(--focus-ring)] transition-all bg-[var(--surface)] font-sans"
                     />
                   </div>
 
                   <button
                     type="submit"
-                    className="w-full py-3 bg-[#305A4F] hover:bg-[#25453C] text-white font-bold rounded-xl transition-all shadow-md shadow-[#305A4F]/20 text-sm flex items-center justify-center gap-2 cursor-pointer font-sans"
+                    className="w-full py-3 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white font-bold rounded-xl transition-all shadow-md shadow-action/20 text-sm flex items-center justify-center gap-2 cursor-pointer font-sans"
                   >
                     Book a Consultation
                   </button>
 
-                  <p className="text-[11px] text-slate-400 text-center font-sans mt-2">
+                  <p className="text-[11px] text-[var(--text-muted)] text-center font-sans mt-2">
                     Your surgeon will review your AI preview before your appointment.
                   </p>
                 </form>
@@ -886,7 +886,7 @@ export default function PatientConsultationPage() {
                 <button
                   type="button"
                   onClick={() => setCurrentStep(6)}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-slate-400 hover:text-slate-600 transition-colors cursor-pointer font-sans"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-[var(--text-muted)] hover:text-slate-600 dark:hover:text-[var(--text)] transition-colors cursor-pointer font-sans"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   <span>Back</span>

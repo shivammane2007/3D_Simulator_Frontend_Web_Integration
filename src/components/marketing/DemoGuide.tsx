@@ -32,34 +32,34 @@ export default function DemoGuide({ defaultTab = "patient" }: DemoGuideProps) {
   }, [activeTab, videoLoaded]);
 
   return (
-    <section className="relative bg-ink py-24 px-4 overflow-hidden">
+    <section className="relative bg-[var(--dark-background)] py-24 px-4 overflow-hidden">
       {/*
         ── Ambient glow orbs (same technique as SocialProof) ─────────────────
         All CSS-only; wrapped in prefers-reduced-motion media query so that
         the globals.css kill-switch gets a second layer of support.
       */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-        {/* Sage aurora — top-left */}
+        {/* Sage Green aurora — top-left */}
         <div
           className="absolute -top-40 -left-40 w-[520px] h-[520px] rounded-full dg-aurora-1"
           style={{
-            background: "radial-gradient(circle, rgba(207,69,0,0.16) 0%, transparent 70%)",
+            background: "radial-gradient(circle, rgba(61,107,94,0.22) 0%, transparent 70%)",
             filter: "blur(70px)",
           }}
         />
-        {/* Coral aurora — bottom-right */}
+        {/* Teal decor aurora — bottom-right */}
         <div
           className="absolute -bottom-32 -right-32 w-[420px] h-[420px] rounded-full dg-aurora-2"
           style={{
-            background: "radial-gradient(circle, rgba(232,112,90,0.10) 0%, transparent 70%)",
+            background: "radial-gradient(circle, rgba(0,173,156,0.12) 0%, transparent 70%)",
             filter: "blur(65px)",
           }}
         />
-        {/* Gold aurora — center-top */}
+        {/* Mint sage aurora — center-top */}
         <div
           className="absolute top-8 left-1/2 -translate-x-1/2 w-[340px] h-[240px] rounded-full dg-aurora-3"
           style={{
-            background: "radial-gradient(ellipse, rgba(154,125,46,0.07) 0%, transparent 70%)",
+            background: "radial-gradient(ellipse, rgba(127,179,163,0.10) 0%, transparent 70%)",
             filter: "blur(80px)",
           }}
         />
@@ -80,16 +80,14 @@ export default function DemoGuide({ defaultTab = "patient" }: DemoGuideProps) {
           {/* Gradient accent dot + label row */}
           <div className="inline-flex items-center gap-2 mb-3">
             <span
-              className="w-2 h-2 rounded-full"
-              style={{ background: "linear-gradient(135deg, #CF4500, #F37338)" }}
+              className="w-2 h-2 rounded-full bg-[var(--dark-brand-green)]"
               aria-hidden="true"
             />
-            <p className="text-[#CF4500] text-xs font-bold tracking-widest uppercase">
+            <p className="text-[var(--dark-brand-green)] text-xs font-bold tracking-widest uppercase">
               {t("sectionLabel")}
             </p>
             <span
-              className="w-2 h-2 rounded-full"
-              style={{ background: "linear-gradient(135deg, #F37338, #CF4500)" }}
+              className="w-2 h-2 rounded-full bg-[var(--dark-brand-green)]"
               aria-hidden="true"
             />
           </div>
@@ -171,7 +169,7 @@ export default function DemoGuide({ defaultTab = "patient" }: DemoGuideProps) {
                     {!videoLoaded[tab] && (
                       <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-20">
                         <div className="text-center">
-                          <div className="w-12 h-12 rounded-full border-2 border-[#CF4500]/40 border-t-[#CF4500] animate-spin mx-auto mb-3" />
+                          <div className="w-12 h-12 rounded-full border-2 border-[var(--dark-brand-green)]/40 border-t-[var(--dark-brand-green)] animate-spin mx-auto mb-3" />
                           <p className="text-white/40 text-xs font-body">Loading demo…</p>
                         </div>
                       </div>
@@ -199,9 +197,9 @@ export default function DemoGuide({ defaultTab = "patient" }: DemoGuideProps) {
                           <span
                             className="dg-step-num w-7 h-7 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 relative z-10 transition-all duration-300"
                             style={{
-                              background: "rgba(207,69,0,0.15)",
-                              borderColor: "rgba(207,69,0,0.35)",
-                              color: "#F37338",
+                              background: "rgba(127,179,163,0.16)",
+                              borderColor: "rgba(127,179,163,0.40)",
+                              color: "var(--dark-brand-green)",
                             }}
                           >
                             {i + 1}
@@ -211,7 +209,7 @@ export default function DemoGuide({ defaultTab = "patient" }: DemoGuideProps) {
                             <div
                               className="w-px flex-1 min-h-[1.75rem] mt-1 mb-1"
                               style={{
-                                background: "linear-gradient(to bottom, rgba(207,69,0,0.35), rgba(207,69,0,0.06))",
+                                background: "linear-gradient(to bottom, rgba(127,179,163,0.40), rgba(127,179,163,0.08))",
                               }}
                               aria-hidden="true"
                             />
@@ -231,11 +229,9 @@ export default function DemoGuide({ defaultTab = "patient" }: DemoGuideProps) {
                 {tab === "patient" ? (
                   <Link
                     href="/login"
-                    className="shimmer-btn inline-flex items-center gap-2 px-7 py-3.5 text-white text-sm font-bold rounded-full transition-all glow-hover gradient-bg-animated"
+                    className="shimmer-btn inline-flex items-center gap-2 px-7 py-3.5 bg-[var(--dark-action)] hover:bg-[var(--dark-action-hover)] active:bg-[var(--dark-action-pressed)] text-white text-sm font-bold rounded-full transition-colors"
                     style={{
-                      background: "linear-gradient(135deg, #CF4500, #F37338, #CF4500)",
-                      backgroundSize: "200% 200%",
-                      boxShadow: "0 4px 20px rgba(207,69,0,0.30)",
+                      boxShadow: "0 4px 20px rgba(124,58,237,0.32)",
                     }}
                   >
                     {t("patientCta")}
@@ -243,11 +239,9 @@ export default function DemoGuide({ defaultTab = "patient" }: DemoGuideProps) {
                 ) : (
                   <button
                     onClick={() => openDemoModal("demo-guide-surgeon")}
-                    className="shimmer-btn inline-flex items-center gap-2 px-7 py-3.5 text-white text-sm font-bold rounded-full transition-all glow-hover gradient-bg-animated"
+                    className="shimmer-btn inline-flex items-center gap-2 px-7 py-3.5 bg-[var(--dark-action)] hover:bg-[var(--dark-action-hover)] active:bg-[var(--dark-action-pressed)] text-white text-sm font-bold rounded-full transition-colors"
                     style={{
-                      background: "linear-gradient(135deg, #CF4500, #F37338, #CF4500)",
-                      backgroundSize: "200% 200%",
-                      boxShadow: "0 4px 20px rgba(207,69,0,0.30)",
+                      boxShadow: "0 4px 20px rgba(124,58,237,0.32)",
                     }}
                   >
                     {t("surgeonCta")}
@@ -283,12 +277,13 @@ export default function DemoGuide({ defaultTab = "patient" }: DemoGuideProps) {
           .dg-dots     { animation: dg-dots-pulse 7s ease-in-out infinite; }
         }
 
-        /* Active tab — gradient fill with subtle glow */
+        /* Active tab — solid brand green fill */
         .dg-tab-active {
-          background: linear-gradient(135deg, #CF4500, #F37338);
+          background: var(--brand-green);
+          color: #FFFFFF;
           box-shadow:
-            0 4px 20px rgba(207,69,0,0.35),
-            0 1px 6px rgba(207,69,0,0.20);
+            0 4px 20px rgba(61,107,94,0.35),
+            0 1px 6px rgba(61,107,94,0.20);
         }
         /* Inactive tab hover — smooth fade */
         .dg-tab:not(.dg-tab-active) {

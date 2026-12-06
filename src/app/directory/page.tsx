@@ -65,12 +65,12 @@ export default async function DirectoryPage({
     const t = await getTranslations("Directory");
 
     return (
-        <div className="bg-[#F3F0EE] min-h-screen font-body">
+        <div className="bg-[var(--background)] min-h-screen font-body">
             <PageHero
                 label={t("pageHeroLabel") || "SURGEON DIRECTORY"}
                 title={
                     <>
-                        Find a <em className="font-serif text-[#CF4500] not-italic italic">Verified</em> Surgeon
+                        Find a <em className="font-serif text-[var(--brand-green)] not-italic italic">Verified</em> Surgeon
                     </>
                 }
                 subtitle={t("subtitle") || "Browse verified Faceify-powered surgeons and clinics across Asia-Pacific."}
@@ -88,18 +88,18 @@ export default async function DirectoryPage({
 
             {/* CTA */}
             <MarketingSection variant="white" className="py-16">
-                <div className="max-w-2xl mx-auto text-center bg-[#141413] rounded-[24px] p-10 sm:p-14 relative overflow-hidden shadow-level-2">
-                    <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[400px] h-[200px] bg-[#CF4500]/20 rounded-full blur-[80px] pointer-events-none" />
+                <div className="max-w-2xl mx-auto text-center bg-[var(--brand-panel)] rounded-[24px] p-10 sm:p-14 relative overflow-hidden shadow-level-2">
+                    <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[400px] h-[200px] bg-white/10 rounded-full blur-[80px] pointer-events-none" />
                     <div className="relative z-10">
                         <h2 className="text-2xl sm:text-3xl font-serif text-white mb-3">
                             {t("joinCTA") || "Want your clinic listed here?"}
                         </h2>
-                        <p className="text-white/60 mb-8 max-w-lg mx-auto leading-relaxed font-body">
+                        <p className="text-white/75 mb-8 max-w-lg mx-auto leading-relaxed font-body">
                             {t("joinDescription") || "Join Faceify's clinical program to get listed in our directory."}
                         </p>
                         <Link
                             href="/for-surgeons"
-                            className="inline-flex items-center gap-2 px-8 py-3.5 bg-[#CF4500] hover:bg-[#B53D00] text-white text-sm font-bold rounded-full transition-all shadow-sm"
+                            className="inline-flex items-center gap-2 px-8 py-3.5 bg-white text-[var(--brand-panel-btn-text)] hover:bg-[var(--brand-panel-btn-hover-bg)] hover:text-[var(--brand-panel-btn-hover-text)] text-sm font-bold rounded-full transition-all shadow-sm"
                         >
                             {t("joinButton") || "Join Faceify"} <ArrowRight className="w-4 h-4" />
                         </Link>

@@ -57,18 +57,18 @@ export default function DemographicsSelector({
   }`;
 
   return (
-    <div className="mb-6 rounded-2xl border border-[#D8D0C5]/70 bg-white p-4">
+    <div className="mb-6 rounded-2xl border border-[#D8D0C5]/70 dark:border-white/10 bg-white dark:bg-[var(--surface)] p-4">
       <button
         onClick={() => setExpanded((e) => !e)}
         className="flex w-full items-center justify-between text-left"
       >
         <div>
-          <p className="mb-0.5 font-sans text-[10px] uppercase tracking-[0.14em] text-[#8C8480]">
+          <p className="mb-0.5 font-sans text-[10px] uppercase tracking-[0.14em] text-[#8C8480] dark:text-[var(--text-muted)]">
             {t('detectedProfile')}
           </p>
-          <p className="font-body text-sm font-medium text-[#2C2C2C]">{detectedLabel}</p>
+          <p className="font-body text-sm font-medium text-[#2C2C2C] dark:text-[var(--text)]">{detectedLabel}</p>
         </div>
-        <span className="font-sans text-xs font-semibold text-[#7C9082] underline underline-offset-2">
+        <span className="font-sans text-xs font-semibold text-[#7C9082] dark:text-[var(--brand-green)] underline underline-offset-2">
           {expanded ? t('close') : t('tapToChange')}
         </span>
       </button>
@@ -77,7 +77,7 @@ export default function DemographicsSelector({
         <div className="mt-4 space-y-4">
           {/* Gender */}
           <div>
-            <p className="mb-2 font-sans text-[10px] font-medium uppercase tracking-[0.12em] text-[#6C6460]/80">
+            <p className="mb-2 font-sans text-[10px] font-medium uppercase tracking-[0.12em] text-[#6C6460]/80 dark:text-[var(--text-muted)]">
               {t('genderLabel')}
             </p>
             <div className="flex flex-wrap gap-2">
@@ -88,7 +88,7 @@ export default function DemographicsSelector({
                   className={`rounded-full border px-3 py-1.5 font-sans text-xs font-semibold transition-colors ${
                     selectedGender === g.value
                       ? 'border-[#7C9082] bg-[#7C9082] text-white'
-                      : 'border-[#D8D0C5] bg-white text-[#6C6460] hover:border-[#7C9082]'
+                      : 'border-[#D8D0C5] dark:border-white/15 bg-white dark:bg-[var(--surface-2)] text-[#6C6460] dark:text-[var(--text-muted)] hover:border-[#7C9082]'
                   }`}
                 >
                   {g.label}
@@ -99,7 +99,7 @@ export default function DemographicsSelector({
 
           {/* Ethnicity */}
           <div>
-            <p className="mb-2 font-sans text-[10px] font-medium uppercase tracking-[0.12em] text-[#6C6460]/80">
+            <p className="mb-2 font-sans text-[10px] font-medium uppercase tracking-[0.12em] text-[#6C6460]/80 dark:text-[var(--text-muted)]">
               {t('ethnicityLabel')}
             </p>
             <div className="flex flex-wrap gap-2">
@@ -110,7 +110,7 @@ export default function DemographicsSelector({
                   className={`rounded-full border px-3 py-1.5 font-sans text-xs font-semibold transition-colors ${
                     ethnicity === e.value
                       ? 'border-[#7C9082] bg-[#7C9082] text-white'
-                      : 'border-[#D8D0C5] bg-white text-[#6C6460] hover:border-[#7C9082]'
+                      : 'border-[#D8D0C5] dark:border-white/15 bg-white dark:bg-[var(--surface-2)] text-[#6C6460] dark:text-[var(--text-muted)] hover:border-[#7C9082]'
                   }`}
                 >
                   {e.label}
@@ -119,7 +119,7 @@ export default function DemographicsSelector({
             </div>
           </div>
 
-          <p className="font-body text-[10px] text-[#8C8480]">
+          <p className="font-body text-[10px] text-[#8C8480] dark:text-[var(--text-muted)]">
             {t('demographicsNote')}
           </p>
         </div>

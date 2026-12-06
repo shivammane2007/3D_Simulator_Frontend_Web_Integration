@@ -62,7 +62,7 @@ export function SurgeonCard({ surgeon, index }: { surgeon: SurgeonCardData; inde
 
     return (
         <motion.div
-            className="bg-white border border-slate-200 rounded-[20px] overflow-hidden hover:border-[#CF4500]/40 hover:shadow-md transition-all"
+            className="bg-[var(--surface)] border border-slate-200 dark:border-white/10 rounded-[20px] overflow-hidden hover:border-[var(--brand-green)]/50 hover:shadow-md transition-all"
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: index * 0.07, ease: "easeOut" }}
@@ -81,7 +81,7 @@ export function SurgeonCard({ surgeon, index }: { surgeon: SurgeonCardData; inde
                             />
                         </div>
                     ) : (
-                        <div className="w-12 h-12 rounded-xl bg-[#FDEEE7] border border-[#CF4500]/20 flex items-center justify-center text-[#CF4500] font-semibold text-sm shrink-0">
+                        <div className="w-12 h-12 rounded-xl bg-[var(--surface-2)] border border-[var(--brand-green)]/25 flex items-center justify-center text-[var(--brand-green)] font-semibold text-sm shrink-0">
                             {getInitials(surgeon.name)}
                         </div>
                     )}
@@ -91,11 +91,11 @@ export function SurgeonCard({ surgeon, index }: { surgeon: SurgeonCardData; inde
                                 {surgeon.name}
                             </h3>
                             {surgeon.verified && (
-                                <ShieldCheck className="w-4 h-4 text-[#CF4500] shrink-0" aria-label={t("verified")} />
+                                <ShieldCheck className="w-4 h-4 text-[var(--brand-green)] shrink-0" aria-label={t("verified")} />
                             )}
                             {surgeon.foundingPartner && (
                                 <span
-                                    className="inline-flex items-center gap-0.5 text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200"
+                                    className="inline-flex items-center gap-0.5 text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-[var(--surface-2)] text-[var(--brand-green)] border border-[var(--brand-green)]/25"
                                     aria-label="Founding Partner"
                                     title={surgeon.foundingPartnerCohort != null ? `Founding Partner #${surgeon.foundingPartnerCohort}` : "Founding Partner"}
                                 >
@@ -104,17 +104,17 @@ export function SurgeonCard({ surgeon, index }: { surgeon: SurgeonCardData; inde
                                 </span>
                             )}
                             {TIER_LABELS[surgeon.tier] && (
-                                <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-500 border border-slate-200">
+                                <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-[var(--surface-2)] text-[var(--text-muted)] border border-slate-200 dark:border-white/10">
                                     {TIER_LABELS[surgeon.tier]}
                                 </span>
                             )}
                         </div>
                         {surgeon.clinicName && (
-                            <p className="text-xs text-slate-600 font-body truncate mt-0.5">
+                            <p className="text-xs text-[var(--text-muted)] font-body truncate mt-0.5">
                                 {surgeon.clinicName}
                             </p>
                         )}
-                        <div className="flex items-center gap-2 text-xs text-slate-400 font-body mt-1">
+                        <div className="flex items-center gap-2 text-xs text-[var(--text-muted)] font-body mt-1">
                             {(surgeon.city || surgeon.country) && (
                                 <span className="inline-flex items-center gap-1">
                                     <MapPin className="w-3 h-3" />
@@ -128,7 +128,7 @@ export function SurgeonCard({ surgeon, index }: { surgeon: SurgeonCardData; inde
 
                 {/* Bio snippet */}
                 {surgeon.bio && (
-                    <p className="text-xs text-slate-500 font-body line-clamp-2 mb-4 leading-relaxed">
+                    <p className="text-xs text-[var(--text-muted)] font-body line-clamp-2 mb-4 leading-relaxed">
                         {surgeon.bio}
                     </p>
                 )}
@@ -140,13 +140,13 @@ export function SurgeonCard({ surgeon, index }: { surgeon: SurgeonCardData; inde
                             {surgeon.procedureSlugs.slice(0, 4).map((slug) => (
                                 <span
                                     key={slug}
-                                    className="text-[11px] font-medium text-slate-600 bg-warm border border-slate-200 px-2.5 py-1 rounded-lg font-body capitalize"
+                                    className="text-[11px] font-medium text-[var(--text-muted)] bg-warm border border-slate-200 dark:border-white/10 px-2.5 py-1 rounded-lg font-body capitalize"
                                 >
                                     {slug.replace(/-/g, " ")}
                                 </span>
                             ))}
                             {surgeon.procedureSlugs.length > 4 && (
-                                <span className="text-[11px] font-medium text-slate-500 bg-warm border border-slate-200 px-2.5 py-1 rounded-lg font-body">
+                                <span className="text-[11px] font-medium text-[var(--text-muted)] bg-warm border border-slate-200 dark:border-white/10 px-2.5 py-1 rounded-lg font-body">
                                     +{surgeon.procedureSlugs.length - 4}
                                 </span>
                             )}
@@ -155,29 +155,29 @@ export function SurgeonCard({ surgeon, index }: { surgeon: SurgeonCardData; inde
                 )}
 
                 {/* Actions */}
-                <div className="flex items-center gap-2 pt-2 border-t border-slate-100">
+                <div className="flex items-center gap-2 pt-2 border-t border-slate-100 dark:border-white/10">
                     {surgeon.slug ? (
                         <Link
                             href={`/directory/${surgeon.slug}`}
-                            className="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-4 bg-warm hover:bg-[#FDEEE7] text-ink hover:text-[#CF4500] text-xs font-semibold rounded-xl border border-slate-200 transition-colors"
+                            className="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-4 bg-warm hover:bg-[var(--surface-2)] text-[var(--text)] hover:text-[var(--action-link)] text-xs font-semibold rounded-xl border border-[var(--disabled-bg)] dark:border-white/10 transition-colors"
                             onClick={() => trackEvent("surgeon_profile_clicked", { surgeon_id: surgeon.id, surgeon_city: surgeon.city || "" })}
                         >
                             {t("viewProfile")}
-                            <ArrowRight className="w-3.5 h-3.5 text-[#CF4500]" />
+                            <ArrowRight className="w-3.5 h-3.5 text-[var(--action-link)]" />
                         </Link>
                     ) : surgeon.websiteUrl ? (
                         <a
                             href={surgeon.websiteUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-4 bg-warm hover:bg-[#FDEEE7] text-ink hover:text-[#CF4500] text-xs font-semibold rounded-xl border border-slate-200 transition-colors"
+                            className="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-4 bg-warm hover:bg-[var(--surface-2)] text-[var(--text)] hover:text-[var(--action-link)] text-xs font-semibold rounded-xl border border-[var(--disabled-bg)] dark:border-white/10 transition-colors"
                             onClick={(e) => e.stopPropagation()}
                         >
-                            <Globe className="w-3.5 h-3.5 text-[#CF4500]" />
+                            <Globe className="w-3.5 h-3.5 text-[var(--action-link)]" />
                             {t("visitWebsite")}
                         </a>
                     ) : (
-                        <span className="flex-1 flex items-center justify-center py-2.5 px-4 text-xs text-slate-400 border border-dashed border-slate-200 rounded-xl cursor-default">
+                        <span className="flex-1 flex items-center justify-center py-2.5 px-4 text-xs text-[var(--text-muted)] border border-dashed border-slate-200 dark:border-white/15 rounded-xl cursor-default">
                             {t("profileComingSoon")}
                         </span>
                     )}
@@ -185,7 +185,7 @@ export function SurgeonCard({ surgeon, index }: { surgeon: SurgeonCardData; inde
                     {surgeon.phone && (
                         <a
                             href={`tel:${surgeon.phone}`}
-                            className="p-2.5 text-slate-400 hover:text-[#CF4500] hover:bg-[#FDEEE7] border border-slate-200 rounded-xl transition-colors"
+                            className="p-2.5 text-[var(--text-muted)] hover:text-[var(--action-link)] hover:bg-[var(--surface-2)] border border-[var(--disabled-bg)] dark:border-white/10 rounded-xl transition-colors"
                             aria-label="Call clinic"
                             onClick={(e) => e.stopPropagation()}
                         >
@@ -197,7 +197,7 @@ export function SurgeonCard({ surgeon, index }: { surgeon: SurgeonCardData; inde
                             href={`https://wa.me/${surgeon.whatsapp.replace(/[^0-9]/g, "")}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="p-2.5 text-slate-400 hover:text-[#CF4500] hover:bg-[#FDEEE7] border border-slate-200 rounded-xl transition-colors"
+                            className="p-2.5 text-[var(--text-muted)] hover:text-[var(--action-link)] hover:bg-[var(--surface-2)] border border-[var(--disabled-bg)] dark:border-white/10 rounded-xl transition-colors"
                             aria-label="WhatsApp"
                             onClick={(e) => e.stopPropagation()}
                         >

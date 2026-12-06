@@ -30,10 +30,10 @@ export default function MetricsSection() {
   ];
 
   return (
-    <section className="py-20 md:py-28 bg-[#F3F0EE]">
+    <section className="py-20 md:py-28 bg-[var(--background)]">
       <div className="container-master">
         {/* Stadium Dark Frame (40px radius) */}
-        <div className="bg-[#141413] text-white rounded-[40px] p-10 md:p-16 shadow-level-2 space-y-12">
+        <div className="bg-[var(--brand-panel)] text-white rounded-[40px] p-10 md:p-16 shadow-level-2 space-y-12">
           {/* Header */}
           <div className="max-w-2xl space-y-3">
             <span className="text-eyebrow-master text-eyebrow-dot text-white/60">
@@ -51,7 +51,7 @@ export default function MetricsSection() {
                 <div className="text-4xl sm:text-5xl font-medium tracking-tight text-white font-display">
                   {metric.value}
                 </div>
-                <div className="text-xs font-bold uppercase tracking-wider text-[#F37338]">
+                <div className="text-xs font-bold uppercase tracking-wider text-white/85">
                   {metric.label}
                 </div>
                 <p className="text-xs text-white/70 leading-relaxed font-normal">

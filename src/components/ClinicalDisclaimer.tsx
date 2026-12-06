@@ -36,7 +36,7 @@ export default function ClinicalDisclaimer() {
                 initial={{ opacity: 0, y: 100 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 100 }}
-                className="fixed bottom-0 left-0 right-0 z-50 w-full max-w-full overflow-x-clip bg-[#141a24]/95 backdrop-blur-md border-t border-white/10 px-3 py-1.5 sm:p-3 shadow-2xl"
+                className="fixed bottom-0 left-0 right-0 z-50 w-full max-w-full overflow-x-clip bg-[var(--dark-surface)]/95 backdrop-blur-md border-t border-white/15 px-3 py-1.5 sm:p-3 shadow-2xl"
             >
                 <div className="container mx-auto px-1 sm:px-4 flex items-center justify-between gap-2 sm:gap-4">
                     <button
@@ -45,16 +45,16 @@ export default function ClinicalDisclaimer() {
                         aria-expanded={expanded}
                         className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1 min-h-[44px] sm:min-h-0 text-left sm:cursor-default"
                     >
-                        <ShieldAlert className="w-4 h-4 sm:w-5 sm:h-5 text-amber-500 shrink-0" aria-hidden="true" />
-                        <p className={`text-[11px] sm:text-xs text-slate-300 font-mono leading-tight min-w-0 ${expanded ? "" : "truncate sm:whitespace-normal"}`}>
-                            <strong className="text-amber-500 uppercase">{t("noticeLabel") || "CLINICAL NOTICE"}:</strong>{" "}
+                        <ShieldAlert className="w-4 h-4 sm:w-5 sm:h-5 text-[var(--dark-brand-green)] shrink-0" aria-hidden="true" />
+                        <p className={`text-[11px] sm:text-xs text-[var(--dark-text)] font-mono leading-tight min-w-0 ${expanded ? "" : "truncate sm:whitespace-normal"}`}>
+                            <strong className="text-[var(--dark-brand-green)] uppercase">{t("noticeLabel") || "CLINICAL NOTICE"}:</strong>{" "}
                             {t("noticeBody") || "For Patient Consultation Purposes Only. Not a Medical Device. The anatomical mesh provided by Faceify Labs is for illustrative consultation visualisation and does not replace in person clinical examination by a qualified surgeon."}
                         </p>
                     </button>
                     <button
                         type="button"
                         onClick={() => { sessionStorage.setItem(DISMISS_KEY, "1"); setIsVisible(false); }}
-                        className="min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-400 hover:text-white transition-colors shrink-0 cursor-pointer"
+                        className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[var(--dark-text-muted)] hover:text-white transition-colors shrink-0 cursor-pointer"
                         aria-label={t("dismiss") || "Dismiss"}
                     >
                         <X className="w-4 h-4" />

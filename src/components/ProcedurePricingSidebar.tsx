@@ -35,11 +35,11 @@ export function ProcedurePricingSidebar({ procedure }: ProcedurePricingSidebarPr
 
     return (
         <div>
-            <p className="text-xs text-[#696969] uppercase tracking-wider">Typical Cost Range</p>
-            <p className="text-sm text-[#141413] font-medium mt-0.5">
+            <p className="text-xs text-[var(--text-muted)] uppercase tracking-wider">Typical Cost Range</p>
+            <p className="text-sm text-[var(--text)] font-medium mt-0.5">
                 {formatPrice(price)}
             </p>
-            <p className="text-xs text-[#696969] mt-0.5">
+            <p className="text-xs text-[var(--text-muted)] mt-0.5">
                 {regionInfo.flag} {regionInfo.name}
             </p>
 
@@ -53,8 +53,8 @@ export function ProcedurePricingSidebar({ procedure }: ProcedurePricingSidebarPr
                             inline-flex items-center gap-1 px-2 py-1 rounded-md text-xs font-medium
                             transition-all duration-200 border
                             ${region === r.id
-                                ? 'bg-[#CF4500] text-white border-[#CF4500] shadow-sm'
-                                : 'bg-white text-[#555555] border-black/10 hover:border-[#CF4500]/40 hover:text-[#141413]'
+                                ? 'bg-[var(--brand-green)] text-[var(--on-brand-green)] border-[var(--brand-green)] shadow-sm'
+                                : 'bg-[var(--surface)] text-[var(--text-muted)] border-black/10 dark:border-white/15 hover:border-[var(--brand-green)]/45 hover:text-[var(--text)]'
                             }
                         `}
                         aria-pressed={region === r.id}

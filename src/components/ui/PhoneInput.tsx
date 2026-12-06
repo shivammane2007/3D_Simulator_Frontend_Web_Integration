@@ -187,21 +187,21 @@ export default function PhoneInput({
         className={`flex border rounded-lg transition-colors ${
           hasError
             ? "border-red-400 ring-2 ring-red-400/20"
-            : "border-slate-200 focus-within:ring-2 focus-within:ring-sage/30 focus-within:border-sage"
+            : "border-slate-200 dark:border-white/15 focus-within:ring-2 focus-within:ring-sage/30 focus-within:border-sage"
         }`}
       >
         <button
           type="button"
           onClick={() => setDropdownOpen(!dropdownOpen)}
           disabled={disabled}
-          className="flex items-center gap-1.5 px-3 py-2.5 bg-slate-50 border-r border-slate-200 rounded-l-lg hover:bg-slate-100 transition-colors text-sm min-w-[90px] disabled:opacity-60 disabled:cursor-not-allowed"
+          className="flex items-center gap-1.5 px-3 py-2.5 bg-slate-50 dark:bg-[var(--surface-2)] border-r border-slate-200 dark:border-white/15 rounded-l-lg hover:bg-slate-100 dark:hover:bg-[var(--disabled-bg)] transition-colors text-sm min-w-[90px] disabled:opacity-60 disabled:cursor-not-allowed"
           aria-label={`Select country code, currently ${country.name} ${country.dial}`}
           aria-expanded={dropdownOpen}
           aria-haspopup="listbox"
         >
           <span className="text-base leading-none">{FLAG_EMOJI[country.code]}</span>
-          <span className="text-xs text-slate-700 font-medium">{country.dial}</span>
-          <ChevronDown className={`w-3 h-3 text-slate-400 transition-transform ${dropdownOpen ? "rotate-180" : ""}`} />
+          <span className="text-xs text-[var(--text)] font-medium">{country.dial}</span>
+          <ChevronDown className={`w-3 h-3 text-[var(--text-muted)] transition-transform ${dropdownOpen ? "rotate-180" : ""}`} />
         </button>
 
         <input
@@ -215,20 +215,20 @@ export default function PhoneInput({
           placeholder={placeholder ?? "912 345 6789"}
           aria-invalid={hasError}
           aria-describedby={ariaDescribedBy}
-          className="flex-1 px-3 py-2.5 text-sm text-slate-900 focus:outline-none bg-white rounded-r-lg min-w-0 disabled:opacity-60 placeholder:text-slate-300"
+          className="flex-1 px-3 py-2.5 text-sm text-[var(--text)] focus:outline-none bg-[var(--surface)] dark:bg-[var(--surface-2)] rounded-r-lg min-w-0 disabled:opacity-60 placeholder:text-slate-300 dark:placeholder:text-[var(--text-muted)]/60"
         />
       </div>
 
       {dropdownOpen && (
-        <div className="absolute top-full left-0 z-50 mt-1 w-64 max-h-60 bg-white border border-slate-200 rounded-lg shadow-xl overflow-hidden">
-          <div className="p-2 border-b border-slate-100">
+        <div className="absolute top-full left-0 z-50 mt-1 w-64 max-h-60 bg-[var(--surface)] border border-slate-200 dark:border-white/15 rounded-lg shadow-xl overflow-hidden">
+          <div className="p-2 border-b border-slate-100 dark:border-white/10">
             <input
               ref={searchInputRef}
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search country..."
-              className="w-full px-2.5 py-1.5 text-xs text-slate-900 border border-slate-200 rounded-md focus:outline-none focus:ring-1 focus:ring-sage/30"
+              className="w-full px-2.5 py-1.5 text-xs text-[var(--text)] bg-[var(--surface)] dark:bg-[var(--surface-2)] border border-slate-200 dark:border-white/15 rounded-md focus:outline-none focus:ring-1 focus:ring-sage/30"
             />
           </div>
           <ul role="listbox" className="overflow-y-auto max-h-44">
@@ -239,20 +239,20 @@ export default function PhoneInput({
                   role="option"
                   aria-selected={c.code === countryCode}
                   onClick={() => handleCountrySelect(c.code)}
-                  className={`w-full flex items-center gap-2.5 px-3 py-2 text-xs hover:bg-slate-50 transition-colors ${
+                  className={`w-full flex items-center gap-2.5 px-3 py-2 text-xs hover:bg-slate-50 dark:hover:bg-[var(--surface-2)] transition-colors ${
                     c.code === countryCode
-                      ? "bg-sage/5 text-sage font-semibold"
-                      : "text-slate-700"
+                      ? "bg-sage/5 dark:bg-sage/10 text-sage font-semibold"
+                      : "text-[var(--text)]"
                   }`}
                 >
                   <span className="text-sm">{FLAG_EMOJI[c.code]}</span>
                   <span className="flex-1 text-left truncate">{c.name}</span>
-                  <span className="text-slate-400 font-mono">{c.dial}</span>
+                  <span className="text-[var(--text-muted)] font-mono">{c.dial}</span>
                 </button>
               </li>
             ))}
             {filteredCountries.length === 0 && (
-              <li className="px-3 py-4 text-xs text-slate-400 text-center">
+              <li className="px-3 py-4 text-xs text-[var(--text-muted)] text-center">
                 No countries found
               </li>
             )}

@@ -128,7 +128,7 @@ export default function ProcedureStickyNav({
     return (
         <nav
             aria-label="Sections on this page"
-            className={`sm:hidden sticky z-40 bg-warm/95 backdrop-blur border-b border-slate-200 transition-all duration-300 ${
+            className={`sm:hidden sticky z-40 bg-warm/95 backdrop-blur border-b border-slate-200 dark:border-white/10 transition-all duration-300 ${
                 revealed
                     ? "opacity-100 translate-y-0"
                     : "opacity-0 -translate-y-2 pointer-events-none"
@@ -147,8 +147,8 @@ export default function ProcedureStickyNav({
                                 aria-current={isActive ? "true" : undefined}
                                 className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-body font-semibold transition-colors whitespace-nowrap ${
                                     isActive
-                                        ? "bg-[#CF4500] text-white shadow-sm"
-                                        : "bg-white text-[#555555] hover:text-[#141413] border border-black/10"
+                                        ? "bg-[var(--brand-green)] text-[var(--on-brand-green)] shadow-sm"
+                                        : "bg-[var(--surface)] text-[var(--text-muted)] hover:text-[var(--text)] border border-black/10 dark:border-white/15"
                                 }`}
                             >
                                 {item.label}

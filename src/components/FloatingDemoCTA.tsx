@@ -101,7 +101,7 @@ export default function FloatingDemoCTA() {
             <button
                 type="button"
                 onClick={handleClick}
-                className="flex min-h-11 items-center gap-2 pl-4 pr-5 py-3 rounded-full bg-sage hover:bg-sage-light text-white text-sm font-bold shadow-lg shadow-sage/30 transition-colors"
+                className="flex min-h-11 items-center gap-2 pl-4 pr-5 py-3 rounded-full bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-sm font-bold shadow-lg shadow-[var(--action)]/25 transition-colors"
             >
                 <CalendarDays className="w-4 h-4" aria-hidden="true" />
                 <span>Book a Demo</span>
@@ -111,7 +111,7 @@ export default function FloatingDemoCTA() {
                 onClick={handleDismiss}
                 aria-label="Dismiss for 7 days"
                 title="Dismiss"
-                className="w-11 h-11 rounded-full bg-warm border border-slate-200 text-slate-500 hover:text-ink hover:border-slate-400 flex items-center justify-center shadow-sm transition-colors"
+                className="w-11 h-11 rounded-full bg-[var(--surface)] border border-[var(--disabled-bg)] text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--brand-green)] flex items-center justify-center shadow-sm transition-colors"
             >
                 <X className="w-4 h-4" aria-hidden="true" />
             </button>

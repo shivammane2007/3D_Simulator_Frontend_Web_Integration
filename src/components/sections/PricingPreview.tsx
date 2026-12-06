@@ -13,30 +13,30 @@ export default function PricingPreview() {
   const [billingCycle, setBillingCycle] = useState<'monthly' | 'annual'>('annual');
 
   return (
-    <section className="py-20 md:py-28 bg-[#F3F0EE] border-t border-black/5">
+    <section className="py-20 md:py-28 bg-[var(--background)] border-t border-black/5 dark:border-white/10">
       <div className="container-master">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-14 space-y-3">
           <span className="text-eyebrow-master text-eyebrow-dot">
             {t('TRANSPARENT SUBSCRIPTIONS')}
           </span>
-          <h2 className="text-h2-section text-[#141413]">
+          <h2 className="text-h2-section text-[var(--text)]">
             {t('Predictable pricing for practices of any scale.')}
           </h2>
-          <p className="text-sm text-[#555555]">
+          <p className="text-sm text-[var(--text-muted)]">
             {t('No per-procedure surcharge, no scanner hardware leases. Simple monthly or annual subscriptions.')}
           </p>
 
           {/* Toggle Pills (20px radius) */}
-          <div className="mt-8 inline-flex max-w-full flex-wrap justify-center items-center gap-1.5 p-1.5 rounded-full bg-white border border-black/5 shadow-level-1">
+          <div className="mt-8 inline-flex max-w-full flex-wrap justify-center items-center gap-1.5 p-1.5 rounded-full bg-[var(--surface)] border border-black/5 dark:border-white/10 shadow-level-1">
             <button
               type="button"
               onClick={() => setBillingCycle('monthly')}
               className={cn(
                 'min-h-[44px] px-5 py-2 text-xs font-medium rounded-full transition-all cursor-pointer inline-flex items-center justify-center',
                 billingCycle === 'monthly'
-                  ? 'bg-[#141413] text-[#F3F0EE]'
-                  : 'text-[#555555] hover:text-[#141413]'
+                  ? 'bg-[var(--brand-green)] text-[var(--on-brand-green)]'
+                  : 'text-[var(--text-muted)] hover:text-[var(--text)]'
               )}
             >
               {t('Monthly billing')}
@@ -47,14 +47,14 @@ export default function PricingPreview() {
               className={cn(
                 'min-h-[44px] px-5 py-2 text-xs font-medium rounded-full transition-all flex items-center justify-center gap-1.5 cursor-pointer',
                 billingCycle === 'annual'
-                  ? 'bg-[#141413] text-[#F3F0EE]'
-                  : 'text-[#555555] hover:text-[#141413]'
+                  ? 'bg-[var(--brand-green)] text-[var(--on-brand-green)]'
+                  : 'text-[var(--text-muted)] hover:text-[var(--text)]'
               )}
             >
               <span>{t('Annual billing')}</span>
               <span className={cn(
                 'text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider',
-                billingCycle === 'annual' ? 'bg-[#CF4500] text-white' : 'bg-[#FDEEE7] text-[#CF4500]'
+                billingCycle === 'annual' ? 'bg-[var(--brand-green)] text-[var(--on-brand-green)]' : 'bg-[var(--surface-2)] text-[var(--brand-green)]'
               )}>
                 {t('Save 20%')}
               </span>
@@ -76,12 +76,12 @@ export default function PricingPreview() {
                 className={cn(
                   'rounded-[40px] p-8 md:p-10 flex flex-col justify-between transition-all relative',
                   plan.highlight
-                    ? 'bg-[#141413] text-white shadow-level-2 md:-translate-y-2'
-                    : 'bg-[#FCFBFA] text-[#141413] border border-black/5 shadow-level-1 hover:shadow-level-2'
+                    ? 'bg-[var(--brand-tint-subtle)] text-[var(--text)] border-2 border-[var(--brand-green)] shadow-level-2 md:-translate-y-2'
+                    : 'bg-[var(--surface)] text-[var(--text)] border border-black/5 dark:border-white/10 shadow-level-1 hover:shadow-level-2'
                 )}
               >
                 {plan.badge && (
-                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#CF4500] text-white text-[10px] font-bold uppercase tracking-widest px-3.5 py-1 rounded-full shadow-sm">
+                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[var(--brand-green)] text-[var(--on-brand-green)] text-[10px] font-bold uppercase tracking-widest px-3.5 py-1 rounded-full shadow-sm">
                     {t(plan.badge)}
                   </div>
                 )}
@@ -90,7 +90,7 @@ export default function PricingPreview() {
                   <h3 className="text-xl font-medium tracking-tight font-display mb-1">
                     {t(plan.name)}
                   </h3>
-                  <p className={cn("text-xs mb-8", plan.highlight ? "text-white/70" : "text-[#555555]")}>
+                  <p className={cn("text-xs mb-8", plan.highlight ? "text-[var(--text-muted)]" : "text-[var(--text-muted)]")}>
                     {t(plan.tagline)}
                   </p>
 
@@ -101,7 +101,7 @@ export default function PricingPreview() {
                         <span className="text-5xl font-medium tracking-tight font-display">
                           ${price}
                         </span>
-                        <span className={cn("text-xs", plan.highlight ? "text-white/60" : "text-[#696969]")}>
+                        <span className={cn("text-xs", plan.highlight ? "text-[var(--text-muted)]" : "text-[var(--text-muted)]")}>
                           / month
                         </span>
                       </div>
@@ -116,8 +116,8 @@ export default function PricingPreview() {
                   <ul className="space-y-3 mb-8">
                     {plan.features.slice(0, 5).map((feature, idx) => (
                       <li key={idx} className="flex items-start gap-3 text-xs">
-                        <Check className={cn("w-4 h-4 shrink-0 mt-0.5", plan.highlight ? "text-[#F37338]" : "text-[#CF4500]")} />
-                        <span className={plan.highlight ? "text-white/90" : "text-[#141413]"}>
+                        <Check className="w-4 h-4 shrink-0 mt-0.5 text-[var(--brand-green)]" />
+                        <span className="text-[var(--text)]">
                           {t(feature)}
                         </span>
                       </li>
@@ -130,8 +130,8 @@ export default function PricingPreview() {
                   className={cn(
                     'w-full min-h-[44px] py-3 rounded-[20px] text-xs font-medium tracking-tight text-center transition-all inline-flex items-center justify-center gap-2',
                     plan.highlight
-                      ? 'bg-white text-[#141413] hover:bg-[#F3F0EE]'
-                      : 'bg-[#141413] text-[#F3F0EE] hover:bg-[#262627]'
+                      ? 'bg-[var(--action)] text-white hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)]'
+                      : 'bg-[var(--surface)] text-[var(--action-link)] border border-[var(--action)]/35 hover:bg-[var(--action)] hover:text-white'
                   )}
                 >
                   <span>{t(plan.ctaText)}</span>

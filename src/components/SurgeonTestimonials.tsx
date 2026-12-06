@@ -75,7 +75,7 @@ const TESTIMONIALS: Testimonial[] = [
 const AVATAR_COLORS = [
     "from-sage to-sage-light",
     "from-blue-500 to-indigo-600",
-    "from-indigo-500 to-sage",
+    "from-[var(--teal-decor)] to-sage",
     "from-sage-light to-sage",
 ];
 
@@ -104,7 +104,7 @@ function TestimonialCard({
 }) {
     return (
         <motion.div
-            className="bg-[#111111] border border-slate-800/60 rounded-xl p-6 flex flex-col hover:border-slate-700 transition-colors min-w-[300px] sm:min-w-0"
+            className="bg-[var(--dark-surface)] border border-white/10 rounded-xl p-6 flex flex-col hover:border-[var(--dark-brand-green)]/40 transition-colors min-w-[300px] sm:min-w-0"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -224,10 +224,10 @@ export default function SurgeonTestimonials({
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                 >
-                    <span className="text-sage-light text-xs font-bold tracking-widest uppercase mb-3 block">
+                    <span className="text-[var(--brand-green)] text-xs font-bold tracking-widest uppercase mb-3 block">
                         {label}
                     </span>
-                    <h3 className="text-3xl font-bold text-white">
+                    <h3 className="text-3xl font-bold text-[var(--text)]">
                         {heading}
                     </h3>
                 </motion.div>
@@ -247,7 +247,7 @@ export default function SurgeonTestimonials({
                 <ScrollDots count={TESTIMONIALS.length} active={activeIndex} />
 
                 {showDisclaimer && (
-                    <p className="text-center text-[10px] text-slate-600 mt-6 max-w-2xl mx-auto leading-relaxed">
+                    <p className="text-center text-[10px] text-[var(--text-muted)] mt-6 max-w-2xl mx-auto leading-relaxed">
                         Quotes from early-access surgeons. Names abbreviated
                         for privacy at each surgeon&apos;s request during
                         pre-launch; we replace them with verified
