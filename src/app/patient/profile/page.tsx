@@ -162,10 +162,10 @@ export default function PatientProfilePage() {
     <div className="space-y-8 pb-12 font-sans">
       {/* Page Header */}
       <div>
-        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)] font-sans mb-1">
+        <h1 className="text-2xl sm:text-3xl font-normal tracking-tight text-[var(--text)] font-headline mb-1">
           My Profile
         </h1>
-        <p className="text-sm text-[var(--text-muted)] font-sans max-w-2xl">
+        <p className="text-base text-[var(--text-muted)] font-sans max-w-2xl">
           Your personal space on Faceify Labs. Share what you&apos;re comfortable with; surgeons use this to serve you better.
         </p>
       </div>
@@ -299,9 +299,9 @@ export default function PatientProfilePage() {
             <button
               type="submit"
               disabled={isSaving}
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-xs font-bold transition-all cursor-pointer disabled:opacity-50"
+              className="min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-sm font-semibold transition-colors cursor-pointer disabled:opacity-50"
             >
-              {isSaving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
+              {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
               <span>Save Changes</span>
             </button>
 
@@ -339,7 +339,7 @@ export default function PatientProfilePage() {
               aria-checked={notifConsultations}
               onClick={() => handleToggleNotif('consultations', !notifConsultations)}
               className={`shrink-0 relative w-11 h-6 rounded-full transition-colors focus:outline-none cursor-pointer ${
-                notifConsultations ? 'bg-[#23493F] dark:bg-[var(--brand-green)]' : 'bg-black/15 dark:bg-white/20'
+                notifConsultations ? 'bg-[var(--brand-green)]' : 'bg-black/15 dark:bg-white/20'
               }`}
             >
               <span
@@ -366,7 +366,7 @@ export default function PatientProfilePage() {
               aria-checked={notifSimulations}
               onClick={() => handleToggleNotif('simulations', !notifSimulations)}
               className={`shrink-0 relative w-11 h-6 rounded-full transition-colors focus:outline-none cursor-pointer ${
-                notifSimulations ? 'bg-[#23493F] dark:bg-[var(--brand-green)]' : 'bg-black/15 dark:bg-white/20'
+                notifSimulations ? 'bg-[var(--brand-green)]' : 'bg-black/15 dark:bg-white/20'
               }`}
             >
               <span
@@ -393,7 +393,7 @@ export default function PatientProfilePage() {
               aria-checked={notifUpdates}
               onClick={() => handleToggleNotif('updates', !notifUpdates)}
               className={`shrink-0 relative w-11 h-6 rounded-full transition-colors focus:outline-none cursor-pointer ${
-                notifUpdates ? 'bg-[#23493F] dark:bg-[var(--brand-green)]' : 'bg-black/15 dark:bg-white/20'
+                notifUpdates ? 'bg-[var(--brand-green)]' : 'bg-black/15 dark:bg-white/20'
               }`}
             >
               <span

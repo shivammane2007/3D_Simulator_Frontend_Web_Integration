@@ -49,13 +49,13 @@ export default function ProcedureTimeline({ procedureSlug }: ProcedureTimelinePr
             <div className="container mx-auto px-5 md:px-8">
                 <div className="max-w-5xl mx-auto">
                     <div className="text-center mb-10 md:mb-12">
-                        <p className="text-[0.7rem] font-body font-semibold tracking-[0.15em] uppercase text-[var(--brand-green)] mb-3">
+                        <p className="text-[13px] font-body font-semibold tracking-[0.15em] uppercase text-[var(--brand-green)] mb-3">
                             What to expect
                         </p>
-                        <h2 className="text-2xl md:text-3xl font-body font-semibold text-ink leading-tight">
+                        <h2 className="text-2xl md:text-3xl font-headline font-normal text-[var(--text)] leading-tight">
                             Your timeline, day by day
                         </h2>
-                        <p className="mt-3 text-sm text-[var(--text-muted)] font-body max-w-xl mx-auto">
+                        <p className="mt-3 text-base text-[var(--text-muted)] font-body max-w-xl mx-auto">
                             Typical milestones for an aesthetic-procedure patient. Your surgeon will personalise the plan during your consultation.
                         </p>
                     </div>
@@ -85,13 +85,13 @@ export default function ProcedureTimeline({ procedureSlug }: ProcedureTimelinePr
                                         <div className="relative z-10 w-16 h-16 rounded-full bg-[var(--surface)] dark:bg-[var(--surface-2)] border-2 border-[var(--brand-green)]/30 flex items-center justify-center mb-4 shadow-sm">
                                             <Icon className="w-6 h-6 text-[var(--brand-green)]" aria-hidden="true" />
                                         </div>
-                                        <p className="text-xs font-body font-semibold text-[var(--brand-green)] uppercase tracking-wider mb-1">
+                                        <p className="text-[13px] font-body font-semibold text-[var(--brand-green)] uppercase tracking-wider mb-1">
                                             {step.when}
                                         </p>
-                                        <p className="text-sm font-body font-semibold text-ink mb-1.5">
+                                        <p className="text-base font-headline font-normal text-[var(--text)] mb-1.5">
                                             {step.label}
                                         </p>
-                                        <p className="text-xs text-[var(--text-muted)] font-body leading-relaxed">
+                                        <p className="text-sm text-[var(--text-muted)] font-body leading-relaxed">
                                             {step.description}
                                         </p>
                                     </motion.li>
@@ -119,13 +119,13 @@ export default function ProcedureTimeline({ procedureSlug }: ProcedureTimelinePr
                                         <div className="absolute -left-12 top-0 w-10 h-10 rounded-full bg-[var(--surface)] dark:bg-[var(--surface-2)] border-2 border-[var(--brand-green)]/30 flex items-center justify-center shadow-sm">
                                             <Icon className="w-4 h-4 text-[var(--brand-green)]" aria-hidden="true" />
                                         </div>
-                                        <p className="text-[10px] font-body font-semibold text-[var(--brand-green)] uppercase tracking-wider mb-0.5">
+                                        <p className="text-[13px] font-body font-semibold text-[var(--brand-green)] uppercase tracking-wider mb-0.5">
                                             {step.when}
                                         </p>
-                                        <p className="text-sm font-body font-semibold text-ink mb-1">
+                                        <p className="text-base font-headline font-normal text-[var(--text)] mb-1">
                                             {step.label}
                                         </p>
-                                        <p className="text-xs text-[var(--text-muted)] font-body leading-relaxed">
+                                        <p className="text-sm text-[var(--text-muted)] font-body leading-relaxed">
                                             {step.description}
                                         </p>
                                     </motion.li>
@@ -134,7 +134,7 @@ export default function ProcedureTimeline({ procedureSlug }: ProcedureTimelinePr
                         </div>
                     </ol>
 
-                    <p className="text-center text-[11px] text-[#696969] font-body mt-8 max-w-md mx-auto italic">
+                    <p className="text-center text-[13px] text-[var(--text-muted)] font-body mt-8 max-w-md mx-auto italic">
                         Educational guidance only. Actual recovery and final-result timelines vary by individual, surgeon, and procedure complexity.
                     </p>
                 </div>

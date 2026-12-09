@@ -37,6 +37,7 @@ export default function FloatingDemoCTA() {
     const pathname = usePathname();
     const [revealed, setRevealed] = useState(false);
     const [dismissed, setDismissed] = useState(true);
+    const [overFooter, setOverFooter] = useState(false);
 
     useEffect(() => {
         let dismissedNow = false;
@@ -50,6 +51,18 @@ export default function FloatingDemoCTA() {
         const id = window.setTimeout(() => setDismissed(dismissedNow), 0);
         return () => window.clearTimeout(id);
     }, []);
+
+    useEffect(() => {
+        if (dismissed) return;
+        const footer = document.querySelector("footer");
+        if (!footer || typeof IntersectionObserver === "undefined") return;
+        const observer = new IntersectionObserver(
+            ([entry]) => setOverFooter(Boolean(entry?.isIntersecting)),
+            { threshold: 0.05 },
+        );
+        observer.observe(footer);
+        return () => observer.disconnect();
+    }, [dismissed, pathname]);
 
     useEffect(() => {
         if (dismissed) return;
@@ -92,7 +105,7 @@ export default function FloatingDemoCTA() {
     return (
         <div
             className={`hidden lg:flex items-center gap-2 fixed right-6 bottom-6 z-[55] transition-all duration-500 ${
-                revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3 pointer-events-none"
+                revealed && !overFooter ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3 pointer-events-none"
             }`}
             role="region"
             aria-label="Book a demo"
@@ -100,7 +113,7 @@ export default function FloatingDemoCTA() {
             <button
                 type="button"
                 onClick={handleClick}
-                className="flex min-h-11 items-center gap-2 pl-4 pr-5 py-3 rounded-full bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-sm font-bold shadow-lg shadow-[var(--action)]/25 transition-colors"
+                className="flex min-h-11 items-center gap-2 pl-4 pr-5 py-3 rounded-full bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-sm font-bold shadow-lg shadow-[var(--action)]/25 ring-2 ring-[var(--surface)]/85 transition-colors cursor-pointer"
             >
                 <CalendarDays className="w-4 h-4" aria-hidden="true" />
                 <span>Book a Demo</span>

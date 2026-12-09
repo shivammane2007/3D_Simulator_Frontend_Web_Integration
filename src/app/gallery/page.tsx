@@ -355,9 +355,10 @@ export default function GalleryPage() {
               return (
                 <button
                   key={f}
+                  type="button"
                   onClick={() => setActiveFilter(f)}
                   aria-pressed={isActive}
-                  className={`px-5 py-2 rounded-full text-xs font-semibold tracking-tight transition-all cursor-pointer ${
+                  className={`min-h-[44px] px-5 py-2.5 rounded-full text-[13px] sm:text-sm font-semibold tracking-tight transition-all cursor-pointer ${
                     isActive
                       ? 'bg-[var(--brand-green)] text-[var(--on-brand-green)] shadow-sm'
                       : 'bg-[var(--surface)] border border-black/10 dark:border-white/10 text-[var(--text-muted)] hover:text-[var(--text)] hover:border-black/20 dark:hover:border-white/25'
@@ -402,14 +403,14 @@ export default function GalleryPage() {
                 <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-                      <h3 className="font-semibold text-[var(--text)] text-sm">
+                      <h3 className="font-headline font-normal text-[var(--text)] text-lg">
                         {c.procedure}
                       </h3>
-                      <span className="text-[11px] text-[var(--text-muted)]">
+                      <span className="text-[13px] text-[var(--text-muted)]">
                         — {c.viewLabel} · Case {c.id}
                       </span>
                       <span
-                        className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
+                        className={`text-[13px] font-semibold px-2.5 py-0.5 rounded-full border ${
                           c.type === 'Surgical'
                             ? 'text-[var(--brand-green)] bg-[var(--brand-green)]/10 border-[var(--brand-green)]/25'
                             : 'text-[var(--brand-green)] bg-[var(--surface-2)] border-[var(--brand-green)]/20'
@@ -419,23 +420,23 @@ export default function GalleryPage() {
                       </span>
                     </div>
 
-                    <p className="text-xs text-[var(--text-muted)] mb-3 leading-relaxed">
+                    <p className="text-sm text-[var(--text-muted)] mb-3 leading-relaxed">
                       {c.description}
                     </p>
                   </div>
 
                   <div className="flex items-center justify-between pt-2 border-t border-black/5 dark:border-white/10 mt-auto">
-                    <p className="text-[11px] text-[var(--text-muted)] flex items-center gap-1">
-                      <MapPin className="w-3 h-3 text-[var(--brand-green)]" aria-hidden="true" />
+                    <p className="text-[13px] text-[var(--text-muted)] flex items-center gap-1">
+                      <MapPin className="w-3.5 h-3.5 text-[var(--brand-green)]" aria-hidden="true" />
                       {c.region}
                     </p>
                     {c.status === 'live' ? (
-                      <span className="text-[10px] font-bold text-[var(--brand-green)] bg-[var(--surface-2)] px-2 py-0.5 rounded-full border border-[var(--brand-green)]/25 flex items-center gap-1">
+                      <span className="text-[13px] font-semibold text-[var(--brand-green)] bg-[var(--surface-2)] px-2.5 py-0.5 rounded-full border border-[var(--brand-green)]/25 flex items-center gap-1">
                         <span className="w-1.5 h-1.5 rounded-full bg-[var(--brand-green)] animate-pulse" />
                         Live
                       </span>
                     ) : (
-                      <span className="text-[10px] font-bold text-[var(--text-muted)] bg-[var(--surface-2)] px-2 py-0.5 rounded-full border border-black/10 dark:border-white/15">
+                      <span className="text-[13px] font-semibold text-[var(--text-muted)] bg-[var(--surface-2)] px-2.5 py-0.5 rounded-full border border-black/10 dark:border-white/15">
                         Coming Soon
                       </span>
                     )}
@@ -446,24 +447,24 @@ export default function GalleryPage() {
           </div>
 
           {/* ── 3. Pipeline Notice ── */}
-          <div className="mt-10 flex items-center justify-center gap-3 text-xs text-[var(--text-muted)]">
-            <Microscope className="w-4 h-4 text-[var(--brand-green)]" aria-hidden="true" />
+          <div className="mt-10 flex items-center justify-center gap-3 text-[13px] text-[var(--text-muted)]">
+            <Microscope className="w-4 h-4 text-[var(--brand-green)] shrink-0" aria-hidden="true" />
             <p>More cases being added from our clinical pilots across Bangkok, Seoul, Singapore &amp; Mumbai.</p>
           </div>
 
           {/* ── 4. Bottom CTA ── */}
           <div className="max-w-2xl mx-auto text-center bg-[var(--brand-panel)] rounded-[24px] p-10 sm:p-14 relative overflow-hidden mt-16 shadow-level-2">
             <div className="relative z-10 space-y-4">
-              <h2 className="text-2xl sm:text-3xl font-display text-white font-medium">
+              <h2 className="text-2xl sm:text-3xl font-headline text-white font-normal">
                 Want to see Faceify in action at your practice?
               </h2>
-              <p className="text-white/80 max-w-lg mx-auto leading-relaxed text-sm">
+              <p className="text-white/85 max-w-lg mx-auto leading-relaxed text-base">
                 Get a personalized walkthrough. We&apos;ll show you how the simulator fits into your consultation workflow.
               </p>
               <div className="pt-2">
                 <Link
                   href={routes.consultation}
-                  className="inline-flex items-center gap-2 px-8 py-3.5 bg-white text-[var(--brand-panel-btn-text)] hover:bg-[var(--brand-panel-btn-hover-bg)] hover:text-[var(--brand-panel-btn-hover-text)] text-sm font-bold rounded-full transition-all shadow-sm"
+                  className="min-h-[48px] inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-white text-[var(--brand-panel-btn-text)] hover:bg-[var(--brand-panel-btn-hover-bg)] hover:text-[var(--brand-panel-btn-hover-text)] text-base font-semibold rounded-full transition-all shadow-sm"
                 >
                   <span>Book a Demo</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />

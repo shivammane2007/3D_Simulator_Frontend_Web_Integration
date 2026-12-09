@@ -200,7 +200,7 @@ export default async function ProcedureExplainerPage({
                     </ul>
 
                     <div className="mt-12 max-w-[960px]">
-                        <h3 className="font-body text-sm font-semibold text-ink">{t('evidence.sourcesHeading')}</h3>
+                        <h3 className="font-headline text-base font-medium text-ink">{t('evidence.sourcesHeading')}</h3>
                         <ul className="mt-4 list-disc space-y-3 pl-5 font-body text-sm leading-relaxed text-slate-hp marker:text-[var(--brand-green)]">
                             {[...RHINOPLASTY_EVIDENCE]
                                 .sort((a, b) => RESEARCH_SOURCES[a].authors.localeCompare(RESEARCH_SOURCES[b].authors))

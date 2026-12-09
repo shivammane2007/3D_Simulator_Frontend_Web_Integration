@@ -216,24 +216,24 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         {/* In-article CTA Section */}
         <section className="bg-[var(--brand-panel)] text-white py-14 px-6 sm:px-10 rounded-[32px] my-16 text-center relative overflow-hidden shadow-level-2">
           <div className="relative z-10 max-w-xl mx-auto space-y-4">
-            <p className="text-[11px] font-bold text-white/80 uppercase tracking-widest">Faceify Labs</p>
-            <h2 className="text-2xl md:text-3xl font-serif text-white leading-tight font-normal">
+            <p className="text-[13px] font-bold text-white/85 uppercase tracking-widest">Faceify Labs</p>
+            <h2 className="text-2xl md:text-3xl font-headline text-white leading-tight font-normal">
               On-device simulation by default.{' '}
-              <em className="font-serif text-white/95 underline decoration-[var(--teal-decor)] underline-offset-4 italic">Zero egress unless you save.</em>
+              <em className="font-headline text-white/95 underline decoration-[var(--teal-decor)] underline-offset-4 italic">Zero egress unless you save.</em>
             </h2>
-            <p className="text-white/85 text-sm md:text-base leading-relaxed max-w-md mx-auto">
+            <p className="text-white/85 text-base leading-relaxed max-w-md mx-auto">
               Every simulation runs entirely within your hardware. No uploads, no server round-trips, no third-party data exposure, ever.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3 pt-4">
               <Link
                 href="/for-surgeons"
-                className="inline-flex items-center gap-2 px-6 py-2.5 bg-white text-[var(--brand-panel-btn-text)] hover:bg-[var(--brand-panel-btn-hover-bg)] hover:text-[var(--brand-panel-btn-hover-text)] text-sm font-semibold rounded-full transition-all shadow-level-1 hover:-translate-y-0.5"
+                className="min-h-[48px] inline-flex items-center justify-center gap-2 px-7 py-3 bg-white text-[var(--brand-panel-btn-text)] hover:bg-[var(--brand-panel-btn-hover-bg)] hover:text-[var(--brand-panel-btn-hover-text)] text-base font-semibold rounded-full transition-colors shadow-level-1"
               >
                 Book a Demo <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 href="/procedures"
-                className="inline-flex items-center gap-2 px-6 py-2.5 border border-white/20 text-white/90 hover:bg-white/10 text-sm font-medium rounded-full transition-all"
+                className="min-h-[48px] inline-flex items-center justify-center gap-2 px-7 py-3 border border-white/25 text-white hover:bg-white/10 text-base font-medium rounded-full transition-colors"
               >
                 Try a Simulator
               </Link>
@@ -245,23 +245,13 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         <div className="pt-6 border-t border-black/10 dark:border-white/10">
           <Link
             href="/blog"
-            className="inline-flex items-center gap-2 text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors"
+            className="min-h-[44px] inline-flex items-center gap-2 text-base font-medium text-[var(--action-link)] hover:underline transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to all articles
           </Link>
         </div>
       </article>
-
-      {/* Floating Action Button */}
-      <div className="fixed bottom-6 right-6 z-40 flex flex-col items-end gap-3 pointer-events-auto">
-        <Link
-          href="/procedures"
-          className="inline-flex items-center gap-2 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold shadow-level-2 transition-all hover:scale-105 active:scale-95"
-        >
-          Try Simulators
-        </Link>
-      </div>
     </div>
   );
 }

@@ -395,14 +395,14 @@ export default function AcneAssessmentPage() {
                   <button
                     type="button"
                     onClick={stopCamera}
-                    className="px-5 py-2.5 rounded-full border border-white/20 text-white/80 hover:text-white text-xs font-semibold hover:bg-white/10 transition-colors"
+                    className="min-h-[44px] px-5 py-2.5 rounded-full border border-white/25 text-white/90 hover:text-white text-sm font-semibold hover:bg-white/10 transition-colors cursor-pointer"
                   >
                     Cancel
                   </button>
                   <button
                     type="button"
                     onClick={capturePhoto}
-                    className="inline-flex items-center gap-2 px-7 py-2.5 rounded-full bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-xs font-bold shadow-md transition-all hover:scale-105 active:scale-95"
+                    className="min-h-[44px] inline-flex items-center gap-2 px-7 py-2.5 rounded-full bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-sm font-semibold shadow-md transition-colors cursor-pointer"
                   >
                     <Camera className="w-4 h-4" />
                     <span>Capture Photo</span>
@@ -489,7 +489,7 @@ export default function AcneAssessmentPage() {
                       takePhotoInputRef.current?.click();
                     }
                   }}
-                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-xs font-semibold shadow-sm transition-all hover:scale-105 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                  className="min-h-[48px] inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-base font-semibold shadow-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                 >
                   <Camera className="w-4 h-4" />
                   <span>Take Photo</span>
@@ -504,7 +504,7 @@ export default function AcneAssessmentPage() {
                   type="button"
                   disabled={!consentChecked || analyzing}
                   onClick={startCamera}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[var(--surface)] border border-[var(--brand-green)]/35 hover:border-[var(--brand-green)] text-[var(--brand-green)] text-xs font-semibold shadow-level-1 hover:shadow-level-2 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed hover:scale-[1.02] active:scale-98"
+                  className="min-h-[48px] inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[var(--surface)] border border-[var(--brand-green)]/35 hover:border-[var(--brand-green)] hover:bg-[var(--surface-2)] text-[var(--brand-green)] text-base font-semibold shadow-xs transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   <Camera className="w-4 h-4 text-[var(--brand-green)]" />
                   <span>Use camera with face guide</span>
@@ -691,18 +691,18 @@ export default function AcneAssessmentPage() {
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-xs font-bold shadow-sm transition-all hover:scale-105 active:scale-95 cursor-pointer"
+                  className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-base font-semibold shadow-sm transition-colors cursor-pointer"
                 >
-                  <RotateCcw className="w-3.5 h-3.5" />
+                  <RotateCcw className="w-4 h-4" />
                   <span>Assess Another Photo</span>
                 </button>
 
                 <Link
                   href={routes.analyse}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[var(--surface)] border border-[var(--brand-green)]/35 hover:border-[var(--brand-green)] text-[var(--brand-green)] text-xs font-semibold shadow-level-1 hover:shadow-level-2 transition-all hover:scale-105 active:scale-95"
+                  className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[var(--surface)] border border-[var(--brand-green)]/35 hover:border-[var(--brand-green)] hover:bg-[var(--surface-2)] text-[var(--brand-green)] text-base font-semibold shadow-xs transition-colors"
                 >
                   <span>Explore Facial Proportions</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-[var(--brand-green)]" />
+                  <ArrowRight className="w-4 h-4 text-[var(--brand-green)]" />
                 </Link>
               </div>
             </div>
@@ -710,13 +710,14 @@ export default function AcneAssessmentPage() {
         )}
       </div>
 
-      {/* ── 5. Floating Pill: Try Simulators ── */}
-      <div className="fixed bottom-6 right-20 z-40">
+      {/* ── 5. Try Simulators CTA ── */}
+      <div className="mt-10 flex justify-center">
         <Link
           href={routes.simulate}
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-xs font-bold shadow-level-2 border border-white/20 transition-all hover:scale-105 active:scale-95"
+          className="min-h-[48px] inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-base font-semibold shadow-sm transition-colors"
         >
           <span>Try Simulators</span>
+          <ArrowRight className="w-4 h-4" />
         </Link>
       </div>
     </div>

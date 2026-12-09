@@ -99,7 +99,7 @@ export default async function DirectoryPage({
                         </p>
                         <Link
                             href="/for-surgeons"
-                            className="inline-flex items-center gap-2 px-8 py-3.5 bg-white text-[var(--brand-panel-btn-text)] hover:bg-[var(--brand-panel-btn-hover-bg)] hover:text-[var(--brand-panel-btn-hover-text)] text-sm font-bold rounded-full transition-all shadow-sm"
+                            className="min-h-[48px] inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-white text-[var(--brand-panel-btn-text)] hover:bg-[var(--brand-panel-btn-hover-bg)] hover:text-[var(--brand-panel-btn-hover-text)] text-base font-semibold rounded-full transition-all shadow-sm"
                         >
                             {t("joinButton") || "Join Faceify"} <ArrowRight className="w-4 h-4" />
                         </Link>

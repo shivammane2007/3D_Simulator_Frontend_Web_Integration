@@ -157,12 +157,12 @@ function SliderInput({
     const pct = ((value - min) / (max - min)) * 100;
     return (
         <div>
-            <div className="flex items-center justify-between mb-2">
-                <div className="flex items-center gap-2 text-white/60 text-xs font-body font-medium">
-                    <span className="text-sage-light">{icon}</span>
+            <div className="flex items-center justify-between mb-2 gap-3">
+                <div className="flex items-center gap-2 text-[var(--text-muted)] text-[13px] sm:text-sm font-body font-medium">
+                    <span className="text-[var(--brand-green)]">{icon}</span>
                     {label}
                 </div>
-                <span className="text-white font-semibold text-sm font-body">{display}</span>
+                <span className="text-[var(--text)] font-semibold text-base font-body shrink-0 tabular-nums">{display}</span>
             </div>
             {/*
               Controlled range input. TESTING NOTE: React tracks value via
@@ -178,12 +178,12 @@ function SliderInput({
                 value={value}
                 onChange={(e) => onChange(Number(e.target.value))}
                 aria-label={label}
-                className="w-full h-1.5 rounded-full appearance-none cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-sage [&::-webkit-slider-thumb]:cursor-pointer [&::-webkit-slider-thumb]:shadow-lg"
+                className="w-full h-2 rounded-full appearance-none cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[var(--brand-green)] [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:cursor-pointer [&::-webkit-slider-thumb]:shadow-sm"
                 style={{
-                    background: `linear-gradient(to right, var(--brand-green) ${pct}%, rgba(255,255,255,0.18) ${pct}%)`,
+                    background: `linear-gradient(to right, var(--brand-green) ${pct}%, var(--disabled-bg) ${pct}%)`,
                 }}
             />
-            {footnote && <p className="text-xs text-white/65 mt-1.5 font-body">{footnote}</p>}
+            {footnote && <p className="text-[13px] text-[var(--text-muted)] mt-1.5 font-body">{footnote}</p>}
         </div>
     );
 }
@@ -192,10 +192,10 @@ function ResultRow({ label, value, sublabel }: { label: string; value: string; s
     return (
         <div className="flex items-start justify-between gap-4">
             <div>
-                <p className="text-sm font-medium text-white/90 font-body">{label}</p>
-                <p className="text-xs text-white/65 mt-0.5 font-body">{sublabel}</p>
+                <p className="text-base font-medium text-[var(--text)] font-body">{label}</p>
+                <p className="text-[13px] text-[var(--text-muted)] mt-0.5 font-body">{sublabel}</p>
             </div>
-            <span className="font-semibold text-white text-base font-body shrink-0">{value}</span>
+            <span className="font-semibold text-[var(--text)] text-lg font-body shrink-0 tabular-nums">{value}</span>
         </div>
     );
 }
@@ -291,21 +291,21 @@ export default function ROICalculator({ country = null, cohort = false, forceCur
     }, [annualExtraRevenue, cfg]);
 
     return (
-        <div className="bg-[var(--dark-band)] dark:border dark:border-white/10 rounded-[20px] overflow-hidden shadow-lg">
+        <div className="bg-[var(--surface)] border border-black/10 dark:border-white/10 rounded-[24px] overflow-hidden shadow-level-1">
             {/* Header */}
-            <div className="px-8 pt-10 pb-6 border-b border-white/10">
+            <div className="px-6 sm:px-8 pt-8 sm:pt-10 pb-6 border-b border-black/10 dark:border-white/10">
                 <div className="flex items-center gap-3 mb-3">
-                    <div className="w-8 h-8 rounded-lg bg-sage/20 flex items-center justify-center">
-                        <TrendingUp className="w-4 h-4 text-sage-light" />
+                    <div className="w-9 h-9 rounded-lg bg-[var(--surface-2)] flex items-center justify-center">
+                        <TrendingUp className="w-4 h-4 text-[var(--brand-green)]" />
                     </div>
-                    <span className="text-xs font-semibold text-sage-light font-body tracking-widest uppercase">
+                    <span className="text-[13px] font-semibold text-[var(--brand-green)] font-body tracking-widest uppercase">
                         {t("roi.badgeLabel")}
                     </span>
                 </div>
-                <h2 className="text-2xl md:text-3xl font-serif text-white mb-2">{t("roi.heading")}</h2>
-                <p className="text-white/60 text-sm font-body max-w-xl">
+                <h2 className="text-2xl md:text-3xl font-headline font-normal text-[var(--text)] mb-2">{t("roi.heading")}</h2>
+                <p className="text-[var(--text-muted)] text-base font-body max-w-xl leading-relaxed">
                     {t("roi.liftIntro")}{" "}
-                    <span className="text-white font-semibold">{t("roi.liftHighlight")}</span>{" "}
+                    <span className="text-[var(--text)] font-semibold">{t("roi.liftHighlight")}</span>{" "}
                     {t("roi.liftSuffix")}
                 </p>
             </div>
@@ -313,7 +313,7 @@ export default function ROICalculator({ country = null, cohort = false, forceCur
             {/* Two-column layout: inputs | outputs */}
             <div className="grid md:grid-cols-2">
                 {/* ─── Inputs ───────────────────────────────────────────────────── */}
-                <div className="px-8 py-8 border-b md:border-b-0 md:border-r border-white/10 space-y-7">
+                <div className="px-6 sm:px-8 py-8 border-b md:border-b-0 md:border-r border-black/10 dark:border-white/10 space-y-7">
                     <SliderInput
                         label={t("roi.sliders.consultationsLabel")}
                         value={consultations}
@@ -363,10 +363,10 @@ export default function ROICalculator({ country = null, cohort = false, forceCur
                     />
 
                     {/* Assumption footnote */}
-                    <div className="pt-2 border-t border-white/10">
-                        <p className="text-xs text-white/65 font-body leading-relaxed">
+                    <div className="pt-3 border-t border-black/10 dark:border-white/10">
+                        <p className="text-[13px] text-[var(--text-muted)] font-body leading-relaxed">
                             {t("roi.assumption")}{" "}
-                            <span className="text-white/60 font-semibold">
+                            <span className="text-[var(--text)] font-semibold">
                                 {t("roi.assumptionHighlight")}
                             </span>{" "}
                             {t("roi.assumptionSuffix")}
@@ -375,9 +375,9 @@ export default function ROICalculator({ country = null, cohort = false, forceCur
                 </div>
 
                 {/* ─── Outputs ──────────────────────────────────────────────────── */}
-                <div className="px-8 py-8 flex flex-col justify-between">
-                    <div className="space-y-4">
-                        <p className="text-xs font-semibold text-sage-light font-body tracking-wider uppercase mb-2">
+                <div className="px-6 sm:px-8 py-8 flex flex-col justify-between bg-[var(--surface-2)]/40">
+                    <div className="space-y-5">
+                        <p className="text-[13px] font-semibold text-[var(--brand-green)] font-body tracking-wider uppercase mb-2">
                             {t("roi.results.label")}
                         </p>
                         <ResultRow
@@ -412,24 +412,24 @@ export default function ROICalculator({ country = null, cohort = false, forceCur
 
                     {/* ─── Annual ROI highlight ──────────────────────────────────── */}
                     <div className="mt-6 space-y-4">
-                        <div className="bg-sage/15 border border-sage/25 rounded-2xl p-5">
-                            <p className="text-xs text-sage-light font-body tracking-wider uppercase mb-1">
+                        <div className="bg-[var(--surface)] border border-[var(--brand-green)]/35 rounded-2xl p-5 shadow-xs">
+                            <p className="text-[13px] text-[var(--brand-green)] font-body font-semibold tracking-wider uppercase mb-1">
                                 {t("roi.annualRoiLabel")}
                             </p>
                             <div className="flex items-end gap-3 mb-1">
-                                <span className="text-4xl font-serif text-white">{fmt(annualROI, cfg)}</span>
-                                <span className="text-sage-light font-semibold text-sm mb-1 font-body">
+                                <span className="text-4xl font-headline font-normal text-[var(--text)] tabular-nums">{fmt(annualROI, cfg)}</span>
+                                <span className="text-[var(--brand-green)] font-semibold text-base mb-1 font-body">
                                     {t("roi.roiReturn", { multiple: roiMultiple })}
                                 </span>
                             </div>
-                            <p className="text-white/50 text-xs font-body">
+                            <p className="text-[var(--text-muted)] text-[13px] font-body">
                                 {t("roi.roiBreakdown", {
                                     extraRevenue: fmt(annualExtraRevenue, cfg),
                                     planCost: fmt(annualPlanCost, cfg),
                                 })}
                             </p>
-                            <p className="text-white/35 text-xs font-body mt-1.5">
-                                Recommended: <span className="text-white/60 font-semibold">{recommendedPlan.name} plan</span>
+                            <p className="text-[var(--text-muted)] text-[13px] font-body mt-1.5">
+                                Recommended: <span className="text-[var(--text)] font-semibold">{recommendedPlan.name} plan</span>
                                 {", "}{recommendedPlan.priceLabel}, {recommendedPlan.seats} seat{recommendedPlan.seats === 1 ? "" : "s"}
                             </p>
                         </div>
@@ -437,11 +437,11 @@ export default function ROICalculator({ country = null, cohort = false, forceCur
                         <button
                             type="button"
                             onClick={() => openDemoModal("roi_calculator_cta")}
-                            className="w-full min-h-[48px] py-3 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white font-semibold rounded-full text-sm flex items-center justify-center gap-2 transition-all font-body cursor-pointer"
+                            className="w-full min-h-[48px] py-3.5 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white font-semibold rounded-full text-base flex items-center justify-center gap-2 transition-all font-body cursor-pointer shadow-sm"
                         >
                             {t("roi.cta")} <ArrowRight className="w-4 h-4" />
                         </button>
-                        <p className="text-center text-xs text-white/65 font-body">{t("roi.ctaNote")}</p>
+                        <p className="text-center text-[13px] text-[var(--text-muted)] font-body">{t("roi.ctaNote")}</p>
                     </div>
                 </div>
             </div>

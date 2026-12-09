@@ -206,18 +206,18 @@ export default function PatientConsultationPage() {
             <Sparkles className="w-8 h-8" />
           </div>
 
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)] font-sans mb-2">
+          <h1 className="text-2xl sm:text-3xl font-normal tracking-tight text-[var(--text)] font-headline mb-2">
             Welcome to Your Virtual Consultation
           </h1>
-          <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--text-muted)] mb-4 font-sans">
+          <p className="text-[13px] font-bold uppercase tracking-[0.08em] text-[var(--text-muted)] mb-4 font-sans">
             POWERED BY FACEIFY LABS
           </p>
 
-          <p className="text-sm text-[var(--text-muted)] max-w-lg mx-auto leading-relaxed mb-8 font-sans">
+          <p className="text-base text-[var(--text-muted)] max-w-lg mx-auto leading-relaxed mb-8 font-sans">
             This guided experience helps you explore procedures and explore AI visualizations, all before your first appointment.
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-4 text-xs text-[var(--text-muted)] mb-8 font-sans">
+          <div className="flex flex-wrap items-center justify-center gap-4 text-[13px] text-[var(--text-muted)] mb-8 font-sans">
             <span className="flex items-center gap-1.5">
               <Clock className="w-3.5 h-3.5 text-[var(--text-muted)]" />
               <span>Takes about 3 minutes</span>
@@ -232,7 +232,7 @@ export default function PatientConsultationPage() {
           <button
             type="button"
             onClick={() => setCurrentStep(2)}
-            className="inline-flex items-center justify-center gap-2 px-8 py-3 bg-[var(--action)] hover:bg-[var(--action-hover)] text-white text-sm font-bold rounded-xl transition-all cursor-pointer"
+            className="min-h-[48px] inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-base font-semibold rounded-full transition-colors cursor-pointer shadow-sm"
           >
             <span>Begin Consultation</span>
             <ArrowRight className="w-4 h-4" />
@@ -245,10 +245,10 @@ export default function PatientConsultationPage() {
         <div>
           {/* Header */}
           <div className="text-center mb-8">
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)] font-sans">
+            <h1 className="text-2xl sm:text-3xl font-normal tracking-tight text-[var(--text)] font-headline">
               What area would you like to explore?
             </h1>
-            <p className="text-sm text-[var(--text-muted)] mt-1 font-sans">
+            <p className="text-base text-[var(--text-muted)] mt-1 font-sans">
               Select the area you&apos;re most interested in
             </p>
           </div>
@@ -277,12 +277,12 @@ export default function PatientConsultationPage() {
                   </div>
 
                   {/* Title */}
-                  <h3 className="text-base font-bold text-[var(--text)] font-sans">
+                  <h3 className="text-lg font-normal text-[var(--text)] font-headline">
                     {region.name}
                   </h3>
 
                   {/* Description */}
-                  <p className="text-xs text-[var(--text-muted)] mt-1 font-sans">
+                  <p className="text-[13px] text-[var(--text-muted)] mt-1 font-sans">
                     {region.desc}
                   </p>
 
@@ -302,7 +302,7 @@ export default function PatientConsultationPage() {
             <button
               type="button"
               onClick={() => setCurrentStep(1)}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--text-muted)] hover:text-slate-600 dark:hover:text-[var(--text)] transition-colors cursor-pointer"
+              className="min-h-[44px] inline-flex items-center gap-1.5 px-3 text-base font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back</span>
@@ -311,7 +311,7 @@ export default function PatientConsultationPage() {
             <button
               type="button"
               onClick={() => setCurrentStep(3)}
-              className="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-[var(--action)] hover:bg-[var(--action-hover)] text-white text-sm font-bold rounded-xl transition-all cursor-pointer"
+              className="min-h-[48px] inline-flex items-center justify-center gap-2 px-7 py-3 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-base font-semibold rounded-full transition-colors cursor-pointer shadow-sm"
             >
               <span>Next</span>
               <ArrowRight className="w-4 h-4" />
@@ -324,10 +324,10 @@ export default function PatientConsultationPage() {
       {currentStep === 3 && (
         <div>
           <div className="text-center mb-8">
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)] font-sans">
+            <h1 className="text-2xl sm:text-3xl font-normal tracking-tight text-[var(--text)] font-headline">
               Choose a procedure
             </h1>
-            <p className="text-sm text-[var(--text-muted)] mt-1 font-sans">
+            <p className="text-base text-[var(--text-muted)] mt-1 font-sans">
               Select the procedure you&apos;d like to preview
             </p>
           </div>
@@ -346,8 +346,8 @@ export default function PatientConsultationPage() {
                       : 'border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 bg-[var(--surface)]'
                   }`}
                 >
-                  <h3 className="text-base font-bold text-[var(--text)] font-sans mb-1.5">{proc.name}</h3>
-                  <p className="text-xs text-[var(--text-muted)] font-sans leading-relaxed mb-4 flex-1">
+                  <h3 className="text-lg font-normal text-[var(--text)] font-headline mb-1.5">{proc.name}</h3>
+                  <p className="text-[13px] sm:text-sm text-[var(--text-muted)] font-sans leading-relaxed mb-4 flex-1">
                     {proc.desc}
                   </p>
                   {isSelected ? (
@@ -366,7 +366,7 @@ export default function PatientConsultationPage() {
             <button
               type="button"
               onClick={() => setCurrentStep(2)}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--text-muted)] hover:text-slate-600 dark:hover:text-[var(--text)] transition-colors cursor-pointer"
+              className="min-h-[44px] inline-flex items-center gap-1.5 px-3 text-base font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back</span>
@@ -375,7 +375,7 @@ export default function PatientConsultationPage() {
             <button
               type="button"
               onClick={() => setCurrentStep(4)}
-              className="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-[var(--action)] hover:bg-[var(--action-hover)] text-white text-sm font-bold rounded-xl transition-all cursor-pointer"
+              className="min-h-[48px] inline-flex items-center justify-center gap-2 px-7 py-3 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-base font-semibold rounded-full transition-colors cursor-pointer shadow-sm"
             >
               <span>Next</span>
               <ArrowRight className="w-4 h-4" />
@@ -389,10 +389,10 @@ export default function PatientConsultationPage() {
         <div className="max-w-2xl mx-auto">
           {/* Header */}
           <div className="text-center mb-8">
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)] font-sans mb-2">
+            <h1 className="text-2xl sm:text-3xl font-normal tracking-tight text-[var(--text)] font-headline mb-2">
               Upload your photo
             </h1>
-            <p className="text-sm text-[var(--text-muted)] font-sans">
+            <p className="text-base text-[var(--text-muted)] font-sans">
               Upload a front-facing photo for your personalized preview
             </p>
           </div>
@@ -489,7 +489,7 @@ export default function PatientConsultationPage() {
             <button
               type="button"
               onClick={() => setCurrentStep(3)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-[var(--text-muted)] hover:text-slate-600 dark:hover:text-[var(--text)] transition-colors cursor-pointer"
+              className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 text-base font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back</span>
@@ -497,7 +497,7 @@ export default function PatientConsultationPage() {
             <button
               type="button"
               onClick={() => setCurrentStep(5)}
-              className="inline-flex items-center gap-2 px-6 py-2.5 bg-[var(--action)] hover:bg-[var(--action-hover)] text-white font-bold rounded-xl transition-all text-sm cursor-pointer"
+              className="min-h-[48px] inline-flex items-center gap-2 px-7 py-3 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white font-semibold rounded-full transition-colors text-base cursor-pointer shadow-sm"
             >
               <span>Generate Preview</span>
               <ArrowRight className="w-4 h-4" />
@@ -510,13 +510,13 @@ export default function PatientConsultationPage() {
       {currentStep === 5 && (
         <div className="max-w-2xl mx-auto">
           <div className="text-center mb-6">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--text)] font-sans mb-1">
+            <h2 className="text-2xl sm:text-3xl font-normal text-[var(--text)] font-headline mb-1">
               Your AI Preview
             </h2>
-            <p className="text-sm text-[var(--text-muted)] font-sans">
+            <p className="text-base text-[var(--text-muted)] font-sans">
               Drag the slider to compare. Adjust intensity to see subtle to dramatic outcomes.
             </p>
-            <p className="text-[10px] text-[var(--brand-green)] font-bold mt-1 tracking-wider uppercase font-sans">
+            <p className="text-[13px] text-[var(--brand-green)] font-bold mt-1 tracking-wider uppercase font-sans">
               468-POINT FACE MESH ACTIVE
             </p>
           </div>
@@ -613,7 +613,7 @@ export default function PatientConsultationPage() {
             <button
               type="button"
               onClick={() => setCurrentStep(4)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-[var(--text-muted)] hover:text-slate-600 dark:hover:text-[var(--text)] transition-colors cursor-pointer"
+              className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 text-base font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back</span>
@@ -621,7 +621,7 @@ export default function PatientConsultationPage() {
             <button
               type="button"
               onClick={() => setCurrentStep(6)}
-              className="inline-flex items-center gap-2 px-6 py-2.5 bg-[var(--action)] hover:bg-[var(--action-hover)] text-white font-bold rounded-xl transition-all text-sm cursor-pointer"
+              className="min-h-[48px] inline-flex items-center gap-2 px-7 py-3 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white font-semibold rounded-full transition-colors text-base cursor-pointer shadow-sm"
             >
               <span>View Summary</span>
               <ArrowRight className="w-4 h-4" />
@@ -630,12 +630,12 @@ export default function PatientConsultationPage() {
         </div>
       )}
 
-      {/* Step 6: Consultation Summary (Matches Screenshot 1 & 2 Exactly) */}
+      {/* Step 6: Consultation Summary */}
       {currentStep === 6 && (
         <div className="max-w-3xl mx-auto">
           {/* Header without subtitle */}
           <div className="text-center mb-8">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--text)] font-sans">
+            <h2 className="text-2xl sm:text-3xl font-normal text-[var(--text)] font-headline">
               Your Consultation Summary
             </h2>
           </div>
@@ -644,7 +644,7 @@ export default function PatientConsultationPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
             {/* Before Card */}
             <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-white/10 bg-slate-900 shadow-xs flex flex-col">
-              <div className="px-3 py-2 bg-slate-100 dark:bg-[var(--surface-2)] text-xs font-bold text-slate-500 dark:text-[var(--text-muted)] text-center tracking-wider font-sans">
+              <div className="px-3 py-2 bg-[var(--surface-2)] text-[13px] font-bold text-[var(--text-muted)] text-center tracking-wider font-sans">
                 BEFORE
               </div>
               <div className="aspect-[16/10] bg-slate-800 flex items-center justify-center overflow-hidden">
@@ -654,7 +654,7 @@ export default function PatientConsultationPage() {
                 ) : (
                   <div className="flex flex-col items-center justify-center text-slate-400 p-6 text-center">
                     <Smile className="w-12 h-12 mb-2 opacity-50" />
-                    <span className="text-xs font-sans">Original photo</span>
+                    <span className="text-[13px] font-sans">Original photo</span>
                   </div>
                 )}
               </div>
@@ -662,7 +662,7 @@ export default function PatientConsultationPage() {
 
             {/* After (AI Preview) Card */}
             <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-white/10 bg-slate-900 shadow-xs flex flex-col">
-              <div className="px-3 py-2 bg-[#1E293B] dark:bg-[var(--brand-panel)] text-xs font-bold text-slate-300 dark:text-white text-center tracking-wider font-sans">
+              <div className="px-3 py-2 bg-[var(--brand-panel)] text-[13px] font-bold text-white text-center tracking-wider font-sans">
                 AFTER (AI PREVIEW)
               </div>
               <div className="aspect-[16/10] bg-slate-800 flex items-center justify-center overflow-hidden">
@@ -706,14 +706,14 @@ export default function PatientConsultationPage() {
             This preview is an AI-generated estimation. Actual surgical results may vary based on individual anatomy and surgical technique.
           </p>
 
-          {/* Save Preview Action Button (Matches Screenshot 2) */}
+          {/* Save Preview Action Button */}
           <div className="flex items-center justify-center mb-8">
             <button
               type="button"
               onClick={handleDownloadPreview}
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[var(--surface)] border border-slate-200 dark:border-white/15 rounded-xl text-sm font-bold text-slate-700 dark:text-[var(--text)] hover:bg-slate-50 dark:hover:bg-[var(--surface-2)] hover:border-slate-300 dark:hover:border-white/25 transition-all cursor-pointer shadow-xs font-sans"
+              className="min-h-[48px] inline-flex items-center gap-2 px-6 py-3 bg-[var(--surface)] border border-[var(--brand-green)]/35 rounded-full text-base font-semibold text-[var(--brand-green)] hover:bg-[var(--surface-2)] hover:border-[var(--brand-green)] transition-colors cursor-pointer shadow-xs font-sans"
             >
-              <Download className="w-4 h-4 text-slate-600 dark:text-[var(--text-muted)]" />
+              <Download className="w-4 h-4 text-[var(--brand-green)]" />
               <span>Save Preview</span>
             </button>
           </div>
@@ -723,7 +723,7 @@ export default function PatientConsultationPage() {
             <button
               type="button"
               onClick={() => setCurrentStep(5)}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--text-muted)] hover:text-slate-600 dark:hover:text-[var(--text)] transition-colors cursor-pointer font-sans"
+              className="min-h-[44px] inline-flex items-center gap-1.5 text-base font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors cursor-pointer font-sans"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back</span>
@@ -731,7 +731,7 @@ export default function PatientConsultationPage() {
             <button
               type="button"
               onClick={() => setCurrentStep(7)}
-              className="inline-flex items-center gap-2 px-6 py-2.5 bg-[var(--action)] hover:bg-[var(--action-hover)] text-white font-bold rounded-xl transition-all text-sm cursor-pointer shadow-xs font-sans"
+              className="min-h-[48px] inline-flex items-center gap-2 px-7 py-3 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white font-semibold rounded-full transition-colors text-base cursor-pointer shadow-xs font-sans"
             >
               <span>Book a Consultation</span>
               <ArrowRight className="w-4 h-4" />
@@ -740,31 +740,31 @@ export default function PatientConsultationPage() {
         </div>
       )}
 
-      {/* Step 7: Ready to take the next step? (Matches Screenshot 1 Exactly) */}
+      {/* Step 7: Ready to take the next step? */}
       {currentStep === 7 && (
         <div className="max-w-3xl mx-auto">
           {bookingSubmitted ? (
             <div className="bg-[var(--surface)] rounded-3xl border border-slate-200 dark:border-white/10 p-8 sm:p-10 text-center shadow-xs">
-              <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-green-50 dark:bg-emerald-950/50 text-green-600 dark:text-emerald-400 flex items-center justify-center">
+              <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-[var(--surface-2)] text-[var(--brand-green)] flex items-center justify-center">
                 <Check className="w-8 h-8" />
               </div>
-              <h2 className="text-2xl font-bold text-[var(--text)] font-sans mb-2">
+              <h2 className="text-2xl sm:text-3xl font-normal text-[var(--text)] font-headline mb-2">
                 Consultation Request Submitted!
               </h2>
-              <p className="text-sm text-[var(--text-muted)] font-sans leading-relaxed mb-6">
+              <p className="text-base text-[var(--text-muted)] font-sans leading-relaxed mb-6">
                 Your AI preview and procedure details for {activeProcObj.name} have been safely saved. A specialist will review your simulation and reach out shortly.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
                 <Link
                   href="/patient/dashboard"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-[var(--action)] hover:bg-[var(--action-hover)] text-white font-bold rounded-xl text-sm transition-all"
+                  className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-7 py-3 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white font-semibold rounded-full text-base transition-colors"
                 >
                   <span>Go to Dashboard</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
                   href="/"
-                  className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-2.5 border border-slate-200 dark:border-white/15 text-slate-700 dark:text-[var(--text)] font-semibold rounded-xl text-sm hover:bg-slate-50 dark:hover:bg-[var(--surface-2)] transition-all"
+                  className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center px-7 py-3 bg-[var(--surface)] border border-[var(--brand-green)]/35 text-[var(--brand-green)] font-semibold rounded-full text-base hover:bg-[var(--surface-2)] transition-colors"
                 >
                   Return to Homepage
                 </Link>
@@ -774,10 +774,10 @@ export default function PatientConsultationPage() {
             <div>
               {/* Header */}
               <div className="text-center mb-8">
-                <h2 className="text-2xl md:text-3xl font-bold text-[var(--text)] font-sans mb-2">
+                <h2 className="text-2xl md:text-3xl font-normal text-[var(--text)] font-headline mb-2">
                   Ready to take the next step?
                 </h2>
-                <p className="text-sm text-[var(--text-muted)] font-sans">
+                <p className="text-base text-[var(--text-muted)] font-sans">
                   Book a consultation with your chosen clinic. Your AI visualization will be shared with your surgeon before your appointment.
                 </p>
               </div>
@@ -870,12 +870,12 @@ export default function PatientConsultationPage() {
 
                   <button
                     type="submit"
-                    className="w-full py-3 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white font-bold rounded-xl transition-all shadow-md shadow-action/20 text-sm flex items-center justify-center gap-2 cursor-pointer font-sans"
+                    className="w-full min-h-[48px] py-3.5 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white font-semibold rounded-full transition-colors shadow-md shadow-action/20 text-base flex items-center justify-center gap-2 cursor-pointer font-sans"
                   >
                     Book a Consultation
                   </button>
 
-                  <p className="text-[11px] text-[var(--text-muted)] text-center font-sans mt-2">
+                  <p className="text-[13px] text-[var(--text-muted)] text-center font-sans mt-2">
                     Your surgeon will review your AI preview before your appointment.
                   </p>
                 </form>

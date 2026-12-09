@@ -124,7 +124,7 @@ export default function FoundingPartnersPage() {
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label className="text-xs font-semibold text-[var(--text)]">
+                    <label className="text-[13px] font-semibold text-[var(--text)] block">
                       Full Name &amp; Title
                     </label>
                     <input
@@ -133,12 +133,12 @@ export default function FoundingPartnersPage() {
                       placeholder="Dr. Alexander Wright, MD"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full px-4 py-3 rounded-[20px] border border-black/10 dark:border-white/15 text-xs text-[var(--text)] bg-[var(--background)] focus:outline-none focus:border-[var(--focus-ring)] transition-colors"
+                      className="w-full min-h-[44px] px-4 py-3 rounded-[20px] border border-black/10 dark:border-white/15 text-base text-[var(--text)] bg-[var(--background)] focus:outline-none focus:border-[var(--focus-ring)] transition-colors"
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-xs font-semibold text-[var(--text)]">
+                    <label className="text-[13px] font-semibold text-[var(--text)] block">
                       Clinic / Hospital Name
                     </label>
                     <input
@@ -147,14 +147,14 @@ export default function FoundingPartnersPage() {
                       placeholder="Apex Aesthetic Surgery"
                       value={formData.clinicName}
                       onChange={(e) => setFormData({ ...formData, clinicName: e.target.value })}
-                      className="w-full px-4 py-3 rounded-[20px] border border-black/10 dark:border-white/15 text-xs text-[var(--text)] bg-[var(--background)] focus:outline-none focus:border-[var(--focus-ring)] transition-colors"
+                      className="w-full min-h-[44px] px-4 py-3 rounded-[20px] border border-black/10 dark:border-white/15 text-base text-[var(--text)] bg-[var(--background)] focus:outline-none focus:border-[var(--focus-ring)] transition-colors"
                     />
                   </div>
                 </div>
 
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label className="text-xs font-semibold text-[var(--text)]">
+                    <label className="text-[13px] font-semibold text-[var(--text)] block">
                       Work Email
                     </label>
                     <input
@@ -163,12 +163,12 @@ export default function FoundingPartnersPage() {
                       placeholder="surgeon@clinic.com"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full px-4 py-3 rounded-[20px] border border-black/10 dark:border-white/15 text-xs text-[var(--text)] bg-[var(--background)] focus:outline-none focus:border-[var(--focus-ring)] transition-colors"
+                      className="w-full min-h-[44px] px-4 py-3 rounded-[20px] border border-black/10 dark:border-white/15 text-base text-[var(--text)] bg-[var(--background)] focus:outline-none focus:border-[var(--focus-ring)] transition-colors"
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-xs font-semibold text-[var(--text)]">
+                    <label className="text-[13px] font-semibold text-[var(--text)] block">
                       Phone / WhatsApp
                     </label>
                     <input
@@ -176,14 +176,14 @@ export default function FoundingPartnersPage() {
                       placeholder="+66 95 751 9638"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      className="w-full px-4 py-3 rounded-[20px] border border-black/10 dark:border-white/15 text-xs text-[var(--text)] bg-[var(--background)] focus:outline-none focus:border-[var(--focus-ring)] transition-colors"
+                      className="w-full min-h-[44px] px-4 py-3 rounded-[20px] border border-black/10 dark:border-white/15 text-base text-[var(--text)] bg-[var(--background)] focus:outline-none focus:border-[var(--focus-ring)] transition-colors"
                     />
                   </div>
                 </div>
 
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label className="text-xs font-semibold text-[var(--text)]">
+                    <label className="text-[13px] font-semibold text-[var(--text)] block">
                       Location (City, Country)
                     </label>
                     <input
@@ -192,18 +192,18 @@ export default function FoundingPartnersPage() {
                       placeholder="Seoul, South Korea"
                       value={formData.location}
                       onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                      className="w-full px-4 py-3 rounded-[20px] border border-black/10 dark:border-white/15 text-xs text-[var(--text)] bg-[var(--background)] focus:outline-none focus:border-[var(--focus-ring)] transition-colors"
+                      className="w-full min-h-[44px] px-4 py-3 rounded-[20px] border border-black/10 dark:border-white/15 text-base text-[var(--text)] bg-[var(--background)] focus:outline-none focus:border-[var(--focus-ring)] transition-colors"
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-xs font-semibold text-[var(--text)]">
+                    <label className="text-[13px] font-semibold text-[var(--text)] block">
                       Monthly Consultation Volume
                     </label>
                     <select
                       value={formData.caseVolume}
                       onChange={(e) => setFormData({ ...formData, caseVolume: e.target.value })}
-                      className="w-full px-4 py-3 rounded-[20px] border border-black/10 dark:border-white/15 text-xs text-[var(--text)] bg-[var(--background)] focus:outline-none focus:border-[var(--focus-ring)] transition-colors cursor-pointer"
+                      className="w-full min-h-[44px] px-4 py-3 rounded-[20px] border border-black/10 dark:border-white/15 text-base text-[var(--text)] bg-[var(--background)] focus:outline-none focus:border-[var(--focus-ring)] transition-colors cursor-pointer"
                     >
                       <option value="">Select volume...</option>
                       <option value="1-25">1 – 25 consultations / mo</option>
@@ -216,7 +216,7 @@ export default function FoundingPartnersPage() {
                 <div className="pt-3">
                   <button
                     type="submit"
-                    className="w-full py-4 rounded-[20px] bg-[var(--action)] text-white hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-sm font-semibold tracking-[-0.02em] shadow-sm transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full min-h-[48px] py-3.5 rounded-full bg-[var(--action)] text-white hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-base font-semibold tracking-tight shadow-sm transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <span>Apply for Founding Cohort</span>
                     <ArrowRight className="w-4 h-4" />

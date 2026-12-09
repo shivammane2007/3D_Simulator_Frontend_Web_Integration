@@ -314,11 +314,11 @@ export function FaceAnalyser() {
       {/* Header */}
       <div className="text-center pt-10 pb-8">
         <HudLabel className="mb-4 justify-center">{t('eyebrow')}</HudLabel>
-        <h1 className="font-serif text-4xl text-[#2C2C2C] mb-3">
+        <h1 className="font-headline font-normal text-4xl text-[var(--text)] mb-3">
           {t('titleLead')}{' '}
-          <span className="font-bold">{t('titleEmphasis')}</span>
+          <em className="italic font-normal text-[var(--brand-green)]">{t('titleEmphasis')}</em>
         </h1>
-        <p className="text-[#8C8480] max-w-md mx-auto text-sm leading-relaxed">
+        <p className="text-[var(--text-muted)] max-w-md mx-auto text-base leading-relaxed">
           {t('subtitle')}
         </p>
       </div>
@@ -370,7 +370,7 @@ export function FaceAnalyser() {
           <IntendedUseNotice className="mb-5" />
 
           {/* Tab navigation */}
-          <div role="tablist" className="flex gap-1 bg-[#EDE8E0] p-1 rounded-xl mb-6">
+          <div role="tablist" className="flex gap-1 bg-[var(--surface-2)] p-1 rounded-xl mb-6 border border-black/5 dark:border-white/10">
             {TABS.map((tab) => (
               <button
                 key={tab.id}
@@ -379,10 +379,10 @@ export function FaceAnalyser() {
                 aria-controls={`tabpanel-${tab.id}`}
                 id={`tab-${tab.id}`}
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex-1 py-2 px-3 text-xs font-semibold rounded-lg transition-all ${
+                className={`flex-1 min-h-[44px] py-2.5 px-3 text-[13px] sm:text-sm font-semibold rounded-lg transition-all cursor-pointer ${
                   activeTab === tab.id
-                    ? 'bg-white dark:bg-[var(--surface-2)] text-[#2C2C2C] dark:text-[var(--text)] shadow-sm'
-                    : 'text-[#6C6460] dark:text-[var(--text-muted)] hover:text-[#2C2C2C] dark:hover:text-[var(--text)]'
+                    ? 'bg-[var(--brand-green)] text-[var(--on-brand-green)] shadow-sm'
+                    : 'text-[var(--text-muted)] hover:text-[var(--text)]'
                 }`}
               >
                 {tab.label}
@@ -433,15 +433,17 @@ export function FaceAnalyser() {
           {/* Action buttons */}
           <div className="mt-10 flex flex-col sm:flex-row gap-3">
             <button
+              type="button"
               onClick={handleReset}
-              className="flex-1 py-3 px-6 rounded-full border-2 border-[#D8D0C5] dark:border-white/15 text-[#4C4848] dark:text-[var(--text)] text-sm font-semibold hover:border-[#7C9082] hover:text-[#7C9082] transition-colors"
+              className="flex-1 min-h-[48px] py-3 px-6 rounded-full bg-[var(--surface)] border border-[var(--brand-green)]/35 hover:border-[var(--brand-green)] hover:bg-[var(--surface-2)] text-[var(--brand-green)] text-base font-semibold transition-colors cursor-pointer"
             >
               {t('analyzeAnother')}
             </button>
             <button
+              type="button"
               onClick={handleExport}
               disabled={isExporting}
-              className="flex-1 py-3 px-6 rounded-full bg-[#7C9082] hover:bg-[#6A7D70] text-white text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-wait"
+              className="flex-1 min-h-[48px] py-3 px-6 rounded-full bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-base font-semibold transition-colors disabled:opacity-50 disabled:cursor-wait cursor-pointer shadow-sm"
             >
               {isExporting ? t('exporting') : t('exportReport')}
             </button>

@@ -206,20 +206,20 @@ export default function ForSurgeonsPage() {
             </MarketingSection>
 
             {/* ROI Metrics */}
-            <MarketingSection variant="dark">
-                <SectionHeading label={t("roi.label")} title={t("roi.title")} dark />
+            <MarketingSection variant="cream">
+                <SectionHeading label={t("roi.label")} title={t("roi.title")} />
                 <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 max-w-5xl mx-auto">
                     {roiMetrics.map((m, i) => (
                         <MarketingReveal key={m.label} delay={Math.min(i * 0.04, 0.16)}>
-                            <MarketingCard variant="glass-dark">
-                                <p className="text-5xl font-headline tabular-nums text-sage-light mb-2">{m.value}</p>
-                                <p className="text-base font-semibold text-white mb-1 font-body">{m.label}</p>
-                                <p className="text-[13px] text-white/85 font-body">{m.sub}</p>
+                            <MarketingCard variant="white">
+                                <p className="text-5xl font-headline tabular-nums text-[var(--brand-green)] mb-2">{m.value}</p>
+                                <p className="text-base font-semibold text-[var(--text)] mb-1 font-body">{m.label}</p>
+                                <p className="text-[13px] text-[var(--text-muted)] font-body">{m.sub}</p>
                             </MarketingCard>
                         </MarketingReveal>
                     ))}
                 </div>
-                <p className="text-[13px] text-white/85 text-center mt-6 max-w-2xl mx-auto font-body">
+                <p className="text-[13px] text-[var(--text-muted)] text-center mt-6 max-w-2xl mx-auto font-body">
                     {t("roi.disclaimer")}
                 </p>
             </MarketingSection>

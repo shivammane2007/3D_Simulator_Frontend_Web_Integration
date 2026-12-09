@@ -40,8 +40,8 @@
     --brand-panel-btn-hover-text: #2F574C;
     --surface-fixed-dark: #0A0F1A;
     --dark-band: #0A0F1A;
-    --cta-neutral: #0A0F1A;
-    --cta-neutral-hover: rgba(10, 15, 26, 0.9);
+    --cta-neutral: var(--action);
+    --cta-neutral-hover: var(--action-hover);
     --brand-tint-subtle: rgba(61, 107, 94, 0.04);
     --brand-tint: rgba(61, 107, 94, 0.08);
 

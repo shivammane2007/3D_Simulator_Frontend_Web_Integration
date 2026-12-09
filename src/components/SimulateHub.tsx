@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
-import { ArrowRight, Search } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, Search } from "lucide-react";
 import { PROCEDURES, PROCEDURE_CATEGORIES, type Procedure, type ProcedureCategoryKey } from "@/data/procedures";
 import ProcedureIcon from "@/components/ProcedureIcon";
 import PageHero from "@/components/marketing/PageHero";
@@ -70,6 +70,30 @@ export default function SimulateHub({ procedures }: { procedures?: HubProcedure[
     const tCats = useTranslations("procedureCategories");
     const [activeCategory, setActiveCategory] = useState<ProcedureCategoryKey | "all">("all");
     const [query, setQuery] = useState("");
+    const chipsScrollerRef = useRef<HTMLDivElement>(null);
+    const [canScrollLeft, setCanScrollLeft] = useState(false);
+    const [canScrollRight, setCanScrollRight] = useState(false);
+
+    const updateScrollArrows = useCallback(() => {
+        const el = chipsScrollerRef.current;
+        if (!el) return;
+        const { scrollLeft, scrollWidth, clientWidth } = el;
+        setCanScrollLeft(scrollLeft > 4);
+        setCanScrollRight(scrollLeft + clientWidth < scrollWidth - 4);
+    }, []);
+
+    useEffect(() => {
+        updateScrollArrows();
+        const el = chipsScrollerRef.current;
+        if (!el) return;
+        const ro = new ResizeObserver(updateScrollArrows);
+        ro.observe(el);
+        return () => ro.disconnect();
+    }, [updateScrollArrows, query]);
+
+    const scrollChipsBy = (delta: number) => {
+        chipsScrollerRef.current?.scrollBy({ left: delta, behavior: "smooth" });
+    };
 
     // Localized list from the server page, or the catalogue as a floor.
     const allProcedures = procedures ?? PROCEDURES.map(toHubProcedure);
@@ -132,44 +156,78 @@ export default function SimulateHub({ procedures }: { procedures?: HubProcedure[
                 </div>
             </div>
 
-            {/* Category Filter Tabs - single horizontal scrollable row sticky at top */}
-            <div className="sticky top-[68px] sm:top-[76px] z-30 bg-warm/95 backdrop-blur-md border-b border-black/5 dark:border-white/10 px-5 md:px-12 py-3 mb-4">
-                <div
-                    className="max-w-5xl mx-auto flex flex-nowrap md:justify-center gap-2 overflow-x-auto scrollbar-none pb-0.5"
-                    role="group"
-                    aria-label="Filter procedures by category"
-                >
-                    <button
-                        type="button"
-                        onClick={() => setActiveCategory("all")}
-                        aria-label={`Filter by ${t("all") || "All"}${activeCategory === "all" ? " (active)" : ""}`}
-                        aria-pressed={activeCategory === "all"}
-                        className={`shrink-0 whitespace-nowrap min-h-[44px] px-5 py-2 inline-flex items-center rounded-full text-sm font-semibold transition-all font-body cursor-pointer ${activeCategory === "all"
-                            ? "bg-[var(--brand-green)] text-[var(--on-brand-green)] shadow-xs"
-                            : "bg-[var(--surface)] border border-[var(--disabled-bg)] dark:border-white/10 text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--brand-green)]/50"
-                            }`}
-                    >
-                        {t("all") || "All"}
-                        <span className="ml-1.5 text-[13px] opacity-80">({searched.length})</span>
-                    </button>
-                    {VISIBLE_CATEGORIES.map((cat) => (
+            {/* Category Filter Tabs - single horizontal scrollable row */}
+            <div className="bg-warm border-b border-black/5 dark:border-white/10 px-4 sm:px-6 md:px-10 py-3 mb-4">
+                <div className="max-w-7xl mx-auto relative flex items-center">
+                    {canScrollLeft && (
                         <button
                             type="button"
-                            key={cat.key}
-                            onClick={() => setActiveCategory(cat.key)}
-                            aria-label={`Filter by ${tCats(cat.key) || cat.label}${activeCategory === cat.key ? " (active)" : ""}`}
-                            aria-pressed={activeCategory === cat.key}
-                            className={`shrink-0 whitespace-nowrap min-h-[44px] px-5 py-2 inline-flex items-center rounded-full text-sm font-semibold transition-all font-body cursor-pointer ${activeCategory === cat.key
-                                ? "bg-[var(--brand-green)] text-[var(--on-brand-green)] shadow-xs"
-                                : "bg-[var(--surface)] border border-[var(--disabled-bg)] dark:border-white/10 text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--brand-green)]/50"
-                                }`}
+                            onClick={() => scrollChipsBy(-240)}
+                            aria-label="Scroll categories left"
+                            className="hidden sm:inline-flex items-center justify-center shrink-0 w-11 h-11 min-w-[44px] min-h-[44px] mr-1 rounded-full bg-[var(--surface)] border border-[var(--disabled-bg)] dark:border-white/15 text-[var(--text)] hover:border-[var(--brand-green)] hover:text-[var(--brand-green)] shadow-xs transition-colors cursor-pointer z-10"
                         >
-                            <span className="mr-1">{cat.icon}</span> {tCats(cat.key) || cat.label}
-                            <span className="ml-1.5 text-[13px] opacity-80">
-                                ({searched.filter((p) => p.category === cat.key).length})
-                            </span>
+                            <ChevronLeft className="w-4 h-4" />
                         </button>
-                    ))}
+                    )}
+
+                    <div
+                        ref={chipsScrollerRef}
+                        onScroll={updateScrollArrows}
+                        className="w-full overflow-x-auto scrollbar-none py-0.5"
+                        role="group"
+                        aria-label="Filter procedures by category"
+                    >
+                        <div className="flex w-max min-w-full items-center justify-center gap-2">
+                            <button
+                                type="button"
+                                onClick={(e) => {
+                                    setActiveCategory("all");
+                                    e.currentTarget.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
+                                }}
+                                aria-label={`Filter by ${t("all") || "All"}${activeCategory === "all" ? " (active)" : ""}`}
+                                aria-pressed={activeCategory === "all"}
+                                className={`shrink-0 whitespace-nowrap min-h-[44px] px-4 py-2 inline-flex items-center rounded-full text-sm font-semibold transition-all font-body cursor-pointer ${activeCategory === "all"
+                                    ? "bg-[var(--brand-green)] text-[var(--on-brand-green)] shadow-xs"
+                                    : "bg-[var(--surface)] border border-[var(--disabled-bg)] dark:border-white/10 text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--brand-green)]/50"
+                                    }`}
+                            >
+                                {t("all") || "All"}
+                                <span className="ml-1.5 text-[13px] opacity-80">({searched.length})</span>
+                            </button>
+                            {VISIBLE_CATEGORIES.map((cat) => (
+                                <button
+                                    type="button"
+                                    key={cat.key}
+                                    onClick={(e) => {
+                                        setActiveCategory(cat.key);
+                                        e.currentTarget.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
+                                    }}
+                                    aria-label={`Filter by ${tCats(cat.key) || cat.label}${activeCategory === cat.key ? " (active)" : ""}`}
+                                    aria-pressed={activeCategory === cat.key}
+                                    className={`shrink-0 whitespace-nowrap min-h-[44px] px-4 py-2 inline-flex items-center rounded-full text-sm font-semibold transition-all font-body cursor-pointer ${activeCategory === cat.key
+                                        ? "bg-[var(--brand-green)] text-[var(--on-brand-green)] shadow-xs"
+                                        : "bg-[var(--surface)] border border-[var(--disabled-bg)] dark:border-white/10 text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--brand-green)]/50"
+                                        }`}
+                                >
+                                    <span className="mr-1.5">{cat.icon}</span> {tCats(cat.key) || cat.label}
+                                    <span className="ml-1.5 text-[13px] opacity-80">
+                                        ({searched.filter((p) => p.category === cat.key).length})
+                                    </span>
+                                </button>
+                            ))}
+                        </div>
+                    </div>
+
+                    {canScrollRight && (
+                        <button
+                            type="button"
+                            onClick={() => scrollChipsBy(240)}
+                            aria-label="Scroll categories right"
+                            className="hidden sm:inline-flex items-center justify-center shrink-0 w-11 h-11 min-w-[44px] min-h-[44px] ml-1 rounded-full bg-[var(--surface)] border border-[var(--disabled-bg)] dark:border-white/15 text-[var(--text)] hover:border-[var(--brand-green)] hover:text-[var(--brand-green)] shadow-xs transition-colors cursor-pointer z-10"
+                        >
+                            <ChevronRight className="w-4 h-4" />
+                        </button>
+                    )}
                 </div>
             </div>
 

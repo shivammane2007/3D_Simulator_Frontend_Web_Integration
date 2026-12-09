@@ -43,9 +43,9 @@ interface ConcernMapperProps {
 export default function ConcernMapper({ slug }: ConcernMapperProps = {}) {
     const concerns = slug && BODY_PROCEDURE_SLUGS.has(slug) ? BODY_CONCERNS : FACE_CONCERNS;
     return (
-        <section className="py-14 bg-warm border-t border-slate-200 dark:border-white/10">
+        <section className="py-14 bg-warm border-t border-black/10 dark:border-white/10">
             <div className="container mx-auto px-5 md:px-8 max-w-3xl">
-                <h2 className="text-xl md:text-2xl font-body font-semibold text-ink mb-8 text-center">
+                <h2 className="text-2xl md:text-3xl font-headline font-normal text-[var(--text)] mb-8 text-center">
                     Common Patient Questions
                 </h2>
                 <div className="space-y-4">
@@ -56,10 +56,10 @@ export default function ConcernMapper({ slug }: ConcernMapperProps = {}) {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: i * 0.08, duration: 0.3 }}
-                            className="rounded-2xl bg-[var(--surface)] border border-slate-200 dark:border-white/10 p-5"
+                            className="rounded-2xl bg-[var(--surface)] border border-black/10 dark:border-white/10 p-5 sm:p-6"
                         >
-                            <h3 className="font-body font-semibold text-ink text-sm mb-2">{c.label}</h3>
-                            <p className="text-[var(--text-muted)] font-body text-sm leading-relaxed">{c.answer}</p>
+                            <h3 className="font-headline font-normal text-[var(--text)] text-lg mb-2">{c.label}</h3>
+                            <p className="text-[var(--text-muted)] font-body text-base leading-relaxed">{c.answer}</p>
                         </motion.div>
                     ))}
                 </div>

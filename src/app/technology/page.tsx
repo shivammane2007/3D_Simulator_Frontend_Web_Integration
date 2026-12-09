@@ -586,20 +586,20 @@ export default function TechnologyPage() {
               <h2 className="text-2xl sm:text-3xl font-display font-medium text-white">
                 Ready to see it in action?
               </h2>
-              <p className="text-white/85 max-w-lg mx-auto leading-relaxed text-sm">
+              <p className="text-white/85 max-w-lg mx-auto leading-relaxed text-base">
                 Schedule a live demo with our clinical team and see how Faceify Labs integrates into your practice workflow.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-3">
                 <Link
                   href={routes.consultation}
-                  className="inline-flex items-center gap-2 px-8 py-3.5 bg-white text-[var(--brand-panel-btn-text)] hover:bg-[var(--brand-panel-btn-hover-bg)] hover:text-[var(--brand-panel-btn-hover-text)] text-sm font-bold rounded-full transition-all shadow-sm"
+                  className="min-h-[48px] inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-white text-[var(--brand-panel-btn-text)] hover:bg-[var(--brand-panel-btn-hover-bg)] hover:text-[var(--brand-panel-btn-hover-text)] text-base font-semibold rounded-full transition-all shadow-sm"
                 >
                   <span>Schedule a Demo</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
                   href={routes.simulate}
-                  className="inline-flex items-center gap-2 px-8 py-3.5 bg-white/10 hover:bg-white/20 text-white border border-white/20 text-sm font-bold rounded-full transition-all"
+                  className="min-h-[48px] inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-white/10 hover:bg-white/20 text-white border border-white/25 text-base font-semibold rounded-full transition-all"
                 >
                   <span>Try the Simulator</span>
                 </Link>

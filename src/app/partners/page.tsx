@@ -94,17 +94,17 @@ export default function PartnersPage() {
 
             {/* Right: Interactive Application Form */}
             <div className="bg-[var(--surface)] p-8 md:p-12 rounded-[40px] border border-black/5 dark:border-white/10 shadow-level-2 space-y-8">
-              <div className="space-y-2">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--brand-green)]">
-                  Clinic Application
-                </span>
-                <h3 className="text-2xl font-medium font-display text-[var(--text)]">
-                  Apply for Partner Certification
-                </h3>
-                <p className="text-xs text-[var(--text-muted)]">
-                  Fill in your clinic details to initiate onboarding verification.
-                </p>
-              </div>
+                <div className="space-y-2">
+                  <span className="text-[13px] font-bold uppercase tracking-wider text-[var(--brand-green)]">
+                    Clinic Application
+                  </span>
+                  <h3 className="text-2xl font-medium font-display text-[var(--text)]">
+                    Apply for Partner Certification
+                  </h3>
+                  <p className="text-sm text-[var(--text-muted)]">
+                    Fill in your clinic details to initiate onboarding verification.
+                  </p>
+                </div>
 
               {submitted ? (
                 <div className="p-10 rounded-[32px] bg-[var(--surface-2)] border border-black/5 dark:border-white/10 text-center space-y-4">
@@ -207,7 +207,7 @@ export default function PartnersPage() {
                   </div>
 
                   <div className="pt-4">
-                    <button type="submit" className="w-full py-4 rounded-[20px] bg-[var(--action)] text-white hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-sm font-medium tracking-[-0.02em] shadow-sm transition-all flex justify-center items-center gap-2">
+                    <button type="submit" className="w-full min-h-[48px] py-3.5 rounded-full bg-[var(--action)] text-white hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-base font-semibold tracking-tight shadow-sm transition-colors flex justify-center items-center gap-2 cursor-pointer">
                       Submit Partner Application
                       <ArrowRight className="w-4 h-4" />
                     </button>

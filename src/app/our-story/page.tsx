@@ -273,7 +273,7 @@ export default function OurStoryPage() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center pt-2">
             <Link
               href={routes.consultation}
-              className="inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-xs font-bold rounded-full transition-all shadow-sm hover:scale-105 active:scale-95"
+              className="min-h-[48px] inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-base font-semibold rounded-full transition-colors shadow-sm"
             >
               <span>Schedule a Demo</span>
               <ArrowRight className="w-4 h-4 text-white" />
@@ -281,7 +281,7 @@ export default function OurStoryPage() {
 
             <Link
               href={routes.simulate}
-              className="inline-flex items-center justify-center gap-2 px-8 py-3.5 border border-black/15 dark:border-white/15 hover:border-[var(--brand-green)]/50 text-[var(--text)] text-xs font-bold rounded-full hover:bg-[var(--surface-2)] transition-all hover:scale-105 active:scale-95"
+              className="min-h-[48px] inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-[var(--surface)] border border-[var(--brand-green)]/35 hover:border-[var(--brand-green)] hover:bg-[var(--surface-2)] text-[var(--brand-green)] text-base font-semibold rounded-full transition-colors"
             >
               <span>Try the Simulator</span>
             </Link>

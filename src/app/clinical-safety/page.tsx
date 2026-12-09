@@ -35,13 +35,13 @@ export default function ClinicalSafetyPage() {
       <div className="container-master relative z-10 px-4 md:px-8">
         {/* Header */}
         <div className="max-w-3xl mx-auto mb-10 text-center sm:text-left space-y-3">
-          <p className="text-xs uppercase tracking-wider font-bold text-[var(--brand-green)]">
+          <p className="text-[13px] uppercase tracking-wider font-bold text-[var(--brand-green)]">
             CLINICAL POSTURE
           </p>
           <h1 className="text-3xl md:text-5xl font-display font-normal text-[var(--text)] leading-[1.15]">
             How we think about clinical safety
           </h1>
-          <p className="text-base text-[#555555] leading-relaxed max-w-2xl font-normal">
+          <p className="text-base text-[var(--text-muted)] leading-relaxed max-w-2xl font-normal">
             This page exists because the most important question a plastic surgery patient or surgeon can ask us is also the one we&apos;re most often <em>not</em> asked: &ldquo;what is this thing actually doing, and where does it stop?&rdquo;
           </p>
         </div>
@@ -192,7 +192,7 @@ export default function ClinicalSafetyPage() {
               <div>
                 <a
                   href="mailto:safety@faceifylabs.com"
-                  className="inline-flex items-center gap-2.5 px-6 py-3 bg-[var(--surface)] border border-[var(--brand-green)]/30 rounded-full text-[var(--brand-green)] font-bold text-xs hover:bg-[var(--surface-2)] transition-colors shadow-sm"
+                  className="min-h-[48px] inline-flex items-center gap-2.5 px-6 py-3 bg-[var(--surface)] border border-[var(--brand-green)]/35 rounded-full text-[var(--brand-green)] font-semibold text-base hover:bg-[var(--surface-2)] transition-colors shadow-xs"
                 >
                   <Mail className="w-4 h-4 text-[var(--brand-green)]" />
                   <span>safety@faceifylabs.com</span>

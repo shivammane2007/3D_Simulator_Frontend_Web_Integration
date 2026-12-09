@@ -87,7 +87,7 @@ export function SurgeonCard({ surgeon, index }: { surgeon: SurgeonCardData; inde
                     )}
                     <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-1.5 flex-wrap">
-                            <h3 className="text-base font-semibold text-ink font-body truncate">
+                            <h3 className="text-lg font-normal text-[var(--text)] font-headline truncate">
                                 {surgeon.name}
                             </h3>
                             {surgeon.verified && (
@@ -155,29 +155,29 @@ export function SurgeonCard({ surgeon, index }: { surgeon: SurgeonCardData; inde
                 )}
 
                 {/* Actions */}
-                <div className="flex items-center gap-2 pt-2 border-t border-slate-100 dark:border-white/10">
+                <div className="flex items-center gap-2 pt-2 border-t border-black/10 dark:border-white/10">
                     {surgeon.slug ? (
                         <Link
                             href={`/directory/${surgeon.slug}`}
-                            className="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-4 bg-warm hover:bg-[var(--surface-2)] text-[var(--text)] hover:text-[var(--action-link)] text-xs font-semibold rounded-xl border border-[var(--disabled-bg)] dark:border-white/10 transition-colors"
+                            className="flex-1 min-h-[44px] flex items-center justify-center gap-1.5 py-2.5 px-4 bg-warm hover:bg-[var(--surface-2)] text-[var(--action-link)] text-sm font-semibold rounded-xl border border-[var(--disabled-bg)] dark:border-white/10 transition-colors"
                             onClick={() => trackEvent("surgeon_profile_clicked", { surgeon_id: surgeon.id, surgeon_city: surgeon.city || "" })}
                         >
                             {t("viewProfile")}
-                            <ArrowRight className="w-3.5 h-3.5 text-[var(--action-link)]" />
+                            <ArrowRight className="w-4 h-4 text-[var(--action-link)]" />
                         </Link>
                     ) : surgeon.websiteUrl ? (
                         <a
                             href={surgeon.websiteUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-4 bg-warm hover:bg-[var(--surface-2)] text-[var(--text)] hover:text-[var(--action-link)] text-xs font-semibold rounded-xl border border-[var(--disabled-bg)] dark:border-white/10 transition-colors"
+                            className="flex-1 min-h-[44px] flex items-center justify-center gap-1.5 py-2.5 px-4 bg-warm hover:bg-[var(--surface-2)] text-[var(--action-link)] text-sm font-semibold rounded-xl border border-[var(--disabled-bg)] dark:border-white/10 transition-colors"
                             onClick={(e) => e.stopPropagation()}
                         >
-                            <Globe className="w-3.5 h-3.5 text-[var(--action-link)]" />
+                            <Globe className="w-4 h-4 text-[var(--action-link)]" />
                             {t("visitWebsite")}
                         </a>
                     ) : (
-                        <span className="flex-1 flex items-center justify-center py-2.5 px-4 text-xs text-[var(--text-muted)] border border-dashed border-slate-200 dark:border-white/15 rounded-xl cursor-default">
+                        <span className="flex-1 min-h-[44px] flex items-center justify-center py-2.5 px-4 text-[13px] text-[var(--text-muted)] border border-dashed border-black/15 dark:border-white/15 rounded-xl cursor-default">
                             {t("profileComingSoon")}
                         </span>
                     )}
@@ -185,11 +185,11 @@ export function SurgeonCard({ surgeon, index }: { surgeon: SurgeonCardData; inde
                     {surgeon.phone && (
                         <a
                             href={`tel:${surgeon.phone}`}
-                            className="p-2.5 text-[var(--text-muted)] hover:text-[var(--action-link)] hover:bg-[var(--surface-2)] border border-[var(--disabled-bg)] dark:border-white/10 rounded-xl transition-colors"
+                            className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center p-2.5 text-[var(--text-muted)] hover:text-[var(--action-link)] hover:bg-[var(--surface-2)] border border-[var(--disabled-bg)] dark:border-white/10 rounded-xl transition-colors"
                             aria-label="Call clinic"
                             onClick={(e) => e.stopPropagation()}
                         >
-                            <Phone className="w-3.5 h-3.5" />
+                            <Phone className="w-4 h-4" />
                         </a>
                     )}
                     {surgeon.whatsapp && (
@@ -197,11 +197,11 @@ export function SurgeonCard({ surgeon, index }: { surgeon: SurgeonCardData; inde
                             href={`https://wa.me/${surgeon.whatsapp.replace(/[^0-9]/g, "")}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="p-2.5 text-[var(--text-muted)] hover:text-[var(--action-link)] hover:bg-[var(--surface-2)] border border-[var(--disabled-bg)] dark:border-white/10 rounded-xl transition-colors"
+                            className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center p-2.5 text-[var(--text-muted)] hover:text-[var(--action-link)] hover:bg-[var(--surface-2)] border border-[var(--disabled-bg)] dark:border-white/10 rounded-xl transition-colors"
                             aria-label="WhatsApp"
                             onClick={(e) => e.stopPropagation()}
                         >
-                            <MessageCircle className="w-3.5 h-3.5" />
+                            <MessageCircle className="w-4 h-4" />
                         </a>
                     )}
                 </div>

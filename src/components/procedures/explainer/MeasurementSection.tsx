@@ -121,7 +121,7 @@ export default async function MeasurementSection({ explainer }: { explainer: Pro
 
                 {groups.map(({ view, rows }) => (
                     <div key={view} className="mt-12 md:mt-16">
-                        <h3 className="border-t border-ink pt-3 font-body text-xs font-semibold tracking-[0.15em] text-ink uppercase">
+                        <h3 className="border-t border-ink pt-3 font-headline text-[13px] font-semibold tracking-[0.15em] text-ink uppercase">
                             {t(`measure.groups.${view}`)}
                         </h3>
                         {figures[view]}

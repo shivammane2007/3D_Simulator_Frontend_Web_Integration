@@ -9,11 +9,7 @@ interface ProcedureHeroProps {
 
 export default function ProcedureHero({ procedure }: ProcedureHeroProps) {
     return (
-        <section className="relative py-16 md:py-24 overflow-hidden">
-            {/* Background gradient */}
-            <div className="absolute inset-0 bg-gradient-to-b from-[#001220] to-[#000814] dark:from-[var(--surface)] dark:to-[var(--background)]" />
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(13,146,244,0.08)_0%,_transparent_60%)]" />
-
+        <section className="relative py-16 md:py-24 overflow-x-clip bg-[var(--background)]">
             <div className="relative container mx-auto px-4">
                 <motion.div
                     initial={{ opacity: 0, y: 16 }}
@@ -21,13 +17,13 @@ export default function ProcedureHero({ procedure }: ProcedureHeroProps) {
                     transition={{ duration: 0.4 }}
                     className="max-w-3xl"
                 >
-                    <p className="text-[var(--brand-green)] text-sm font-bold tracking-wider uppercase mb-4">
+                    <p className="text-[var(--brand-green)] text-[13px] font-bold tracking-wider uppercase mb-4">
                         468-Point Facial Mesh
                     </p>
-                    <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
+                    <h1 className="text-4xl md:text-5xl lg:text-6xl font-headline font-normal text-[var(--text)] mb-6 leading-tight">
                         {procedure.title}
                     </h1>
-                    <p className="text-lg md:text-xl text-slate-300 leading-relaxed max-w-2xl">
+                    <p className="text-base sm:text-lg md:text-xl text-[var(--text-muted)] leading-relaxed max-w-2xl">
                         {procedure.description}
                     </p>
 
@@ -36,7 +32,7 @@ export default function ProcedureHero({ procedure }: ProcedureHeroProps) {
                         {procedure.landmarks?.map((lm) => (
                             <span
                                 key={lm}
-                                className="px-3 py-1.5 bg-[var(--surface-2)] border border-[var(--brand-green)]/25 rounded-lg text-sm text-[var(--brand-green)] font-medium"
+                                className="px-3 py-1.5 bg-[var(--surface-2)] border border-[var(--brand-green)]/25 rounded-lg text-[13px] text-[var(--brand-green)] font-medium"
                             >
                                 {lm}
                             </span>

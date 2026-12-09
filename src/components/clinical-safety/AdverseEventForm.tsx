@@ -196,7 +196,7 @@ export default function AdverseEventForm() {
       <button
         type="submit"
         disabled={submitting}
-        className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] disabled:bg-[var(--disabled-bg)] disabled:text-[var(--disabled-text)] text-white text-xs font-bold rounded-full transition-all shadow-sm hover:scale-[1.01] active:scale-[0.99] cursor-pointer"
+        className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] disabled:bg-[var(--disabled-bg)] disabled:text-[var(--disabled-text)] text-white text-base font-semibold rounded-full transition-colors shadow-sm cursor-pointer"
       >
         {submitting ? (
           <>

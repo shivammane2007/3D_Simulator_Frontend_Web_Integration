@@ -84,44 +84,44 @@ export default function ForSurgeonsGuidePage() {
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                     <Link
                         href="/login"
-                        className="px-8 py-3.5 bg-sage hover:bg-sage-light dark:hover:bg-[#95C3B5] text-[var(--on-brand-green)] text-sm font-bold rounded-full transition-all flex items-center gap-2 font-body"
+                        className="min-h-[48px] px-8 py-3.5 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-base font-semibold rounded-full transition-all inline-flex items-center justify-center gap-2 font-body shadow-sm"
                     >
                         {t("hero.cta.trial")} <ArrowRight className="w-4 h-4" />
                     </Link>
                     <button
+                        type="button"
                         onClick={() => openDemoModal("guide_hero")}
-                        className="px-8 py-3.5 border border-mist dark:border-white/15 hover:border-sage/40 text-ink text-sm font-bold rounded-full transition-all hover:bg-[var(--surface)] font-body"
+                        className="min-h-[48px] px-8 py-3.5 bg-[var(--surface)] border border-[var(--brand-green)]/35 hover:border-[var(--brand-green)] hover:bg-[var(--surface-2)] text-[var(--brand-green)] text-base font-semibold rounded-full transition-all inline-flex items-center justify-center font-body cursor-pointer"
                     >
                         {t("hero.cta.walkthrough")}
                     </button>
                 </div>
-                <p className="text-xs text-[var(--text-muted)] mt-4 text-center font-body">
+                <p className="text-[13px] text-[var(--text-muted)] mt-4 text-center font-body">
                     {t("hero.cta.sub")}
                 </p>
             </MarketingSection>
 
             {/* Without vs. With Faceify */}
-            <MarketingSection variant="dark">
+            <MarketingSection variant="cream">
                 <SectionHeading
                     label={t("comparison.label")}
                     title={t("comparison.title")}
-                    dark
                 />
                 <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
                     {/* WITHOUT */}
                     <motion.div {...stagger(0)}>
-                        <MarketingCard variant="glass-dark" className="h-full">
+                        <MarketingCard variant="white" className="h-full">
                             <div className="flex items-center gap-3 mb-6">
-                                <XCircle className="w-6 h-6 text-red-400 shrink-0" />
-                                <h3 className="text-base font-semibold text-white font-body">
+                                <XCircle className="w-6 h-6 text-red-500 shrink-0" />
+                                <h3 className="text-xl font-normal text-[var(--text)] font-headline">
                                     {t("comparison.without.heading")}
                                 </h3>
                             </div>
                             <ul className="space-y-3">
                                 {[0, 1, 2, 3, 4].map((i) => (
                                     <li key={i} className="flex items-start gap-3">
-                                        <XCircle className="w-4 h-4 text-red-400 mt-0.5 shrink-0" />
-                                        <span className="text-sm text-white/70 font-body leading-relaxed">
+                                        <XCircle className="w-4 h-4 text-red-500 mt-1 shrink-0" />
+                                        <span className="text-base text-[var(--text-muted)] font-body leading-relaxed">
                                             {t(`comparison.without.points.${i}`)}
                                         </span>
                                     </li>
@@ -132,18 +132,18 @@ export default function ForSurgeonsGuidePage() {
 
                     {/* WITH */}
                     <motion.div {...stagger(1)}>
-                        <MarketingCard variant="glass-dark" className="h-full border-sage/40">
+                        <MarketingCard variant="white" className="h-full border-[var(--brand-green)]/40">
                             <div className="flex items-center gap-3 mb-6">
-                                <CheckCircle2 className="w-6 h-6 text-sage-light shrink-0" />
-                                <h3 className="text-base font-semibold text-white font-body">
+                                <CheckCircle2 className="w-6 h-6 text-[var(--brand-green)] shrink-0" />
+                                <h3 className="text-xl font-normal text-[var(--text)] font-headline">
                                     {t("comparison.with.heading")}
                                 </h3>
                             </div>
                             <ul className="space-y-3">
                                 {[0, 1, 2, 3, 4].map((i) => (
                                     <li key={i} className="flex items-start gap-3">
-                                        <CheckCircle2 className="w-4 h-4 text-sage-light mt-0.5 shrink-0" />
-                                        <span className="text-sm text-white/85 font-body leading-relaxed">
+                                        <CheckCircle2 className="w-4 h-4 text-[var(--brand-green)] mt-1 shrink-0" />
+                                        <span className="text-base text-[var(--text)] font-body leading-relaxed">
                                             {t(`comparison.with.points.${i}`)}
                                         </span>
                                     </li>
@@ -170,20 +170,20 @@ export default function ForSurgeonsGuidePage() {
                                             <step.icon className="w-5 h-5 text-sage" />
                                         </div>
                                         <div>
-                                            <span className="text-xs font-bold text-sage tracking-widest uppercase font-body">
+                                            <span className="text-[13px] font-bold text-sage tracking-widest uppercase font-body">
                                                 {step.stepNum}
                                             </span>
-                                            <h3 className="text-xl font-normal text-ink font-serif">
+                                            <h3 className="text-xl font-normal text-ink font-headline">
                                                 {step.title}
                                             </h3>
                                         </div>
                                     </div>
-                                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-warm border border-mist dark:border-white/10 text-xs font-semibold text-[var(--text-muted)] font-body shrink-0">
+                                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-warm border border-mist dark:border-white/10 text-[13px] font-semibold text-[var(--text-muted)] font-body shrink-0">
                                         <Clock className="w-3.5 h-3.5 text-sage" />
                                         {step.time}
                                     </span>
                                 </div>
-                                <p className="text-sm text-[var(--text-muted)] font-body leading-relaxed pl-0 sm:pl-14">
+                                <p className="text-base text-[var(--text-muted)] font-body leading-relaxed pl-0 sm:pl-14">
                                     {step.desc}
                                 </p>
                             </MarketingCard>
@@ -205,10 +205,10 @@ export default function ForSurgeonsGuidePage() {
                                 <div className="w-10 h-10 rounded-xl bg-sage/10 flex items-center justify-center mb-4">
                                     <scenario.icon className="w-5 h-5 text-sage" />
                                 </div>
-                                <h3 className="text-lg font-normal text-ink mb-2 font-serif">
+                                <h3 className="text-xl font-normal text-ink mb-2 font-headline">
                                     {scenario.title}
                                 </h3>
-                                <p className="text-sm text-[var(--text-muted)] font-body leading-relaxed">
+                                <p className="text-base text-[var(--text-muted)] font-body leading-relaxed">
                                     {scenario.desc}
                                 </p>
                             </MarketingCard>
@@ -229,15 +229,15 @@ export default function ForSurgeonsGuidePage() {
                         <MarketingCard className="h-full bg-sage/5 dark:bg-sage/10 border-sage/30">
                             <div className="flex items-center gap-3 mb-5">
                                 <CheckCircle2 className="w-6 h-6 text-sage shrink-0" />
-                                <h3 className="text-base font-semibold text-ink font-body">
+                                <h3 className="text-xl font-normal text-ink font-headline">
                                     {t("clarity.is.heading")}
                                 </h3>
                             </div>
                             <ul className="space-y-3">
                                 {isItems.map((item, i) => (
                                     <li key={i} className="flex items-start gap-3">
-                                        <CheckCircle2 className="w-4 h-4 text-sage mt-0.5 shrink-0" />
-                                        <span className="text-sm text-[var(--text)]/90 font-body leading-relaxed">
+                                        <CheckCircle2 className="w-4 h-4 text-sage mt-1 shrink-0" />
+                                        <span className="text-base text-[var(--text)]/90 font-body leading-relaxed">
                                             {item}
                                         </span>
                                     </li>
@@ -251,15 +251,15 @@ export default function ForSurgeonsGuidePage() {
                         <MarketingCard className="h-full bg-warm border-slate-200 dark:border-white/10">
                             <div className="flex items-center gap-3 mb-5">
                                 <XCircle className="w-6 h-6 text-red-400 shrink-0" />
-                                <h3 className="text-base font-semibold text-ink font-body">
+                                <h3 className="text-xl font-normal text-ink font-headline">
                                     {t("clarity.isnt.heading")}
                                 </h3>
                             </div>
                             <ul className="space-y-3">
                                 {isntItems.map((item, i) => (
                                     <li key={i} className="flex items-start gap-3">
-                                        <XCircle className="w-4 h-4 text-red-300 mt-0.5 shrink-0" />
-                                        <span className="text-sm text-[var(--text-muted)] font-body leading-relaxed">
+                                        <XCircle className="w-4 h-4 text-red-400 mt-1 shrink-0" />
+                                        <span className="text-base text-[var(--text-muted)] font-body leading-relaxed">
                                             {item}
                                         </span>
                                     </li>
@@ -270,7 +270,7 @@ export default function ForSurgeonsGuidePage() {
                 </div>
 
                 <motion.p
-                    className="text-xs text-[var(--text-muted)] text-center mt-8 max-w-2xl mx-auto font-body"
+                    className="text-[13px] text-[var(--text-muted)] text-center mt-8 max-w-2xl mx-auto font-body"
                     {...fadeUp}
                     transition={{ duration: 0.5, delay: 0.3 }}
                 >
@@ -288,47 +288,46 @@ export default function ForSurgeonsGuidePage() {
                     <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-sage/10 mb-6">
                         <Smartphone className="w-6 h-6 text-sage" />
                     </div>
-                    <h2 className="text-2xl sm:text-3xl font-serif text-ink mb-4">
+                    <h2 className="text-2xl sm:text-3xl font-headline font-normal text-ink mb-4">
                         {t("device.title")}
                     </h2>
-                    <p className="text-base text-[var(--text-muted)] font-body leading-relaxed max-w-xl mx-auto">
+                    <p className="text-base sm:text-[17px] text-[var(--text-muted)] font-body leading-relaxed max-w-xl mx-auto">
                         {t("device.body")}
                     </p>
                 </motion.div>
             </MarketingSection>
 
-            {/* Final CTA */}
+            {/* Final CTA — solid sage green panel with white button + green text */}
             <MarketingSection variant="white">
                 <motion.div
-                    className="max-w-3xl mx-auto text-center bg-[var(--dark-band)] dark:border dark:border-white/10 rounded-[24px] p-12 sm:p-16 relative overflow-hidden"
+                    className="max-w-3xl mx-auto text-center bg-[var(--brand-panel)] text-white rounded-[24px] p-10 sm:p-16 relative overflow-hidden shadow-level-2"
                     {...fadeUp}
                 >
-                    <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[400px] h-[200px] bg-sage/20 rounded-full blur-[80px] pointer-events-none" />
-
                     <div className="relative z-10">
-                        <h2 className="text-3xl sm:text-4xl font-serif text-white mb-4">
+                        <h2 className="text-3xl sm:text-4xl font-headline font-normal text-white mb-4">
                             {t("cta.title")}
                         </h2>
-                        <p className="text-white/70 mb-8 max-w-lg mx-auto leading-relaxed font-body">
+                        <p className="text-base text-white/85 mb-8 max-w-lg mx-auto leading-relaxed font-body">
                             {t("cta.body")}
                         </p>
 
                         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                             <Link
                                 href="/login"
-                                className="px-8 py-3.5 bg-sage hover:bg-sage-light dark:hover:bg-[#95C3B5] text-[var(--on-brand-green)] text-sm font-bold rounded-full transition-all flex items-center gap-2 font-body"
+                                className="min-h-[48px] px-8 py-3.5 bg-white text-[var(--brand-panel-btn-text)] hover:bg-[var(--brand-panel-btn-hover-bg)] hover:text-[var(--brand-panel-btn-hover-text)] text-base font-semibold rounded-full transition-all flex items-center justify-center gap-2 font-body shadow-sm"
                             >
                                 {t("cta.trial")} <ArrowRight className="w-4 h-4" />
                             </Link>
                             <button
+                                type="button"
                                 onClick={() => openDemoModal("guide_final_cta")}
-                                className="px-8 py-3.5 border border-white/20 hover:border-white/40 text-white text-sm font-bold rounded-full transition-all hover:bg-white/5 font-body"
+                                className="min-h-[48px] px-8 py-3.5 border border-white/30 hover:border-white/50 text-white text-base font-semibold rounded-full transition-all hover:bg-white/10 font-body cursor-pointer"
                             >
                                 {t("cta.walkthrough")}
                             </button>
                         </div>
 
-                        <p className="text-[10px] text-white/70 mt-6 font-body">
+                        <p className="text-[13px] text-white/80 mt-6 font-body">
                             {t("cta.sub")}
                         </p>
                     </div>

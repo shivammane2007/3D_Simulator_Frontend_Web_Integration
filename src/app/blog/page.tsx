@@ -155,8 +155,8 @@ export default function BlogPage() {
                     </div>
 
                     <div className="flex-1">
-                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[var(--text-muted)]">
-                        <span className="font-bold text-[var(--brand-green)] uppercase tracking-wider text-[11px]">
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-[var(--text-muted)]">
+                        <span className="font-bold text-[var(--brand-green)] uppercase tracking-wider text-[13px]">
                           {art.category}
                         </span>
                         <span>·</span>
@@ -165,15 +165,15 @@ export default function BlogPage() {
                         <span>{art.date}</span>
                       </div>
 
-                      <h2 className="text-base md:text-lg font-semibold text-[var(--text)] mt-1 mb-2 leading-snug group-hover:text-[var(--brand-green)] transition-colors font-display">
+                      <h2 className="text-lg md:text-xl font-normal text-[var(--text)] mt-1 mb-2 leading-snug group-hover:text-[var(--brand-green)] transition-colors font-headline">
                         {art.title}
                       </h2>
 
-                      <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed font-normal">
+                      <p className="text-base text-[var(--text-muted)] leading-relaxed font-normal">
                         {art.excerpt}
                       </p>
 
-                      <span className="inline-flex items-center gap-1.5 mt-3 text-xs font-semibold text-[var(--action-link)] group-hover:text-[var(--action-hover)] transition-colors">
+                      <span className="inline-flex items-center gap-1.5 mt-3 text-sm font-semibold text-[var(--action-link)] group-hover:text-[var(--action-hover)] transition-colors">
                         <span>Read article</span>
                         <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                       </span>
@@ -196,7 +196,7 @@ export default function BlogPage() {
 
           {/* Coming Up Section */}
           <div className="space-y-4 mb-14">
-            <p className="text-xs md:text-sm font-semibold text-[var(--text-muted)] uppercase tracking-wider mb-6">
+            <p className="text-[13px] font-semibold text-[var(--text-muted)] uppercase tracking-wider mb-6">
               Coming up
             </p>
 
@@ -209,13 +209,13 @@ export default function BlogPage() {
                   <BookOpen className="w-4 h-4 text-[var(--brand-green)]" />
                 </div>
                 <div>
-                  <span className="text-[10px] font-bold text-[var(--brand-green)] uppercase tracking-widest">
+                  <span className="text-[13px] font-bold text-[var(--brand-green)] uppercase tracking-widest">
                     {item.category}
                   </span>
-                  <h3 className="text-sm font-semibold text-[var(--text)] mt-1 mb-1 leading-snug font-display">
+                  <h3 className="text-lg font-normal text-[var(--text)] mt-1 mb-1 leading-snug font-headline">
                     {item.title}
                   </h3>
-                  <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+                  <p className="text-base text-[var(--text-muted)] leading-relaxed">
                     {item.excerpt}
                   </p>
                 </div>
@@ -225,14 +225,14 @@ export default function BlogPage() {
 
           {/* Topics We Cover Section */}
           <div className="mb-14">
-            <p className="text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-widest mb-4">
+            <p className="text-[13px] font-bold text-[var(--text-muted)] uppercase tracking-widest mb-4">
               Topics we cover
             </p>
             <div className="flex flex-wrap gap-2">
               {topics.map((t) => (
                 <span
                   key={t}
-                  className="text-xs font-medium text-[var(--text-muted)] bg-[var(--surface)] border border-black/10 dark:border-white/10 px-3.5 py-1.5 rounded-full shadow-sm"
+                  className="text-[13px] font-medium text-[var(--text-muted)] bg-[var(--surface)] border border-black/10 dark:border-white/10 px-3.5 py-1.5 rounded-full shadow-sm"
                 >
                   {t}
                 </span>
@@ -244,16 +244,16 @@ export default function BlogPage() {
           <div className="bg-[var(--brand-panel)] rounded-[24px] p-8 sm:p-12 text-center relative overflow-hidden shadow-level-2">
             <div className="relative z-10 space-y-4">
               <Bell className="w-6 h-6 text-white mx-auto mb-2" />
-              <h3 className="text-xl sm:text-2xl font-serif text-white">
+              <h3 className="text-2xl sm:text-3xl font-headline font-normal text-white">
                 Get notified when we publish.
               </h3>
-              <p className="text-white/80 text-sm max-w-sm mx-auto leading-relaxed font-normal">
+              <p className="text-white/85 text-base max-w-sm mx-auto leading-relaxed font-normal">
                 One email per article. No newsletters, no digests. Just the piece itself when it&apos;s ready.
               </p>
               <div className="pt-2">
                 <Link
                   href={routes.surgeons}
-                  className="inline-flex items-center gap-2 px-7 py-3 bg-white text-[var(--brand-panel-btn-text)] hover:bg-[var(--brand-panel-btn-hover-bg)] hover:text-[var(--brand-panel-btn-hover-text)] text-sm font-bold rounded-full transition-all shadow-sm"
+                  className="min-h-[48px] inline-flex items-center justify-center gap-2 px-7 py-3 bg-white text-[var(--brand-panel-btn-text)] hover:bg-[var(--brand-panel-btn-hover-bg)] hover:text-[var(--brand-panel-btn-hover-text)] text-base font-semibold rounded-full transition-all shadow-sm"
                 >
                   <span>Join the Pilot</span>
                   <ArrowRight className="w-4 h-4" />

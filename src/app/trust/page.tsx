@@ -555,19 +555,19 @@ export default function TrustPage() {
         </h2>
 
         <div className="bg-[var(--surface)] rounded-[28px] p-7 sm:p-9 border border-black/10 dark:border-white/10 shadow-level-1 space-y-5">
-          <p className="text-sm text-[var(--text-muted)] leading-relaxed">
+          <p className="text-base text-[var(--text-muted)] leading-relaxed">
             Security questions, BAA and DPA requests, vulnerability disclosure, and procurement questionnaires:
           </p>
           <div>
             <a
               href="mailto:partners@faceifylabs.com"
-              className="inline-flex items-center gap-2.5 px-6 py-3 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-xs font-bold rounded-full transition-all hover:scale-105 active:scale-95 shadow-sm"
+              className="min-h-[48px] inline-flex items-center justify-center gap-2.5 px-6 py-3 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-base font-semibold rounded-full transition-colors shadow-sm"
             >
               <Mail className="w-4 h-4 text-white" />
               <span>partners@faceifylabs.com</span>
             </a>
           </div>
-          <p className="text-xs text-[var(--text-muted)] leading-relaxed pt-2 border-t border-black/5 dark:border-white/10">
+          <p className="text-[13px] text-[var(--text-muted)] leading-relaxed pt-2 border-t border-black/5 dark:border-white/10">
             A Data Protection Impact Assessment (DPIA) for the photoreal diffusion path is available upon request. Response within 5 business days.
           </p>
         </div>

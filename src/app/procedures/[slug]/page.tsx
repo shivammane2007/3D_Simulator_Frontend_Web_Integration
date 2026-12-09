@@ -939,7 +939,7 @@ const CATEGORY_BADGES: Record<string, { bg: string; text: string }> = {
     surgical: { bg: "bg-[var(--surface-2)]", text: "text-[var(--brand-green)]" },
     "non-surgical": { bg: "bg-[var(--surface-2)]", text: "text-[var(--brand-green)]" },
     injectable: { bg: "bg-[var(--surface-2)]", text: "text-[var(--brand-green)]" },
-    dental: { bg: "bg-[#EDF2F7]", text: "text-[#243847]" },
+    dental: { bg: "bg-[var(--surface-2)]", text: "text-[var(--brand-green)]" },
     "body-contouring": { bg: "bg-[var(--surface-2)]", text: "text-[var(--brand-green)]" },
     "hair-restoration": { bg: "bg-[var(--surface-2)]", text: "text-[var(--brand-green)]" },
 };
@@ -1122,7 +1122,7 @@ export default async function ProcedurePage({ params }: { params: Promise<{ slug
                 <div className="max-w-4xl mx-auto">
                     <div className="flex items-center gap-3 mb-5">
                         <ProcedureIcon slug={procedure.slug} size={52} />
-                        <span className={`px-3 py-1 text-[0.65rem] font-body font-semibold tracking-wider uppercase rounded-full ${
+                        <span className={`px-3 py-1 text-[13px] font-body font-semibold tracking-wider uppercase rounded-full ${
                             (CATEGORY_BADGES[procedure.category] || CATEGORY_BADGES.surgical).bg
                         } ${
                             (CATEGORY_BADGES[procedure.category] || CATEGORY_BADGES.surgical).text
@@ -1130,24 +1130,24 @@ export default async function ProcedurePage({ params }: { params: Promise<{ slug
                             {categoryLabel}
                         </span>
                         {procedure.isNew && (
-                            <span className="px-3 py-1 text-[0.65rem] font-body font-semibold tracking-wider uppercase rounded-full bg-[var(--brand-green)] text-[var(--on-brand-green)]">
+                            <span className="px-3 py-1 text-[13px] font-body font-semibold tracking-wider uppercase rounded-full bg-[var(--brand-green)] text-[var(--on-brand-green)]">
                                 New
                             </span>
                         )}
                     </div>
 
-                    <h1 className="text-3xl md:text-5xl font-body font-semibold text-[var(--text)] mb-4 leading-tight">
+                    <h1 className="text-3xl md:text-5xl font-headline font-normal text-[var(--text)] mb-4 leading-tight">
                         {procedure.name}
                     </h1>
 
-                    <p className="text-lg text-[var(--text-muted)] font-body mb-8 max-w-3xl leading-relaxed">
+                    <p className="text-base sm:text-lg text-[var(--text-muted)] font-body mb-8 max-w-3xl leading-relaxed">
                         {procedure.description}
                     </p>
 
                     <div className="flex flex-wrap gap-3">
                         <Link
                             href={procedure.comingSoon ? `/simulate` : `/simulate/${procedure.simulateSlug}`}
-                            className="inline-flex items-center gap-2 px-8 py-3.5 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-sm font-semibold rounded-full transition-all font-body shadow-sm"
+                            className="min-h-[48px] inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-base font-semibold rounded-full transition-all font-body shadow-sm"
                         >
                             {procedure.comingSoon
                                 ? t('heroViewAllSimulators')
@@ -1156,7 +1156,7 @@ export default async function ProcedurePage({ params }: { params: Promise<{ slug
                         </Link>
                         <Link
                             href="/procedures"
-                            className="inline-flex items-center gap-2 px-8 py-3.5 bg-[var(--surface)] border border-black/10 dark:border-white/15 text-[var(--text)] text-sm font-semibold rounded-full hover:bg-black/5 dark:hover:bg-white/5 transition-all font-body shadow-sm"
+                            className="min-h-[48px] inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-[var(--surface)] border border-[var(--brand-green)]/35 text-[var(--brand-green)] text-base font-semibold rounded-full hover:bg-[var(--surface-2)] hover:border-[var(--brand-green)] transition-all font-body shadow-xs"
                         >
                             <ArrowLeft className="w-4 h-4" />
                             {t('heroAllProcedures')}
@@ -1307,10 +1307,10 @@ export default async function ProcedurePage({ params }: { params: Promise<{ slug
                     <div className="max-w-4xl mx-auto">
                         <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
                             <div className="lg:col-span-2">
-                                <h2 className="text-2xl font-body font-semibold text-[var(--text)] mb-6">{t('overviewTitle')}</h2>
+                                <h2 className="text-2xl sm:text-3xl font-headline font-normal text-[var(--text)] mb-6">{t('overviewTitle')}</h2>
                                 <div className="space-y-4">
                                     {(procedure.longDescription || procedure.description || "").split('\n\n').map((para, i) => (
-                                        <p key={i} className="text-[var(--text-muted)] font-body leading-relaxed">
+                                        <p key={i} className="text-base text-[var(--text-muted)] font-body leading-relaxed">
                                             {para.trim()}
                                         </p>
                                     ))}
@@ -1318,12 +1318,12 @@ export default async function ProcedurePage({ params }: { params: Promise<{ slug
 
                                 {procedure.benefits && procedure.benefits.length > 0 && (
                                     <>
-                                        <h2 className="text-2xl font-body font-semibold text-[var(--text)] mt-10 mb-5">{t('keyBenefitsTitle')}</h2>
+                                        <h2 className="text-2xl sm:text-3xl font-headline font-normal text-[var(--text)] mt-10 mb-5">{t('keyBenefitsTitle')}</h2>
                                         <ul className="space-y-3">
                                             {procedure.benefits.map((benefit, i) => (
                                                 <li key={i} className="flex items-start gap-3">
-                                                    <CheckCircle2 className="w-4 h-4 text-[var(--brand-green)] shrink-0 mt-0.5" />
-                                                    <span className="text-[var(--text-muted)] font-body text-sm leading-relaxed">{benefit}</span>
+                                                    <CheckCircle2 className="w-4 h-4 text-[var(--brand-green)] shrink-0 mt-1" />
+                                                    <span className="text-[var(--text-muted)] font-body text-base leading-relaxed">{benefit}</span>
                                                 </li>
                                             ))}
                                         </ul>
@@ -1333,18 +1333,18 @@ export default async function ProcedurePage({ params }: { params: Promise<{ slug
                                 {/* Pros & Cons Section */}
                                 {procedure.pros && procedure.pros.length > 0 && procedure.cons && procedure.cons.length > 0 && (
                                     <>
-                                        <h2 className="text-2xl font-body font-semibold text-[var(--text)] mt-10 mb-5">{t('prosConsTitle')}</h2>
+                                        <h2 className="text-2xl sm:text-3xl font-headline font-normal text-[var(--text)] mt-10 mb-5">{t('prosConsTitle')}</h2>
                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                             <div className="bg-[var(--surface-2)]/60 border border-[var(--brand-green)]/20 rounded-xl p-5">
                                                 <div className="flex items-center gap-2 mb-4">
                                                     <ThumbsUp className="w-4 h-4 text-[var(--brand-green)]" />
-                                                    <h3 className="text-sm font-body font-semibold text-[var(--brand-green)]">{t('prosLabel')}</h3>
+                                                    <h3 className="text-base font-headline font-normal text-[var(--brand-green)]">{t('prosLabel')}</h3>
                                                 </div>
                                                 <ul className="space-y-2.5">
                                                     {procedure.pros.map((pro, i) => (
                                                         <li key={i} className="flex items-start gap-2">
-                                                            <span className="text-[var(--brand-green)] text-xs mt-1 shrink-0">+</span>
-                                                            <span className="text-[var(--text-muted)] font-body text-sm leading-relaxed">{pro}</span>
+                                                            <span className="text-[var(--brand-green)] text-sm mt-0.5 shrink-0">+</span>
+                                                            <span className="text-[var(--text-muted)] font-body text-base leading-relaxed">{pro}</span>
                                                         </li>
                                                     ))}
                                                 </ul>
@@ -1352,13 +1352,13 @@ export default async function ProcedurePage({ params }: { params: Promise<{ slug
                                             <div className="bg-red-50/50 dark:bg-red-950/30 border border-red-200/40 dark:border-red-500/30 rounded-xl p-5">
                                                 <div className="flex items-center gap-2 mb-4">
                                                     <ThumbsDown className="w-4 h-4 text-red-500" />
-                                                    <h3 className="text-sm font-body font-semibold text-red-500">{t('consLabel')}</h3>
+                                                    <h3 className="text-base font-headline font-normal text-red-500">{t('consLabel')}</h3>
                                                 </div>
                                                 <ul className="space-y-2.5">
                                                     {procedure.cons.map((con, i) => (
                                                         <li key={i} className="flex items-start gap-2">
-                                                            <span className="text-red-400 text-xs mt-1 shrink-0">&minus;</span>
-                                                            <span className="text-[var(--text-muted)] font-body text-sm leading-relaxed">{con}</span>
+                                                            <span className="text-red-400 text-sm mt-0.5 shrink-0">&minus;</span>
+                                                            <span className="text-[var(--text-muted)] font-body text-base leading-relaxed">{con}</span>
                                                         </li>
                                                     ))}
                                                 </ul>
@@ -1367,30 +1367,30 @@ export default async function ProcedurePage({ params }: { params: Promise<{ slug
                                     </>
                                 )}
 
-                                <h2 className="text-2xl font-body font-semibold text-[var(--text)] mt-10 mb-4">{t('idealForTitle')}</h2>
-                                <div className="flex items-start gap-3 p-5 bg-warm rounded-xl border border-slate-200 dark:border-white/10">
-                                    <Users className="w-4 h-4 text-[var(--brand-green)] shrink-0 mt-0.5" />
-                                    <p className="text-[var(--text-muted)] font-body text-sm leading-relaxed">{procedure.idealFor}</p>
+                                <h2 className="text-2xl sm:text-3xl font-headline font-normal text-[var(--text)] mt-10 mb-4">{t('idealForTitle')}</h2>
+                                <div className="flex items-start gap-3 p-5 bg-warm rounded-xl border border-black/10 dark:border-white/10">
+                                    <Users className="w-4 h-4 text-[var(--brand-green)] shrink-0 mt-1" />
+                                    <p className="text-[var(--text-muted)] font-body text-base leading-relaxed">{procedure.idealFor}</p>
                                 </div>
                             </div>
 
                             <div className="lg:col-span-1">
-                                <div className="sticky top-24 bg-warm rounded-2xl border border-slate-200 dark:border-white/10 p-6 space-y-5">
-                                    <h3 className="text-xs font-body font-semibold text-[var(--text-muted)] uppercase tracking-widest">{t('quickFactsTitle')}</h3>
+                                <div className="sticky top-24 bg-warm rounded-2xl border border-black/10 dark:border-white/10 p-6 space-y-5">
+                                    <h3 className="text-[13px] font-headline font-semibold text-[var(--brand-green)] uppercase tracking-widest">{t('quickFactsTitle')}</h3>
 
                                     <div className="flex items-start gap-3">
                                         <Clock className="w-4 h-4 text-[var(--brand-green)] shrink-0 mt-1" />
                                         <div>
-                                            <p className="text-[0.65rem] font-body text-[var(--text-muted)] uppercase tracking-wider mb-0.5">{t('recoveryTimeLabel')}</p>
-                                            <p className="text-sm font-body text-[var(--text)] font-medium">{procedure.recoveryTime}</p>
+                                            <p className="text-[13px] font-body text-[var(--text-muted)] uppercase tracking-wider mb-0.5">{t('recoveryTimeLabel')}</p>
+                                            <p className="text-base font-body text-[var(--text)] font-medium">{procedure.recoveryTime}</p>
                                         </div>
                                     </div>
 
                                     <div className="flex items-start gap-3">
                                         <Calendar className="w-4 h-4 text-[var(--brand-green)] shrink-0 mt-1" />
                                         <div>
-                                            <p className="text-[0.65rem] font-body text-[var(--text-muted)] uppercase tracking-wider mb-0.5">{t('procedureDurationLabel')}</p>
-                                            <p className="text-sm font-body text-[var(--text)] font-medium">{procedure.procedureDuration}</p>
+                                            <p className="text-[13px] font-body text-[var(--text-muted)] uppercase tracking-wider mb-0.5">{t('procedureDurationLabel')}</p>
+                                            <p className="text-base font-body text-[var(--text)] font-medium">{procedure.procedureDuration}</p>
                                         </div>
                                     </div>
 
@@ -1399,10 +1399,10 @@ export default async function ProcedurePage({ params }: { params: Promise<{ slug
                                         <ProcedurePricingSidebar procedure={procedure} />
                                     </div>
 
-                                    <div className="border-t border-slate-200 dark:border-white/10 pt-4">
+                                    <div className="border-t border-black/10 dark:border-white/10 pt-4">
                                         <Link
                                             href={procedure.comingSoon ? `/simulate` : `/simulate/${procedure.simulateSlug}`}
-                                            className="flex items-center justify-center gap-2 w-full px-5 py-3 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-sm font-body font-semibold rounded-full transition-all shadow-sm"
+                                            className="min-h-[48px] flex items-center justify-center gap-2 w-full px-5 py-3 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-base font-body font-semibold rounded-full transition-all shadow-sm"
                                         >
                                             {procedure.comingSoon ? t('sidebarViewSimulators') : t('sidebarTrySimulator')}
                                             <ArrowRight className="w-4 h-4" />
@@ -1416,18 +1416,17 @@ export default async function ProcedurePage({ params }: { params: Promise<{ slug
             </section>
 
             {/* CTA Section */}
-            <section className="py-16 bg-[var(--dark-band)] relative overflow-hidden">
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[50vw] h-[50vw] rounded-full bg-[var(--brand-green)]/[0.07] blur-3xl pointer-events-none" />
+            <section className="py-16 bg-[var(--brand-panel)] text-white relative overflow-hidden">
                 <div className="container mx-auto px-5 md:px-8 text-center relative z-10">
-                    <h2 className="text-2xl md:text-3xl font-body font-semibold text-white mb-4 leading-tight">
+                    <h2 className="text-2xl md:text-4xl font-headline font-normal text-white mb-4 leading-tight">
                         {t('ctaTitle', { name: procedure.shortName.toLowerCase() })}
                     </h2>
-                    <p className="text-white/60 font-body text-base mb-8 max-w-xl mx-auto leading-relaxed">
+                    <p className="text-white/85 font-body text-base sm:text-[17px] mb-8 max-w-xl mx-auto leading-relaxed">
                         {t('ctaBody')}
                     </p>
                     <Link
                         href={procedure.comingSoon ? `/simulate` : `/simulate/${procedure.simulateSlug}`}
-                        className="inline-flex items-center gap-2 px-8 py-4 bg-[var(--action)] text-white text-sm font-body font-semibold rounded-full hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] transition-all shadow-sm"
+                        className="min-h-[48px] inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-white text-[var(--brand-panel-btn-text)] hover:bg-[var(--brand-panel-btn-hover-bg)] hover:text-[var(--brand-panel-btn-hover-text)] text-base font-body font-semibold rounded-full transition-all shadow-sm"
                     >
                         {procedure.comingSoon
                             ? t('ctaBrowseSimulators')
@@ -1439,10 +1438,10 @@ export default async function ProcedurePage({ params }: { params: Promise<{ slug
 
             {/* Related Procedures */}
             {relatedProcedures.length > 0 && (
-                <section className="bg-[var(--surface)] py-14 border-t border-slate-200 dark:border-white/10">
+                <section className="bg-[var(--surface)] py-14 border-t border-black/10 dark:border-white/10">
                     <div className="container mx-auto px-5 md:px-8">
                         <div className="max-w-4xl mx-auto">
-                            <h2 className="text-xl font-body font-semibold text-[var(--text)] mb-6">
+                            <h2 className="text-2xl font-headline font-normal text-[var(--text)] mb-6">
                                 {t('relatedProceduresTitle', { category: categoryLabel.toLowerCase() })}
                             </h2>
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -1450,14 +1449,14 @@ export default async function ProcedurePage({ params }: { params: Promise<{ slug
                                     <Link
                                         key={rel.slug}
                                         href={`/procedures/${rel.slug}`}
-                                        className="group bg-warm rounded-2xl border border-slate-200 dark:border-white/10 p-5 hover:-translate-y-1 hover:shadow-md hover:border-[var(--brand-green)]/40 transition-all duration-300"
+                                        className="group bg-warm rounded-2xl border border-black/10 dark:border-white/10 p-5 hover:-translate-y-1 hover:shadow-md hover:border-[var(--brand-green)]/40 transition-all duration-300"
                                     >
                                         <span className="text-2xl mb-2 block">{rel.icon}</span>
-                                        <h3 className="text-sm font-body font-semibold text-[var(--text)] group-hover:text-[var(--brand-green)] transition-colors mb-1 flex items-center justify-between">
+                                        <h3 className="text-lg font-headline font-normal text-[var(--text)] group-hover:text-[var(--brand-green)] transition-colors mb-1 flex items-center justify-between">
                                             {rel.shortName}
-                                            <ArrowRight className="w-3.5 h-3.5 opacity-50 group-hover:opacity-100 transition-all duration-300 text-[var(--brand-green)]" />
+                                            <ArrowRight className="w-4 h-4 opacity-50 group-hover:opacity-100 transition-all duration-300 text-[var(--brand-green)]" />
                                         </h3>
-                                        <p className="text-xs text-[var(--text-muted)] font-body leading-relaxed line-clamp-2">{rel.description}</p>
+                                        <p className="text-sm text-[var(--text-muted)] font-body leading-relaxed line-clamp-2">{rel.description}</p>
                                     </Link>
                                 ))}
                             </div>
@@ -1466,41 +1465,37 @@ export default async function ProcedurePage({ params }: { params: Promise<{ slug
                 </section>
             )}
 
-            {/* Q&A + real-patient-gallery cross-links: internal-link
-                signal for Google + funnel for users still researching.
-                Pure-link tile (no DB fetch) so it always renders, even
-                before any questions / gallery entries exist for this
-                procedure. */}
-            <section className="bg-warm py-10 border-t border-slate-200 dark:border-white/10">
+            {/* Q&A + real-patient-gallery cross-links */}
+            <section className="bg-warm py-10 border-t border-black/10 dark:border-white/10">
                 <div className="container mx-auto px-5 md:px-8">
                     <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4">
                         <Link
                             href={`/q/${slug}`}
-                            className="group block bg-[var(--surface)] rounded-2xl border border-slate-200 dark:border-white/10 p-5 hover:-translate-y-0.5 hover:shadow-md hover:border-[var(--brand-green)]/40 transition-all"
+                            className="group block bg-[var(--surface)] rounded-2xl border border-black/10 dark:border-white/10 p-5 hover:-translate-y-0.5 hover:shadow-md hover:border-[var(--brand-green)]/40 transition-all"
                         >
-                            <p className="text-xs font-semibold text-[var(--brand-green)] uppercase tracking-wide mb-2">
+                            <p className="text-[13px] font-semibold text-[var(--brand-green)] uppercase tracking-wide mb-2">
                                 {t('qaLinkEyebrow')}
                             </p>
-                            <h3 className="font-headline font-bold text-lg text-[var(--text)] group-hover:text-[var(--brand-green)] mb-1 flex items-center justify-between">
+                            <h3 className="font-headline font-normal text-lg text-[var(--text)] group-hover:text-[var(--brand-green)] mb-1 flex items-center justify-between">
                                 {t('qaLinkTitle', { name: procedure.name })}
                                 <ArrowRight className="w-4 h-4 opacity-50 group-hover:opacity-100 transition-opacity text-[var(--brand-green)]" />
                             </h3>
-                            <p className="text-sm text-[var(--text-muted)] leading-relaxed">
+                            <p className="text-base text-[var(--text-muted)] leading-relaxed">
                                 {t('qaLinkBody')}
                             </p>
                         </Link>
                         <Link
                             href={`/gallery#real-patient-stories`}
-                            className="group block bg-[var(--surface)] rounded-2xl border border-slate-200 dark:border-white/10 p-5 hover:-translate-y-0.5 hover:shadow-md hover:border-[var(--brand-green)]/40 transition-all"
+                            className="group block bg-[var(--surface)] rounded-2xl border border-black/10 dark:border-white/10 p-5 hover:-translate-y-0.5 hover:shadow-md hover:border-[var(--brand-green)]/40 transition-all"
                         >
-                            <p className="text-xs font-semibold text-[var(--brand-green)] uppercase tracking-wide mb-2">
+                            <p className="text-[13px] font-semibold text-[var(--brand-green)] uppercase tracking-wide mb-2">
                                 {t('galleryLinkEyebrow')}
                             </p>
-                            <h3 className="font-headline font-bold text-lg text-[var(--text)] group-hover:text-[var(--brand-green)] mb-1 flex items-center justify-between">
+                            <h3 className="font-headline font-normal text-lg text-[var(--text)] group-hover:text-[var(--brand-green)] mb-1 flex items-center justify-between">
                                 {t('galleryLinkTitle')}
                                 <ArrowRight className="w-4 h-4 opacity-50 group-hover:opacity-100 transition-opacity text-[var(--brand-green)]" />
                             </h3>
-                            <p className="text-sm text-[var(--text-muted)] leading-relaxed">
+                            <p className="text-base text-[var(--text-muted)] leading-relaxed">
                                 {t('galleryLinkBody')}
                             </p>
                         </Link>

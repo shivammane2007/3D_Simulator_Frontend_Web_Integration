@@ -135,7 +135,7 @@ export default function ConsultationPage() {
                 <form onSubmit={handleSubmit} className="space-y-6">
                   <div className="grid sm:grid-cols-2 gap-5">
                     <div className="space-y-2">
-                      <label className="text-[11px] font-bold uppercase tracking-wider text-[var(--text)]">
+                      <label className="text-[13px] font-bold uppercase tracking-wider text-[var(--text)] block">
                         Full Name
                       </label>
                       <input
@@ -144,12 +144,12 @@ export default function ConsultationPage() {
                         placeholder="Dr. Samantha Tan"
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full px-5 py-3.5 rounded-[20px] border border-black/10 dark:border-white/15 text-sm text-[var(--text)] bg-[var(--surface)] dark:bg-[var(--surface-2)] focus-visible:outline-none focus-visible:border-[var(--focus-ring)] transition-colors shadow-sm"
+                        className="w-full min-h-[44px] px-5 py-3 rounded-[20px] border border-black/10 dark:border-white/15 text-base text-[var(--text)] bg-[var(--surface)] dark:bg-[var(--surface-2)] focus-visible:outline-none focus-visible:border-[var(--focus-ring)] transition-colors shadow-sm"
                       />
                     </div>
 
                     <div className="space-y-2">
-                      <label className="text-[11px] font-bold uppercase tracking-wider text-[var(--text)]">
+                      <label className="text-[13px] font-bold uppercase tracking-wider text-[var(--text)] block">
                         Email Address
                       </label>
                       <input
@@ -158,7 +158,7 @@ export default function ConsultationPage() {
                         placeholder="samantha@tanplasticsurgery.com"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full px-5 py-3.5 rounded-[20px] border border-black/10 dark:border-white/15 text-sm text-[var(--text)] bg-[var(--surface)] dark:bg-[var(--surface-2)] focus-visible:outline-none focus-visible:border-[var(--focus-ring)] transition-colors shadow-sm"
+                        className="w-full min-h-[44px] px-5 py-3 rounded-[20px] border border-black/10 dark:border-white/15 text-base text-[var(--text)] bg-[var(--surface)] dark:bg-[var(--surface-2)] focus-visible:outline-none focus-visible:border-[var(--focus-ring)] transition-colors shadow-sm"
                       />
                     </div>
                   </div>
@@ -209,7 +209,7 @@ export default function ConsultationPage() {
                   </div>
 
                   <div className="pt-4">
-                    <button type="submit" className="w-full py-4 rounded-[20px] bg-[var(--action)] text-white hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-sm font-medium tracking-[-0.02em] shadow-sm transition-all flex justify-center items-center gap-2">
+                    <button type="submit" className="w-full min-h-[48px] py-3.5 rounded-full bg-[var(--action)] text-white hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-base font-semibold tracking-tight shadow-sm transition-colors flex justify-center items-center gap-2 cursor-pointer">
                       {role === 'surgeon' ? 'Request Practice Demo' : 'Submit Consultation Request'}
                       <ArrowRight className="w-4 h-4" />
                     </button>

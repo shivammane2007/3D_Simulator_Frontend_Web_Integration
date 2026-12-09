@@ -35,13 +35,13 @@ export default function ExecutiveDirectorPage() {
                 VG
               </div>
               <div>
-                <h3 className="text-xl font-bold font-display text-[var(--foreground)]">
+                <h3 className="text-2xl font-normal font-headline text-[var(--text)]">
                   Virendra Ghaisas
                 </h3>
-                <p className="text-xs text-[var(--accent)] font-bold uppercase tracking-wider mt-0.5">
+                <p className="text-[13px] text-[var(--brand-green)] font-bold uppercase tracking-wider mt-0.5">
                   Executive Director
                 </p>
-                <p className="text-[11px] text-[var(--foreground-muted)]">
+                <p className="text-[13px] text-[var(--text-muted)]">
                   {siteConfig.legalName}
                 </p>
               </div>
@@ -53,7 +53,7 @@ export default function ExecutiveDirectorPage() {
               <Heading level="h1" size="h1">
                 Executive Leadership &amp; Medical Strategy
               </Heading>
-              <div className="space-y-4 text-xs md:text-sm text-[var(--foreground-muted)] leading-relaxed">
+              <div className="space-y-4 text-base text-[var(--text-muted)] leading-relaxed">
                 <p>
                   Virendra Ghaisas serves as Executive Director at Formir Technologies Private Limited (operating as Faceify Labs), guiding international clinic partnerships, regulatory standards adherence, and clinical adoption of browser-native visualization systems.
                 </p>
@@ -65,16 +65,16 @@ export default function ExecutiveDirectorPage() {
               <div className="flex items-center gap-3 pt-2">
                 <a
                   href={routes.external.emailCeo}
-                  className="px-4 py-2 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-xs font-bold flex items-center gap-1.5 transition-all shadow-xs"
+                  className="min-h-[48px] px-6 py-3 rounded-full bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-base font-semibold inline-flex items-center gap-2 transition-colors shadow-xs"
                 >
-                  <Mail className="w-3.5 h-3.5" />
+                  <Mail className="w-4 h-4" />
                   <span>Contact Executive Office</span>
                 </a>
                 <a
                   href={siteConfig.social.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 rounded-full bg-[var(--surface)] hover:bg-[var(--surface-muted)] border border-[var(--border)] text-[var(--foreground-muted)] transition-all"
+                  className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center p-2.5 rounded-full bg-[var(--surface)] hover:bg-[var(--surface-2)] border border-black/10 dark:border-white/15 text-[var(--text-muted)] transition-colors"
                   aria-label="Virendra Ghaisas on LinkedIn"
                 >
                   <LinkedinIcon className="w-4 h-4" />

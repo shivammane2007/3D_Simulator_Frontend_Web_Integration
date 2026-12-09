@@ -31,7 +31,7 @@ export interface TabsProps {
 
 const PILL = {
     list: "w-full gap-1 overflow-x-auto rounded-full [scrollbar-width:none] border border-mist dark:border-white/10 bg-cream p-1 md:inline-flex md:w-auto",
-    tab: "min-h-11 shrink-0 grow whitespace-nowrap rounded-full px-2 text-xs leading-tight font-semibold text-slate-hp md:flex-none md:px-5 md:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage focus-visible:ring-offset-2",
+    tab: "min-h-11 shrink-0 grow whitespace-nowrap rounded-full px-3 text-[13px] leading-tight font-semibold text-slate-hp md:flex-none md:px-5 md:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] focus-visible:ring-offset-2",
     active: "bg-sage text-[var(--on-brand-green)]",
 };
 
