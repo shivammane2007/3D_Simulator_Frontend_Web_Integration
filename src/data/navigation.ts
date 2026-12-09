@@ -32,6 +32,10 @@ export const mainNav: NavEntry[] = [
         href: routes.useCases,
       },
       {
+        label: 'Compare Platforms',
+        href: routes.vs,
+      },
+      {
         label: 'Pricing',
         href: routes.pricing,
       },
@@ -93,6 +97,7 @@ export const footerNav = {
     { label: 'Pricing', href: routes.pricing },
     { label: 'Surgeon Registry', href: routes.directory },
     { label: 'Use Cases', href: routes.useCases },
+    { label: 'Compare Platforms', href: routes.vs },
   ],
   explore: [
     { label: 'Rhinoplasty', href: routes.procedure('rhinoplasty') },

@@ -35,6 +35,8 @@ export const routes = {
   foundingPartners: '/founding-partners',
   directory: '/directory',
   useCases: '/use-cases',
+  vs: '/vs',
+  vsCompetitor: (slug: string) => `/vs/${slug}`,
   consultation: '/consultation',
   deals: '/deals',
   dealsProcedure: (procedureSlug: string) => `/deals?procedure=${procedureSlug}`,
