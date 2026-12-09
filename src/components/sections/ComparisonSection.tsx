@@ -63,7 +63,7 @@ export default function ComparisonSection() {
           <h2 className="text-h2-section text-[var(--text)]">
             {t('The surgical simulation market, compared.')}
           </h2>
-          <p className="text-sm text-[var(--text-muted)]">
+          <p className="text-base sm:text-[17px] text-[var(--text-muted)]">
             {t('Why modern aesthetic clinics are transitioning from five-figure hardware towers to web-native platforms.')}
           </p>
         </div>
@@ -75,10 +75,10 @@ export default function ComparisonSection() {
               key={idx}
               className="bg-[var(--surface)] rounded-[24px] border border-black/5 dark:border-white/10 shadow-level-1 p-5 space-y-3"
             >
-              <p className="text-sm font-semibold text-[var(--text)] tracking-tight">
+              <p className="text-base font-semibold text-[var(--text)] tracking-tight">
                 {row.label}
               </p>
-              <dl className="space-y-2.5 text-xs">
+              <dl className="space-y-2.5 text-sm">
                 <div className="flex items-center justify-between gap-3 pt-2.5 border-t border-black/5 dark:border-white/10">
                   <dt className="font-bold uppercase tracking-wider text-[var(--brand-green)]">
                     Faceify Labs
@@ -116,14 +116,14 @@ export default function ComparisonSection() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse min-w-[650px]">
               <thead>
-                <tr className="border-b border-[var(--teal-decor)]/25 bg-[var(--surface-2)] text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
+                <tr className="border-b border-[var(--teal-decor)]/25 bg-[var(--surface-2)] text-[13px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
                   <th className="p-6">{t('Feature')}</th>
                   <th className="p-6 text-[var(--brand-green)] font-extrabold">Faceify Labs</th>
                   <th className="p-6">Crisalix</th>
                   <th className="p-6">Vectra (Canfield)</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-black/5 dark:divide-white/10 text-xs">
+              <tbody className="divide-y divide-black/5 dark:divide-white/10 text-sm sm:text-[15px]">
                 {rows.map((row, idx) => (
                   <tr key={idx} className="hover:bg-white/60 dark:hover:bg-white/[0.04] transition-colors">
                     <td className="p-6 font-semibold text-[var(--text)]">{row.label}</td>

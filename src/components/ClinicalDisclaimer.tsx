@@ -46,7 +46,7 @@ export default function ClinicalDisclaimer() {
                         className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1 min-h-[44px] sm:min-h-0 text-left sm:cursor-default"
                     >
                         <ShieldAlert className="w-4 h-4 sm:w-5 sm:h-5 text-[var(--dark-brand-green)] shrink-0" aria-hidden="true" />
-                        <p className={`text-[11px] sm:text-xs text-[var(--dark-text)] font-mono leading-tight min-w-0 ${expanded ? "" : "truncate sm:whitespace-normal"}`}>
+                        <p className={`text-[13px] sm:text-sm text-[var(--dark-text)] font-mono leading-tight min-w-0 ${expanded ? "" : "truncate sm:whitespace-normal"}`}>
                             <strong className="text-[var(--dark-brand-green)] uppercase">{t("noticeLabel") || "CLINICAL NOTICE"}:</strong>{" "}
                             {t("noticeBody") || "For Patient Consultation Purposes Only. Not a Medical Device. The anatomical mesh provided by Faceify Labs is for illustrative consultation visualisation and does not replace in person clinical examination by a qualified surgeon."}
                         </p>

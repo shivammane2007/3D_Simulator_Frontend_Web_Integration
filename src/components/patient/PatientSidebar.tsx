@@ -42,7 +42,7 @@ export default function PatientSidebar() {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <span className="block w-4 h-px bg-[var(--brand-green)]" />
-            <p className="text-[10px] font-semibold tracking-[0.15em] uppercase text-[var(--brand-green)]">
+            <p className="text-[13px] font-semibold tracking-[0.12em] uppercase text-[var(--brand-green)]">
               PATIENT PORTAL
             </p>
           </div>
@@ -53,7 +53,7 @@ export default function PatientSidebar() {
       </div>
 
       {/* Navigation List */}
-      <nav className="flex-1 px-3 space-y-0.5">
+      <nav className="flex-1 px-3 space-y-1">
         {SIDEBAR_ITEMS.map((item) => {
           const Icon = item.icon;
           const isActive = pathname === item.href || (item.href !== '/patient/dashboard' && pathname?.startsWith(item.href));
@@ -62,7 +62,7 @@ export default function PatientSidebar() {
             <Link
               key={item.href}
               href={item.href}
-              className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+              className={`min-h-[44px] flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${
                 isActive
                   ? 'bg-[var(--brand-green)]/10 text-[var(--brand-green)] font-semibold border border-[var(--brand-green)]/25'
                   : 'text-[var(--text-muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)] border border-transparent'

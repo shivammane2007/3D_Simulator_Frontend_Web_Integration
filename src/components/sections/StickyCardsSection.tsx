@@ -1,155 +1,111 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ArrowRight, Camera, Cpu, SlidersHorizontal, Sparkles } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
+
+const WALKTHROUGH_STEPS = [
+  {
+    number: '01',
+    icon: Camera,
+    title: 'Capture a consultation photo',
+    description: 'Take a front or profile photo on any phone, iPad, or laptop in the room.',
+  },
+  {
+    number: '02',
+    icon: Cpu,
+    title: 'Map 468 anatomical landmarks',
+    description: 'Browser-native AI locates facial planes and structural contours with zero server latency.',
+  },
+  {
+    number: '03',
+    icon: SlidersHorizontal,
+    title: 'Adjust surgical vectors live',
+    description: 'Fine-tune tip rotation, dorsal height, and soft-tissue compression side-by-side.',
+  },
+];
 
 export default function StickyCardsSection() {
   const { t } = useLanguage();
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    gsap.registerPlugin(ScrollTrigger);
-
-    const ctx = gsap.context(() => {
-      const cards = gsap.utils.toArray<HTMLElement>('.spotlight-card');
-      if (cards.length === 0) return;
-
-      cards.forEach((card, i) => {
-        const depth = cards.length - 1 - i;
-        if (!depth) return;
-
-        const pin = () => getComputedStyle(card).top;
-        const lastCard = cards[cards.length - 1];
-
-        const st = {
-          trigger: card,
-          start: () => `top ${pin()}`,
-          endTrigger: lastCard,
-          end: () => `top ${pin()}`,
-          scrub: true,
-          invalidateOnRefresh: true,
-        };
-
-        gsap.to(card, {
-          scale: 1 - 0.08 * depth,
-          y: -18 * depth,
-          ease: 'none',
-          scrollTrigger: { ...st },
-        });
-
-        const face = card.querySelector('.spotlight-face');
-        if (face) {
-          gsap.to(face, {
-            opacity: 0,
-            ease: 'none',
-            scrollTrigger: { ...st },
-          });
-        }
-      });
-    }, containerRef);
-
-    return () => ctx.revert();
-  }, []);
 
   return (
     <section
-      ref={containerRef}
-      className="relative w-full bg-[var(--background)] py-20 md:py-28 overflow-visible border-b border-black/5 dark:border-white/10"
+      className="relative w-full bg-[var(--background)] py-16 sm:py-20 md:py-24 overflow-x-clip border-y border-black/5 dark:border-white/10"
       aria-label="Consultation process walkthrough"
     >
-      <div className="container-master max-w-[1240px] mx-auto px-6 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
-        {/* Left Column: Stack of Sticky Cards */}
-        <div className="flex flex-col gap-3.5 order-2 lg:order-1 spotlight-track min-w-0">
-          {/* Card 01 */}
-          <div className="spotlight-card sticky top-[clamp(6rem,13vh,8.5rem)] origin-top h-[clamp(220px,32vh,320px)] bg-[var(--surface)] border-[1.5px] border-[var(--disabled-bg)] dark:border-white/10 rounded-2xl shadow-level-1 overflow-hidden transition-shadow">
-            <div className="spotlight-face flex flex-col justify-between h-full p-7">
-              <div>
-                <p className="text-xl sm:text-2xl font-medium text-[var(--text)] tracking-tight max-w-[16ch]">
-                  {t('Capture a consultation photo')}
-                </p>
-                <p className="mt-2 text-xs sm:text-sm text-[var(--text-muted)] font-normal leading-relaxed max-w-[28ch]">
-                  {t('Take a front or profile photo on any phone, iPad, or laptop in the room.')}
-                </p>
-              </div>
-              <span className="self-end font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-[var(--brand-green)] leading-none tabular-nums">
-                01
-              </span>
-            </div>
-          </div>
-
-          {/* Card 02 */}
-          <div className="spotlight-card sticky top-[clamp(6rem,13vh,8.5rem)] origin-top h-[clamp(220px,32vh,320px)] bg-[var(--surface)] border-[1.5px] border-[var(--disabled-bg)] dark:border-white/10 rounded-2xl shadow-level-1 overflow-hidden transition-shadow">
-            <div className="spotlight-face flex flex-col justify-between h-full p-7">
-              <div>
-                <p className="text-xl sm:text-2xl font-medium text-[var(--text)] tracking-tight max-w-[16ch]">
-                  {t('Map 468 anatomical landmarks')}
-                </p>
-                <p className="mt-2 text-xs sm:text-sm text-[var(--text-muted)] font-normal leading-relaxed max-w-[28ch]">
-                  {t('Browser-native AI locates facial planes and structural contours with zero server latency.')}
-                </p>
-              </div>
-              <span className="self-end font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-[var(--brand-green)] leading-none tabular-nums">
-                02
-              </span>
-            </div>
-          </div>
-
-          {/* Card 03 */}
-          <div className="spotlight-card sticky top-[clamp(6rem,13vh,8.5rem)] origin-top h-[clamp(220px,32vh,320px)] bg-[var(--surface)] border-[1.5px] border-[var(--disabled-bg)] dark:border-white/10 rounded-2xl shadow-level-1 overflow-hidden transition-shadow">
-            <div className="spotlight-face flex flex-col justify-between h-full p-7">
-              <div>
-                <p className="text-xl sm:text-2xl font-medium text-[var(--text)] tracking-tight max-w-[16ch]">
-                  {t('Adjust surgical vectors live')}
-                </p>
-                <p className="mt-2 text-xs sm:text-sm text-[var(--text-muted)] font-normal leading-relaxed max-w-[28ch]">
-                  {t('Fine-tune tip rotation, dorsal height, and soft-tissue compression side-by-side with the patient.')}
-                </p>
-              </div>
-              <span className="self-end font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-[var(--brand-green)] leading-none tabular-nums">
-                03
-              </span>
-            </div>
-          </div>
-
-          {/* Card 04 - Solid Brand Green Card (White arrow button with dark green icon) */}
-          <Link
-            href="/simulate/rhinoplasty"
-            className="spotlight-card sticky top-[clamp(6rem,13vh,8.5rem)] origin-top h-[clamp(220px,32vh,320px)] bg-[var(--brand-panel)] border-[1.5px] border-[var(--brand-panel)] rounded-2xl shadow-level-2 overflow-hidden block group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--focus-ring)]"
-          >
-            <div className="spotlight-face flex flex-col justify-between h-full p-7">
-              <div>
-                <p className="text-xl sm:text-2xl font-medium text-white tracking-tight max-w-[16ch]">
-                  {t('Close with visual certainty')}
-                </p>
-                <p className="mt-2 text-xs sm:text-sm text-white/85 font-normal leading-relaxed max-w-[28ch]">
-                  {t('Align patient expectations and agree on a photorealistic preview before surgery.')}
-                </p>
-              </div>
-              <span className="self-end flex items-center justify-center w-12 h-12 rounded-full bg-white text-[var(--brand-panel-btn-text)] shadow-sm group-hover:scale-110 group-hover:bg-[var(--brand-panel-btn-hover-bg)] transition-all">
-                <ArrowRight className="w-5 h-5 stroke-[2.5]" />
-              </span>
-            </div>
-          </Link>
-        </div>
-
-        {/* Right Column: Sticky Headline aligned with the theme */}
-        <div className="lg:sticky lg:top-[clamp(7.5rem,15vh,10.5rem)] lg:text-right order-1 lg:order-2 space-y-4 min-w-0">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight text-[var(--text)] leading-[1.08] font-display">
-            {t('From photo to plan in')}
-            <br />
-            <span className="font-serif italic font-normal text-[var(--brand-green)]">
+      <div className="container-master space-y-10 sm:space-y-12">
+        {/* Compact Section Header */}
+        <div className="max-w-2xl mx-auto text-center space-y-3">
+          <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[var(--brand-green)]">
+            {t('HOW IT WORKS')}
+          </p>
+          <h2 className="font-headline text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-[var(--text)] leading-[1.12]">
+            {t('From photo to plan in')}{' '}
+            <em className="italic font-normal text-[var(--brand-green)]">
               {t('four quick steps.')}
-            </span>
+            </em>
           </h2>
-          <p className="text-sm sm:text-base text-[var(--text-muted)] font-normal leading-relaxed max-w-md lg:ml-auto">
+          <p className="text-base sm:text-[17px] text-[var(--text-muted)] font-normal leading-relaxed">
             {t('Real-time photorealistic outcome simulation designed for the surgical consultation room — 100% browser-native.')}
           </p>
         </div>
+
+        {/* 3-Across Compact Cards on Desktop, Short Clean Cards on Phone */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {WALKTHROUGH_STEPS.map((step) => {
+            const Icon = step.icon;
+            return (
+              <div
+                key={step.number}
+                className="bg-[var(--surface)] border border-black/10 dark:border-white/10 rounded-[28px] p-6 sm:p-7 shadow-level-1 flex flex-col justify-between gap-5 transition-all hover:shadow-level-2"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="w-12 h-12 rounded-2xl bg-[var(--surface-2)] text-[var(--brand-green)] flex items-center justify-center shrink-0">
+                    <Icon className="w-6 h-6" aria-hidden="true" />
+                  </div>
+                  <span className="font-headline text-2xl sm:text-3xl font-semibold text-[var(--brand-green)] tabular-nums">
+                    {step.number}
+                  </span>
+                </div>
+
+                <div className="space-y-2">
+                  <h3 className="font-headline text-xl sm:text-2xl font-normal text-[var(--text)] tracking-tight leading-snug">
+                    {t(step.title)}
+                  </h3>
+                  <p className="text-base text-[var(--text-muted)] font-normal leading-relaxed">
+                    {t(step.description)}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Step 04 Compact Closing Green Banner (white button with green text — never violet on green) */}
+        <Link
+          href="/simulate/rhinoplasty"
+          className="block rounded-[28px] bg-[var(--brand-panel)] border border-[var(--brand-panel)] p-6 sm:p-8 shadow-level-2 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--focus-ring)] transition-shadow hover:shadow-level-3"
+        >
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+            <div className="space-y-2 max-w-2xl">
+              <div className="flex items-center gap-2.5 text-[13px] font-semibold uppercase tracking-[0.14em] text-white/80">
+                <Sparkles className="w-4 h-4 text-white/90" aria-hidden="true" />
+                <span>{t('Step 04 · Ready in under 60 seconds')}</span>
+              </div>
+              <h3 className="font-headline text-2xl sm:text-3xl font-normal text-white tracking-tight">
+                {t('Close with visual certainty')}
+              </h3>
+              <p className="text-base text-white/85 font-normal leading-relaxed">
+                {t('Align patient expectations and agree on a photorealistic preview before surgery.')}
+              </p>
+            </div>
+
+            <span className="shrink-0 min-h-[48px] px-6 py-3 rounded-full bg-white text-[var(--brand-panel-btn-text)] group-hover:bg-[var(--brand-panel-btn-hover-bg)] group-hover:text-[var(--brand-panel-btn-hover-text)] text-base font-semibold inline-flex items-center gap-2 shadow-sm transition-colors">
+              <span>{t('Try Rhinoplasty Simulator')}</span>
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+            </span>
+          </div>
+        </Link>
       </div>
     </section>
   );

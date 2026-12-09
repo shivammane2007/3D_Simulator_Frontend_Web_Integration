@@ -49,7 +49,7 @@ function LoginContent() {
     setTimeout(() => {
       try {
         const id = 'usr_' + Math.random().toString(36).substring(2, 9);
-        const resolvedName = userName || (userEmail.toLowerCase().includes('shivam') ? 'Shivam Mane' : userEmail.split('@')[0]);
+        const resolvedName = userName || userEmail.split('@')[0];
 
         // Format standard 3-segment base64url JWT payload
         const header = btoa(JSON.stringify({ alg: 'HS256', typ: 'JWT' }));
@@ -133,15 +133,7 @@ function LoginContent() {
   };
 
   return (
-    <div className="min-h-screen bg-warm flex flex-col items-center justify-center px-4 py-16 sm:py-24 font-body">
-      {/* Faceify Brand Logo Above Card */}
-      <div className="flex items-center justify-center mb-8">
-        <Link href={routes.home} className="hover:opacity-90 transition-opacity">
-          <img src="/logo-light.svg" alt="Faceify Labs" className="h-14 sm:h-16 w-auto dark:hidden" />
-          <img src="/logo-dark.svg" alt="Faceify Labs" className="hidden dark:block h-14 sm:h-16 w-auto" />
-        </Link>
-      </div>
-
+    <div className="min-h-screen bg-[var(--background)] flex flex-col items-center justify-center px-4 pt-28 pb-16 sm:pt-32 sm:pb-20 font-body">
       {/* Main Auth Container Card */}
       <div className="w-full max-w-[440px] bg-[var(--surface)] rounded-[28px] border border-slate-200/90 dark:border-white/10 shadow-xl p-8 sm:p-10 transition-all">
         {mounted && currentUser ? (
@@ -151,11 +143,11 @@ function LoginContent() {
               <UserCheck className="w-7 h-7" />
             </div>
             <div>
-              <h2 className="text-2xl font-bold font-serif text-ink mb-1">
+              <h2 className="text-2xl sm:text-3xl font-normal font-headline text-[var(--text)] mb-1">
                 Welcome back
               </h2>
-              <p className="text-sm text-[var(--text-muted)]">
-                You are signed in as <strong className="text-ink">{currentUser.email}</strong>
+              <p className="text-base text-[var(--text-muted)]">
+                You are signed in as <strong className="text-[var(--text)]">{currentUser.email}</strong>
               </p>
             </div>
 
@@ -165,7 +157,7 @@ function LoginContent() {
                   const destination = callbackUrl ? decodeURIComponent(callbackUrl) : '/patient/dashboard';
                   router.push(destination);
                 }}
-                className="w-full py-3.5 px-4 rounded-xl bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white font-semibold text-sm transition-all flex items-center justify-center gap-2 shadow-md shadow-action/20 cursor-pointer"
+                className="w-full min-h-[48px] py-3.5 px-4 rounded-xl bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white font-semibold text-base transition-all flex items-center justify-center gap-2 shadow-md shadow-action/20 cursor-pointer"
               >
                 <span>{callbackUrl ? 'Continue to Destination' : 'Go to Patient Dashboard'}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -173,9 +165,9 @@ function LoginContent() {
 
               <button
                 onClick={handleSignOut}
-                className="w-full py-3 px-4 rounded-xl bg-[var(--surface-2)] hover:bg-[var(--disabled-bg)] text-[var(--text)] font-semibold text-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full min-h-[44px] py-3 px-4 rounded-xl bg-[var(--surface-2)] hover:bg-[var(--disabled-bg)] text-[var(--text)] font-semibold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
-                <LogOut className="w-3.5 h-3.5" />
+                <LogOut className="w-4 h-4" />
                 <span>Sign Out</span>
               </button>
             </div>
@@ -183,7 +175,7 @@ function LoginContent() {
         ) : (
           /* Standard Login / Signup Forms */
           <>
-            <h1 className="text-2xl font-bold font-serif text-ink text-center mb-6">
+            <h1 className="text-2xl sm:text-3xl font-normal font-headline text-[var(--text)] text-center mb-6">
               {mode === 'signup'
                 ? 'Create your account'
                 : mode === 'password'
@@ -244,7 +236,7 @@ function LoginContent() {
                 <div className="absolute inset-0 flex items-center">
                   <div className="w-full border-t border-slate-200 dark:border-white/10" />
                 </div>
-                <span className="relative bg-[var(--surface)] px-3 text-xs text-[var(--text-muted)] font-medium">
+                <span className="relative bg-[var(--surface)] px-3 text-[13px] text-[var(--text-muted)] font-medium">
                   or continue with email
                 </span>
               </div>
@@ -252,13 +244,13 @@ function LoginContent() {
 
             {/* Error & Status Feedback */}
             {errorMessage && (
-              <div className="mb-4 p-3 rounded-xl bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-500/30 text-xs text-red-600 dark:text-red-300 font-medium">
+              <div className="mb-4 p-3 rounded-xl bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-500/30 text-[13px] text-red-600 dark:text-red-300 font-medium">
                 {errorMessage}
               </div>
             )}
 
             {statusMessage && (
-              <div className="mb-4 p-3 rounded-xl bg-[var(--surface-2)] border border-[var(--brand-green)]/25 text-xs text-[var(--text)] font-medium flex items-center gap-2">
+              <div className="mb-4 p-3 rounded-xl bg-[var(--surface-2)] border border-[var(--brand-green)]/25 text-[13px] text-[var(--text)] font-medium flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 shrink-0 text-[var(--brand-green)]" />
                 <span>{statusMessage}</span>
               </div>
@@ -269,7 +261,7 @@ function LoginContent() {
               {/* Optional Name for Sign up */}
               {mode === 'signup' && (
                 <div>
-                  <label className="text-[11px] font-bold tracking-wider text-[var(--text-muted)] uppercase mb-1.5 block">
+                  <label className="text-[13px] font-bold tracking-wider text-[var(--text-muted)] uppercase mb-1.5 block">
                     Full Name (optional)
                   </label>
                   <input
@@ -278,14 +270,14 @@ function LoginContent() {
                     placeholder="Dr. Jane Smith"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/15 text-sm text-[var(--text)] bg-[var(--surface)] dark:bg-[var(--surface-2)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--focus-ring)] focus:ring-2 focus:ring-[var(--focus-ring)]/15 transition-all shadow-xs"
+                    className="w-full min-h-[48px] px-4 py-3 rounded-xl border border-slate-200 dark:border-white/15 text-base text-[var(--text)] bg-[var(--surface)] dark:bg-[var(--surface-2)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--focus-ring)] focus:ring-2 focus:ring-[var(--focus-ring)]/15 transition-all shadow-xs"
                   />
                 </div>
               )}
 
               {/* Email Address */}
               <div>
-                <label className="text-[11px] font-bold tracking-wider text-[var(--text-muted)] uppercase mb-1.5 block">
+                <label className="text-[13px] font-bold tracking-wider text-[var(--text-muted)] uppercase mb-1.5 block">
                   EMAIL ADDRESS
                 </label>
                 <div className="relative">
@@ -297,7 +289,7 @@ function LoginContent() {
                     placeholder="you@example.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 dark:border-white/15 text-sm text-[var(--text)] bg-[var(--surface)] dark:bg-[var(--surface-2)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--focus-ring)] focus:ring-2 focus:ring-[var(--focus-ring)]/15 transition-all shadow-xs"
+                    className="w-full min-h-[48px] pl-10 pr-4 py-3 rounded-xl border border-slate-200 dark:border-white/15 text-base text-[var(--text)] bg-[var(--surface)] dark:bg-[var(--surface-2)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--focus-ring)] focus:ring-2 focus:ring-[var(--focus-ring)]/15 transition-all shadow-xs"
                   />
                 </div>
               </div>
@@ -306,11 +298,11 @@ function LoginContent() {
               {(mode === 'password' || mode === 'signup') && (
                 <div>
                   <div className="flex justify-between items-center mb-1.5">
-                    <label className="text-[11px] font-bold tracking-wider text-[var(--text-muted)] uppercase block">
+                    <label className="text-[13px] font-bold tracking-wider text-[var(--text-muted)] uppercase block">
                       PASSWORD
                     </label>
                     {mode === 'password' && (
-                      <a href="#" className="text-xs text-[var(--action-link)] hover:text-[var(--action-hover)] transition-colors">
+                      <a href="#" className="text-[13px] text-[var(--action-link)] hover:text-[var(--action-hover)] transition-colors min-h-[44px] inline-flex items-center">
                         Forgot?
                       </a>
                     )}
@@ -323,12 +315,13 @@ function LoginContent() {
                       placeholder="At least 6 characters"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      className="w-full pl-4 pr-10 py-3 rounded-xl border border-slate-200 dark:border-white/15 text-sm text-[var(--text)] bg-[var(--surface)] dark:bg-[var(--surface-2)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--focus-ring)] focus:ring-2 focus:ring-[var(--focus-ring)]/15 transition-all shadow-xs"
+                      className="w-full min-h-[48px] pl-4 pr-12 py-3 rounded-xl border border-slate-200 dark:border-white/15 text-base text-[var(--text)] bg-[var(--surface)] dark:bg-[var(--surface-2)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--focus-ring)] focus:ring-2 focus:ring-[var(--focus-ring)]/15 transition-all shadow-xs"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text)] transition-colors p-0.5 cursor-pointer"
+                      aria-label={showPassword ? 'Hide password' : 'Show password'}
+                      className="absolute right-1 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text)] transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer"
                     >
                       {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
@@ -341,7 +334,7 @@ function LoginContent() {
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="w-full py-3.5 px-4 rounded-xl bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white font-semibold text-sm transition-all flex items-center justify-center gap-2 shadow-md shadow-action/20 cursor-pointer disabled:opacity-50"
+                  className="w-full min-h-[48px] py-3.5 px-4 rounded-xl bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white font-semibold text-base transition-all flex items-center justify-center gap-2 shadow-md shadow-action/20 cursor-pointer disabled:opacity-50"
                 >
                   {isLoading ? (
                     <>
@@ -369,14 +362,14 @@ function LoginContent() {
 
               {/* Password Switcher Link */}
               {mode === 'code' && (
-                <div className="text-center pt-2">
+                <div className="text-center pt-1">
                   <button
                     type="button"
                     onClick={() => {
                       setMode('password');
                       setErrorMessage(null);
                     }}
-                    className="text-xs text-[var(--action-link)] hover:text-[var(--action-hover)] font-medium transition-colors cursor-pointer"
+                    className="min-h-[44px] px-3 inline-flex items-center justify-center text-[13px] text-[var(--action-link)] hover:text-[var(--action-hover)] hover:underline font-medium transition-colors cursor-pointer"
                   >
                     Have a password? Sign in →
                   </button>
@@ -384,14 +377,14 @@ function LoginContent() {
               )}
 
               {mode === 'password' && (
-                <div className="text-center pt-2">
+                <div className="text-center pt-1">
                   <button
                     type="button"
                     onClick={() => {
                       setMode('code');
                       setErrorMessage(null);
                     }}
-                    className="text-xs text-[var(--action-link)] hover:text-[var(--action-hover)] font-medium transition-colors cursor-pointer"
+                    className="min-h-[44px] px-3 inline-flex items-center justify-center text-[13px] text-[var(--action-link)] hover:text-[var(--action-hover)] hover:underline font-medium transition-colors cursor-pointer"
                   >
                     Use email code instead →
                   </button>
@@ -401,7 +394,7 @@ function LoginContent() {
 
             {/* Inset Account Switcher Box */}
             <div className="border border-slate-200/90 dark:border-white/10 rounded-2xl p-4 text-center mt-6 bg-slate-50/50 dark:bg-[var(--surface-2)]">
-              <p className="text-xs text-[var(--text-muted)] mb-1">
+              <p className="text-[13px] text-[var(--text-muted)] mb-1">
                 {mode === 'signup' ? 'Already have an account?' : 'New to Faceify Labs?'}
               </p>
               <button
@@ -410,7 +403,7 @@ function LoginContent() {
                   setMode(mode === 'signup' ? 'code' : 'signup');
                   setErrorMessage(null);
                 }}
-                className="text-xs font-semibold text-[var(--action-link)] hover:text-[var(--action-hover)] hover:underline cursor-pointer transition-colors"
+                className="min-h-[44px] px-3 inline-flex items-center justify-center text-[13px] font-semibold text-[var(--action-link)] hover:text-[var(--action-hover)] hover:underline cursor-pointer transition-colors"
               >
                 {mode === 'signup' ? 'Sign in →' : 'Create an account →'}
               </button>
@@ -420,7 +413,7 @@ function LoginContent() {
       </div>
 
       {/* Terms and Privacy Notice */}
-      <p className="mt-8 text-center text-xs text-[var(--text-muted)] max-w-sm leading-relaxed">
+      <p className="mt-8 text-center text-[13px] text-[var(--text-muted)] max-w-sm leading-relaxed">
         By continuing, you agree to Faceify Labs&apos;{' '}
         <Link href={routes.terms} className="underline text-[var(--text)] hover:text-[var(--action-link)] transition-colors">
           Terms of Service
@@ -437,7 +430,7 @@ function LoginContent() {
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-warm" />}>
+    <Suspense fallback={<div className="min-h-screen bg-[var(--background)]" />}>
       <LoginContent />
     </Suspense>
   );

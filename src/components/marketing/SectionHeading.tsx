@@ -25,7 +25,7 @@ export default function SectionHeading({
         dangerouslySetInnerHTML={{ __html: sanitizeTitle(title) }}
       />
       {subtitle && (
-        <p className={`mt-4 text-base font-body font-normal leading-relaxed ${centered ? 'max-w-[58ch] mx-auto' : 'max-w-[58ch]'} ${dark ? 'text-white/85' : 'text-slate-hp'}`}>
+        <p className={`mt-4 text-base sm:text-[17px] font-body font-normal leading-relaxed ${centered ? 'max-w-[58ch] mx-auto' : 'max-w-[58ch]'} ${dark ? 'text-white/85' : 'text-slate-hp'}`}>
           {subtitle}
         </p>
       )}

@@ -47,7 +47,7 @@ export default function TechnologySection() {
             </h2>
           </div>
           <div>
-            <p className="text-sm text-[var(--text-muted)] leading-relaxed">
+            <p className="text-base sm:text-[17px] text-[var(--text-muted)] leading-relaxed">
               {t('Every simulation is powered by client-side WebGL2 neural shaders executing in browser memory. No cloud upload bottlenecks.')}
             </p>
           </div>
@@ -67,16 +67,16 @@ export default function TechnologySection() {
                 <h3 className="text-h3-card text-[var(--text)]">
                   {feat.title}
                 </h3>
-                <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+                <p className="text-base text-[var(--text-muted)] leading-relaxed">
                   {feat.description}
                 </p>
               </div>
 
               <div className="pt-4 border-t border-black/5 dark:border-white/10 flex items-baseline gap-2">
-                <span className="text-3xl font-medium tracking-tight text-[var(--text)] font-display">
+                <span className="text-3xl font-medium tracking-tight text-[var(--text)] font-headline">
                   {feat.metric}
                 </span>
-                <span className="text-xs text-[var(--text-muted)] font-medium">{feat.metricLabel}</span>
+                <span className="text-[13px] text-[var(--text-muted)] font-medium">{feat.metricLabel}</span>
               </div>
             </div>
           ))}
@@ -85,14 +85,14 @@ export default function TechnologySection() {
         {/* NVIDIA Inception Strip */}
         <div className="bg-[var(--surface)] rounded-[24px] p-6 border border-black/5 dark:border-white/10 shadow-level-1 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-full bg-[#76b900] flex items-center justify-center text-white text-xs font-black">
+            <div className="w-10 h-10 rounded-full bg-[#76b900] flex items-center justify-center text-white text-sm font-black shrink-0">
               N
             </div>
             <div>
-              <span className="text-xs font-bold text-[var(--text)] block">
+              <span className="text-sm sm:text-base font-bold text-[var(--text)] block">
                 {t('NVIDIA Inception Program Member')}
               </span>
-              <span className="text-[11px] text-[var(--text-muted)]">
+              <span className="text-[13px] text-[var(--text-muted)]">
                 {t('Accelerating medical graphics and on-device neural rendering.')}
               </span>
             </div>
@@ -100,10 +100,10 @@ export default function TechnologySection() {
 
           <Link
             href={routes.technology}
-            className="min-h-[44px] px-5 py-2.5 rounded-[20px] bg-[var(--action)] text-white text-xs font-medium tracking-tight hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] transition-all inline-flex items-center gap-1.5 shrink-0"
+            className="min-h-[48px] px-7 py-3 rounded-full bg-[var(--action)] text-white text-base font-semibold tracking-tight hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] transition-all inline-flex items-center gap-2 shrink-0 shadow-sm"
           >
             <span>{t('Read Architecture Paper')}</span>
-            <ArrowRight className="w-3 h-3" />
+            <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
       </div>

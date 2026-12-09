@@ -12,6 +12,7 @@
 @layer base {
   :root {
     /* Fonts */
+    --font-newsreader: "Newsreader", Georgia, serif;
     --font-dm-sans: "DM Sans", system-ui, sans-serif;
     --font-plus-jakarta: "Plus Jakarta Sans", system-ui, sans-serif;
 
@@ -215,9 +216,16 @@
   body {
     background-color: var(--background);
     color: var(--foreground);
+    font-size: 1rem;
     font-weight: 450;
     line-height: 1.5;
     overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-headline);
   }
 }
 
@@ -226,6 +234,7 @@
 @layer base {
   /* H1 Hero scale: 64px, 500 weight, -2% tracking, 1:1 line height */
   .text-h1-hero {
+    font-family: var(--font-headline);
     font-size: clamp(2.5rem, 5.5vw, 4rem);
     line-height: 1.05;
     letter-spacing: -0.02em;
@@ -234,6 +243,7 @@
 
   /* H2 Section scale: 36px, 500 weight, -2% tracking */
   .text-h2-section {
+    font-family: var(--font-headline);
     font-size: clamp(1.75rem, 3.5vw, 2.25rem);
     line-height: 1.2;
     letter-spacing: -0.02em;
@@ -242,6 +252,7 @@
 
   /* H3 Card title: 24px, 500 weight, -2% tracking */
   .text-h3-card {
+    font-family: var(--font-headline);
     font-size: 1.5rem;
     line-height: 1.25;
     letter-spacing: -0.02em;
@@ -374,7 +385,9 @@
   --color-sim-action: var(--dark-action);
   --color-sim-action-link: var(--dark-action-link);
 
-  --font-headline: var(--font-playfair), "Newsreader", Georgia, serif;
+  --font-headline: var(--font-newsreader), "Newsreader", Georgia, serif;
+  --font-serif: var(--font-newsreader), "Newsreader", Georgia, serif;
+  --font-display: var(--font-newsreader), "Newsreader", Georgia, serif;
   --font-body: var(--font-plus-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
 }
 

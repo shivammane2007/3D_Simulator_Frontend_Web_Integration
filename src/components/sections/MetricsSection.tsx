@@ -48,13 +48,13 @@ export default function MetricsSection() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {metrics.map((metric, i) => (
               <div key={i} className="space-y-2 border-l border-white/15 pl-6">
-                <div className="text-4xl sm:text-5xl font-medium tracking-tight text-white font-display">
+                <div className="text-4xl sm:text-5xl font-medium tracking-tight text-white font-headline">
                   {metric.value}
                 </div>
-                <div className="text-xs font-bold uppercase tracking-wider text-white/85">
+                <div className="text-[13px] font-bold uppercase tracking-wider text-white/85">
                   {metric.label}
                 </div>
-                <p className="text-xs text-white/70 leading-relaxed font-normal">
+                <p className="text-base text-white/80 leading-relaxed font-normal">
                   {metric.description}
                 </p>
               </div>
@@ -66,7 +66,7 @@ export default function MetricsSection() {
             <blockquote className="text-base sm:text-lg italic font-normal text-white/90">
               {t('“This transformed how we communicate surgical possibilities in our clinic.”')}
             </blockquote>
-            <span className="text-xs text-white/50 uppercase tracking-wider whitespace-nowrap">
+            <span className="text-[13px] text-white/75 uppercase tracking-wider whitespace-nowrap">
               {t('PLASTIC SURGEON • BANGKOK PARTNER CLINIC')}
             </span>
           </div>

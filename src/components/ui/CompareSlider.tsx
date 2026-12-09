@@ -25,7 +25,7 @@ export interface CompareSliderProps {
 // The disc stays whole at either end; a label hides once its side shows less than 10%.
 const HANDLE_INSET = '1.5rem'
 const LABEL_MIN_SHARE = 10
-const LABEL_CLASS = 'pointer-events-none absolute bottom-3 rounded-xl bg-scrim px-2.5 py-1 font-body text-xs font-semibold text-white motion-safe:transition-opacity'
+const LABEL_CLASS = 'pointer-events-none absolute bottom-3 rounded-xl bg-scrim px-2.5 py-1 font-body text-[13px] font-semibold text-white motion-safe:transition-opacity'
 
 function useReducedMotion() {
   const [reduced, setReduced] = useState(false)

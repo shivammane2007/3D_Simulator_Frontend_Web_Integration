@@ -17,7 +17,7 @@ const CATEGORY_COLORS: Record<ProcedureCategoryKey, { bg: string; text: string }
   surgical: { bg: "bg-[var(--surface-2)]", text: "text-[var(--brand-green)]" },
   "non-surgical": { bg: "bg-[var(--surface-2)]", text: "text-[var(--brand-green)]" },
   injectable: { bg: "bg-[var(--surface-2)]", text: "text-[var(--brand-green)]" },
-  dental: { bg: "bg-[#EDF2F7]", text: "text-[#243847]" },
+  dental: { bg: "bg-[var(--surface-2)]", text: "text-[var(--text-muted)]" },
   "body-contouring": { bg: "bg-[var(--surface-2)]", text: "text-[var(--brand-green)]" },
   "hair-restoration": { bg: "bg-[var(--surface-2)]", text: "text-[var(--brand-green)]" },
 };
@@ -50,28 +50,33 @@ function ProcedureCard({ procedure }: { procedure: Procedure }) {
             {/* Preserving exact anatomical icon component untouched */}
             <ProcedureIcon slug={procedure.slug} size={40} />
             {procedure.isNew && (
-              <span className="text-[0.6rem] font-semibold bg-[var(--brand-green)] text-[var(--on-brand-green)] px-2 py-0.5 rounded-full uppercase tracking-wider">
+              <span className="text-[13px] font-semibold bg-[var(--brand-green)] text-[var(--on-brand-green)] px-2.5 py-0.5 rounded-full tracking-wide">
                 New
               </span>
             )}
             {isDemoOnly && (
-              <span className="text-[0.6rem] font-semibold bg-[var(--surface-2)] text-[var(--text-muted)] px-2 py-0.5 rounded-full uppercase tracking-wider">
+              <span className="text-[13px] font-semibold bg-[var(--surface-2)] text-[var(--text-muted)] px-2.5 py-0.5 rounded-full tracking-wide">
                 Demo
               </span>
             )}
           </div>
           <span
-            className={`inline-block text-[0.65rem] font-semibold tracking-wider uppercase px-2.5 py-1 rounded-full mb-3 ${colors.bg} ${colors.text}`}
+            className={`inline-block text-[13px] font-semibold tracking-wide px-3 py-0.5 rounded-full mb-3 ${colors.bg} ${colors.text}`}
           >
             {categoryLabel}
           </span>
-          <h3 className="font-semibold text-[var(--text)] text-sm mb-1 flex items-center justify-between group-hover:text-[var(--brand-green)] transition-colors">
+          <h3 className="font-headline font-normal text-[var(--text)] text-xl mb-1.5 group-hover:text-[var(--brand-green)] transition-colors">
             {procedure.shortName}
-            <ArrowRight className="w-4 h-4 opacity-50 group-hover:opacity-100 translate-x-0 group-hover:translate-x-1 transition-all duration-300 text-[var(--brand-green)]" />
           </h3>
-          <p className="text-xs text-[var(--text-muted)] leading-relaxed line-clamp-2">
+          <p className="text-base text-[var(--text-muted)] leading-relaxed line-clamp-2">
             {procedure.description}
           </p>
+        </div>
+        <div className="pt-4 mt-auto">
+          <span className="inline-flex items-center gap-1.5 text-base font-semibold text-[var(--action-link)] group-hover:underline underline-offset-4">
+            <span>View guide</span>
+            <ArrowRight className="w-4 h-4 translate-x-0 group-hover:translate-x-1 transition-transform" />
+          </span>
         </div>
       </motion.div>
     </Link>
@@ -102,17 +107,17 @@ export default function ProceduresPage() {
       {/* Main Content Area */}
       <section className="pb-24 px-5 md:px-12">
         <div className="max-w-[1140px] mx-auto">
-          {/* Category Filter Pills */}
-          <div className="flex flex-wrap justify-center gap-2 mb-12">
+          {/* Category Filter Pills — single scrollable row on phone */}
+          <div className="flex flex-nowrap sm:flex-wrap sm:justify-center gap-2 overflow-x-auto scrollbar-none pb-2 mb-10">
             <button
               onClick={() => setActiveCategory("all")}
-              className={`px-5 py-2 rounded-full text-sm font-semibold transition-all cursor-pointer ${
+              className={`shrink-0 whitespace-nowrap min-h-[44px] px-5 py-2 rounded-full text-sm font-semibold transition-all cursor-pointer inline-flex items-center ${
                 activeCategory === "all"
                   ? "bg-[var(--brand-green)] text-[var(--on-brand-green)] shadow-level-1"
                   : "bg-[var(--surface)] border border-black/5 dark:border-white/10 text-[var(--text-muted)] hover:text-[var(--text)] hover:border-black/15 dark:hover:border-white/25 shadow-sm"
               }`}
             >
-              All <span className="ml-1 text-xs opacity-70">({PROCEDURES.length})</span>
+              All <span className="ml-1.5 text-[13px] opacity-80">({PROCEDURES.length})</span>
             </button>
             {PROCEDURE_CATEGORIES.map((cat) => {
               const count = PROCEDURES.filter((p) => p.category === cat.key).length;
@@ -122,14 +127,14 @@ export default function ProceduresPage() {
                 <button
                   key={cat.key}
                   onClick={() => setActiveCategory(cat.key)}
-                  className={`px-5 py-2 rounded-full text-sm font-semibold transition-all cursor-pointer ${
+                  className={`shrink-0 whitespace-nowrap min-h-[44px] px-5 py-2 rounded-full text-sm font-semibold transition-all cursor-pointer inline-flex items-center ${
                     isActive
                       ? "bg-[var(--brand-green)] text-[var(--on-brand-green)] shadow-level-1"
                       : "bg-[var(--surface)] border border-black/5 dark:border-white/10 text-[var(--text-muted)] hover:text-[var(--text)] hover:border-black/15 dark:hover:border-white/25 shadow-sm"
                   }`}
                 >
                   {cat.icon} {displayLabel}{" "}
-                  <span className={`ml-1 text-xs ${isActive ? "opacity-70" : "text-[var(--text-muted)]"}`}>({count})</span>
+                  <span className={`ml-1.5 text-[13px] ${isActive ? "opacity-80" : "text-[var(--text-muted)]"}`}>({count})</span>
                 </button>
               );
             })}
@@ -155,10 +160,10 @@ export default function ProceduresPage() {
                         <span className="text-xl" aria-hidden="true">
                           {cat.icon}
                         </span>
-                        <h2 className="font-semibold text-[var(--text)] text-lg">
+                        <h2 className="font-headline font-normal text-[var(--text)] text-2xl">
                           {displayLabel}
                         </h2>
-                        <span className="text-sm text-[var(--text-muted)]">
+                        <span className="text-[13px] text-[var(--text-muted)]">
                           ({catProcedures.length})
                         </span>
                       </div>

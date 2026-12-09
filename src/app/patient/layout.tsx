@@ -32,15 +32,15 @@ export default function PatientLayout({
     return (
       <div className="min-h-screen bg-[var(--background)] flex flex-col items-center justify-center p-6 text-center">
         <Loader2 className="w-8 h-8 text-[var(--brand-green)] animate-spin mb-4" />
-        <p className="text-sm font-medium text-[var(--text)]">Verifying your patient session…</p>
-        <p className="text-xs text-[var(--text-muted)] mt-1">Please sign in if prompted</p>
+        <p className="text-base font-medium text-[var(--text)]">Verifying your patient session…</p>
+        <p className="text-[13px] text-[var(--text-muted)] mt-1">Please sign in if prompted</p>
       </div>
     );
   }
 
   return (
     <div className="min-h-screen flex flex-col bg-[var(--background)] text-[var(--text)] antialiased">
-      {/* Dark Patient Top Bar */}
+      {/* Unified Patient Top Bar */}
       <PatientTopNav />
 
       <div className="flex-1 flex w-full">

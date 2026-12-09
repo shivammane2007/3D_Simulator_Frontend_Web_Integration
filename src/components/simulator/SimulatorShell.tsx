@@ -45,17 +45,17 @@ export default function SimulatorShell({ initialProcedureSlug = 'rhinoplasty' }:
       {/* Top Bar */}
       <div className="bg-[var(--surface)] border-b border-black/5 dark:border-white/10 p-5 md:px-8 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <div className="w-9 h-9 rounded-full bg-[var(--brand-green)] text-[var(--on-brand-green)] flex items-center justify-center text-xs font-bold font-display">
+          <div className="w-10 h-10 rounded-full bg-[var(--brand-green)] text-[var(--on-brand-green)] flex items-center justify-center text-[13px] font-bold font-headline">
             AI
           </div>
           <div>
-            <h2 className="text-sm font-bold text-[var(--text)] flex items-center gap-2">
+            <h2 className="text-lg font-normal font-headline text-[var(--text)] flex flex-wrap items-center gap-2">
               <span>{currentProcedure.name} Simulator</span>
-              <span className="text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[var(--surface-2)] text-[var(--brand-green)] font-bold">
+              <span className="text-[13px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[var(--surface-2)] text-[var(--brand-green)] font-semibold font-body">
                 On-Device ML
               </span>
             </h2>
-            <p className="text-[11px] text-[var(--text-muted)]">
+            <p className="text-[13px] text-[var(--text-muted)]">
               468 Landmarks Active • WebGL2 Latency: &lt;140ms
             </p>
           </div>
@@ -66,22 +66,23 @@ export default function SimulatorShell({ initialProcedureSlug = 'rhinoplasty' }:
           <button
             onClick={() => setShowMesh(!showMesh)}
             className={cn(
-              'px-4 py-1.5 rounded-full text-xs font-medium border flex items-center gap-1.5 transition-all cursor-pointer',
+              'min-h-[44px] px-4 py-2 rounded-full text-[13px] font-medium border flex items-center gap-1.5 transition-all cursor-pointer',
               showMesh
                 ? 'bg-[var(--brand-green)] text-[var(--on-brand-green)] border-[var(--brand-green)]'
                 : 'bg-[var(--surface)] text-[var(--text)] border-black/10 dark:border-white/15'
             )}
           >
-            <Eye className="w-3.5 h-3.5" />
+            <Eye className="w-4 h-4" />
             <span>{showMesh ? 'Hide Mesh' : 'Show 468 Mesh'}</span>
           </button>
 
           <button
             onClick={handleShare}
-            className="p-2 rounded-full bg-[var(--surface)] hover:bg-[var(--surface-2)] border border-black/10 dark:border-white/15 text-[var(--text)] text-xs font-semibold transition-all cursor-pointer flex items-center gap-1"
+            className="min-w-[44px] min-h-[44px] p-2.5 rounded-full bg-[var(--surface)] hover:bg-[var(--surface-2)] border border-black/10 dark:border-white/15 text-[var(--text)] text-[13px] font-semibold transition-all cursor-pointer flex items-center justify-center gap-1"
             title="Share simulation parameters"
+            aria-label="Share simulation parameters"
           >
-            {copied ? <Check className="w-3.5 h-3.5 text-[var(--brand-green)]" /> : <Share2 className="w-3.5 h-3.5" />}
+            {copied ? <Check className="w-4 h-4 text-[var(--brand-green)]" /> : <Share2 className="w-4 h-4" />}
           </button>
         </div>
       </div>
@@ -115,7 +116,7 @@ export default function SimulatorShell({ initialProcedureSlug = 'rhinoplasty' }:
 
           {/* Quick Procedure Selector Pill Carousel */}
           <div className="space-y-2">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+            <span className="text-[13px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
               • Select Procedure
             </span>
             <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
@@ -124,7 +125,7 @@ export default function SimulatorShell({ initialProcedureSlug = 'rhinoplasty' }:
                   key={p.slug}
                   onClick={() => setSelectedSlug(p.slug)}
                   className={cn(
-                    'px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all border cursor-pointer',
+                    'min-h-[44px] px-4 py-2 rounded-full text-[13px] font-medium whitespace-nowrap transition-all border cursor-pointer',
                     selectedSlug === p.slug
                       ? 'bg-[var(--brand-green)] text-[var(--on-brand-green)] border-[var(--brand-green)]'
                       : 'bg-[var(--surface)] text-[var(--text)] border-black/5 dark:border-white/10 hover:bg-[var(--surface-2)]'
@@ -141,20 +142,20 @@ export default function SimulatorShell({ initialProcedureSlug = 'rhinoplasty' }:
         <div className="p-6 md:p-8 bg-[var(--surface)] border-t lg:border-t-0 lg:border-l border-black/5 dark:border-white/10 flex flex-col justify-between space-y-6">
           <div className="space-y-6">
             <div className="space-y-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--brand-green)]">
+              <span className="text-[13px] font-bold uppercase tracking-wider text-[var(--brand-green)]">
                 • PARAMETER ADJUSTMENT
               </span>
-              <h3 className="text-base font-medium tracking-tight text-[var(--text)] font-display">
+              <h3 className="text-xl font-normal tracking-tight text-[var(--text)] font-headline">
                 Clinical Vectors
               </h3>
-              <p className="text-xs text-[var(--text-muted)]">
+              <p className="text-[15px] text-[var(--text-muted)] leading-relaxed">
                 Anatomical safety bounds clamp transformations to realistic physiological boundaries.
               </p>
             </div>
 
             {/* Slider 1 */}
             <div className="space-y-2">
-              <div className="flex justify-between text-xs font-medium text-[var(--text)]">
+              <div className="flex justify-between text-sm font-medium text-[var(--text)]">
                 <span>Primary Vector Refinement</span>
                 <span className="text-[var(--brand-green)] font-bold">{slider1}%</span>
               </div>
@@ -166,7 +167,7 @@ export default function SimulatorShell({ initialProcedureSlug = 'rhinoplasty' }:
                 onChange={(e) => setSlider1(Number(e.target.value))}
                 className="w-full sim-slider accent-[var(--brand-green)] h-1.5 bg-[var(--disabled-bg)] rounded-lg appearance-none cursor-pointer"
               />
-              <div className="flex justify-between text-[10px] text-[var(--text-muted)]">
+              <div className="flex justify-between text-[13px] text-[var(--text-muted)]">
                 <span>Conservative</span>
                 <span>Enhanced</span>
               </div>
@@ -174,7 +175,7 @@ export default function SimulatorShell({ initialProcedureSlug = 'rhinoplasty' }:
 
             {/* Slider 2 */}
             <div className="space-y-2">
-              <div className="flex justify-between text-xs font-medium text-[var(--text)]">
+              <div className="flex justify-between text-sm font-medium text-[var(--text)]">
                 <span>Dorsal / Contour Angle</span>
                 <span className="text-[var(--brand-green)] font-bold">{slider2}%</span>
               </div>
@@ -190,7 +191,7 @@ export default function SimulatorShell({ initialProcedureSlug = 'rhinoplasty' }:
 
             {/* Slider 3 */}
             <div className="space-y-2">
-              <div className="flex justify-between text-xs font-medium text-[var(--text)]">
+              <div className="flex justify-between text-sm font-medium text-[var(--text)]">
                 <span>Soft Tissue Compression</span>
                 <span className="text-[var(--brand-green)] font-bold">{slider3}%</span>
               </div>
@@ -209,7 +210,8 @@ export default function SimulatorShell({ initialProcedureSlug = 'rhinoplasty' }:
               <Button
                 variant="primary"
                 fullWidth
-                size="md"
+                size="lg"
+                className="min-h-[48px] rounded-full text-base"
                 onClick={handleSimulateAction}
                 disabled={isSimulating}
               >
@@ -229,7 +231,7 @@ export default function SimulatorShell({ initialProcedureSlug = 'rhinoplasty' }:
           </div>
 
           {/* Clinical Disclaimer Notice */}
-          <div className="p-4 rounded-[20px] bg-[var(--surface-2)] border border-[var(--teal-decor)]/25 text-[11px] text-[var(--text-muted)] space-y-1 shadow-level-1">
+          <div className="p-4 rounded-[20px] bg-[var(--surface-2)] border border-[var(--teal-decor)]/25 text-[13px] text-[var(--text-muted)] space-y-1 shadow-level-1">
             <div className="flex items-center gap-1.5 text-[var(--brand-green)] font-bold">
               <ShieldAlert className="w-3.5 h-3.5 shrink-0" />
               <span>Medical Disclaimer</span>

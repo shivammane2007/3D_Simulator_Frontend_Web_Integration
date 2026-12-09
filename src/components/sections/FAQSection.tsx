@@ -30,16 +30,16 @@ export default function FAQSection() {
             <h2 className="text-h2-section text-[var(--text)]">
               {t('Frequently asked questions.')}
             </h2>
-            <p className="text-sm text-[var(--text-muted)] leading-relaxed">
+            <p className="text-base sm:text-[17px] text-[var(--text-muted)] leading-relaxed">
               {t('Everything you need to know about our browser-native simulation technology, on-device data isolation, and clinic onboarding.')}
             </p>
             <div className="pt-2">
               <Link
                 href={routes.faq}
-                className="min-h-[44px] px-6 py-3 rounded-[20px] bg-[var(--surface)] text-[var(--brand-green)] border-[1.5px] border-[var(--brand-green)]/40 hover:bg-[var(--surface-2)] hover:border-[var(--brand-green)] text-xs font-medium tracking-tight transition-all inline-flex items-center gap-2"
+                className="min-h-[48px] px-7 py-3 rounded-full bg-[var(--surface)] text-[var(--brand-green)] border border-[var(--brand-green)]/40 hover:bg-[var(--surface-2)] hover:border-[var(--brand-green)] text-base font-semibold tracking-tight transition-all inline-flex items-center gap-2"
               >
                 <span>{t('View All FAQs')}</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           </div>
@@ -61,7 +61,7 @@ export default function FAQSection() {
                     className="w-full p-6 text-left flex items-center justify-between gap-4 cursor-pointer focus-visible:outline-none"
                     aria-expanded={isOpen}
                   >
-                    <span className="font-medium text-sm md:text-base text-[var(--text)] tracking-[-0.02em]">
+                    <span className="font-medium text-base md:text-lg text-[var(--text)] tracking-[-0.01em]">
                       {t(faq.question)}
                     </span>
                     <div
@@ -82,7 +82,7 @@ export default function FAQSection() {
                         exit={{ height: 0, opacity: 0 }}
                         transition={{ duration: 0.2, ease: [0.2, 0, 0, 1] }}
                       >
-                        <div className="px-6 pb-6 text-xs md:text-sm text-[var(--text-muted)] leading-relaxed border-t border-black/5 dark:border-white/10 pt-4">
+                        <div className="px-6 pb-6 text-base text-[var(--text-muted)] leading-relaxed border-t border-black/5 dark:border-white/10 pt-4">
                           {t(faq.answer)}
                         </div>
                       </motion.div>

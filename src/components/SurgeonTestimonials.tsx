@@ -73,18 +73,18 @@ const TESTIMONIALS: Testimonial[] = [
 // ---------------------------------------------------------------------------
 
 const AVATAR_COLORS = [
-    "from-sage to-sage-light",
-    "from-blue-500 to-indigo-600",
-    "from-[var(--teal-decor)] to-sage",
-    "from-sage-light to-sage",
+    "bg-[var(--brand-green)]",
+    "bg-[var(--green-hover)]",
+    "bg-[var(--brand-green)]",
+    "bg-[var(--green-hover)]",
 ];
 
 function Avatar({ initials, index }: { initials: string; index: number }) {
     return (
         <div
-            className={`w-10 h-10 rounded-full bg-gradient-to-br ${AVATAR_COLORS[index % AVATAR_COLORS.length]} flex items-center justify-center shrink-0`}
+            className={`w-10 h-10 rounded-full ${AVATAR_COLORS[index % AVATAR_COLORS.length]} flex items-center justify-center shrink-0`}
         >
-            <span className="text-xs font-bold text-white leading-none">
+            <span className="text-[13px] font-bold text-[var(--on-brand-green)] leading-none">
                 {initials}
             </span>
         </div>
@@ -104,39 +104,35 @@ function TestimonialCard({
 }) {
     return (
         <motion.div
-            className="bg-[var(--dark-surface)] border border-white/10 rounded-xl p-6 flex flex-col hover:border-[var(--dark-brand-green)]/40 transition-colors min-w-[300px] sm:min-w-0"
+            className="bg-[var(--surface)] border border-black/10 dark:border-white/10 rounded-[24px] p-6 flex flex-col hover:border-[var(--brand-green)]/40 transition-colors min-w-[300px] sm:min-w-0 shadow-level-1"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: index * 0.1, duration: 0.5 }}
         >
-            <Quote className="w-5 h-5 text-sage/25 mb-3 shrink-0" />
+            <Quote className="w-5 h-5 text-[var(--brand-green)]/35 mb-3 shrink-0" />
 
-            <p className="text-sm text-slate-300 leading-relaxed mb-6 flex-1">
+            <p className="text-base text-[var(--text)] leading-relaxed mb-6 flex-1">
                 &ldquo;{t.quote}&rdquo;
             </p>
 
-            <div className="border-t border-slate-800 pt-4 flex items-center gap-3">
+            <div className="border-t border-black/10 dark:border-white/10 pt-4 flex items-center gap-3">
                 <Avatar initials={t.initials} index={index} />
                 <div className="min-w-0 flex-1">
-                    <p className="text-sm font-bold text-white truncate">
+                    <p className="text-sm font-semibold text-[var(--text)] truncate">
                         {t.name}
                     </p>
-                    <p className="text-xs text-slate-500 truncate">
+                    <p className="text-[13px] text-[var(--text-muted)] truncate">
                         {t.specialty}
                     </p>
-                    <p className="text-[10px] text-slate-600 flex items-center gap-1 mt-0.5">
-                        <MapPin className="w-3 h-3 shrink-0" />
+                    <p className="text-[13px] text-[var(--text-muted)] flex items-center gap-1 mt-0.5">
+                        <MapPin className="w-3.5 h-3.5 shrink-0 text-[var(--brand-green)]" />
                         {t.city}, {t.country}
                     </p>
                 </div>
-                {/* Attribution-status badge. Verified testimonials would carry
-                    a visible credential link; unverified entries from the
-                    pre-launch user-research cohort are explicitly tagged so
-                    visitors can weigh them appropriately. */}
                 {!t.verified && (
                     <span
-                        className="text-[9px] uppercase tracking-wider font-bold text-slate-400 px-1.5 py-0.5 rounded border border-slate-600 bg-slate-900 shrink-0"
+                        className="text-[13px] font-medium text-[var(--text-muted)] px-2.5 py-0.5 rounded-full border border-black/10 dark:border-white/15 bg-[var(--surface-2)] shrink-0"
                         title="Anonymized at the surgeon's request during pre-launch. We publish full name + credential once the surgeon consents to public attribution."
                         aria-label="Anonymous testimonial: surgeon requested privacy during pre-launch"
                     >
@@ -224,12 +220,12 @@ export default function SurgeonTestimonials({
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                 >
-                    <span className="text-[var(--brand-green)] text-xs font-bold tracking-widest uppercase mb-3 block">
+                    <span className="text-[var(--brand-green)] text-[13px] font-bold tracking-widest uppercase mb-3 block">
                         {label}
                     </span>
-                    <h3 className="text-3xl font-bold text-[var(--text)]">
+                    <h2 className="text-h2-section font-headline text-[var(--text)]">
                         {heading}
-                    </h3>
+                    </h2>
                 </motion.div>
 
                 {/* Desktop grid / Mobile horizontal scroll */}
@@ -247,7 +243,7 @@ export default function SurgeonTestimonials({
                 <ScrollDots count={TESTIMONIALS.length} active={activeIndex} />
 
                 {showDisclaimer && (
-                    <p className="text-center text-[10px] text-[var(--text-muted)] mt-6 max-w-2xl mx-auto leading-relaxed">
+                    <p className="text-center text-[13px] text-[var(--text-muted)] mt-6 max-w-2xl mx-auto leading-relaxed">
                         Quotes from early-access surgeons. Names abbreviated
                         for privacy at each surgeon&apos;s request during
                         pre-launch; we replace them with verified

@@ -13,9 +13,8 @@ const DISMISS_DURATION_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
 const REVEAL_AFTER_MS = 1500;
 const REVEAL_AFTER_SCROLL_PX = 150;
 
-// Routes where this CTA renders.
+// Routes where this CTA renders (removed from /pricing per design review #11).
 const ALLOWED_PATHS = new Set([
-    "/pricing",
     "/for-surgeons",
     "/for-surgeons/guide",
     "/technology",
@@ -92,7 +91,7 @@ export default function FloatingDemoCTA() {
 
     return (
         <div
-            className={`hidden sm:flex items-center gap-2 fixed left-6 bottom-6 z-[55] transition-all duration-500 ${
+            className={`hidden lg:flex items-center gap-2 fixed right-6 bottom-6 z-[55] transition-all duration-500 ${
                 revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3 pointer-events-none"
             }`}
             role="region"

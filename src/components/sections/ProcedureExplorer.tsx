@@ -48,7 +48,7 @@ export default function ProcedureExplorer() {
           <h2 className="text-balance text-3xl sm:text-4xl md:text-5xl font-normal text-[var(--text)] tracking-tight leading-[1.15]">
             {COUNTS.live} {t('simulators you can use today.')}
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-[var(--text-muted)] font-normal">
+          <p className="mt-4 text-base sm:text-[17px] leading-relaxed text-[var(--text-muted)] font-normal">
             {COUNTS.total} {t('procedures across')} {COUNTS.categories} {t('categories. Choose a category to see what is live and what is in development.')}
           </p>
         </div>
@@ -110,12 +110,12 @@ export default function ProcedureExplorer() {
                             >
                               <Link
                                 href={href}
-                                className="inline-flex min-h-[44px] py-2 items-center text-sm font-medium text-[var(--text)] underline decoration-black/15 dark:decoration-white/20 underline-offset-4 hover:decoration-[var(--action-link)] hover:text-[var(--action-link)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+                                className="inline-flex min-h-[44px] py-2 items-center text-base font-medium text-[var(--text)] underline decoration-black/15 dark:decoration-white/20 underline-offset-4 hover:decoration-[var(--action-link)] hover:text-[var(--action-link)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
                               >
                                 {t(procedure.shortName)}
                               </Link>
                               <span
-                                className={`shrink-0 text-[11px] font-semibold uppercase tracking-wider ${isLive ? 'text-[var(--brand-green)]' : 'text-[var(--text-muted)]'
+                                className={`shrink-0 text-[13px] font-semibold uppercase tracking-wider ${isLive ? 'text-[var(--brand-green)]' : 'text-[var(--text-muted)]'
                                   }`}
                               >
                                 {statusLabel[status]}
@@ -136,7 +136,7 @@ export default function ProcedureExplorer() {
         <div className="mt-8 md:mt-10">
           <Link
             href="/procedures"
-            className="min-h-[44px] inline-flex items-center gap-2 text-sm font-semibold text-[var(--action-link)] hover:text-[var(--action-hover)] transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] focus-visible:ring-offset-2"
+            className="min-h-[44px] inline-flex items-center gap-2 text-base font-semibold text-[var(--action-link)] hover:underline underline-offset-4 transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] focus-visible:ring-offset-2"
           >
             <span>{t('See all procedures')}</span>
             <ArrowRight className="w-4 h-4 text-[var(--action-link)] group-hover:translate-x-1 transition-transform" />

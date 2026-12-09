@@ -76,7 +76,7 @@ export default function BeforeAfterInteractiveSection() {
               initialPosition={28}
               aspectClassName="aspect-square !rounded-[28px] overflow-hidden shadow-level-1 border border-black/5 dark:border-white/10"
             />
-            <p className="mt-3 text-xs text-[var(--text-muted)] tracking-tight">
+            <p className="mt-3 text-[13px] text-[var(--text-muted)] tracking-tight">
               {t('Simulator output on an AI-generated face. Illustrative only.')}
             </p>
           </div>
@@ -105,7 +105,7 @@ export default function BeforeAfterInteractiveSection() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActiveTab(proc.id)}
-                    className={`min-h-[44px] shrink-0 whitespace-nowrap px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] ${isActive
+                    className={`min-h-[44px] shrink-0 whitespace-nowrap px-4 sm:px-5 py-2 rounded-full text-sm font-medium transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] ${isActive
                       ? 'bg-[var(--brand-green)] text-[var(--on-brand-green)] shadow-sm'
                       : 'text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface-2)]'
                       }`}
@@ -118,17 +118,17 @@ export default function BeforeAfterInteractiveSection() {
 
             {/* Settings Used */}
             <div className="space-y-4 pt-1">
-              <p className="text-xs font-semibold tracking-wider text-[var(--brand-green)] uppercase">
+              <p className="text-[13px] font-semibold tracking-wider text-[var(--brand-green)] uppercase">
                 {t('Settings used')}
               </p>
               <div className="space-y-3">
                 {activeProcedure.settings.map((setting, idx) => (
                   <div
                     key={idx}
-                    className="flex items-center justify-between text-sm py-1.5 border-b border-[var(--teal-decor)]/30 last:border-b-0"
+                    className="flex items-center justify-between text-base py-2 border-b border-[var(--teal-decor)]/30 last:border-b-0"
                   >
                     <span className="text-[var(--text-muted)] font-normal">{t(setting.label)}</span>
-                    <span className="font-serif text-base sm:text-lg text-[var(--text)] font-normal tracking-tight">
+                    <span className="font-headline text-lg sm:text-xl text-[var(--text)] font-normal tracking-tight">
                       {setting.value}
                     </span>
                   </div>
@@ -140,7 +140,7 @@ export default function BeforeAfterInteractiveSection() {
             <div className="pt-2">
               <Link
                 href={activeProcedure.href}
-                className="min-h-[44px] inline-flex items-center gap-2 text-sm font-semibold text-[var(--action-link)] hover:text-[var(--action-hover)] transition-colors group"
+                className="min-h-[44px] inline-flex items-center gap-2 text-base font-semibold text-[var(--action-link)] hover:underline underline-offset-4 transition-colors group"
               >
                 <span>{t('Open the simulator')}</span>
                 <ArrowRight className="w-4 h-4 text-[var(--action-link)] group-hover:translate-x-1 transition-transform" />

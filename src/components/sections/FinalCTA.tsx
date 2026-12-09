@@ -22,14 +22,14 @@ export default function FinalCTA() {
               {t('Empower your consultations with visual certainty.')}
             </h2>
 
-            <p className="text-sm sm:text-base text-white/85 leading-relaxed max-w-xl mx-auto font-normal">
+            <p className="text-base sm:text-[17px] text-white/85 leading-relaxed max-w-xl mx-auto font-normal">
               {t('Test 85+ procedure simulations directly in your web browser. 468 landmark tracking precision with zero software installation.')}
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
               <Link
                 href={routes.simulate}
-                className="px-8 py-3.5 bg-white text-[var(--brand-panel-btn-text)] hover:bg-[var(--brand-panel-btn-hover-bg)] hover:text-[var(--brand-panel-btn-hover-text)] text-sm font-semibold rounded-[20px] shadow-sm transition-all inline-flex items-center gap-2"
+                className="min-h-[52px] px-8 py-3.5 bg-white text-[var(--brand-panel-btn-text)] hover:bg-[var(--brand-panel-btn-hover-bg)] hover:text-[var(--brand-panel-btn-hover-text)] text-base font-semibold rounded-full shadow-sm transition-all inline-flex items-center gap-2"
               >
                 <span>{t('Try Your Face')}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -37,13 +37,13 @@ export default function FinalCTA() {
 
               <Link
                 href={routes.consultation}
-                className="px-8 py-3.5 bg-transparent text-white border border-white/35 hover:bg-white/10 text-sm font-medium rounded-[20px] transition-all inline-flex items-center gap-2"
+                className="min-h-[52px] px-8 py-3.5 bg-transparent text-white border border-white/40 hover:bg-white/10 text-base font-medium rounded-full transition-all inline-flex items-center gap-2"
               >
                 <span>{t('Book Practice Demo')}</span>
               </Link>
             </div>
 
-            <div className="pt-8 flex flex-wrap items-center justify-center gap-6 text-xs text-white/50">
+            <div className="pt-8 flex flex-wrap items-center justify-center gap-6 text-[13px] text-white/80">
               <span>{t('• 100% On-Device Processing')}</span>
               <span>{t('• No Hardware Required')}</span>
               <span>{t('• Mobile & iPad Optimized')}</span>

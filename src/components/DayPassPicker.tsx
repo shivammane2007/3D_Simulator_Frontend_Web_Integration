@@ -99,32 +99,32 @@ export default function DayPassPicker({ currency: initialCurrency = "INR" }: { c
         <div className="min-h-screen bg-warm pb-20 pt-28">
             <div className="mx-auto max-w-5xl px-4">
                 <div className="text-center mb-10">
-                    <div className="inline-flex items-center gap-2 rounded-full border border-sage/20 bg-sage/5 px-3 py-1 text-xs font-semibold text-sage">
+                    <div className="inline-flex items-center gap-2 rounded-full border border-[var(--brand-green)]/25 bg-[var(--surface-2)] px-3.5 py-1.5 text-[13px] font-semibold text-[var(--brand-green)]">
                         <Sparkles className="h-3.5 w-3.5" /> {tc("balanceTitle") || "Simulation credits"}
                     </div>
-                    <h1 className="mt-4 text-4xl font-serif text-ink md:text-5xl">
+                    <h1 className="mt-4 text-4xl sm:text-5xl font-normal font-headline text-[var(--text)]">
                         {tc("pickerHeading", { price: priceLabel }) || `One credit: ${priceLabel} = 24 hours with one simulator`}
                     </h1>
-                    <p className="mt-3 max-w-2xl mx-auto text-sm text-[var(--text-muted)]">
+                    <p className="mt-3 max-w-2xl mx-auto text-base sm:text-[17px] text-[var(--text-muted)] leading-relaxed">
                         {tc("pickerSubtitle") || "Pick the one procedure you want to explore now. Buying redeems 1 credit for instant 24-hour access to that simulator."}{" "}
                         {tc("expiryNote") || "Credits are valid for 12 months from purchase."}
                     </p>
-                    <div className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-[var(--text-muted)]">
+                    <div className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[13px] text-[var(--text-muted)]">
                         <span className="inline-flex items-center gap-1.5">
-                            <Clock className="h-3.5 w-3.5 text-sage" /> {tc("featureAccess") || "24-hour access"}
+                            <Clock className="h-3.5 w-3.5 text-[var(--brand-green)]" /> {tc("featureAccess") || "24-hour access"}
                         </span>
                         <span className="inline-flex items-center gap-1.5">
-                            <Check className="h-3.5 w-3.5 text-sage" /> {tc("featureUnlimited") || "Unlimited simulations"}
+                            <Check className="h-3.5 w-3.5 text-[var(--brand-green)]" /> {tc("featureUnlimited") || "Unlimited simulations"}
                         </span>
                         <span className="inline-flex items-center gap-1.5">
-                            <ShieldCheck className="h-3.5 w-3.5 text-sage" /> {tc("featurePrivacy") || "100% on-device privacy"}
+                            <ShieldCheck className="h-3.5 w-3.5 text-[var(--brand-green)]" /> {tc("featurePrivacy") || "100% on-device privacy"}
                         </span>
                     </div>
                     <IntendedUseNotice className="justify-center mt-3" />
                 </div>
 
                 {pendingLabel && !error && (
-                    <div className="mb-6 mx-auto max-w-xl rounded-xl border border-sage/30 bg-sage/5 px-4 py-3 text-center text-sm text-ink">
+                    <div className="mb-6 mx-auto max-w-xl rounded-2xl border border-[var(--brand-green)]/30 bg-[var(--surface-2)] px-5 py-3.5 text-center text-base text-[var(--text)]">
                         {tc.rich("pendingBanner", {
                             strong: (chunks: React.ReactNode) => <strong>{chunks}</strong>,
                             procedure: pendingLabel,
@@ -150,7 +150,7 @@ export default function DayPassPicker({ currency: initialCurrency = "INR" }: { c
                     if (!items || items.length === 0) return null;
                     return (
                         <section key={cat.key} className="mb-10">
-                            <h2 className="mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+                            <h2 className="mb-4 flex items-center gap-2 text-2xl font-normal font-headline text-[var(--text)]">
                                 <span className="text-lg">{cat.icon}</span>{" "}
                                 {tCats(cat.key) || cat.label}
                             </h2>
@@ -208,17 +208,17 @@ function ProcedureCard({
             className={`group relative flex flex-col rounded-2xl border bg-[var(--surface)] p-5 shadow-sm transition-shadow hover:shadow-md ${isPending ? "border-sage/60 ring-2 ring-sage/40" : "border-slate-200 dark:border-white/10"}`}
         >
             {isPending && (
-                <span className="absolute top-2 right-2 text-[10px] px-2 py-0.5 rounded-full bg-sage/20 text-sage font-semibold">
+                <span className="absolute top-2.5 right-2.5 text-[13px] px-2.5 py-0.5 rounded-full bg-[var(--surface-2)] text-[var(--brand-green)] font-semibold">
                     {tc("continueBadge") || "Continue pick"}
                 </span>
             )}
             <div className="mb-4 flex items-start gap-3">
                 <span className="text-2xl shrink-0">{procedure.icon}</span>
                 <div className="min-w-0 flex-1">
-                    <h3 className="text-base font-semibold text-ink line-clamp-1">
+                    <h3 className="text-xl font-normal font-headline text-[var(--text)] line-clamp-1">
                         {procedure.name}
                     </h3>
-                    <p className="mt-1 line-clamp-2 text-xs text-[var(--text-muted)] leading-relaxed">
+                    <p className="mt-1 line-clamp-2 text-base text-[var(--text-muted)] leading-relaxed">
                         {procedure.description}
                     </p>
                 </div>
@@ -227,7 +227,7 @@ function ProcedureCard({
                 type="button"
                 onClick={onBuy}
                 disabled={loading || disabled}
-                className="mt-auto inline-flex items-center justify-center gap-2 rounded-full bg-sage px-4 py-2.5 text-sm font-semibold text-[var(--on-brand-green)] shadow-sm transition-colors hover:bg-sage-light dark:hover:bg-[#95C3B5] disabled:cursor-not-allowed disabled:opacity-50"
+                className="mt-auto min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] px-5 py-2.5 text-base font-semibold text-white shadow-sm transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
             >
                 {loading ? (
                     <>

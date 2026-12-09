@@ -28,7 +28,7 @@ export default function AudienceSplit() {
                 {t('Close more consultations with visual certainty.')}
               </h2>
 
-              <p className="text-sm text-[var(--text-muted)] leading-relaxed">
+              <p className="text-base sm:text-[17px] text-[var(--text-muted)] leading-relaxed">
                 {t('Show patients a real-time visual preview of their procedure options during the consultation. Uses any standard iPad or laptop with zero external hardware.')}
               </p>
             </div>
@@ -36,10 +36,10 @@ export default function AudienceSplit() {
             <div className="pt-4 flex items-center justify-between">
               <Link
                 href={routes.surgeons}
-                className="min-h-[44px] px-6 py-3 rounded-[20px] bg-[var(--action)] text-white text-xs font-medium tracking-tight hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] transition-all inline-flex items-center gap-2"
+                className="min-h-[48px] px-7 py-3 rounded-full bg-[var(--action)] text-white text-base font-semibold tracking-tight hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] transition-all inline-flex items-center gap-2 shadow-sm"
               >
                 <span>{t('Explore for Surgeons')}</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           </div>
@@ -60,7 +60,7 @@ export default function AudienceSplit() {
                 {t('See possibilities before making your decision.')}
               </h2>
 
-              <p className="text-sm text-[var(--text-muted)] leading-relaxed">
+              <p className="text-base sm:text-[17px] text-[var(--text-muted)] leading-relaxed">
                 {t('Explore 85+ procedure simulations directly from your phone browser. No app download, and real-time processing runs 100% on your device.')}
               </p>
             </div>
@@ -68,10 +68,10 @@ export default function AudienceSplit() {
             <div className="pt-4 flex items-center justify-between">
               <Link
                 href={routes.patients}
-                className="min-h-[44px] px-6 py-3 rounded-[20px] bg-[var(--surface)] text-[var(--brand-green)] border-[1.5px] border-[var(--brand-green)]/40 hover:bg-[var(--surface-2)] hover:border-[var(--brand-green)] text-xs font-medium tracking-tight transition-all inline-flex items-center gap-2"
+                className="min-h-[48px] px-7 py-3 rounded-full bg-[var(--surface)] text-[var(--brand-green)] border border-[var(--brand-green)]/40 hover:bg-[var(--surface-2)] hover:border-[var(--brand-green)] text-base font-semibold tracking-tight transition-all inline-flex items-center gap-2"
               >
                 <span>{t('Explore for Patients')}</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           </div>

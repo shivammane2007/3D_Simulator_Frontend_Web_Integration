@@ -7,7 +7,7 @@ export default function ChapterLabel({ text, className = '', variant = 'default'
 
   return (
     <div className={`flex items-center ${className}`}>
-      <span className={`editorial-eyebrow text-xs font-semibold tracking-[0.15em] uppercase ${textColor} font-body`}>
+      <span className={`editorial-eyebrow text-[13px] font-semibold tracking-[0.15em] uppercase ${textColor} font-body`}>
         {text}
       </span>
     </div>

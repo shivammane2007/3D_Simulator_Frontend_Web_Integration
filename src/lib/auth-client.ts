@@ -15,8 +15,8 @@ export interface UserSession {
 
 export const DEFAULT_PATIENT_USER: UserSession = {
   id: 'usr_patient_default',
-  name: 'Shivam Mane',
-  email: 'shivammane2007@gmail.com',
+  name: 'Demo Patient',
+  email: 'demo@faceifylabs.com',
   role: 'patient',
   createdAt: 'August 2026',
   dateOfBirth: '',

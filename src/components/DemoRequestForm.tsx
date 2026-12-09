@@ -228,7 +228,7 @@ export default function DemoRequestForm({ isOpen, onClose, source = "modal" }: D
 
                                     {/* Mobile / WhatsApp */}
                                     <div>
-                                        <label htmlFor="demo-phone" className="block text-xs font-bold text-[var(--text-muted)] mb-1.5">
+                                        <label htmlFor="demo-phone" className="block text-[13px] font-bold text-[var(--text-muted)] mb-1.5">
                                             Mobile / WhatsApp <span className="text-red-400">*</span>
                                         </label>
                                         <PhoneInput
@@ -242,17 +242,17 @@ export default function DemoRequestForm({ isOpen, onClose, source = "modal" }: D
                                             }}
                                             placeholder="912 345 6789"
                                         />
-                                        <p className="mt-1 text-[11px] text-[var(--text-muted)]">
+                                        <p className="mt-1 text-[13px] text-[var(--text-muted)]">
                                             We use this to confirm the demo time, not for marketing.
                                         </p>
                                         {submitted && (!formData.phone.trim() || !phoneValid) && (
-                                            <p className="mt-1 text-xs text-red-500">Valid phone number is required</p>
+                                            <p className="mt-1 text-[13px] text-red-500">Valid phone number is required</p>
                                         )}
                                     </div>
 
                                     {/* Practice / Clinic Name */}
                                     <div>
-                                        <label htmlFor="demo-practice" className="block text-xs font-bold text-[var(--text-muted)] mb-1.5">
+                                        <label htmlFor="demo-practice" className="block text-[13px] font-bold text-[var(--text-muted)] mb-1.5">
                                             Practice / Clinic Name
                                         </label>
                                         <input
@@ -261,7 +261,7 @@ export default function DemoRequestForm({ isOpen, onClose, source = "modal" }: D
                                             value={formData.practiceName}
                                             onChange={(e) => setFormData((d) => ({ ...d, practiceName: e.target.value }))}
                                             placeholder="Smith Aesthetics"
-                                            className="w-full border border-slate-200 dark:border-white/15 bg-[var(--surface)] dark:bg-[var(--surface-2)] rounded-lg px-4 py-2.5 text-sm text-[var(--text)] placeholder:text-slate-400 dark:placeholder:text-[var(--text-muted)]/60 focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage transition-all"
+                                            className="w-full min-h-[44px] border border-slate-200 dark:border-white/15 bg-[var(--surface)] dark:bg-[var(--surface-2)] rounded-lg px-4 py-2.5 text-base text-[var(--text)] placeholder:text-slate-400 dark:placeholder:text-[var(--text-muted)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring)]/30 focus:border-[var(--focus-ring)] transition-all"
                                         />
                                     </div>
 

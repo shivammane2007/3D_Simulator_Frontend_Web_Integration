@@ -138,7 +138,7 @@ export default function Navigation() {
     <>
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-5 focus:py-2.5 focus:bg-[var(--brand-green)] focus:text-[var(--on-brand-green)] focus:rounded-[20px] focus:text-xs focus:font-medium"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-5 focus:py-2.5 focus:bg-[var(--brand-green)] focus:text-[var(--on-brand-green)] focus:rounded-full focus:text-sm focus:font-medium"
       >
         Skip to main content
       </a>
@@ -176,7 +176,7 @@ export default function Navigation() {
             />
             <button
               type="button"
-              className="min-w-[44px] min-h-[44px] px-3.5 flex items-center justify-center gap-2 rounded-full bg-[var(--surface-2)] hover:bg-[var(--disabled-bg)] text-[var(--text)] text-xs font-semibold transition-colors cursor-pointer shrink-0"
+              className="min-w-[44px] min-h-[44px] px-3.5 flex items-center justify-center gap-2 rounded-full bg-[var(--surface-2)] hover:bg-[var(--disabled-bg)] text-[var(--text)] text-[13px] font-semibold transition-colors cursor-pointer shrink-0"
               onClick={() => setMobileOpen(true)}
               aria-expanded={mobileOpen}
               aria-controls="mobile-menu"
@@ -189,23 +189,23 @@ export default function Navigation() {
         </div>
 
         {/* Desktop 3-Column Layout (lg+) */}
-        <div className="hidden lg:grid w-full max-w-6xl min-w-0 grid-cols-[minmax(120px,0.75fr)_auto_minmax(280px,1fr)] xl:grid-cols-[1fr_auto_1fr] items-center">
+        <div className="hidden lg:grid w-full max-w-7xl min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 xl:gap-6">
           {/* Logo Mark (Outside Left) */}
-          <div className="flex justify-start min-w-0">
+          <div className="flex justify-start shrink-0">
             <Link
               href={routes.home}
               aria-label="Faceify Labs homepage"
-              className="flex items-center gap-2 group shrink-0 pointer-events-auto pl-4 min-h-[44px]"
+              className="flex items-center gap-2 group shrink-0 pointer-events-auto pl-2 xl:pl-4 min-h-[44px]"
             >
-              <img src="/logo-light.svg" alt="Faceify Labs Logo" className="h-[76px] w-auto transition-transform group-hover:scale-105 dark:hidden" />
-              <img src="/logo-dark.svg" alt="Faceify Labs Logo" className="hidden dark:block h-[76px] w-auto transition-transform group-hover:scale-105" />
+              <img src="/logo-light.svg" alt="Faceify Labs Logo" className="h-[68px] xl:h-[76px] w-auto transition-transform group-hover:scale-105 dark:hidden" />
+              <img src="/logo-dark.svg" alt="Faceify Labs Logo" className="hidden dark:block h-[68px] xl:h-[76px] w-auto transition-transform group-hover:scale-105" />
             </Link>
           </div>
 
           <nav
             ref={navContainerRef}
             className={cn(
-              'pointer-events-auto shrink-0 bg-[var(--surface)]/95 backdrop-blur-md rounded-full border border-black/5 dark:border-white/10 shadow-level-1 transition-all duration-200 px-5 py-1.5 flex items-center gap-4',
+              'justify-self-center pointer-events-auto shrink-0 bg-[var(--surface)]/95 backdrop-blur-md rounded-full border border-black/5 dark:border-white/10 shadow-level-1 transition-all duration-200 px-3.5 xl:px-5 py-1.5 flex items-center gap-2 xl:gap-4',
               scrolled && 'shadow-level-2 bg-[var(--surface)]'
             )}
             aria-label="Main navigation"
@@ -226,7 +226,7 @@ export default function Navigation() {
                       <button
                         onClick={() => toggleDropdown(item.label)}
                         className={cn(
-                          'flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-full text-sm font-medium tracking-[-0.01em] text-[var(--text)] hover:text-[var(--brand-green)] hover:bg-[var(--surface-2)] transition-all cursor-pointer',
+                          'flex items-center gap-1.5 px-2.5 xl:px-3 py-2 min-h-[44px] rounded-full text-sm font-medium tracking-[-0.01em] whitespace-nowrap text-[var(--text)] hover:text-[var(--brand-green)] hover:bg-[var(--surface-2)] transition-all cursor-pointer',
                           isOpen && 'bg-[var(--surface-2)] text-[var(--brand-green)] font-semibold'
                         )}
                         aria-expanded={isOpen}
@@ -277,7 +277,7 @@ export default function Navigation() {
                     key={item.href}
                     href={item.href}
                     className={cn(
-                      'flex items-center px-3 py-2 min-h-[44px] rounded-full text-sm font-medium tracking-[-0.01em] text-[var(--text)] hover:text-[var(--brand-green)] hover:bg-[var(--surface-2)] transition-all',
+                      'flex items-center px-2.5 xl:px-3 py-2 min-h-[44px] rounded-full text-sm font-medium tracking-[-0.01em] whitespace-nowrap text-[var(--text)] hover:text-[var(--brand-green)] hover:bg-[var(--surface-2)] transition-all',
                       pathname === item.href && 'text-[var(--brand-green)] bg-[var(--surface-2)] font-semibold'
                     )}
                   >
@@ -289,11 +289,11 @@ export default function Navigation() {
           </nav>
 
           {/* Desktop Right CTA (Outside Right) */}
-          <div className="hidden lg:flex items-center justify-end gap-2.5 xl:gap-3 pointer-events-auto pr-2 sm:pr-4">
+          <div className="hidden lg:flex items-center justify-end gap-2 xl:gap-3 pointer-events-auto shrink-0 pr-2 xl:pr-4">
             <ThemeToggleButton className="shrink-0" />
 
             {/* Language Selector Dropdown */}
-            <div className="relative" ref={langContainerRef}>
+            <div className="relative shrink-0" ref={langContainerRef}>
               <button
                 type="button"
                 onClick={() => setLangOpen(!langOpen)}
@@ -301,7 +301,7 @@ export default function Navigation() {
                 aria-haspopup="listbox"
                 aria-label="Select language"
                 className={cn(
-                  'flex items-center gap-1.5 px-3.5 min-h-[44px] py-2 rounded-full bg-[var(--surface)]/95 backdrop-blur-md hover:bg-[var(--surface)] text-xs font-bold text-[var(--text)] border border-black/5 dark:border-white/10 shadow-level-1 transition-all cursor-pointer',
+                  'flex items-center gap-1.5 px-3.5 min-h-[44px] py-2 rounded-full bg-[var(--surface)]/95 backdrop-blur-md hover:bg-[var(--surface)] text-[13px] font-bold whitespace-nowrap text-[var(--text)] border border-black/5 dark:border-white/10 shadow-level-1 transition-all cursor-pointer',
                   langOpen && 'ring-1 ring-black/10 dark:ring-white/15'
                 )}
               >
@@ -332,7 +332,7 @@ export default function Navigation() {
                           role="option"
                           aria-selected={isSelected}
                           className={cn(
-                            'w-full flex items-center justify-between px-3.5 py-2 rounded-[16px] text-xs transition-colors cursor-pointer text-left',
+                            'w-full flex items-center justify-between px-3.5 min-h-[44px] py-2 rounded-[16px] text-[13px] transition-colors cursor-pointer text-left',
                             isSelected
                               ? 'bg-[var(--surface-2)] font-bold text-[var(--brand-green)]'
                               : 'text-[var(--text)] hover:bg-[var(--surface-2)]'
@@ -358,8 +358,8 @@ export default function Navigation() {
                   aria-label="Account menu"
                   aria-expanded={userMenuOpen}
                 >
-                  <div className="w-8 h-8 rounded-full bg-[var(--brand-green)] text-[var(--on-brand-green)] flex items-center justify-center font-bold text-xs shadow-xs">
-                    {user.name ? user.name.charAt(0).toUpperCase() : 'S'}
+                  <div className="w-8 h-8 rounded-full bg-[var(--brand-green)] text-[var(--on-brand-green)] flex items-center justify-center font-bold text-[13px] shadow-xs">
+                    {user.name ? user.name.charAt(0).toUpperCase() : 'P'}
                   </div>
                   <ChevronDown className={cn("w-3 h-3 text-[var(--text-muted)] transition-transform duration-200", userMenuOpen && "rotate-180")} />
                 </button>
@@ -377,10 +377,10 @@ export default function Navigation() {
                       {/* User Info Header */}
                       <div className="pb-3 border-b border-[var(--disabled-bg)]">
                         <p className="text-sm font-bold text-[var(--text)] truncate">
-                          {user.name || 'Shivam Mane'}
+                          {user.name || 'Patient Demo'}
                         </p>
-                        <p className="text-xs text-[var(--text-muted)] truncate mt-0.5">
-                          {user.email || 'shivammane2007@gmail.com'}
+                        <p className="text-[13px] text-[var(--text-muted)] truncate mt-0.5">
+                          {user.email || 'demo@faceifylabs.com'}
                         </p>
                       </div>
 
@@ -390,7 +390,7 @@ export default function Navigation() {
                           href="/patient/dashboard"
                           onClick={() => setUserMenuOpen(false)}
                           role="menuitem"
-                          className="flex items-center gap-2.5 px-2.5 min-h-[44px] py-2 rounded-xl text-xs font-medium text-[var(--text)] hover:bg-[var(--surface-2)] hover:text-[var(--brand-green)] transition-colors"
+                          className="flex items-center gap-2.5 px-2.5 min-h-[44px] py-2 rounded-xl text-[13px] font-medium text-[var(--text)] hover:bg-[var(--surface-2)] hover:text-[var(--brand-green)] transition-colors"
                         >
                           <User className="w-4 h-4 text-[var(--brand-green)]" />
                           <span>Dashboard</span>
@@ -400,7 +400,7 @@ export default function Navigation() {
                           href="/patient/settings"
                           onClick={() => setUserMenuOpen(false)}
                           role="menuitem"
-                          className="flex items-center gap-2.5 px-2.5 min-h-[44px] py-2 rounded-xl text-xs font-medium text-[var(--text)] hover:bg-[var(--surface-2)] hover:text-[var(--brand-green)] transition-colors"
+                          className="flex items-center gap-2.5 px-2.5 min-h-[44px] py-2 rounded-xl text-[13px] font-medium text-[var(--text)] hover:bg-[var(--surface-2)] hover:text-[var(--brand-green)] transition-colors"
                         >
                           <Settings className="w-4 h-4 text-[var(--brand-green)]" />
                           <span>Settings</span>
@@ -410,7 +410,7 @@ export default function Navigation() {
                           type="button"
                           role="menuitem"
                           onClick={handleSignOut}
-                          className="w-full flex items-center gap-2.5 px-2.5 min-h-[44px] py-2 rounded-xl text-xs font-semibold text-[var(--action-link)] hover:bg-[var(--surface-2)] transition-colors cursor-pointer text-left"
+                          className="w-full flex items-center gap-2.5 px-2.5 min-h-[44px] py-2 rounded-xl text-[13px] font-semibold text-[var(--action-link)] hover:bg-[var(--surface-2)] transition-colors cursor-pointer text-left"
                         >
                           <LogOut className="w-4 h-4 text-[var(--action-link)]" />
                           <span>Sign Out</span>
@@ -425,16 +425,16 @@ export default function Navigation() {
               <>
                 <Link
                   href={routes.login}
-                  className="text-xs font-medium text-[var(--text)] hover:text-[var(--action-link)] transition-colors px-3 min-h-[44px] inline-flex items-center whitespace-nowrap"
+                  className="text-sm font-medium text-[var(--text)] hover:text-[var(--action-link)] transition-colors px-2.5 xl:px-3 min-h-[44px] inline-flex items-center whitespace-nowrap shrink-0"
                 >
                   {t('Sign In')}
                 </Link>
                 <Link
                   href={routes.simulate}
-                  className="px-5 min-h-[44px] py-2.5 bg-[var(--action)] text-white border-[1.5px] border-[var(--action)] hover:bg-[var(--action-hover)] hover:border-[var(--action-hover)] active:bg-[var(--action-pressed)] text-xs font-medium rounded-[20px] shadow-sm transition-all inline-flex items-center gap-1.5"
+                  className="px-5 min-h-[44px] py-2.5 bg-[var(--action)] text-white border-[1.5px] border-[var(--action)] hover:bg-[var(--action-hover)] hover:border-[var(--action-hover)] active:bg-[var(--action-pressed)] text-sm font-medium rounded-full shadow-sm transition-all inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0"
                 >
                   <span>{t('Try Your Face')}</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight className="w-3.5 h-3.5 shrink-0" />
                 </Link>
               </>
             )}
@@ -656,22 +656,22 @@ export default function Navigation() {
                   {user ? (
                     <>
                       <div className="px-4 py-3 bg-[var(--surface-2)] rounded-xl flex items-center gap-3">
-                        <div className="w-9 h-9 rounded-full bg-[var(--brand-green)] text-[var(--on-brand-green)] flex items-center justify-center font-bold text-xs shrink-0">
-                          {user.name ? user.name.charAt(0).toUpperCase() : 'S'}
+                        <div className="w-9 h-9 rounded-full bg-[var(--brand-green)] text-[var(--on-brand-green)] flex items-center justify-center font-bold text-[13px] shrink-0">
+                          {user.name ? user.name.charAt(0).toUpperCase() : 'P'}
                         </div>
                         <div className="min-w-0 flex-1">
                           <p className="text-sm font-semibold text-[var(--text)] truncate">
-                            {user.name || 'Shivam Mane'}
+                            {user.name || 'Patient Demo'}
                           </p>
-                          <p className="text-xs text-[var(--text-muted)] truncate">
-                            {user.email || 'shivammane2007@gmail.com'}
+                          <p className="text-[13px] text-[var(--text-muted)] truncate">
+                            {user.email || 'demo@faceifylabs.com'}
                           </p>
                         </div>
                       </div>
                       <Link
                         href="/patient/dashboard"
                         onClick={() => setMobileOpen(false)}
-                        className="w-full min-h-[48px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white font-semibold rounded-xl text-[15px] flex items-center justify-center gap-2 transition-colors"
+                        className="w-full min-h-[48px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white font-semibold rounded-full text-[15px] flex items-center justify-center gap-2 transition-colors"
                       >
                         <User className="w-4 h-4" />
                         <span>Dashboard</span>
@@ -679,7 +679,7 @@ export default function Navigation() {
                       <Link
                         href="/patient/settings"
                         onClick={() => setMobileOpen(false)}
-                        className="w-full min-h-[48px] bg-[var(--surface)] text-[var(--text)] border border-black/15 dark:border-white/15 font-medium rounded-xl text-[15px] flex items-center justify-center gap-2"
+                        className="w-full min-h-[48px] bg-[var(--surface)] text-[var(--brand-green)] border border-[var(--brand-green)]/40 hover:bg-[var(--surface-2)] font-medium rounded-full text-[15px] flex items-center justify-center gap-2 transition-colors"
                       >
                         <Settings className="w-4 h-4" />
                         <span>Settings</span>
@@ -687,7 +687,7 @@ export default function Navigation() {
                       <button
                         type="button"
                         onClick={handleSignOut}
-                        className="w-full min-h-[48px] bg-[var(--surface)] text-[var(--action-link)] border border-black/15 dark:border-white/15 font-medium rounded-xl text-[15px] flex items-center justify-center gap-2 cursor-pointer"
+                        className="w-full min-h-[48px] bg-[var(--surface)] text-[var(--action-link)] border border-black/15 dark:border-white/15 font-medium rounded-full text-[15px] flex items-center justify-center gap-2 cursor-pointer"
                       >
                         <LogOut className="w-4 h-4" />
                         <span>Sign Out</span>
@@ -698,14 +698,14 @@ export default function Navigation() {
                       <Link
                         href={routes.login}
                         onClick={() => setMobileOpen(false)}
-                        className="w-full min-h-[48px] bg-[var(--surface)] text-[var(--brand-green)] border border-[var(--brand-green)]/30 hover:bg-[var(--surface-2)] font-medium rounded-xl text-[15px] flex items-center justify-center transition-colors"
+                        className="w-full min-h-[48px] bg-[var(--surface)] text-[var(--brand-green)] border border-[var(--brand-green)]/40 hover:bg-[var(--surface-2)] font-medium rounded-full text-[15px] flex items-center justify-center transition-colors"
                       >
                         {t('Sign In')}
                       </Link>
                       <Link
                         href={routes.simulate}
                         onClick={() => setMobileOpen(false)}
-                        className="w-full min-h-[48px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white font-semibold rounded-xl text-[15px] flex items-center justify-center shadow-xs transition-colors"
+                        className="w-full min-h-[48px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white font-semibold rounded-full text-[15px] flex items-center justify-center shadow-xs transition-colors"
                       >
                         {t('Try Your Face')}
                       </Link>

@@ -67,19 +67,19 @@ export default function ProcedureScreenshotHero({
   const alt = screenshotAlt ?? `${procedureName} simulator preview: live AI simulation`;
 
   return (
-    <section className="relative overflow-hidden bg-[#0f0f0f] py-10 md:py-14" aria-label={`${procedureName} simulator preview`}>
+    <section className="relative overflow-hidden bg-[var(--surface-2)] border-y border-black/5 dark:border-white/10 py-10 md:py-14" aria-label={`${procedureName} simulator preview`}>
       <div className="container mx-auto px-5 md:px-8">
         <div className="max-w-5xl mx-auto">
 
           {/* Anatomy callout eyebrow */}
           {anatomyCallout && (
-            <p className="text-[var(--brand-green)] text-xs font-semibold tracking-widest uppercase mb-4">
+            <p className="text-[var(--brand-green)] text-[13px] font-semibold tracking-wider uppercase mb-4">
               {anatomyCallout}
             </p>
           )}
 
           {/* Screenshot image — desktop shows desktop capture, mobile shows mobile capture */}
-          <div className="relative rounded-xl overflow-hidden border border-white/10 shadow-2xl mb-6">
+          <div className="relative rounded-[24px] overflow-hidden border border-black/10 dark:border-white/10 shadow-level-2 mb-6 bg-[var(--surface)]">
             {/* Desktop screenshot (hidden on small screens) */}
             <div className="hidden md:block relative w-full" style={{ aspectRatio: '1440/900' }}>
               <Image
@@ -97,8 +97,8 @@ export default function ProcedureScreenshotHero({
                 }}
               />
               {/* Fallback shown by CSS when image fails */}
-              <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#1a1a2e] to-[#0f0f0f] pointer-events-none">
-                <span className="text-white/20 text-lg font-medium">{procedureName} Simulator</span>
+              <div className="absolute inset-0 flex items-center justify-center bg-[var(--surface)] pointer-events-none">
+                <span className="text-[var(--text-muted)] text-lg font-headline">{procedureName} Simulator</span>
               </div>
             </div>
 
@@ -116,23 +116,23 @@ export default function ProcedureScreenshotHero({
                   el.style.display = 'none';
                 }}
               />
-              <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#1a1a2e] to-[#0f0f0f] pointer-events-none">
-                <span className="text-white/20 text-base font-medium">{procedureName} Simulator</span>
+              <div className="absolute inset-0 flex items-center justify-center bg-[var(--surface)] pointer-events-none">
+                <span className="text-[var(--text-muted)] text-base font-headline">{procedureName} Simulator</span>
               </div>
             </div>
 
             {/* Gradient fade-out at bottom to soften the screenshot crop */}
-            <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-[#0f0f0f] to-transparent pointer-events-none" />
+            <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-[var(--surface)] to-transparent pointer-events-none" />
           </div>
 
           {/* Caption + CTA row */}
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <p className="text-sm text-white/50">
+            <p className="text-base text-[var(--text-muted)]">
               AI simulation: results illustrative only. Outcomes vary.
             </p>
             <Link
               href={`/simulate/${simulateSlug}`}
-              className="inline-flex items-center gap-2 px-6 py-3 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-sm font-semibold rounded-full transition-all whitespace-nowrap shadow-sm"
+              className="min-h-[48px] inline-flex items-center gap-2 px-7 py-3 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-base font-semibold rounded-full transition-all whitespace-nowrap shadow-sm"
             >
               Try {procedureName} Simulator Free
               <ArrowRight className="w-4 h-4" />

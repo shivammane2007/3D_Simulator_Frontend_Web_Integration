@@ -83,7 +83,7 @@ export default function DemoGuide({ defaultTab = "patient" }: DemoGuideProps) {
               className="w-2 h-2 rounded-full bg-[var(--dark-brand-green)]"
               aria-hidden="true"
             />
-            <p className="text-[var(--dark-brand-green)] text-xs font-bold tracking-widest uppercase">
+            <p className="text-[var(--dark-brand-green)] text-[13px] font-bold tracking-widest uppercase">
               {t("sectionLabel")}
             </p>
             <span
@@ -91,10 +91,10 @@ export default function DemoGuide({ defaultTab = "patient" }: DemoGuideProps) {
               aria-hidden="true"
             />
           </div>
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+          <h2 className="text-3xl md:text-4xl font-normal font-headline text-white mb-4">
             {t("heading")}
           </h2>
-          <p className="text-white/60 text-base max-w-2xl mx-auto">
+          <p className="text-white/80 text-base max-w-2xl mx-auto">
             {t("subheading")}
           </p>
         </div>
@@ -143,7 +143,7 @@ export default function DemoGuide({ defaultTab = "patient" }: DemoGuideProps) {
                     <div
                       className="absolute inset-0 rounded-2xl pointer-events-none z-10"
                       style={{
-                        boxShadow: "inset 0 0 40px rgba(207,69,0,0.12), inset 0 0 80px rgba(207,69,0,0.06)",
+                        boxShadow: "inset 0 0 40px rgba(61,107,94,0.18), inset 0 0 80px rgba(127,179,163,0.10)",
                       }}
                       aria-hidden="true"
                     />
@@ -170,7 +170,7 @@ export default function DemoGuide({ defaultTab = "patient" }: DemoGuideProps) {
                       <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-20">
                         <div className="text-center">
                           <div className="w-12 h-12 rounded-full border-2 border-[var(--dark-brand-green)]/40 border-t-[var(--dark-brand-green)] animate-spin mx-auto mb-3" />
-                          <p className="text-white/40 text-xs font-body">Loading demo…</p>
+                          <p className="text-white/75 text-[13px] font-body">Loading demo…</p>
                         </div>
                       </div>
                     )}
@@ -180,10 +180,10 @@ export default function DemoGuide({ defaultTab = "patient" }: DemoGuideProps) {
 
               {/* Content — headline + steps + CTA */}
               <div>
-                <h3 className="text-2xl md:text-3xl font-bold text-white mb-3">
+                <h3 className="text-2xl md:text-3xl font-normal font-headline text-white mb-3">
                   {tab === "patient" ? t("patientHeading") : t("surgeonHeading")}
                 </h3>
-                <p className="text-white/60 text-sm mb-8">
+                <p className="text-white/80 text-base mb-8">
                   {tab === "patient" ? t("patientSubheading") : t("surgeonSubheading")}
                 </p>
 
@@ -195,7 +195,7 @@ export default function DemoGuide({ defaultTab = "patient" }: DemoGuideProps) {
                         {/* Step number + connector line column */}
                         <div className="flex flex-col items-center flex-shrink-0">
                           <span
-                            className="dg-step-num w-7 h-7 rounded-full border text-xs font-bold flex items-center justify-center mt-0.5 relative z-10 transition-all duration-300"
+                            className="dg-step-num w-8 h-8 rounded-full border text-[13px] font-bold flex items-center justify-center mt-0.5 relative z-10 transition-all duration-300"
                             style={{
                               background: "rgba(127,179,163,0.16)",
                               borderColor: "rgba(127,179,163,0.40)",
@@ -217,7 +217,7 @@ export default function DemoGuide({ defaultTab = "patient" }: DemoGuideProps) {
                         </div>
                         {/* Step text — padded bottom only when connector is present */}
                         <div className={i < arr.length - 1 ? "pb-4" : ""}>
-                          <span className="text-white/75 text-sm leading-relaxed">
+                          <span className="text-white/85 text-base leading-relaxed">
                             {step}
                           </span>
                         </div>
@@ -229,7 +229,7 @@ export default function DemoGuide({ defaultTab = "patient" }: DemoGuideProps) {
                 {tab === "patient" ? (
                   <Link
                     href="/login"
-                    className="shimmer-btn inline-flex items-center gap-2 px-7 py-3.5 bg-[var(--dark-action)] hover:bg-[var(--dark-action-hover)] active:bg-[var(--dark-action-pressed)] text-white text-sm font-bold rounded-full transition-colors"
+                    className="shimmer-btn min-h-[48px] inline-flex items-center gap-2 px-7 py-3 bg-[var(--dark-action)] hover:bg-[var(--dark-action-hover)] active:bg-[var(--dark-action-pressed)] text-white text-base font-semibold rounded-full transition-colors cursor-pointer"
                     style={{
                       boxShadow: "0 4px 20px rgba(124,58,237,0.32)",
                     }}
@@ -239,7 +239,7 @@ export default function DemoGuide({ defaultTab = "patient" }: DemoGuideProps) {
                 ) : (
                   <button
                     onClick={() => openDemoModal("demo-guide-surgeon")}
-                    className="shimmer-btn inline-flex items-center gap-2 px-7 py-3.5 bg-[var(--dark-action)] hover:bg-[var(--dark-action-hover)] active:bg-[var(--dark-action-pressed)] text-white text-sm font-bold rounded-full transition-colors"
+                    className="shimmer-btn min-h-[48px] inline-flex items-center gap-2 px-7 py-3 bg-[var(--dark-action)] hover:bg-[var(--dark-action-hover)] active:bg-[var(--dark-action-pressed)] text-white text-base font-semibold rounded-full transition-colors cursor-pointer"
                     style={{
                       boxShadow: "0 4px 20px rgba(124,58,237,0.32)",
                     }}
