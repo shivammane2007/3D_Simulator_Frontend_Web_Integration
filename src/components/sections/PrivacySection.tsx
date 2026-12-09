@@ -78,10 +78,9 @@ export default function PrivacySection() {
               ].map((step, idx) => (
                 <div
                   key={idx}
-                  className="p-4 rounded-[16px] bg-[var(--surface)] dark:bg-[var(--surface-2)] border border-black/5 dark:border-white/10 text-sm sm:text-base font-medium text-[var(--text)] flex items-center gap-3 shadow-level-1"
+                  className="p-4 rounded-[16px] bg-[var(--surface)] dark:bg-[var(--surface-2)] border border-black/5 dark:border-white/10 text-sm sm:text-base font-medium text-[var(--text)] shadow-level-1"
                 >
-                  <span className="w-2 h-2 rounded-full bg-[var(--brand-green)] shrink-0" />
-                  <span>{step}</span>
+                  {step}
                 </div>
               ))}
             </div>

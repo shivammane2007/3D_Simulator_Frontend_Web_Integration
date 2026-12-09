@@ -32,10 +32,6 @@ export const mainNav: NavEntry[] = [
         href: routes.useCases,
       },
       {
-        label: 'Compare Platforms',
-        href: routes.vs,
-      },
-      {
         label: 'Pricing',
         href: routes.pricing,
       },
