@@ -22,8 +22,8 @@ export default function PatientResultsPage() {
       </div>
 
       {/* Empty State Card */}
-      <div className="bg-[var(--surface)] rounded-[24px] border border-[var(--disabled-bg)] dark:border-white/10 p-12 sm:p-20 text-center shadow-xs">
-        <div className="w-14 h-14 rounded-2xl bg-[var(--surface-2)] text-[var(--brand-green)] flex items-center justify-center mx-auto mb-4">
+      <div className="bg-[var(--surface)] rounded-card border border-[var(--disabled-bg)] dark:border-white/10 p-12 sm:p-20 text-center shadow-xs">
+        <div className="w-14 h-14 rounded-min bg-[var(--surface-2)] text-[var(--brand-green)] flex items-center justify-center mx-auto mb-4">
           <ImageIcon className="w-7 h-7" />
         </div>
 

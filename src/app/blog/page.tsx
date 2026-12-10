@@ -147,10 +147,10 @@ export default function BlogPage() {
                 <Link
                   key={art.slug}
                   href={art.href}
-                  className="group block bg-[var(--surface)] border border-black/5 dark:border-white/10 rounded-[20px] p-6 hover:-translate-y-0.5 hover:shadow-md transition-all duration-300 shadow-level-1 cursor-pointer"
+                  className="group block bg-[var(--surface)] border border-black/5 dark:border-white/10 rounded-card p-6 hover:-translate-y-0.5 hover:shadow-md transition-all duration-300 shadow-level-1 cursor-pointer"
                 >
                   <div className="flex gap-4 items-start">
-                    <div className="w-10 h-10 rounded-[12px] bg-[var(--surface-2)] text-[var(--brand-green)] flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-[var(--brand-green)] group-hover:text-[var(--on-brand-green)] transition-colors duration-300">
+                    <div className="w-10 h-10 rounded-min bg-[var(--surface-2)] text-[var(--brand-green)] flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-[var(--brand-green)] group-hover:text-[var(--on-brand-green)] transition-colors duration-300">
                       <BookOpen className="w-5 h-5" />
                     </div>
 
@@ -203,9 +203,9 @@ export default function BlogPage() {
             {upcomingArticles.map((item, i) => (
               <div
                 key={i}
-                className="bg-[var(--surface)] border border-black/5 dark:border-white/10 rounded-[20px] p-5 flex gap-4 items-start shadow-level-1"
+                className="bg-[var(--surface)] border border-black/5 dark:border-white/10 rounded-card p-5 flex gap-4 items-start shadow-level-1"
               >
-                <div className="w-9 h-9 rounded-lg bg-[var(--surface-2)] text-[var(--brand-green)] flex items-center justify-center shrink-0 mt-0.5">
+                <div className="w-9 h-9 rounded-min bg-[var(--surface-2)] text-[var(--brand-green)] flex items-center justify-center shrink-0 mt-0.5">
                   <BookOpen className="w-4 h-4 text-[var(--brand-green)]" />
                 </div>
                 <div>
@@ -241,7 +241,7 @@ export default function BlogPage() {
           </div>
 
           {/* Get Notified When We Publish Card */}
-          <div className="bg-[var(--brand-panel)] rounded-[24px] p-8 sm:p-12 text-center relative overflow-hidden shadow-level-2">
+          <div className="bg-[var(--brand-panel)] rounded-card p-8 sm:p-12 text-center relative overflow-hidden shadow-level-2">
             <div className="relative z-10 space-y-4">
               <Bell className="w-6 h-6 text-white mx-auto mb-2" />
               <h3 className="text-2xl sm:text-3xl font-headline font-normal text-white">

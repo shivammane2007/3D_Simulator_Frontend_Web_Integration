@@ -171,10 +171,10 @@ export default function SimulatorAccessGuard({
             aria-modal="true"
             aria-labelledby="gate-title"
             tabIndex={-1}
-            className="my-auto max-w-[468px] w-full text-center bg-[var(--surface)] rounded-[24px] p-5 sm:p-6 border border-[var(--disabled-bg)] dark:border-white/10 shadow-2xl shadow-black/10 dark:shadow-black/50 focus:outline-none animate-in fade-in zoom-in-95 duration-200"
+            className="my-auto max-w-[468px] w-full text-center bg-[var(--surface)] rounded-card p-5 sm:p-6 border border-[var(--disabled-bg)] dark:border-white/10 shadow-2xl shadow-black/10 dark:shadow-black/50 focus:outline-none animate-in fade-in zoom-in-95 duration-200"
           >
             {/* Top Brand Green Icon (Sparkles) */}
-            <div className="w-11 h-11 mx-auto mb-3 rounded-xl bg-[var(--surface-2)] border border-[var(--brand-green)]/25 flex items-center justify-center text-[var(--brand-green)]">
+            <div className="w-11 h-11 mx-auto mb-3 rounded-min bg-[var(--surface-2)] border border-[var(--brand-green)]/25 flex items-center justify-center text-[var(--brand-green)]">
               <Sparkles className="w-5 h-5" />
             </div>
 
@@ -205,7 +205,7 @@ export default function SimulatorAccessGuard({
                       role="radio"
                       aria-checked={isSelected}
                       onClick={() => setSelectedQty(tier.qty)}
-                      className={`min-h-[48px] w-full flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl border text-left transition-all cursor-pointer ${
+                      className={`min-h-[48px] w-full flex items-center justify-between gap-3 px-4 py-2.5 rounded-min border text-left transition-all cursor-pointer ${
                         isSelected
                           ? "border-2 border-[var(--brand-green)] bg-[var(--brand-tint)] text-[var(--text)] shadow-xs"
                           : "border-[var(--disabled-bg)] dark:border-white/15 bg-[var(--surface)] text-[var(--text)] hover:border-[var(--brand-green)]/50"
@@ -213,11 +213,10 @@ export default function SimulatorAccessGuard({
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <span
-                          className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${
-                            isSelected
-                              ? "border-[var(--brand-green)] bg-[var(--brand-green)]"
-                              : "border-[var(--text-muted)]/50"
-                          }`}
+                          className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${isSelected
+                            ? "border-[var(--brand-green)] bg-[var(--brand-green)]"
+                            : "border-[var(--text-muted)]/50"
+                            }`}
                           aria-hidden="true"
                         >
                           {isSelected && <span className="w-2 h-2 rounded-full bg-[var(--on-brand-green)]" />}
@@ -242,7 +241,7 @@ export default function SimulatorAccessGuard({
 
             {/* Action Notice when access is attempted */}
             {actionNotice && (
-              <div className="mb-3 p-3 rounded-xl bg-[var(--surface-2)] border border-[var(--brand-green)]/30 text-[var(--text)] text-[14px] font-medium text-left flex items-start gap-2.5 animate-in fade-in">
+              <div className="mb-3 p-3 rounded-min bg-[var(--surface-2)] border border-[var(--brand-green)]/30 text-[var(--text)] text-[14px] font-medium text-left flex items-start gap-2.5 animate-in fade-in">
                 <AlertCircle className="w-4 h-4 text-[var(--brand-green)] shrink-0 mt-0.5" />
                 <span>{actionNotice}</span>
               </div>
@@ -298,12 +297,12 @@ export default function SimulatorAccessGuard({
                     placeholder="Enter voucher / invite code"
                     value={voucherCode}
                     onChange={(e) => setVoucherCode(e.target.value)}
-                    className="min-h-[44px] flex-1 px-4 py-2 text-[15px] bg-[var(--background)] border border-[var(--disabled-bg)] dark:border-white/15 rounded-xl text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--focus-ring)] focus:ring-1 focus:ring-[var(--focus-ring)]/30 uppercase font-mono tracking-wider"
+                    className="min-h-[44px] flex-1 px-4 py-2 text-[15px] bg-[var(--background)] border border-[var(--disabled-bg)] dark:border-white/15 rounded-min text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--focus-ring)] focus:ring-1 focus:ring-[var(--focus-ring)]/30 uppercase font-mono tracking-wider"
                   />
                   <button
                     type="submit"
                     disabled={isProcessing}
-                    className="min-h-[44px] px-5 py-2 bg-[var(--action)] hover:bg-[var(--action-hover)] text-white text-[15px] font-semibold rounded-xl transition-colors cursor-pointer disabled:opacity-50"
+                    className="min-h-[44px] px-5 py-2 bg-[var(--action)] hover:bg-[var(--action-hover)] text-white text-[15px] font-semibold rounded-min transition-colors cursor-pointer disabled:opacity-50"
                   >
                     Apply
                   </button>

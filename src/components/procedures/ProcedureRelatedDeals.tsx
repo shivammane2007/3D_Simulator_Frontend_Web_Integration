@@ -32,7 +32,7 @@ export default async function ProcedureRelatedDeals({
             </div>
           </div>
 
-          <div className="bg-[var(--surface-2)]/60 border border-[var(--brand-green)]/20 rounded-2xl p-8 md:p-12 text-center">
+          <div className="bg-[var(--surface-2)]/60 border border-[var(--brand-green)]/20 rounded-subcard p-8 md:p-12 text-center">
             <div className="w-14 h-14 mx-auto mb-5 rounded-full bg-[var(--brand-green)]/15 border border-[var(--brand-green)]/25 flex items-center justify-center">
               <Tag className="w-6 h-6 text-[var(--brand-green)]" aria-hidden="true" />
             </div>

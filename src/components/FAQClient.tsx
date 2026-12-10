@@ -47,7 +47,7 @@ function FAQItem({
     const panelId = `panel-${id}`;
     const buttonId = `btn-${id}`;
     return (
-        <div className={`border rounded-2xl overflow-hidden transition-colors ${isOpen ? "border-sage/40 shadow-sm" : "border-slate-200 dark:border-white/10"}`}>
+        <div className={`border rounded-subcard overflow-hidden transition-colors ${isOpen ? "border-sage/40 shadow-sm" : "border-slate-200 dark:border-white/10"}`}>
             <button
                 id={buttonId}
                 className="w-full min-h-[52px] flex items-center justify-between px-6 py-4 text-left hover:bg-warm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] focus-visible:ring-inset cursor-pointer"
@@ -139,7 +139,7 @@ export default function FAQClient() {
                 </div>
             </MarketingSection>
             <MarketingSection variant="warm" className="!py-16">
-                <div className="max-w-lg mx-auto text-center bg-[var(--surface)] rounded-[20px] border border-black/10 dark:border-white/10 p-8 shadow-sm">
+                <div className="max-w-lg mx-auto text-center bg-[var(--surface)] rounded-card border border-black/10 dark:border-white/10 p-8 shadow-sm">
                     <h3 className="font-headline font-normal text-2xl text-[var(--text)] mb-3">{t("ctaHeading") || "Ready to see it in action?"}</h3>
                     <p className="text-base text-[var(--text-muted)] font-body mb-6 leading-relaxed">{t("ctaDescription") || "Schedule a personalized demo and we'll show you how Faceify fits your practice."}</p>
                     <button

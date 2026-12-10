@@ -27,7 +27,7 @@ export default function FoundingPartnersPage() {
     <div className="bg-[var(--background)] min-h-screen pt-14 md:pt-20 pb-20 space-y-12">
       {/* Header Banner (Inverted Stadium Container) */}
       <div className="container-master">
-        <div className="bg-[var(--brand-panel)] text-white rounded-[40px] p-8 md:p-14 relative overflow-hidden shadow-level-2 border border-white/10">
+        <div className="bg-[var(--brand-panel)] text-white rounded-panel p-8 md:p-14 relative overflow-hidden shadow-level-2 border border-white/10">
           {/* Subtle Teal Glow Ambient Effect */}
           <div
             className="absolute -top-24 -right-24 w-96 h-96 rounded-full blur-[120px] pointer-events-none opacity-25 bg-[var(--teal-decor)]"
@@ -69,7 +69,7 @@ export default function FoundingPartnersPage() {
             </div>
 
             {/* Raised Card for Benefits */}
-            <div className="bg-[var(--surface)] p-8 rounded-[32px] border border-black/5 dark:border-white/10 shadow-level-1 space-y-5">
+            <div className="bg-[var(--surface)] p-8 rounded-panel border border-black/5 dark:border-white/10 shadow-level-1 space-y-5">
               <ul className="space-y-4">
                 {foundingPartnerBenefits.map((benefit, i) => (
                   <li key={i} className="flex items-start gap-3.5 text-sm font-medium text-[var(--text)]">
@@ -83,7 +83,7 @@ export default function FoundingPartnersPage() {
             </div>
 
             {/* Spatial Preview Notice Card */}
-            <div className="p-7 rounded-[32px] bg-[var(--surface)] border border-black/5 dark:border-white/10 shadow-level-1 space-y-2.5">
+            <div className="p-7 rounded-panel bg-[var(--surface)] border border-black/5 dark:border-white/10 shadow-level-1 space-y-2.5">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--brand-green)]">
                 <Award className="w-4 h-4 text-[var(--brand-green)]" />
                 <span>3D Spatial Headset Beta</span>
@@ -95,7 +95,7 @@ export default function FoundingPartnersPage() {
           </div>
 
           {/* Right: Application Form (7 cols) */}
-          <div className="lg:col-span-7 bg-[var(--surface)] p-8 sm:p-12 rounded-[40px] border border-black/5 dark:border-white/10 shadow-level-1 space-y-6">
+          <div className="lg:col-span-7 bg-[var(--surface)] p-8 sm:p-12 rounded-panel border border-black/5 dark:border-white/10 shadow-level-1 space-y-6">
             <div className="space-y-2">
               <span className="text-eyebrow-master text-eyebrow-dot text-[var(--brand-green)]">
                 Cohort Application
@@ -109,7 +109,7 @@ export default function FoundingPartnersPage() {
             </div>
 
             {submitted ? (
-              <div className="p-10 rounded-[32px] bg-[var(--surface-2)] border border-black/5 dark:border-white/10 text-center space-y-4">
+              <div className="p-10 rounded-min bg-[var(--surface-2)] border border-black/5 dark:border-white/10 text-center space-y-4">
                 <div className="w-14 h-14 rounded-full bg-[var(--brand-green)] text-[var(--on-brand-green)] flex items-center justify-center mx-auto shadow-sm">
                   <Check className="w-7 h-7 stroke-[3]" />
                 </div>
@@ -133,7 +133,7 @@ export default function FoundingPartnersPage() {
                       placeholder="Dr. Alexander Wright, MD"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full min-h-[44px] px-4 py-3 rounded-[20px] border border-black/10 dark:border-white/15 text-base text-[var(--text)] bg-[var(--background)] focus:outline-none focus:border-[var(--focus-ring)] transition-colors"
+                      className="w-full min-h-[44px] px-4 py-3 rounded-min border border-black/10 dark:border-white/15 text-base text-[var(--text)] bg-[var(--background)] focus:outline-none focus:border-[var(--focus-ring)] transition-colors"
                     />
                   </div>
 
@@ -147,7 +147,7 @@ export default function FoundingPartnersPage() {
                       placeholder="Apex Aesthetic Surgery"
                       value={formData.clinicName}
                       onChange={(e) => setFormData({ ...formData, clinicName: e.target.value })}
-                      className="w-full min-h-[44px] px-4 py-3 rounded-[20px] border border-black/10 dark:border-white/15 text-base text-[var(--text)] bg-[var(--background)] focus:outline-none focus:border-[var(--focus-ring)] transition-colors"
+                      className="w-full min-h-[44px] px-4 py-3 rounded-min border border-black/10 dark:border-white/15 text-base text-[var(--text)] bg-[var(--background)] focus:outline-none focus:border-[var(--focus-ring)] transition-colors"
                     />
                   </div>
                 </div>
@@ -163,7 +163,7 @@ export default function FoundingPartnersPage() {
                       placeholder="surgeon@clinic.com"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full min-h-[44px] px-4 py-3 rounded-[20px] border border-black/10 dark:border-white/15 text-base text-[var(--text)] bg-[var(--background)] focus:outline-none focus:border-[var(--focus-ring)] transition-colors"
+                      className="w-full min-h-[44px] px-4 py-3 rounded-min border border-black/10 dark:border-white/15 text-base text-[var(--text)] bg-[var(--background)] focus:outline-none focus:border-[var(--focus-ring)] transition-colors"
                     />
                   </div>
 
@@ -176,7 +176,7 @@ export default function FoundingPartnersPage() {
                       placeholder="+66 95 751 9638"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      className="w-full min-h-[44px] px-4 py-3 rounded-[20px] border border-black/10 dark:border-white/15 text-base text-[var(--text)] bg-[var(--background)] focus:outline-none focus:border-[var(--focus-ring)] transition-colors"
+                      className="w-full min-h-[44px] px-4 py-3 rounded-min border border-black/10 dark:border-white/15 text-base text-[var(--text)] bg-[var(--background)] focus:outline-none focus:border-[var(--focus-ring)] transition-colors"
                     />
                   </div>
                 </div>
@@ -192,7 +192,7 @@ export default function FoundingPartnersPage() {
                       placeholder="Seoul, South Korea"
                       value={formData.location}
                       onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                      className="w-full min-h-[44px] px-4 py-3 rounded-[20px] border border-black/10 dark:border-white/15 text-base text-[var(--text)] bg-[var(--background)] focus:outline-none focus:border-[var(--focus-ring)] transition-colors"
+                      className="w-full min-h-[44px] px-4 py-3 rounded-min border border-black/10 dark:border-white/15 text-base text-[var(--text)] bg-[var(--background)] focus:outline-none focus:border-[var(--focus-ring)] transition-colors"
                     />
                   </div>
 
@@ -203,7 +203,7 @@ export default function FoundingPartnersPage() {
                     <select
                       value={formData.caseVolume}
                       onChange={(e) => setFormData({ ...formData, caseVolume: e.target.value })}
-                      className="w-full min-h-[44px] px-4 py-3 rounded-[20px] border border-black/10 dark:border-white/15 text-base text-[var(--text)] bg-[var(--background)] focus:outline-none focus:border-[var(--focus-ring)] transition-colors cursor-pointer"
+                      className="w-full min-h-[44px] px-4 py-3 rounded-min border border-black/10 dark:border-white/15 text-base text-[var(--text)] bg-[var(--background)] focus:outline-none focus:border-[var(--focus-ring)] transition-colors cursor-pointer"
                     >
                       <option value="">Select volume...</option>
                       <option value="1-25">1 – 25 consultations / mo</option>

@@ -25,7 +25,7 @@ export default function PrivacySection() {
             </p>
 
             <div className="space-y-4 pt-2">
-              <div className="p-6 rounded-[24px] bg-[var(--surface)] border border-black/5 dark:border-white/10 shadow-level-1 space-y-2">
+              <div className="p-6 rounded-card bg-[var(--surface)] border border-black/5 dark:border-white/10 shadow-level-1 space-y-2">
                 <div className="flex items-center gap-2 text-[13px] font-bold uppercase tracking-wider text-[var(--text)]">
                   <Monitor className="w-4 h-4 text-[var(--brand-green)]" />
                   <span>{t('On-Device Execution (Always)')}</span>
@@ -35,7 +35,7 @@ export default function PrivacySection() {
                 </p>
               </div>
 
-              <div className="p-6 rounded-[24px] bg-[var(--surface)] border border-black/5 dark:border-white/10 shadow-level-1 space-y-2">
+              <div className="p-6 rounded-card bg-[var(--surface)] border border-black/5 dark:border-white/10 shadow-level-1 space-y-2">
                 <div className="flex items-center gap-2 text-[13px] font-bold uppercase tracking-wider text-[var(--text)]">
                   <Lock className="w-4 h-4 text-[var(--brand-green)]" />
                   <span>{t('Permanent Zero-Training Commitment')}</span>
@@ -58,7 +58,7 @@ export default function PrivacySection() {
           </div>
 
           {/* Right Column: Stadium Card Diagram */}
-          <div className="bg-[var(--surface)] rounded-[40px] p-8 md:p-10 border border-black/5 dark:border-white/10 shadow-level-2 space-y-6">
+          <div className="bg-[var(--surface)] rounded-panel p-8 md:p-10 border border-black/5 dark:border-white/10 shadow-level-2 space-y-6">
             <div className="text-center space-y-1">
               <span className="text-[13px] font-bold uppercase tracking-widest text-[var(--brand-green)]">
                 {t('ZERO DATA EGRESS')}
@@ -78,7 +78,7 @@ export default function PrivacySection() {
               ].map((step, idx) => (
                 <div
                   key={idx}
-                  className="p-4 rounded-[16px] bg-[var(--surface)] dark:bg-[var(--surface-2)] border border-black/5 dark:border-white/10 text-sm sm:text-base font-medium text-[var(--text)] shadow-level-1"
+                  className="p-4 rounded-min bg-[var(--surface)] dark:bg-[var(--surface-2)] border border-black/5 dark:border-white/10 text-sm sm:text-base font-medium text-[var(--text)] shadow-level-1"
                 >
                   {step}
                 </div>

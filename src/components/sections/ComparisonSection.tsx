@@ -73,7 +73,7 @@ export default function ComparisonSection() {
           {rows.map((row, idx) => (
             <li
               key={idx}
-              className="bg-[var(--surface)] rounded-[24px] border border-black/5 dark:border-white/10 shadow-level-1 p-5 space-y-3"
+              className="bg-[var(--surface)] rounded-card border border-black/5 dark:border-white/10 shadow-level-1 p-5 space-y-3"
             >
               <p className="text-base font-semibold text-[var(--text)] tracking-tight">
                 {row.label}
@@ -112,7 +112,7 @@ export default function ComparisonSection() {
         </ul>
 
         {/* Tablet & Desktop Comparison Stadium Table (with right-edge scroll fade hint) */}
-        <div className="hidden md:block bg-[var(--surface)] rounded-[40px] border border-black/5 dark:border-white/10 shadow-level-1 overflow-hidden relative">
+        <div className="hidden md:block bg-[var(--surface)] rounded-panel border border-black/5 dark:border-white/10 shadow-level-1 overflow-hidden relative">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse min-w-[650px]">
               <thead>

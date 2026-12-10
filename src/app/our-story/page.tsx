@@ -84,7 +84,7 @@ export default function OurStoryPage() {
 
       {/* ── 2. The Problem ── */}
       <section className="container-master relative z-10 max-w-3xl mx-auto px-4">
-        <div className="bg-[var(--surface)] rounded-[32px] p-8 md:p-14 border border-black/5 dark:border-white/10 shadow-level-1 space-y-6">
+        <div className="bg-[var(--surface)] rounded-panel p-8 md:p-14 border border-black/5 dark:border-white/10 shadow-level-1 space-y-6">
           <motion.h2
             {...fadeUp}
             className="text-2xl sm:text-3xl font-display font-normal text-[var(--text)]"
@@ -127,9 +127,9 @@ export default function OurStoryPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-30px' }}
               transition={{ delay: i * 0.1, duration: 0.5 }}
-              className="bg-[var(--surface)] rounded-[28px] p-7 md:p-8 border border-black/5 dark:border-white/10 shadow-level-1 hover:border-[var(--brand-green)]/30 transition-all hover:shadow-level-2 group"
+              className="bg-[var(--surface)] rounded-card p-7 md:p-8 border border-black/5 dark:border-white/10 shadow-level-1 hover:border-[var(--brand-green)]/30 transition-all hover:shadow-level-2 group"
             >
-              <div className="w-12 h-12 rounded-2xl bg-[var(--surface-2)] flex items-center justify-center text-[var(--brand-green)] mb-5 group-hover:bg-[var(--brand-green)] group-hover:text-[var(--on-brand-green)] transition-colors shadow-sm">
+              <div className="w-12 h-12 rounded-min bg-[var(--surface-2)] flex items-center justify-center text-[var(--brand-green)] mb-5 group-hover:bg-[var(--brand-green)] group-hover:text-[var(--on-brand-green)] transition-colors shadow-sm">
                 <belief.icon className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-bold text-[var(--text)] mb-2">
@@ -147,7 +147,7 @@ export default function OurStoryPage() {
 
       {/* ── 4. What We Built ── */}
       <section className="container-master relative z-10 max-w-3xl mx-auto px-4">
-        <div className="bg-[var(--surface)] rounded-[32px] p-8 md:p-14 border border-black/5 dark:border-white/10 shadow-level-1 space-y-6">
+        <div className="bg-[var(--surface)] rounded-panel p-8 md:p-14 border border-black/5 dark:border-white/10 shadow-level-1 space-y-6">
           <motion.h2
             {...fadeUp}
             className="text-2xl sm:text-3xl font-display font-normal text-[var(--text)]"
@@ -176,7 +176,7 @@ export default function OurStoryPage() {
 
       {/* ── 5. Why We're Different ── */}
       <section className="container-master relative z-10 max-w-3xl mx-auto px-4 space-y-6">
-        <div className="bg-[var(--surface)] rounded-[32px] p-8 md:p-14 border border-black/5 dark:border-white/10 shadow-level-1 space-y-8">
+        <div className="bg-[var(--surface)] rounded-panel p-8 md:p-14 border border-black/5 dark:border-white/10 shadow-level-1 space-y-8">
           <motion.h2
             {...fadeUp}
             className="text-2xl sm:text-3xl font-display font-normal text-[var(--text)]"
@@ -198,7 +198,7 @@ export default function OurStoryPage() {
 
           <motion.div
             {...fadeUp}
-            className="p-8 sm:p-10 rounded-[24px] bg-[var(--surface-2)] border border-[var(--teal-decor)]/30 shadow-level-1"
+            className="p-8 sm:p-10 rounded-min bg-[var(--surface-2)] border border-[var(--teal-decor)]/30 shadow-level-1"
           >
             <p className="text-[var(--text)] text-xl md:text-2xl font-display leading-relaxed">
               “Our competitors make patients dream.
@@ -215,7 +215,7 @@ export default function OurStoryPage() {
 
       {/* ── 6. Why "Faceify" ── */}
       <section className="container-master relative z-10 max-w-3xl mx-auto px-4">
-        <div className="bg-[var(--surface)] rounded-[32px] p-8 md:p-14 border border-black/5 dark:border-white/10 shadow-level-1 space-y-6">
+        <div className="bg-[var(--surface)] rounded-panel p-8 md:p-14 border border-black/5 dark:border-white/10 shadow-level-1 space-y-6">
           <motion.h2
             {...fadeUp}
             className="text-2xl sm:text-3xl font-display font-normal text-[var(--text)]"
@@ -261,7 +261,7 @@ export default function OurStoryPage() {
 
       {/* ── 8. Call to Action (CTA) ── */}
       <section className="container-master relative z-10 max-w-2xl mx-auto px-4 pt-4">
-        <div className="text-center bg-[var(--surface)] rounded-[32px] border border-black/10 dark:border-white/10 p-10 sm:p-14 shadow-level-2 space-y-4">
+        <div className="text-center bg-[var(--surface)] rounded-panel border border-black/10 dark:border-white/10 p-10 sm:p-14 shadow-level-2 space-y-4">
           <h2 className="text-3xl sm:text-4xl font-display font-normal text-[var(--text)]">
             Ready to see what your patients see?
           </h2>

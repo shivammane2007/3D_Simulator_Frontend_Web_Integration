@@ -121,13 +121,11 @@
     --shadow-level-3: 0px 70px 110px 0px rgba(0, 0, 0, 0.25);
     --shadow-nav: 0px 4px 24px 0px rgba(0, 0, 0, 0.04);
 
-    /* Radii Scale: commit strictly to 6px, 20px, 40px, 50%, 999px */
-    --radius-xs: 6px;
-    --radius-btn: 20px;
-    --radius-card: 24px;
-    --radius-stadium: 40px;
-    --radius-circle: 50%;
-    --radius-pill: 999px;
+    /* Radii Compatibility Aliases (canonical scale defined in @theme) */
+    --radius-xs: var(--radius-min);
+    --radius-btn: var(--radius-control);
+    --radius-stadium: var(--radius-panel);
+    --radius-2xl: var(--radius-card);
 
     /* Spacing */
     --space-base: 8px;
@@ -277,7 +275,7 @@
     display: inline-block;
     width: 6px;
     height: 6px;
-    border-radius: 50%;
+    border-radius: var(--radius-circle);
     background-color: var(--signal-orange-light);
     margin-right: 2px;
   }
@@ -305,7 +303,7 @@
   }
 
   .stadium-frame {
-    border-radius: var(--radius-stadium);
+    border-radius: var(--radius-panel);
     overflow: hidden;
   }
 
@@ -389,6 +387,17 @@
   --font-serif: var(--font-newsreader), "Newsreader", Georgia, serif;
   --font-display: var(--font-newsreader), "Newsreader", Georgia, serif;
   --font-body: var(--font-plus-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+
+  /* Corner Radius Scale (6, 8, 12, 16, 24, 32 + pill + circle)
+     Nested rule: inner = max(6px, outer - gap) */
+  --radius-min: 6px;
+  --radius-compact: 8px;
+  --radius-control: 12px;
+  --radius-subcard: 16px;
+  --radius-card: 24px;
+  --radius-panel: 32px;
+  --radius-pill: 9999px;
+  --radius-circle: 50%;
 }
 
 /* Editorial procedure utilities */

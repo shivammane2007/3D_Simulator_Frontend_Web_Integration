@@ -114,10 +114,10 @@ export default function DemoGuide({ defaultTab = "patient" }: DemoGuideProps) {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
               {/* Video container */}
               {activeTab === tab && (
-                <div className="border-flow-wrap rounded-2xl">
-                  <div className="relative rounded-2xl overflow-hidden shadow-level-2 border border-black/10 dark:border-white/15 aspect-video bg-[var(--surface)]">
+                <div className="border-flow-wrap rounded-subcard">
+                  <div className="relative rounded-subcard overflow-hidden shadow-level-2 border border-black/10 dark:border-white/15 aspect-video bg-[var(--surface)]">
                     <div
-                      className="absolute inset-0 rounded-2xl pointer-events-none z-10"
+                      className="absolute inset-0 rounded-subcard pointer-events-none z-10"
                       style={{
                         boxShadow: "inset 0 0 32px rgba(61,107,94,0.08)",
                       }}
@@ -129,7 +129,7 @@ export default function DemoGuide({ defaultTab = "patient" }: DemoGuideProps) {
                       loop
                       playsInline
                       preload="none"
-                      className="w-full h-full rounded-2xl object-cover"
+                      className="w-full h-full rounded-subcard object-cover"
                       aria-label={tab === "patient" ? t("patientHeading") : t("surgeonHeading")}
                       onLoadedData={() =>
                         setVideoLoaded((prev) => ({ ...prev, [tab]: true }))

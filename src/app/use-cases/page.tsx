@@ -62,7 +62,7 @@ export default async function UseCasesIndexPage() {
               <Link
                 key={uc.slug}
                 href={`/use-cases/${uc.slug}`}
-                className="group block bg-[var(--surface)] rounded-[24px] border border-black/10 dark:border-white/10 p-7 hover:-translate-y-0.5 hover:shadow-md hover:border-[var(--brand-green)]/40 transition-all duration-300"
+                className="group block bg-[var(--surface)] rounded-card border border-black/10 dark:border-white/10 p-7 hover:-translate-y-0.5 hover:shadow-md hover:border-[var(--brand-green)]/40 transition-all duration-300"
               >
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex-1">

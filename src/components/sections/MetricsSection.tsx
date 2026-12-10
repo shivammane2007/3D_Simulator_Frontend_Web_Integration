@@ -33,7 +33,7 @@ export default function MetricsSection() {
     <section className="py-20 md:py-28 bg-[var(--background)]">
       <div className="container-master">
         {/* Stadium Dark Frame (40px radius) */}
-        <div className="bg-[var(--brand-panel)] text-white rounded-[40px] p-10 md:p-16 shadow-level-2 space-y-12">
+        <div className="bg-[var(--brand-panel)] text-white rounded-panel p-10 md:p-16 shadow-level-2 space-y-12">
           {/* Header */}
           <div className="max-w-2xl space-y-3">
             <span className="text-eyebrow-master text-eyebrow-dot text-white/60">

@@ -128,7 +128,7 @@ export default function IdealFacePreview({
       {/* Before / After slider */}
       <div
         ref={containerRef}
-        className="relative mx-auto aspect-square w-full max-w-md cursor-col-resize select-none overflow-hidden rounded-3xl border border-[#D8D0C5]/70 shadow-[0_8px_40px_rgba(44,44,44,0.10)]"
+        className="relative mx-auto aspect-square w-full max-w-md cursor-col-resize select-none overflow-hidden rounded-card border border-[#D8D0C5]/70 shadow-[0_8px_40px_rgba(44,44,44,0.10)]"
         onMouseDown={onMouseDown}
         onTouchStart={onTouchStart}
         onTouchMove={onTouchMove}
@@ -230,7 +230,7 @@ export default function IdealFacePreview({
           <HudLabel className="mb-3">{t('appliedAdjustments')}</HudLabel>
           <div className="mt-3 space-y-2">
             {transformation.changes.map((c, i) => (
-              <div key={i} className="flex items-start gap-3 rounded-xl border border-[#D8D0C5]/70 dark:border-white/10 bg-white dark:bg-[var(--surface)] p-3">
+              <div key={i} className="flex items-start gap-3 rounded-control border border-[#D8D0C5]/70 dark:border-white/10 bg-white dark:bg-[var(--surface)] p-3">
                 <span className="mt-1 font-sans text-[10px] font-semibold tabular-nums text-[#7C9082] dark:text-[var(--brand-green)]">[{i + 1}]</span>
                 <div>
                   <span className="font-body text-xs font-semibold text-[#2C2C2C] dark:text-[var(--text)]">{c.regionKey ? t(c.regionKey as Parameters<typeof t>[0]) : c.region}: </span>

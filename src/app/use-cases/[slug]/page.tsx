@@ -179,7 +179,7 @@ export default async function UseCasePage({
         </h1>
         <p className="text-base sm:text-lg text-[var(--text-muted)] leading-relaxed mb-5">{uc.subtitle}</p>
 
-        <div className="flex items-start gap-2.5 text-sm sm:text-base text-[var(--text-muted)] p-4 bg-[var(--surface)] rounded-xl border border-black/10 dark:border-white/10">
+        <div className="flex items-start gap-2.5 text-sm sm:text-base text-[var(--text-muted)] p-4 bg-[var(--surface)] rounded-control border border-black/10 dark:border-white/10">
           <Users className="w-4 h-4 shrink-0 mt-1 text-[var(--brand-green)]" />
           <span>Written for: {uc.targetAudience}</span>
         </div>
@@ -255,7 +255,7 @@ export default async function UseCasePage({
                 <Link
                   key={rel.slug}
                   href={`/use-cases/${rel.slug}`}
-                  className="group block bg-[var(--surface)] rounded-xl border border-black/10 dark:border-white/10 p-5 hover:border-[var(--brand-green)]/45 hover:shadow-sm transition-all duration-300"
+                  className="group block bg-[var(--surface)] rounded-control border border-black/10 dark:border-white/10 p-5 hover:border-[var(--brand-green)]/45 hover:shadow-sm transition-all duration-300"
                 >
                   <span
                     className={`px-3 py-0.5 text-[13px] font-semibold tracking-wider uppercase rounded-full ${

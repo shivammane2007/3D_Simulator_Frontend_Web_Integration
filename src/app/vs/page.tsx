@@ -59,7 +59,7 @@ export default function VsHubPage() {
               <Link
                 key={slug}
                 href={routes.vsCompetitor(slug)}
-                className="group flex flex-col justify-between bg-[var(--surface)] border border-black/10 dark:border-white/10 hover:border-[var(--brand-green)]/50 hover:shadow-md rounded-[20px] p-6 sm:p-7 transition-all shadow-xs min-h-[168px]"
+                className="group flex flex-col justify-between bg-[var(--surface)] border border-black/10 dark:border-white/10 hover:border-[var(--brand-green)]/50 hover:shadow-md rounded-card p-6 sm:p-7 transition-all shadow-xs min-h-[168px]"
               >
                 <div>
                   <h2 className="text-xl sm:text-2xl font-normal text-[var(--text)] mb-2 group-hover:text-[var(--brand-green)] transition-colors font-headline leading-snug">

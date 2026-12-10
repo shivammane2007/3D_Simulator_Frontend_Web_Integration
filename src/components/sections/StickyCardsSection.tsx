@@ -57,10 +57,10 @@ export default function StickyCardsSection() {
             return (
               <div
                 key={step.number}
-                className="bg-[var(--surface)] border border-black/10 dark:border-white/10 rounded-[28px] p-6 sm:p-7 shadow-level-1 flex flex-col justify-between gap-5 transition-all hover:shadow-level-2"
+                className="bg-[var(--surface)] border border-black/10 dark:border-white/10 rounded-card p-6 sm:p-7 shadow-level-1 flex flex-col justify-between gap-5 transition-all hover:shadow-level-2"
               >
                 <div className="flex items-center justify-between">
-                  <div className="w-12 h-12 rounded-2xl bg-[var(--surface-2)] text-[var(--brand-green)] flex items-center justify-center shrink-0">
+                  <div className="w-12 h-12 rounded-min bg-[var(--surface-2)] text-[var(--brand-green)] flex items-center justify-center shrink-0">
                     <Icon className="w-6 h-6" aria-hidden="true" />
                   </div>
                   <span className="font-headline text-2xl sm:text-3xl font-semibold text-[var(--brand-green)] tabular-nums">
@@ -84,7 +84,7 @@ export default function StickyCardsSection() {
         {/* Step 04 Compact Closing Green Banner (white button with green text — never violet on green) */}
         <Link
           href="/simulate/rhinoplasty"
-          className="block rounded-[28px] bg-[var(--brand-panel)] border border-[var(--brand-panel)] p-6 sm:p-8 shadow-level-2 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--focus-ring)] transition-shadow hover:shadow-level-3"
+          className="block rounded-card bg-[var(--brand-panel)] border border-[var(--brand-panel)] p-6 sm:p-8 shadow-level-2 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--focus-ring)] transition-shadow hover:shadow-level-3"
         >
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
             <div className="space-y-2 max-w-2xl">

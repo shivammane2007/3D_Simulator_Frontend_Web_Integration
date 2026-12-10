@@ -132,7 +132,7 @@ export default function PatientTopNav() {
             </button>
 
             {langOpen && (
-              <div className="absolute right-0 mt-2 w-40 bg-[var(--surface)] border border-[var(--disabled-bg)] dark:border-white/15 rounded-2xl shadow-xl p-1.5 z-50">
+              <div className="absolute right-0 mt-2 w-40 bg-[var(--surface)] border border-[var(--disabled-bg)] dark:border-white/15 rounded-subcard shadow-xl p-1.5 z-50">
                 {languages.map((l) => (
                   <button
                     key={l.code}
@@ -140,7 +140,7 @@ export default function PatientTopNav() {
                       setLanguage(l.code);
                       setLangOpen(false);
                     }}
-                    className={`w-full min-h-[44px] text-left px-3 py-2 rounded-xl text-[13px] transition-colors flex items-center justify-between cursor-pointer ${
+                    className={`w-full min-h-[44px] text-left px-3 py-2 rounded-compact text-[13px] transition-colors flex items-center justify-between cursor-pointer ${
                       language === l.code ? 'bg-[var(--brand-green)] text-[var(--on-brand-green)] font-semibold' : 'text-[var(--text)] hover:bg-[var(--surface-2)]'
                     }`}
                   >
@@ -167,7 +167,7 @@ export default function PatientTopNav() {
             </button>
 
             {dropdownOpen && (
-              <div className="absolute right-0 mt-2 w-60 bg-[var(--surface)] text-[var(--text)] rounded-2xl shadow-xl border border-[var(--disabled-bg)] dark:border-white/15 p-3 z-50">
+              <div className="absolute right-0 mt-2 w-60 bg-[var(--surface)] text-[var(--text)] rounded-card shadow-xl border border-[var(--disabled-bg)] dark:border-white/15 p-3 z-50">
                 <div className="pb-3 border-b border-[var(--disabled-bg)] dark:border-white/10">
                   <p className="text-sm font-bold text-[var(--text)] truncate">{user.name || 'Patient Demo'}</p>
                   <p className="text-[13px] text-[var(--text-muted)] truncate mt-0.5">{user.email || 'demo@faceifylabs.com'}</p>
@@ -177,7 +177,7 @@ export default function PatientTopNav() {
                   <Link
                     href="/patient/dashboard"
                     onClick={() => setDropdownOpen(false)}
-                    className="min-h-[44px] flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-[13px] font-medium text-[var(--text)] hover:bg-[var(--surface-2)] transition-colors"
+                    className="min-h-[44px] flex items-center gap-2.5 px-2.5 py-2 rounded-control text-[13px] font-medium text-[var(--text)] hover:bg-[var(--surface-2)] transition-colors"
                   >
                     <User className="w-4 h-4 text-[var(--brand-green)]" />
                     <span>Dashboard</span>
@@ -186,7 +186,7 @@ export default function PatientTopNav() {
                   <Link
                     href="/patient/settings"
                     onClick={() => setDropdownOpen(false)}
-                    className="min-h-[44px] flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-[13px] font-medium text-[var(--text)] hover:bg-[var(--surface-2)] transition-colors"
+                    className="min-h-[44px] flex items-center gap-2.5 px-2.5 py-2 rounded-control text-[13px] font-medium text-[var(--text)] hover:bg-[var(--surface-2)] transition-colors"
                   >
                     <Settings className="w-4 h-4 text-[var(--brand-green)]" />
                     <span>Settings</span>
@@ -195,7 +195,7 @@ export default function PatientTopNav() {
                   <button
                     type="button"
                     onClick={handleSignOut}
-                    className="w-full min-h-[44px] flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-[13px] font-semibold text-[var(--action-link)] hover:bg-[var(--surface-2)] transition-colors cursor-pointer text-left"
+                    className="w-full min-h-[44px] flex items-center gap-2.5 px-2.5 py-2 rounded-control text-[13px] font-semibold text-[var(--action-link)] hover:bg-[var(--surface-2)] transition-colors cursor-pointer text-left"
                   >
                     <LogOut className="w-4 h-4 text-[var(--action-link)]" />
                     <span>Sign Out</span>
@@ -225,7 +225,7 @@ export default function PatientTopNav() {
               key={link.href}
               href={link.href}
               onClick={() => setMobileMenuOpen(false)}
-              className="min-h-[44px] flex items-center px-3.5 py-2.5 rounded-xl text-base text-[var(--text)] hover:bg-[var(--surface-2)]"
+              className="min-h-[44px] flex items-center px-3.5 py-2.5 rounded-control text-base text-[var(--text)] hover:bg-[var(--surface-2)]"
             >
               {link.label}
             </Link>

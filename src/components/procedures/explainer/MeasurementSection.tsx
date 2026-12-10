@@ -57,7 +57,7 @@ export default async function MeasurementSection({ explainer }: { explainer: Pro
                     width={overlay.width}
                     height={overlay.height}
                     sizes="(max-width: 768px) 100vw, 640px"
-                    className="w-full rounded-2xl border border-mist lg:w-[640px]"
+                    className="w-full rounded-subcard border border-mist lg:w-[640px]"
                 />
                 <figcaption className="border-t border-mist pt-3 lg:self-end">
                     <ChapterLabel text={figureLabel('front')} />

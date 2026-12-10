@@ -68,7 +68,7 @@ function FAQItem({ q, a, id }: { q: string; a: string; id: string }) {
     const panelId = `pricing-panel-${id}`;
     const buttonId = `pricing-btn-${id}`;
     return (
-        <div className="border border-slate-200 dark:border-white/10 rounded-2xl overflow-hidden">
+        <div className="border border-slate-200 dark:border-white/10 rounded-subcard overflow-hidden">
             <button id={buttonId} className="w-full min-h-[52px] flex items-center justify-between px-6 py-4 text-left hover:bg-warm transition-colors cursor-pointer" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls={panelId}>
                 <span className="font-body font-semibold text-ink text-base pr-4">{q}</span>
                 <ChevronDown className={`w-4 h-4 text-sage shrink-0 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
@@ -187,7 +187,7 @@ export default function PricingClient({
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: index * 0.1, duration: 0.4 }}
-                                className="relative bg-[var(--brand-tint-subtle)] text-[var(--text)] border-2 border-[var(--brand-green)] rounded-[24px] shadow-md transition-shadow"
+                                className="relative bg-[var(--brand-tint-subtle)] text-[var(--text)] border-2 border-[var(--brand-green)] rounded-card shadow-md transition-shadow"
                             >
                                 <div className="p-7 sm:p-8 flex flex-col">
                                     {tier.badge && (
@@ -196,7 +196,7 @@ export default function PricingClient({
                                         </span>
                                     )}
                                     <div className="mb-5">
-                                        <div className="w-11 h-11 rounded-xl bg-[var(--surface)] border border-black/5 dark:border-white/10 flex items-center justify-center mb-4">
+                                        <div className="w-11 h-11 rounded-min bg-[var(--surface)] border border-black/5 dark:border-white/10 flex items-center justify-center mb-4">
                                             <tier.icon className="w-5 h-5 text-[var(--brand-green)]" />
                                         </div>
                                         <h3 className="text-2xl font-medium mb-1.5 font-headline text-[var(--text)]">{tier.name}</h3>
@@ -254,7 +254,7 @@ export default function PricingClient({
                 </div>
                 <div
                     data-testid="founding-partner-banner"
-                    className="max-w-3xl mx-auto rounded-[24px] bg-[var(--surface-2)] border border-[var(--brand-green)]/25 px-6 py-5 sm:p-7"
+                    className="max-w-3xl mx-auto rounded-card bg-[var(--surface-2)] border border-[var(--brand-green)]/25 px-6 py-5 sm:p-7"
                 >
                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                         <div>
@@ -299,7 +299,7 @@ export default function PricingClient({
             {/* Surgeon Pricing Cards — Unified Card Style */}
             <MarketingSection variant="white" className="!pt-6 !pb-12" noFade>
                 <div className="max-w-3xl mx-auto grid md:grid-cols-2 gap-6 items-start">
-                    <div data-testid="pricing-card-annual" className="rounded-[24px] bg-[var(--brand-tint-subtle)] border-2 border-[var(--brand-green)] text-[var(--text)] p-7 shadow-md">
+                    <div data-testid="pricing-card-annual" className="rounded-card bg-[var(--brand-tint-subtle)] border-2 border-[var(--brand-green)] text-[var(--text)] p-7 shadow-md">
                         {!isCohortFull && <p data-testid="founding-partner-badge" className="text-[13px] font-semibold text-[var(--brand-green)] mb-3">{t("foundingPartner.badgeLabel")}</p>}
                         <Sparkles className="w-8 h-8 text-[var(--brand-green)] mb-4" />
                         <h3 className="text-2xl font-medium font-headline text-[var(--text)] mb-2">{tb("annualSeatName")}</h3>
@@ -313,7 +313,7 @@ export default function PricingClient({
                             {t("seat.viewPlan")} <ArrowRight className="w-4 h-4" />
                         </Link>
                     </div>
-                    <div data-testid="pricing-card-clinic-setup" className="rounded-[24px] bg-[var(--surface)] border border-black/10 dark:border-white/10 p-7 shadow-sm">
+                    <div data-testid="pricing-card-clinic-setup" className="rounded-card bg-[var(--surface)] border border-black/10 dark:border-white/10 p-7 shadow-sm">
                         <Building2 className="w-8 h-8 text-[var(--brand-green)] mb-4" />
                         <h3 className="text-2xl font-medium font-headline text-[var(--text)] mb-2">{t("seat.clinicTitle")}</h3>
                         <p className="text-base text-[var(--text-muted)] mb-6 leading-relaxed">{t("seat.clinicDescription")}</p>
@@ -371,9 +371,9 @@ export default function PricingClient({
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true }}
                                     transition={{ delay: index * 0.06, duration: 0.35 }}
-                                    className="bg-[var(--surface)] border border-black/10 dark:border-white/10 rounded-[24px] p-6 hover:shadow-md transition-shadow"
+                                    className="bg-[var(--surface)] border border-black/10 dark:border-white/10 rounded-card p-6 hover:shadow-md transition-shadow"
                                 >
-                                    <div className="w-10 h-10 rounded-xl bg-[var(--surface-2)] flex items-center justify-center mb-3">
+                                    <div className="w-10 h-10 rounded-min bg-[var(--surface-2)] flex items-center justify-center mb-3">
                                         <Icon className="w-4.5 h-4.5 text-[var(--brand-green)]" />
                                     </div>
                                     <h4 className="text-base font-semibold text-[var(--text)] font-body mb-1.5">{name}</h4>
@@ -402,8 +402,9 @@ export default function PricingClient({
                     />
 
                     {/* Desktop table */}
-                    <div className="hidden md:block overflow-x-auto">
-                        <table className="w-full text-sm sm:text-[15px] bg-[var(--surface)] rounded-[24px] border border-black/10 dark:border-white/10 overflow-hidden">
+                    <div className="hidden md:block">
+                        <div className="overflow-x-auto bg-[var(--surface)] rounded-card border border-black/10 dark:border-white/10">
+                            <table className="w-full text-sm sm:text-[15px]">
                             <thead>
                                 <tr className="border-b border-black/10 dark:border-white/10 bg-warm/40">
                                     <th className="text-left px-5 py-4 font-body text-[13px] font-semibold text-[var(--text-muted)] uppercase tracking-wider w-[28%]">Vendor</th>
@@ -439,6 +440,7 @@ export default function PricingClient({
                                 ))}
                             </tbody>
                         </table>
+                        </div>
                         <p className="text-[13px] text-[var(--text-muted)] mt-3 text-center font-body">
                             Competitor pricing as of May 2026, sourced from public pricing pages + sales-confirmed quotes. Refresh annually.
                         </p>
@@ -446,7 +448,7 @@ export default function PricingClient({
 
                     {/* Mobile compact view */}
                     <div className="md:hidden space-y-2.5">
-                        <div className="bg-[var(--brand-tint-subtle)] border-2 border-[var(--brand-green)] rounded-2xl p-4">
+                        <div className="bg-[var(--brand-tint-subtle)] border-2 border-[var(--brand-green)] rounded-subcard p-4">
                             <div className="flex items-baseline justify-between">
                                 <span className="font-bold text-base text-[var(--brand-green)]">Faceify Labs</span>
                                 <span className="font-bold text-base text-ink">{t("seat.comparisonPrice")}</span>
@@ -461,7 +463,7 @@ export default function PricingClient({
                             { name: "TouchMD", price: "$250–450/mo + setup" },
                             { name: "FaceTouchUp", price: faceTouchUpPrice },
                         ].map((c) => (
-                            <div key={c.name} className="bg-[var(--surface)] border border-black/10 dark:border-white/10 rounded-2xl p-4 flex items-baseline justify-between">
+                            <div key={c.name} className="bg-[var(--surface)] border border-black/10 dark:border-white/10 rounded-subcard p-4 flex items-baseline justify-between">
                                 <span className="text-[var(--text)] text-base">{c.name}</span>
                                 <span className="text-[var(--text-muted)] text-sm text-right">{c.price}</span>
                             </div>
@@ -485,7 +487,7 @@ export default function PricingClient({
                     <div className="grid md:grid-cols-3 gap-6">
                         {testimonials.map((testimonial, i) => (
                             <motion.div key={i} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
-                                className="bg-[var(--surface)] border border-black/10 dark:border-white/10 rounded-[24px] p-6"
+                                className="bg-[var(--surface)] border border-black/10 dark:border-white/10 rounded-card p-6"
                             >
                                 <div className="flex gap-0.5 mb-3">
                                     {Array.from({ length: testimonial.stars }).map((_, j) => (

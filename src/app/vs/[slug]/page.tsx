@@ -198,7 +198,7 @@ export default async function VsCompetitorPage({
             {c.rows.map((row) => (
               <li
                 key={row.feature}
-                className="bg-[var(--surface)] border border-black/10 dark:border-white/10 rounded-2xl p-4 space-y-2.5 shadow-xs"
+                className="bg-[var(--surface)] border border-black/10 dark:border-white/10 rounded-subcard p-4 space-y-2.5 shadow-xs"
               >
                 <p className="text-base font-semibold text-[var(--text)] font-headline">
                   {row.feature}
@@ -227,7 +227,7 @@ export default async function VsCompetitorPage({
           </ul>
 
           {/* Desktop / Tablet: 3-column table */}
-          <div className="hidden md:block bg-[var(--surface)] border border-black/10 dark:border-white/10 rounded-2xl overflow-hidden shadow-xs">
+          <div className="hidden md:block bg-[var(--surface)] border border-black/10 dark:border-white/10 rounded-subcard overflow-hidden shadow-xs">
             <div className="grid grid-cols-12 gap-4 px-6 py-3.5 bg-[var(--surface-2)] border-b border-black/10 dark:border-white/10 text-[13px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
               <div className="col-span-4">Feature</div>
               <div className="col-span-4">{c.name}</div>
@@ -255,7 +255,7 @@ export default async function VsCompetitorPage({
       {/* When to choose each */}
       <section className="container mx-auto px-5 md:px-8 py-10">
         <div className="max-w-4xl mx-auto grid md:grid-cols-2 gap-6">
-          <div className="bg-[var(--surface)] border border-black/10 dark:border-white/10 rounded-2xl p-6 sm:p-7 shadow-xs">
+          <div className="bg-[var(--surface)] border border-black/10 dark:border-white/10 rounded-subcard p-6 sm:p-7 shadow-xs">
             <h3 className="text-xl sm:text-2xl font-normal text-[var(--text)] mb-4 font-headline">
               Choose {c.name} when…
             </h3>
@@ -269,7 +269,7 @@ export default async function VsCompetitorPage({
             </ul>
           </div>
 
-          <div className="bg-[var(--brand-green)]/8 dark:bg-[var(--surface-2)] border border-[var(--brand-green)]/35 rounded-2xl p-6 sm:p-7 shadow-xs">
+          <div className="bg-[var(--brand-green)]/8 dark:bg-[var(--surface-2)] border border-[var(--brand-green)]/35 rounded-subcard p-6 sm:p-7 shadow-xs">
             <h3 className="text-xl sm:text-2xl font-normal text-[var(--brand-green)] mb-4 font-headline">
               Choose Faceify Labs when…
             </h3>

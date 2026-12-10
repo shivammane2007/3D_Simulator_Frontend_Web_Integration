@@ -214,7 +214,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         )}
 
         {/* In-article CTA Section */}
-        <section className="bg-[var(--brand-panel)] text-white py-14 px-6 sm:px-10 rounded-[32px] my-16 text-center relative overflow-hidden shadow-level-2">
+        <section className="bg-[var(--brand-panel)] text-white py-14 px-6 sm:px-10 rounded-panel my-16 text-center relative overflow-hidden shadow-level-2">
           <div className="relative z-10 max-w-xl mx-auto space-y-4">
             <p className="text-[13px] font-bold text-white/85 uppercase tracking-widest">Faceify Labs</p>
             <h2 className="text-2xl md:text-3xl font-headline text-white leading-tight font-normal">

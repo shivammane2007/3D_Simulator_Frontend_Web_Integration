@@ -27,7 +27,7 @@ export default function GrievanceOfficerPage() {
 
       <Section background="muted">
         <Container>
-          <div className="max-w-3xl mx-auto bg-[var(--surface)] p-8 md:p-12 rounded-[var(--radius-2xl)] border border-[var(--border)] shadow-xs space-y-6 text-xs md:text-sm text-[var(--foreground-muted)] leading-relaxed">
+          <div className="max-w-3xl mx-auto bg-[var(--surface)] p-8 md:p-12 rounded-card border border-[var(--border)] shadow-xs space-y-6 text-xs md:text-sm text-[var(--foreground-muted)] leading-relaxed">
             <h2 className="text-lg font-bold font-display text-[var(--foreground)]">
               Redressal Officer Details
             </h2>

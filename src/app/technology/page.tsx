@@ -179,7 +179,7 @@ export default function TechnologyPage() {
             <div className="relative">
               <div
                 ref={containerRef}
-                className="relative w-full aspect-square max-w-md mx-auto rounded-[28px] overflow-hidden shadow-level-2 border-4 border-[var(--surface-2)] cursor-ew-resize select-none bg-black/5"
+                className="relative w-full aspect-square max-w-md mx-auto rounded-card overflow-hidden shadow-level-2 border-4 border-[var(--surface-2)] cursor-ew-resize select-none bg-black/5"
                 onMouseMove={handleMouseMove}
                 onTouchMove={handleTouchMove}
               >
@@ -235,9 +235,9 @@ export default function TechnologyPage() {
               {/* 1. Scan Accuracy */}
               <motion.div
                 whileHover={{ x: 6 }}
-                className="flex items-start gap-5 p-6 bg-[var(--surface)] rounded-[24px] border border-black/5 dark:border-white/10 hover:border-[var(--brand-green)]/30 hover:shadow-level-2 transition-all group"
+                className="flex items-start gap-5 p-6 bg-[var(--surface)] rounded-card border border-black/5 dark:border-white/10 hover:border-[var(--brand-green)]/30 hover:shadow-level-2 transition-all group"
               >
-                <div className="w-12 h-12 rounded-2xl bg-[var(--surface-2)] flex items-center justify-center text-[var(--brand-green)] shrink-0 group-hover:bg-[var(--brand-green)] group-hover:text-[var(--on-brand-green)] transition-colors shadow-sm">
+                <div className="w-12 h-12 rounded-min bg-[var(--surface-2)] flex items-center justify-center text-[var(--brand-green)] shrink-0 group-hover:bg-[var(--brand-green)] group-hover:text-[var(--on-brand-green)] transition-colors shadow-sm">
                   <Microscope className="w-6 h-6" />
                 </div>
                 <div>
@@ -256,9 +256,9 @@ export default function TechnologyPage() {
               {/* 2. Mesh Logic */}
               <motion.div
                 whileHover={{ x: 6 }}
-                className="flex items-start gap-5 p-6 bg-[var(--surface)] rounded-[24px] border border-black/5 dark:border-white/10 hover:border-[var(--brand-green)]/30 hover:shadow-level-2 transition-all group"
+                className="flex items-start gap-5 p-6 bg-[var(--surface)] rounded-card border border-black/5 dark:border-white/10 hover:border-[var(--brand-green)]/30 hover:shadow-level-2 transition-all group"
               >
-                <div className="w-12 h-12 rounded-2xl bg-[var(--surface-2)] flex items-center justify-center text-[var(--brand-green)] shrink-0 group-hover:bg-[var(--brand-green)] group-hover:text-[var(--on-brand-green)] transition-colors shadow-sm">
+                <div className="w-12 h-12 rounded-min bg-[var(--surface-2)] flex items-center justify-center text-[var(--brand-green)] shrink-0 group-hover:bg-[var(--brand-green)] group-hover:text-[var(--on-brand-green)] transition-colors shadow-sm">
                   <BrainCircuit className="w-6 h-6" />
                 </div>
                 <div>
@@ -277,9 +277,9 @@ export default function TechnologyPage() {
               {/* 3. Outcome Truth */}
               <motion.div
                 whileHover={{ x: 6 }}
-                className="flex items-start gap-5 p-6 bg-[var(--surface)] rounded-[24px] border border-black/5 dark:border-white/10 hover:border-[var(--brand-green)]/30 hover:shadow-level-2 transition-all group"
+                className="flex items-start gap-5 p-6 bg-[var(--surface)] rounded-card border border-black/5 dark:border-white/10 hover:border-[var(--brand-green)]/30 hover:shadow-level-2 transition-all group"
               >
-                <div className="w-12 h-12 rounded-2xl bg-[var(--surface-2)] flex items-center justify-center text-[var(--brand-green)] shrink-0 group-hover:bg-[var(--brand-green)] group-hover:text-[var(--on-brand-green)] transition-colors shadow-sm">
+                <div className="w-12 h-12 rounded-min bg-[var(--surface-2)] flex items-center justify-center text-[var(--brand-green)] shrink-0 group-hover:bg-[var(--brand-green)] group-hover:text-[var(--on-brand-green)] transition-colors shadow-sm">
                   <CheckCircle2 className="w-6 h-6" />
                 </div>
                 <div>
@@ -325,10 +325,10 @@ export default function TechnologyPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.06, duration: 0.35 }}
-                className="bg-[var(--surface)] p-7 sm:p-8 rounded-[32px] border border-black/5 dark:border-white/10 shadow-level-1 hover:shadow-level-2 hover:border-[var(--brand-green)]/25 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group"
+                className="bg-[var(--surface)] p-7 sm:p-8 rounded-panel border border-black/5 dark:border-white/10 shadow-level-1 hover:shadow-level-2 hover:border-[var(--brand-green)]/25 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group"
               >
                 <div>
-                  <div className="w-12 h-12 rounded-2xl bg-[var(--surface-2)] flex items-center justify-center mb-6 text-[var(--brand-green)] group-hover:bg-[var(--brand-green)] group-hover:text-[var(--on-brand-green)] transition-colors shadow-sm">
+                  <div className="w-12 h-12 rounded-min bg-[var(--surface-2)] flex items-center justify-center mb-6 text-[var(--brand-green)] group-hover:bg-[var(--brand-green)] group-hover:text-[var(--on-brand-green)] transition-colors shadow-sm">
                     <std.icon className="w-6 h-6" />
                   </div>
                   <h3 className="text-xl font-display font-medium text-[var(--text)] mb-2.5">
@@ -365,7 +365,7 @@ export default function TechnologyPage() {
             ].map(({ stat, label }) => (
               <div
                 key={stat}
-                className="bg-[var(--surface)] dark:bg-[var(--surface-2)] border border-black/5 dark:border-white/10 rounded-[24px] p-6 shadow-level-1 hover:shadow-level-2 hover:border-[var(--brand-green)]/20 transition-all text-center"
+                className="bg-[var(--surface)] dark:bg-[var(--surface-2)] border border-black/5 dark:border-white/10 rounded-card p-6 shadow-level-1 hover:shadow-level-2 hover:border-[var(--brand-green)]/20 transition-all text-center"
               >
                 <div className="text-3xl font-display font-medium text-[var(--brand-green)] mb-1.5">
                   {stat}
@@ -420,9 +420,9 @@ export default function TechnologyPage() {
                     viewport={{ once: true }}
                     transition={{ delay: 0.15 + i * 0.08 }}
                     whileHover={{ y: -3 }}
-                    className="feature-card-group relative flex flex-col gap-3 p-5 rounded-[22px] bg-[var(--surface)] border border-black/5 dark:border-white/10 shadow-level-1 hover:border-[var(--brand-green)]/25 hover:shadow-level-2 transition-all"
+                    className="feature-card-group relative flex flex-col gap-3 p-5 rounded-card bg-[var(--surface)] border border-black/5 dark:border-white/10 shadow-level-1 hover:border-[var(--brand-green)]/25 hover:shadow-level-2 transition-all"
                   >
-                    <div className="w-11 h-11 rounded-xl bg-[var(--surface-2)] flex items-center justify-center text-[var(--brand-green)] shadow-sm">
+                    <div className="w-11 h-11 rounded-min bg-[var(--surface-2)] flex items-center justify-center text-[var(--brand-green)] shadow-sm">
                       <f.icon className="w-5 h-5" />
                     </div>
                     <h3 className="font-bold text-sm sm:text-base text-[var(--text)]">
@@ -447,7 +447,7 @@ export default function TechnologyPage() {
                 {/* Glow Backdrop */}
                 <div className="absolute inset-0 bg-gradient-to-tr from-[var(--brand-green)]/15 to-[var(--teal-decor)]/15 rounded-full blur-3xl opacity-70" />
 
-                <div className="relative w-full h-full bg-[var(--surface)] rounded-[32px] shadow-level-2 border border-black/5 dark:border-white/10 p-8 overflow-hidden">
+                <div className="relative w-full h-full bg-[var(--surface)] rounded-panel shadow-level-2 border border-black/5 dark:border-white/10 p-8 overflow-hidden">
                   {/* Top Accent Gradient Bar */}
                   <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[var(--brand-green)] to-[var(--teal-decor)]" />
 
@@ -507,10 +507,10 @@ export default function TechnologyPage() {
               initial={{ opacity: 0, x: -15 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="p-8 sm:p-10 rounded-[32px] border border-black/10 dark:border-white/10 bg-[var(--surface-2)] shadow-level-1 flex flex-col justify-between"
+              className="p-8 sm:p-10 rounded-panel border border-black/10 dark:border-white/10 bg-[var(--surface-2)] shadow-level-1 flex flex-col justify-between"
             >
               <div>
-                <div className="mb-6 p-3.5 rounded-2xl bg-black/5 dark:bg-white/10 w-fit">
+                <div className="mb-6 p-3.5 rounded-min bg-black/5 dark:bg-white/10 w-fit">
                   <Cpu className="w-8 h-8 text-[var(--text-muted)]" />
                 </div>
                 <h3 className="text-2xl font-display font-medium text-[var(--text-muted)] mb-2">
@@ -542,13 +542,13 @@ export default function TechnologyPage() {
               initial={{ opacity: 0, x: 15 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="p-8 sm:p-10 rounded-[32px] border-2 border-[var(--brand-green)]/30 bg-[var(--surface)] dark:bg-[var(--surface-2)] shadow-level-2 relative overflow-hidden flex flex-col justify-between"
+              className="p-8 sm:p-10 rounded-panel border-2 border-[var(--brand-green)]/30 bg-[var(--surface)] dark:bg-[var(--surface-2)] shadow-level-2 relative overflow-hidden flex flex-col justify-between"
             >
               {/* Top Gradient Highlight */}
               <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[var(--brand-green)] to-[var(--teal-decor)]" />
 
               <div>
-                <div className="mb-6 p-3.5 rounded-2xl bg-[var(--surface-2)] w-fit">
+                <div className="mb-6 p-3.5 rounded-min bg-[var(--surface-2)] w-fit">
                   <Zap className="w-8 h-8 text-[var(--brand-green)]" />
                 </div>
                 <h3 className="text-2xl font-display font-medium text-[var(--text)] mb-2">
@@ -581,7 +581,7 @@ export default function TechnologyPage() {
       {/* ── 7. Bottom CTA ── */}
       <section className="py-16 sm:py-20 bg-[var(--background)]">
         <div className="container-master">
-          <div className="max-w-3xl mx-auto text-center bg-[var(--brand-panel)] rounded-[32px] p-10 sm:p-14 relative overflow-hidden shadow-level-2">
+          <div className="max-w-3xl mx-auto text-center bg-[var(--brand-panel)] rounded-panel p-10 sm:p-14 relative overflow-hidden shadow-level-2">
             <div className="relative z-10 space-y-4">
               <h2 className="text-2xl sm:text-3xl font-display font-medium text-white">
                 Ready to see it in action?

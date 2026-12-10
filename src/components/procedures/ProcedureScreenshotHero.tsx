@@ -79,7 +79,7 @@ export default function ProcedureScreenshotHero({
           )}
 
           {/* Screenshot image — desktop shows desktop capture, mobile shows mobile capture */}
-          <div className="relative rounded-[24px] overflow-hidden border border-black/10 dark:border-white/10 shadow-level-2 mb-6 bg-[var(--surface)]">
+          <div className="relative rounded-card overflow-hidden border border-black/10 dark:border-white/10 shadow-level-2 mb-6 bg-[var(--surface)]">
             {/* Desktop screenshot (hidden on small screens) */}
             <div className="hidden md:block relative w-full" style={{ aspectRatio: '1440/900' }}>
               <Image

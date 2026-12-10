@@ -23,7 +23,7 @@ export default function PrecisionTable({ procedure }: PrecisionTableProps) {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         {/* Recovery */}
-                        <div className="rounded-[24px] bg-[var(--surface)] border border-black/10 dark:border-white/10 p-6 shadow-level-1">
+                        <div className="rounded-card bg-[var(--surface)] border border-black/10 dark:border-white/10 p-6 shadow-level-1">
                             <h3 className="text-[13px] font-bold tracking-wider uppercase text-[var(--brand-green)] mb-4">
                                 Recovery Timeline
                             </h3>
@@ -44,7 +44,7 @@ export default function PrecisionTable({ procedure }: PrecisionTableProps) {
                         </div>
 
                         {/* Cost */}
-                        <div className="rounded-[24px] bg-[var(--surface)] border border-black/10 dark:border-white/10 p-6 shadow-level-1">
+                        <div className="rounded-card bg-[var(--surface)] border border-black/10 dark:border-white/10 p-6 shadow-level-1">
                             <h3 className="text-[13px] font-bold tracking-wider uppercase text-[var(--brand-green)] mb-4">
                                 Estimated Cost Range
                             </h3>

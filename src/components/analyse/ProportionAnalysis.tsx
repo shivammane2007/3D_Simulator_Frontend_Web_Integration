@@ -96,7 +96,7 @@ function RegionSection({ group, t }: { group: RegionGroup; t: (key: string) => s
   const severityLabel = t(SEVERITY_KEYS[worstSeverity]);
 
   return (
-    <div className="mb-4 overflow-hidden rounded-2xl border border-[#D8D0C5]/70 dark:border-white/10 bg-white dark:bg-[var(--surface)] shadow-sm">
+    <div className="mb-4 overflow-hidden rounded-subcard border border-[#D8D0C5]/70 dark:border-white/10 bg-white dark:bg-[var(--surface)] shadow-sm">
       <button
         onClick={() => setExpanded((e) => !e)}
         className="flex w-full items-center justify-between px-5 py-4 text-left transition-colors hover:bg-[#EDE8E0] dark:hover:bg-[var(--surface-2)]"

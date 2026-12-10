@@ -150,16 +150,16 @@ export default function PatientSettingsPage() {
     <div className="space-y-6 max-w-3xl pb-16 font-sans">
       {/* Toast Feedback */}
       {exportFeedback && (
-        <div className="p-4 rounded-2xl bg-[var(--surface-2)] border border-[var(--brand-green)]/30 text-[var(--text)] text-[13px] sm:text-sm font-medium flex items-center gap-2 shadow-xs animate-in fade-in">
+        <div className="p-4 rounded-subcard bg-[var(--surface-2)] border border-[var(--brand-green)]/30 text-[var(--text)] text-[13px] sm:text-sm font-medium flex items-center gap-2 shadow-xs animate-in fade-in">
           <CheckCircle2 className="w-4 h-4 text-[var(--brand-green)] shrink-0" />
           <span>{exportFeedback}</span>
         </div>
       )}
 
       {/* ── 1. Profile Section ── */}
-      <section className="bg-[var(--surface)] rounded-[24px] border border-[var(--disabled-bg)] dark:border-white/10 p-6 sm:p-7 shadow-xs">
+      <section className="bg-[var(--surface)] rounded-card border border-[var(--disabled-bg)] dark:border-white/10 p-6 sm:p-7 shadow-xs">
         <div className="flex items-center gap-3 mb-5">
-          <div className="w-9 h-9 rounded-xl bg-[var(--brand-green)]/10 text-[var(--brand-green)] flex items-center justify-center">
+          <div className="w-9 h-9 rounded-min bg-[var(--brand-green)]/10 text-[var(--brand-green)] flex items-center justify-center">
             <User className="w-4.5 h-4.5" />
           </div>
           <h2 className="text-xl font-normal font-headline text-[var(--text)]">Profile</h2>
@@ -175,7 +175,7 @@ export default function PatientSettingsPage() {
               type="email"
               disabled
               value={user.email || 'demo@faceifylabs.com'}
-              className="w-full min-h-[44px] px-4 py-2.5 rounded-xl border border-[var(--disabled-bg)] dark:border-white/10 text-base text-[var(--text-muted)] bg-[var(--surface-2)] cursor-not-allowed"
+              className="w-full min-h-[44px] px-4 py-2.5 rounded-min border border-[var(--disabled-bg)] dark:border-white/10 text-base text-[var(--text-muted)] bg-[var(--surface-2)] cursor-not-allowed"
             />
           </div>
 
@@ -189,7 +189,7 @@ export default function PatientSettingsPage() {
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="flex-1 min-h-[44px] px-4 py-2.5 rounded-xl border border-[var(--disabled-bg)] dark:border-white/15 text-base text-[var(--text)] bg-[var(--surface)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--focus-ring)] focus:ring-2 focus:ring-[var(--focus-ring)]/20 transition-all"
+                className="flex-1 min-h-[44px] px-4 py-2.5 rounded-min border border-[var(--disabled-bg)] dark:border-white/15 text-base text-[var(--text)] bg-[var(--surface)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--focus-ring)] focus:ring-2 focus:ring-[var(--focus-ring)]/20 transition-all"
               />
               <button
                 type="submit"
@@ -210,9 +210,9 @@ export default function PatientSettingsPage() {
       </section>
 
       {/* ── 2. Privacy & Data Section ── */}
-      <section className="bg-[var(--surface)] rounded-[24px] border border-[var(--disabled-bg)] dark:border-white/10 p-6 sm:p-7 shadow-xs">
+      <section className="bg-[var(--surface)] rounded-card border border-[var(--disabled-bg)] dark:border-white/10 p-6 sm:p-7 shadow-xs">
         <div className="flex items-center gap-3 mb-5">
-          <div className="w-9 h-9 rounded-xl bg-[var(--brand-green)]/10 text-[var(--brand-green)] flex items-center justify-center">
+          <div className="w-9 h-9 rounded-min bg-[var(--brand-green)]/10 text-[var(--brand-green)] flex items-center justify-center">
             <Shield className="w-4.5 h-4.5" />
           </div>
           <h2 className="text-xl font-normal font-headline text-[var(--text)]">Privacy &amp; Data</h2>
@@ -220,7 +220,7 @@ export default function PatientSettingsPage() {
 
         <div className="space-y-5">
           {/* Clinical privacy callout */}
-          <div className="p-4 rounded-2xl bg-[var(--surface-2)] border border-[var(--disabled-bg)] dark:border-white/10 text-base text-[var(--text-muted)] leading-relaxed flex items-start gap-3">
+          <div className="p-4 rounded-min bg-[var(--surface-2)] border border-[var(--disabled-bg)] dark:border-white/10 text-base text-[var(--text-muted)] leading-relaxed flex items-start gap-3">
             <Shield className="w-4 h-4 text-[var(--brand-green)] shrink-0 mt-1" />
             <p>
               Real-time simulations run in your browser. Your photo is sent off your device only if you turn on the optional AI photoreal preview or choose to save a simulation to your account, and is never used to train any model.
@@ -250,9 +250,9 @@ export default function PatientSettingsPage() {
       </section>
 
       {/* ── 3. Security Section ── */}
-      <section className="bg-[var(--surface)] rounded-[24px] border border-[var(--disabled-bg)] dark:border-white/10 p-6 sm:p-7 shadow-xs">
+      <section className="bg-[var(--surface)] rounded-card border border-[var(--disabled-bg)] dark:border-white/10 p-6 sm:p-7 shadow-xs">
         <div className="flex items-center gap-3 mb-5">
-          <div className="w-9 h-9 rounded-xl bg-[var(--brand-green)]/10 text-[var(--brand-green)] flex items-center justify-center">
+          <div className="w-9 h-9 rounded-min bg-[var(--brand-green)]/10 text-[var(--brand-green)] flex items-center justify-center">
             <KeyRound className="w-4.5 h-4.5" />
           </div>
           <h2 className="text-xl font-normal font-headline text-[var(--text)]">Security</h2>
@@ -279,12 +279,12 @@ export default function PatientSettingsPage() {
       </section>
 
       {/* ── 4. Data Export & Sign Out Section ── */}
-      <section className="bg-[var(--surface)] rounded-[24px] border border-[var(--disabled-bg)] dark:border-white/10 p-6 sm:p-7 shadow-xs space-y-2">
+      <section className="bg-[var(--surface)] rounded-card border border-[var(--disabled-bg)] dark:border-white/10 p-6 sm:p-7 shadow-xs space-y-2">
         <div>
           <button
             type="button"
             onClick={handleDownloadMyData}
-            className="min-h-[44px] inline-flex items-center gap-2 px-3 py-2 text-base font-medium text-[var(--action-link)] hover:text-[var(--action-hover)] dark:hover:text-[var(--focus-ring)] hover:bg-[var(--surface-2)] rounded-xl transition-colors cursor-pointer w-full text-left sm:w-auto"
+            className="min-h-[44px] inline-flex items-center gap-2 px-3 py-2 text-base font-medium text-[var(--action-link)] hover:text-[var(--action-hover)] dark:hover:text-[var(--focus-ring)] hover:bg-[var(--surface-2)] rounded-min transition-colors cursor-pointer w-full text-left sm:w-auto"
           >
             <Download className="w-4 h-4 text-[var(--action-link)]" />
             <span>Download my data</span>
@@ -295,7 +295,7 @@ export default function PatientSettingsPage() {
           <button
             type="button"
             onClick={handleRequestFullCrmExport}
-            className="min-h-[44px] inline-flex items-center gap-2 px-3 py-2 text-base font-medium text-[var(--action-link)] hover:text-[var(--action-hover)] dark:hover:text-[var(--focus-ring)] hover:bg-[var(--surface-2)] rounded-xl transition-colors cursor-pointer w-full text-left sm:w-auto"
+            className="min-h-[44px] inline-flex items-center gap-2 px-3 py-2 text-base font-medium text-[var(--action-link)] hover:text-[var(--action-hover)] dark:hover:text-[var(--focus-ring)] hover:bg-[var(--surface-2)] rounded-min transition-colors cursor-pointer w-full text-left sm:w-auto"
           >
             <Download className="w-4 h-4 text-[var(--action-link)]" />
             <span>Request full data export (CRM + clinic records)</span>
@@ -306,7 +306,7 @@ export default function PatientSettingsPage() {
           <button
             type="button"
             onClick={handleSignOut}
-            className="min-h-[44px] inline-flex items-center gap-2 px-3 py-2 text-base font-medium text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 hover:bg-red-50/60 dark:hover:bg-red-950/40 rounded-xl transition-colors cursor-pointer"
+            className="min-h-[44px] inline-flex items-center gap-2 px-3 py-2 text-base font-medium text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 hover:bg-red-50/60 dark:hover:bg-red-950/40 rounded-min transition-colors cursor-pointer"
           >
             <LogOut className="w-4 h-4 text-red-600 dark:text-red-400" />
             <span>Sign Out</span>
@@ -315,9 +315,9 @@ export default function PatientSettingsPage() {
       </section>
 
       {/* ── 5. Danger Zone ── */}
-      <section id="danger" className="bg-[var(--surface)] rounded-[24px] border border-red-200/80 dark:border-red-500/30 p-6 sm:p-7 shadow-xs">
+      <section id="danger" className="bg-[var(--surface)] rounded-card border border-red-200/80 dark:border-red-500/30 p-6 sm:p-7 shadow-xs">
         <div className="flex items-center gap-3 mb-3">
-          <div className="w-9 h-9 rounded-xl bg-red-50 dark:bg-red-950/50 text-red-500 dark:text-red-400 flex items-center justify-center">
+          <div className="w-9 h-9 rounded-min bg-red-50 dark:bg-red-950/50 text-red-500 dark:text-red-400 flex items-center justify-center">
             <AlertTriangle className="w-4.5 h-4.5" />
           </div>
           <h2 className="text-xl font-normal font-headline text-red-600 dark:text-red-400">Danger Zone</h2>
@@ -343,16 +343,16 @@ export default function PatientSettingsPage() {
       {whatsAppModalOpen && (
         <div className="fixed inset-0 z-50 overflow-y-auto bg-black/40 dark:bg-black/65 backdrop-blur-xs">
           <div className="flex min-h-full items-center justify-center p-4">
-          <div className="my-auto bg-[var(--surface)] rounded-[24px] border border-[var(--disabled-bg)] dark:border-white/15 p-6 sm:p-8 max-w-md w-full shadow-xl space-y-5 animate-in fade-in">
+          <div className="my-auto bg-[var(--surface)] rounded-card border border-[var(--disabled-bg)] dark:border-white/15 p-6 sm:p-8 max-w-md w-full shadow-xl space-y-5 animate-in fade-in">
             <div className="flex items-start justify-between">
-              <div className="w-11 h-11 rounded-2xl bg-[var(--surface-2)] text-[var(--brand-green)] flex items-center justify-center">
+              <div className="w-11 h-11 rounded-min bg-[var(--surface-2)] text-[var(--brand-green)] flex items-center justify-center">
                 <MessageCircle className="w-5 h-5" />
               </div>
               <button
                 type="button"
                 onClick={() => setWhatsAppModalOpen(false)}
                 aria-label="Close modal"
-                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-[var(--text-muted)] hover:text-[var(--text)]"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-min text-[var(--text-muted)] hover:text-[var(--text)]"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -370,14 +370,14 @@ export default function PatientSettingsPage() {
                 Mobile Number
               </label>
               <div className="flex gap-2">
-                <span className="min-h-[44px] inline-flex items-center px-3.5 py-2.5 rounded-xl border border-[var(--disabled-bg)] dark:border-white/15 text-base text-[var(--text-muted)] bg-[var(--surface-2)] font-medium">
+                <span className="min-h-[44px] inline-flex items-center px-3.5 py-2.5 rounded-min border border-[var(--disabled-bg)] dark:border-white/15 text-base text-[var(--text-muted)] bg-[var(--surface-2)] font-medium">
                   +91
                 </span>
                 <input
                   type="tel"
                   placeholder="98765 43210"
                   defaultValue="98230 12345"
-                  className="flex-1 min-h-[44px] px-4 py-2.5 rounded-xl border border-[var(--disabled-bg)] dark:border-white/15 bg-[var(--surface)] text-base text-[var(--text)] focus:outline-none focus:border-[var(--focus-ring)] focus:ring-2 focus:ring-[var(--focus-ring)]/20"
+                  className="flex-1 min-h-[44px] px-4 py-2.5 rounded-min border border-[var(--disabled-bg)] dark:border-white/15 bg-[var(--surface)] text-base text-[var(--text)] focus:outline-none focus:border-[var(--focus-ring)] focus:ring-2 focus:ring-[var(--focus-ring)]/20"
                 />
               </div>
             </div>
@@ -411,16 +411,16 @@ export default function PatientSettingsPage() {
       {deleteModalOpen && (
         <div className="fixed inset-0 z-50 overflow-y-auto bg-black/40 dark:bg-black/65 backdrop-blur-xs">
           <div className="flex min-h-full items-center justify-center p-4">
-          <div className="my-auto bg-[var(--surface)] rounded-[24px] border border-[var(--disabled-bg)] dark:border-white/15 p-6 sm:p-8 max-w-md w-full shadow-xl space-y-4 animate-in fade-in">
+          <div className="my-auto bg-[var(--surface)] rounded-card border border-[var(--disabled-bg)] dark:border-white/15 p-6 sm:p-8 max-w-md w-full shadow-xl space-y-4 animate-in fade-in">
             <div className="flex items-start justify-between">
-              <div className="w-11 h-11 rounded-2xl bg-red-50 dark:bg-red-950/50 text-red-500 dark:text-red-400 flex items-center justify-center">
+              <div className="w-11 h-11 rounded-min bg-red-50 dark:bg-red-950/50 text-red-500 dark:text-red-400 flex items-center justify-center">
                 <AlertTriangle className="w-5 h-5" />
               </div>
               <button
                 type="button"
                 onClick={() => setDeleteModalOpen(false)}
                 aria-label="Close modal"
-                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-[var(--text-muted)] hover:text-[var(--text)]"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-min text-[var(--text-muted)] hover:text-[var(--text)]"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -439,7 +439,7 @@ export default function PatientSettingsPage() {
                 placeholder="Type DELETE here"
                 value={deleteConfirmInput}
                 onChange={(e) => setDeleteConfirmInput(e.target.value)}
-                className="w-full min-h-[44px] px-4 py-2.5 rounded-xl border border-[var(--disabled-bg)] dark:border-white/15 bg-[var(--surface)] text-base text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-red-500 font-mono uppercase"
+                className="w-full min-h-[44px] px-4 py-2.5 rounded-min border border-[var(--disabled-bg)] dark:border-white/15 bg-[var(--surface)] text-base text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-red-500 font-mono uppercase"
               />
               {deleteError && (
                 <p className="text-[13px] text-red-500 dark:text-red-400 mt-1.5">{deleteError}</p>

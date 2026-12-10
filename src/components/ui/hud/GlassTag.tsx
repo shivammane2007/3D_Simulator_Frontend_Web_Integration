@@ -29,7 +29,7 @@ export interface GlassTagProps {
 export function GlassTag({ label, value, index, className = '' }: GlassTagProps) {
   return (
     <div
-      className={`pointer-events-none inline-flex flex-col gap-0.5 rounded-xl border border-[#D8D0C5]/70 dark:border-white/15 bg-[var(--surface)]/60 dark:bg-[var(--surface)]/75 px-3 py-2 shadow-[0_2px_12px_rgba(44,44,44,0.08)] backdrop-blur-md ${className}`}
+      className={`pointer-events-none inline-flex flex-col gap-0.5 rounded-control border border-[#D8D0C5]/70 dark:border-white/15 bg-[var(--surface)]/60 dark:bg-[var(--surface)]/75 px-3 py-2 shadow-[0_2px_12px_rgba(44,44,44,0.08)] backdrop-blur-md ${className}`}
     >
       <span className="flex items-center gap-1 font-sans text-[9px] font-semibold uppercase tracking-[0.16em] text-[#6C6460] dark:text-[var(--text-muted)]">
         {index != null && (

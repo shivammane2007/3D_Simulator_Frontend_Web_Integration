@@ -63,7 +63,7 @@ export default function PricingPreview() {
         </div>
 
         {/* Patient Credits First Strip */}
-        <div className="mb-10 rounded-[28px] bg-[var(--surface)] border border-black/10 dark:border-white/10 p-6 sm:p-8 shadow-level-1 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div className="mb-10 rounded-card bg-[var(--surface)] border border-black/10 dark:border-white/10 p-6 sm:p-8 shadow-level-1 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="space-y-1.5 max-w-2xl">
             <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-[var(--brand-green)]">
               {t('FOR PATIENTS · 24-HOUR SIMULATOR PASS')}
@@ -96,7 +96,7 @@ export default function PricingPreview() {
               <div
                 key={plan.id}
                 className={cn(
-                  'rounded-[28px] p-8 flex flex-col justify-between transition-all relative',
+                  'rounded-card p-8 flex flex-col justify-between transition-all relative',
                   plan.highlight
                     ? 'bg-[var(--brand-tint-subtle)] text-[var(--text)] border-2 border-[var(--brand-green)] shadow-level-2'
                     : 'bg-[var(--surface)] text-[var(--text)] border border-black/10 dark:border-white/10 shadow-level-1 hover:shadow-level-2'

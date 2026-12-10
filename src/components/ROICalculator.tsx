@@ -291,11 +291,11 @@ export default function ROICalculator({ country = null, cohort = false, forceCur
     }, [annualExtraRevenue, cfg]);
 
     return (
-        <div className="bg-[var(--surface)] border border-black/10 dark:border-white/10 rounded-[24px] overflow-hidden shadow-level-1">
+        <div className="bg-[var(--surface)] border border-black/10 dark:border-white/10 rounded-card overflow-hidden shadow-level-1">
             {/* Header */}
             <div className="px-6 sm:px-8 pt-8 sm:pt-10 pb-6 border-b border-black/10 dark:border-white/10">
                 <div className="flex items-center gap-3 mb-3">
-                    <div className="w-9 h-9 rounded-lg bg-[var(--surface-2)] flex items-center justify-center">
+                    <div className="w-9 h-9 rounded-min bg-[var(--surface-2)] flex items-center justify-center">
                         <TrendingUp className="w-4 h-4 text-[var(--brand-green)]" />
                     </div>
                     <span className="text-[13px] font-semibold text-[var(--brand-green)] font-body tracking-widest uppercase">
@@ -412,7 +412,7 @@ export default function ROICalculator({ country = null, cohort = false, forceCur
 
                     {/* ─── Annual ROI highlight ──────────────────────────────────── */}
                     <div className="mt-6 space-y-4">
-                        <div className="bg-[var(--surface)] border border-[var(--brand-green)]/35 rounded-2xl p-5 shadow-xs">
+                        <div className="bg-[var(--surface)] border border-[var(--brand-green)]/35 rounded-min p-5 shadow-xs">
                             <p className="text-[13px] text-[var(--brand-green)] font-body font-semibold tracking-wider uppercase mb-1">
                                 {t("roi.annualRoiLabel")}
                             </p>

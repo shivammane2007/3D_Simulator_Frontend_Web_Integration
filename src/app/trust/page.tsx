@@ -248,9 +248,9 @@ export default function TrustPage() {
 
         <div className="space-y-6">
           {/* Base simulator claim */}
-          <div className="bg-[var(--surface)] border-l-4 border-[var(--brand-green)] rounded-r-[24px] p-6 sm:p-8 border-y border-r border-black/5 dark:border-white/10 shadow-level-1">
+          <div className="bg-[var(--surface)] border-l-4 border-[var(--brand-green)] rounded-r-card p-6 sm:p-8 border-y border-r border-black/5 dark:border-white/10 shadow-level-1">
             <div className="flex items-start gap-4">
-              <div className="w-12 h-12 rounded-2xl bg-[var(--surface-2)] flex items-center justify-center text-[var(--brand-green)] shrink-0">
+              <div className="w-12 h-12 rounded-min bg-[var(--surface-2)] flex items-center justify-center text-[var(--brand-green)] shrink-0">
                 <Shield className="w-6 h-6" />
               </div>
               <div className="space-y-3">
@@ -260,7 +260,7 @@ export default function TrustPage() {
                 <p className="text-sm text-[var(--text-muted)] leading-relaxed">
                   MediaPipe landmark detection (468 points) and ONNX inference (Depth Anything v2, FairFace) run entirely in the browser using WebAssembly and WebGL. No image bytes are transmitted to Faceify servers during standard simulation. Model weights are fetched once (self-hosted, with CDN fallback) and run locally. Your photo leaves your device only if you turn on the optional AI photoreal preview (sent to a third-party provider) or choose to save a simulation to your account.
                 </p>
-                <p className="text-xs font-mono text-[var(--text-muted)] bg-[var(--surface)] dark:bg-[var(--surface-2)] rounded-xl px-3 py-1.5 inline-block border border-black/5 dark:border-white/10">
+                <p className="text-xs font-mono text-[var(--text-muted)] bg-[var(--surface)] dark:bg-[var(--surface-2)] rounded-min px-3 py-1.5 inline-block border border-black/5 dark:border-white/10">
                   lib/simulation/face-mesh.ts · lib/simulation/depth-v2/depth-v2-inference.ts · lib/simulation/ai-suggestions/ethnicity-ml.ts
                 </p>
               </div>
@@ -268,9 +268,9 @@ export default function TrustPage() {
           </div>
 
           {/* Diffusion path — honest disclosure */}
-          <div className="bg-[var(--surface-2)] border-l-4 border-[var(--teal-decor)] rounded-r-[24px] p-6 sm:p-8 border-y border-r border-[var(--teal-decor)]/30 shadow-level-1">
+          <div className="bg-[var(--surface-2)] border-l-4 border-[var(--teal-decor)] rounded-r-card p-6 sm:p-8 border-y border-r border-[var(--teal-decor)]/30 shadow-level-1">
             <div className="flex items-start gap-4">
-              <div className="w-12 h-12 rounded-2xl bg-[var(--surface)] flex items-center justify-center text-[var(--brand-green)] shrink-0">
+              <div className="w-12 h-12 rounded-min bg-[var(--surface)] flex items-center justify-center text-[var(--brand-green)] shrink-0">
                 <AlertCircle className="w-6 h-6" />
               </div>
               <div className="space-y-3">
@@ -283,7 +283,7 @@ export default function TrustPage() {
                 <p className="text-sm text-[var(--text-muted)] leading-relaxed">
                   US users are blocked at the API route level (HTTP 451). Non-US users — including UK and AU — are exposed to this third-party transmission once they grant explicit AI photo consent. The consent modal is being updated to name Replicate by name and describe the US-based transfer.
                 </p>
-                <p className="text-xs font-mono text-[var(--brand-green)] bg-[var(--surface)]/90 rounded-xl px-3 py-1.5 inline-block border border-[var(--brand-green)]/25">
+                <p className="text-xs font-mono text-[var(--brand-green)] bg-[var(--surface)]/90 rounded-min px-3 py-1.5 inline-block border border-[var(--brand-green)]/25">
                   app/api/simulation/diffusion-preview/route.ts:277 — x-vercel-ip-country === &quot;US&quot; → HTTP 451
                 </p>
               </div>
@@ -312,7 +312,7 @@ export default function TrustPage() {
           {COMPLIANCE_ROWS.map((row) => (
             <div
               key={row.framework}
-              className="bg-[var(--surface)] border border-black/10 dark:border-white/10 rounded-[24px] p-6 shadow-level-1 hover:border-[var(--brand-green)]/25 transition-all"
+              className="bg-[var(--surface)] border border-black/10 dark:border-white/10 rounded-card p-6 shadow-level-1 hover:border-[var(--brand-green)]/25 transition-all"
             >
               <div className="flex items-start justify-between gap-4 mb-3">
                 <h3 className="font-bold text-[var(--text)] text-base leading-snug">
@@ -343,9 +343,9 @@ export default function TrustPage() {
 
         {/* Analytics events vs What is never captured */}
         <div className="grid sm:grid-cols-2 gap-6 mb-8">
-          <div className="bg-[var(--surface)] rounded-[28px] p-6 sm:p-7 border border-black/10 dark:border-white/10 shadow-level-1 space-y-4">
+          <div className="bg-[var(--surface)] rounded-card p-6 sm:p-7 border border-black/10 dark:border-white/10 shadow-level-1 space-y-4">
             <div className="flex items-center gap-3 text-[var(--brand-green)]">
-              <div className="w-10 h-10 rounded-xl bg-[var(--surface-2)] flex items-center justify-center">
+              <div className="w-10 h-10 rounded-min bg-[var(--surface-2)] flex items-center justify-center">
                 <CheckCircle2 className="w-5 h-5" />
               </div>
               <h3 className="font-bold text-sm text-[var(--text)]">
@@ -376,9 +376,9 @@ export default function TrustPage() {
             </ul>
           </div>
 
-          <div className="bg-[var(--surface)] rounded-[28px] p-6 sm:p-7 border border-black/10 dark:border-white/10 shadow-level-1 space-y-4">
+          <div className="bg-[var(--surface)] rounded-card p-6 sm:p-7 border border-black/10 dark:border-white/10 shadow-level-1 space-y-4">
             <div className="flex items-center gap-3 text-red-500">
-              <div className="w-10 h-10 rounded-xl bg-red-50 dark:bg-red-950/50 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-min bg-red-50 dark:bg-red-950/50 flex items-center justify-center">
                 <XCircle className="w-5 h-5" />
               </div>
               <h3 className="font-bold text-sm text-[var(--text)]">
@@ -411,9 +411,9 @@ export default function TrustPage() {
         </div>
 
         {/* Realtime camera note */}
-        <div className="bg-[var(--surface)] border border-black/10 dark:border-white/10 rounded-[24px] p-6 shadow-level-1 mb-6">
+        <div className="bg-[var(--surface)] border border-black/10 dark:border-white/10 rounded-card p-6 shadow-level-1 mb-6">
           <div className="flex items-start gap-4">
-            <div className="w-10 h-10 rounded-xl bg-[var(--surface-2)] flex items-center justify-center text-[var(--brand-green)] shrink-0">
+            <div className="w-10 h-10 rounded-min bg-[var(--surface-2)] flex items-center justify-center text-[var(--brand-green)] shrink-0">
               <Camera className="w-5 h-5" />
             </div>
             <div className="space-y-1.5">
@@ -428,7 +428,7 @@ export default function TrustPage() {
         </div>
 
         {/* Replicate callout */}
-        <div className="bg-[var(--surface-2)] border border-[var(--teal-decor)]/30 rounded-[24px] p-6 shadow-level-1 mb-10 space-y-2">
+        <div className="bg-[var(--surface-2)] border border-[var(--teal-decor)]/30 rounded-card p-6 shadow-level-1 mb-10 space-y-2">
           <p className="text-xs font-bold text-[var(--brand-green)] uppercase tracking-wider">
             Replicate: patient photo transmitted (diffusion path only)
           </p>
@@ -446,7 +446,8 @@ export default function TrustPage() {
             Every vendor that receives data on our behalf. Sub-processor list last reviewed 2026-05-26. We update within 7 days of any vendor change.
           </p>
 
-          <div className="overflow-x-auto bg-[var(--surface)] rounded-[28px] border border-black/10 dark:border-white/10 shadow-level-1 p-4 sm:p-6">
+          <div className="bg-[var(--surface)] rounded-card border border-black/10 dark:border-white/10 shadow-level-1 overflow-hidden">
+            <div className="overflow-x-auto p-4 sm:p-6">
             <table className="w-full text-left text-xs border-collapse min-w-[640px]">
               <thead>
                 <tr className="border-b border-black/10 dark:border-white/10 text-[var(--text)] font-bold">
@@ -488,6 +489,7 @@ export default function TrustPage() {
                 ))}
               </tbody>
             </table>
+            </div>
           </div>
         </div>
       </section>
@@ -506,8 +508,8 @@ export default function TrustPage() {
         </h2>
 
         <div className="grid sm:grid-cols-2 gap-6 mb-6">
-          <div className="bg-[var(--surface)] rounded-[28px] p-6 sm:p-8 border border-black/10 dark:border-white/10 shadow-level-1 space-y-4">
-            <div className="w-12 h-12 rounded-2xl bg-[var(--surface-2)] flex items-center justify-center text-[var(--brand-green)]">
+          <div className="bg-[var(--surface)] rounded-card p-6 sm:p-8 border border-black/10 dark:border-white/10 shadow-level-1 space-y-4">
+            <div className="w-12 h-12 rounded-min bg-[var(--surface-2)] flex items-center justify-center text-[var(--brand-green)]">
               <FileCheck className="w-6 h-6" />
             </div>
             <h3 className="text-base font-bold text-[var(--text)]">
@@ -518,8 +520,8 @@ export default function TrustPage() {
             </p>
           </div>
 
-          <div className="bg-[var(--surface)] rounded-[28px] p-6 sm:p-8 border border-black/10 dark:border-white/10 shadow-level-1 space-y-4">
-            <div className="w-12 h-12 rounded-2xl bg-[var(--surface-2)] flex items-center justify-center text-[var(--brand-green)]">
+          <div className="bg-[var(--surface)] rounded-card p-6 sm:p-8 border border-black/10 dark:border-white/10 shadow-level-1 space-y-4">
+            <div className="w-12 h-12 rounded-min bg-[var(--surface-2)] flex items-center justify-center text-[var(--brand-green)]">
               <Lock className="w-6 h-6" />
             </div>
             <h3 className="text-base font-bold text-[var(--text)]">
@@ -531,7 +533,7 @@ export default function TrustPage() {
           </div>
         </div>
 
-        <div className="bg-[var(--surface)] border border-[var(--brand-green)]/25 rounded-[24px] p-6 shadow-level-1 space-y-2">
+        <div className="bg-[var(--surface)] border border-[var(--brand-green)]/25 rounded-card p-6 shadow-level-1 space-y-2">
           <p className="text-xs font-bold text-[var(--brand-green)] uppercase tracking-wider">
             Diffusion path: explicit AI photo consent
           </p>
@@ -554,7 +556,7 @@ export default function TrustPage() {
           Security contact and DPIA
         </h2>
 
-        <div className="bg-[var(--surface)] rounded-[28px] p-7 sm:p-9 border border-black/10 dark:border-white/10 shadow-level-1 space-y-5">
+        <div className="bg-[var(--surface)] rounded-card p-7 sm:p-9 border border-black/10 dark:border-white/10 shadow-level-1 space-y-5">
           <p className="text-base text-[var(--text-muted)] leading-relaxed">
             Security questions, BAA and DPA requests, vulnerability disclosure, and procurement questionnaires:
           </p>
@@ -593,9 +595,9 @@ export default function TrustPage() {
           {ROADMAP_ITEMS.map((r) => (
             <div
               key={r.item}
-              className="flex items-start gap-4 bg-[var(--surface)] border border-black/10 dark:border-white/10 rounded-[20px] p-5 shadow-level-1 hover:border-[var(--brand-green)]/25 transition-all"
+              className="flex items-start gap-4 bg-[var(--surface)] border border-black/10 dark:border-white/10 rounded-card p-5 shadow-level-1 hover:border-[var(--brand-green)]/25 transition-all"
             >
-              <div className="w-8 h-8 rounded-xl bg-[var(--surface-2)] flex items-center justify-center text-[var(--brand-green)] shrink-0 mt-0.5">
+              <div className="w-8 h-8 rounded-min bg-[var(--surface-2)] flex items-center justify-center text-[var(--brand-green)] shrink-0 mt-0.5">
                 <Clock className="w-4 h-4" />
               </div>
               <div className="space-y-1">
@@ -613,7 +615,7 @@ export default function TrustPage() {
 
       {/* ── Regulatory Disclaimer & Cross Links ── */}
       <section className="container-master relative z-10 max-w-3xl mx-auto px-4">
-        <div className="bg-[var(--surface)] rounded-[32px] p-8 sm:p-10 border border-black/10 dark:border-white/10 shadow-level-1 space-y-6 text-center">
+        <div className="bg-[var(--surface)] rounded-panel p-8 sm:p-10 border border-black/10 dark:border-white/10 shadow-level-1 space-y-6 text-center">
           <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed max-w-2xl mx-auto">
             Faceify Labs is an educational visual planning tool designed to facilitate patient-surgeon communication. It is{' '}
             <span className="font-semibold text-[var(--text)]">

@@ -58,13 +58,13 @@ function ScoreCard({ harmony, proportionsScore, symmetry, faceShape, t }: ScoreC
       {gauges.map(({ label, value, index }) => (
         <div
           key={label}
-          className="flex flex-col items-center gap-3 rounded-2xl border border-[#EDE8E0] dark:border-white/10 bg-white dark:bg-[var(--surface)] p-4 text-center shadow-sm"
+          className="flex flex-col items-center gap-3 rounded-subcard border border-[#EDE8E0] dark:border-white/10 bg-white dark:bg-[var(--surface)] p-4 text-center shadow-sm"
         >
           <RadialGauge value={value} label={label} suffix={t('outOf100')} color={gaugeColor(value)} />
           <HudLabel index={index}>{label}</HudLabel>
         </div>
       ))}
-      <div className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-[#EDE8E0] dark:border-white/10 bg-white dark:bg-[var(--surface)] p-4 text-center shadow-sm">
+      <div className="flex flex-col items-center justify-center gap-2 rounded-subcard border border-[#EDE8E0] dark:border-white/10 bg-white dark:bg-[var(--surface)] p-4 text-center shadow-sm">
         <HudLabel index={4}>{t('faceShape')}</HudLabel>
         <p className="font-serif text-2xl font-bold text-[#2C2C2C] dark:text-[var(--text)]">
           {faceShapeLabels[faceShape]}
@@ -327,7 +327,7 @@ export function FaceAnalyser() {
       {step === 'upload' && (
         <div>
           {error && (
-            <div className="mb-4 p-4 bg-red-50 border border-red-200 rounded-2xl text-red-700 text-sm">
+            <div className="mb-4 p-4 bg-red-50 border border-red-200 rounded-subcard text-red-700 text-sm">
               {error}
             </div>
           )}
@@ -370,7 +370,7 @@ export function FaceAnalyser() {
           <IntendedUseNotice className="mb-5" />
 
           {/* Tab navigation */}
-          <div role="tablist" className="flex gap-1 bg-[var(--surface-2)] p-1 rounded-xl mb-6 border border-black/5 dark:border-white/10">
+          <div role="tablist" className="flex gap-1 bg-[var(--surface-2)] p-1 rounded-control mb-6 border border-black/5 dark:border-white/10">
             {TABS.map((tab) => (
               <button
                 key={tab.id}
@@ -379,7 +379,7 @@ export function FaceAnalyser() {
                 aria-controls={`tabpanel-${tab.id}`}
                 id={`tab-${tab.id}`}
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex-1 min-h-[44px] py-2.5 px-3 text-[13px] sm:text-sm font-semibold rounded-lg transition-all cursor-pointer ${
+                className={`flex-1 min-h-[44px] py-2.5 px-3 text-[13px] sm:text-sm font-semibold rounded-compact transition-all cursor-pointer ${
                   activeTab === tab.id
                     ? 'bg-[var(--brand-green)] text-[var(--on-brand-green)] shadow-sm'
                     : 'text-[var(--text-muted)] hover:text-[var(--text)]'

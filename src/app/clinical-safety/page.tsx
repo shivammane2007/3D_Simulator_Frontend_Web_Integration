@@ -48,9 +48,9 @@ export default function ClinicalSafetyPage() {
 
         {/* The single most important claim */}
         <section className={SECTION}>
-          <div className="bg-[var(--surface)] border-l-4 border-[var(--brand-green)] rounded-r-[24px] p-6 md:p-8 border-y border-r border-black/5 dark:border-white/10 shadow-level-1">
+          <div className="bg-[var(--surface)] border-l-4 border-[var(--brand-green)] rounded-r-card p-6 md:p-8 border-y border-r border-black/5 dark:border-white/10 shadow-level-1">
             <div className="flex items-start gap-4">
-              <div className="w-12 h-12 rounded-2xl bg-[var(--surface-2)] flex items-center justify-center text-[var(--brand-green)] shrink-0 mt-0.5">
+              <div className="w-12 h-12 rounded-min bg-[var(--surface-2)] flex items-center justify-center text-[var(--brand-green)] shrink-0 mt-0.5">
                 <Eye className="w-6 h-6" />
               </div>
               <div className="space-y-2">
@@ -67,7 +67,7 @@ export default function ClinicalSafetyPage() {
 
         {/* What we are */}
         <section className={SECTION}>
-          <div className="bg-[var(--surface)] rounded-[28px] p-6 md:p-8 border border-black/10 dark:border-white/10 shadow-level-1 space-y-4">
+          <div className="bg-[var(--surface)] rounded-card p-6 md:p-8 border border-black/10 dark:border-white/10 shadow-level-1 space-y-4">
             <h2 className="text-2xl md:text-3xl font-display font-normal text-[var(--text)]">
               What Faceify is
             </h2>
@@ -82,7 +82,7 @@ export default function ClinicalSafetyPage() {
 
         {/* What we are not */}
         <section className={SECTION}>
-          <div className="bg-[var(--surface)] rounded-[28px] p-6 md:p-8 border border-black/10 dark:border-white/10 shadow-level-1 space-y-4">
+          <div className="bg-[var(--surface)] rounded-card p-6 md:p-8 border border-black/10 dark:border-white/10 shadow-level-1 space-y-4">
             <h2 className="text-2xl md:text-3xl font-display font-normal text-[var(--text)]">
               What Faceify is not
             </h2>
@@ -105,7 +105,7 @@ export default function ClinicalSafetyPage() {
 
         {/* Privacy claim */}
         <section className={SECTION}>
-          <div className="bg-[var(--surface)] rounded-[28px] p-6 md:p-8 border border-black/10 dark:border-white/10 shadow-level-1 space-y-4">
+          <div className="bg-[var(--surface)] rounded-card p-6 md:p-8 border border-black/10 dark:border-white/10 shadow-level-1 space-y-4">
             <h2 className="text-2xl md:text-3xl font-display font-normal text-[var(--text)]">
               Patient data &amp; privacy
             </h2>
@@ -123,9 +123,9 @@ export default function ClinicalSafetyPage() {
 
         {/* Validation status */}
         <section className={SECTION}>
-          <div className="bg-[var(--surface)] rounded-[28px] p-6 md:p-8 border border-black/10 dark:border-white/10 shadow-level-1 space-y-4">
+          <div className="bg-[var(--surface)] rounded-card p-6 md:p-8 border border-black/10 dark:border-white/10 shadow-level-1 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[var(--surface-2)] flex items-center justify-center text-[var(--brand-green)]">
+              <div className="w-10 h-10 rounded-min bg-[var(--surface-2)] flex items-center justify-center text-[var(--brand-green)]">
                 <FlaskConical className="w-5 h-5" />
               </div>
               <h2 className="text-2xl md:text-3xl font-display font-normal text-[var(--text)]">
@@ -149,9 +149,9 @@ export default function ClinicalSafetyPage() {
 
         {/* Advisory */}
         <section className={SECTION}>
-          <div className="bg-[var(--surface)] rounded-[28px] p-6 md:p-8 border border-black/10 dark:border-white/10 shadow-level-1 space-y-4">
+          <div className="bg-[var(--surface)] rounded-card p-6 md:p-8 border border-black/10 dark:border-white/10 shadow-level-1 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[var(--surface-2)] flex items-center justify-center text-[var(--brand-green)]">
+              <div className="w-10 h-10 rounded-min bg-[var(--surface-2)] flex items-center justify-center text-[var(--brand-green)]">
                 <ShieldCheck className="w-5 h-5" />
               </div>
               <h2 className="text-2xl md:text-3xl font-display font-normal text-[var(--text)]">
@@ -177,9 +177,9 @@ export default function ClinicalSafetyPage() {
         {/* Complaint channel */}
         <section className={SECTION}>
           <div className="space-y-4">
-            <div className="bg-[var(--surface)] rounded-[28px] p-6 md:p-8 border border-black/10 dark:border-white/10 shadow-level-1 space-y-4">
+            <div className="bg-[var(--surface)] rounded-card p-6 md:p-8 border border-black/10 dark:border-white/10 shadow-level-1 space-y-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[var(--surface-2)] flex items-center justify-center text-[var(--brand-green)]">
+                <div className="w-10 h-10 rounded-min bg-[var(--surface-2)] flex items-center justify-center text-[var(--brand-green)]">
                   <AlertTriangle className="w-5 h-5" />
                 </div>
                 <h2 className="text-2xl md:text-3xl font-display font-normal text-[var(--text)]">
@@ -210,7 +210,7 @@ export default function ClinicalSafetyPage() {
 
         {/* Footer cross-links */}
         <section className={SECTION}>
-          <div className="bg-[var(--surface)] rounded-[28px] p-6 sm:p-8 border border-black/10 dark:border-white/10 shadow-level-1 text-center">
+          <div className="bg-[var(--surface)] rounded-card p-6 sm:p-8 border border-black/10 dark:border-white/10 shadow-level-1 text-center">
             <p className="text-xs sm:text-sm text-[var(--text-muted)]">
               Related:{' '}
               <Link

@@ -31,7 +31,7 @@ export default function ExecutiveDirectorPage() {
           <div className="grid md:grid-cols-[280px_1fr] gap-12 items-center">
             {/* Avatar / Portrait */}
             <div className="space-y-4 text-center">
-              <div className="w-52 h-52 mx-auto rounded-[var(--radius-2xl)] bg-gradient-to-br from-[var(--accent-soft)] to-[var(--surface-muted)] border-2 border-[var(--border)] flex items-center justify-center text-4xl font-black font-display text-[var(--accent)] shadow-sm">
+              <div className="w-52 h-52 mx-auto rounded-card bg-gradient-to-br from-[var(--accent-soft)] to-[var(--surface-muted)] border-2 border-[var(--border)] flex items-center justify-center text-4xl font-black font-display text-[var(--accent)] shadow-sm">
                 VG
               </div>
               <div>

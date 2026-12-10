@@ -57,7 +57,7 @@ export default function DemographicsSelector({
   }`;
 
   return (
-    <div className="mb-6 rounded-2xl border border-[#D8D0C5]/70 dark:border-white/10 bg-white dark:bg-[var(--surface)] p-4">
+    <div className="mb-6 rounded-subcard border border-[#D8D0C5]/70 dark:border-white/10 bg-white dark:bg-[var(--surface)] p-4">
       <button
         onClick={() => setExpanded((e) => !e)}
         className="flex w-full items-center justify-between text-left"

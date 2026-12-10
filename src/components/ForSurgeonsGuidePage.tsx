@@ -166,7 +166,7 @@ export default function ForSurgeonsGuidePage() {
                             <MarketingCard hover>
                                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-4">
                                     <div className="flex items-center gap-4">
-                                        <div className="w-10 h-10 rounded-xl bg-sage/10 flex items-center justify-center shrink-0">
+                                        <div className="w-10 h-10 rounded-min bg-sage/10 flex items-center justify-center shrink-0">
                                             <step.icon className="w-5 h-5 text-sage" />
                                         </div>
                                         <div>
@@ -202,7 +202,7 @@ export default function ForSurgeonsGuidePage() {
                     {scenarios.map((scenario, i) => (
                         <motion.div key={scenario.title} {...stagger(i)}>
                             <MarketingCard hover className="h-full">
-                                <div className="w-10 h-10 rounded-xl bg-sage/10 flex items-center justify-center mb-4">
+                                <div className="w-10 h-10 rounded-min bg-sage/10 flex items-center justify-center mb-4">
                                     <scenario.icon className="w-5 h-5 text-sage" />
                                 </div>
                                 <h3 className="text-xl font-normal text-ink mb-2 font-headline">
@@ -285,7 +285,7 @@ export default function ForSurgeonsGuidePage() {
                     {...fadeUp}
                     transition={{ duration: 0.5 }}
                 >
-                    <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-sage/10 mb-6">
+                    <div className="inline-flex items-center justify-center w-12 h-12 rounded-control bg-sage/10 mb-6">
                         <Smartphone className="w-6 h-6 text-sage" />
                     </div>
                     <h2 className="text-2xl sm:text-3xl font-headline font-normal text-ink mb-4">
@@ -300,7 +300,7 @@ export default function ForSurgeonsGuidePage() {
             {/* Final CTA — solid sage green panel with white button + green text */}
             <MarketingSection variant="white">
                 <motion.div
-                    className="max-w-3xl mx-auto text-center bg-[var(--brand-panel)] text-white rounded-[24px] p-10 sm:p-16 relative overflow-hidden shadow-level-2"
+                    className="max-w-3xl mx-auto text-center bg-[var(--brand-panel)] text-white rounded-card p-10 sm:p-16 relative overflow-hidden shadow-level-2"
                     {...fadeUp}
                 >
                     <div className="relative z-10">

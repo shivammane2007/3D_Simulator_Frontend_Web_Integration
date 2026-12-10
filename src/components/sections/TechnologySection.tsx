@@ -58,7 +58,7 @@ export default function TechnologySection() {
           {techFeatures.map((feat, idx) => (
             <div
               key={idx}
-              className="bg-[var(--surface)] rounded-[32px] p-8 border border-black/5 dark:border-white/10 shadow-level-1 flex flex-col justify-between space-y-6 hover:shadow-level-2 transition-all"
+              className="bg-[var(--surface)] rounded-panel p-8 border border-black/5 dark:border-white/10 shadow-level-1 flex flex-col justify-between space-y-6 hover:shadow-level-2 transition-all"
             >
               <div className="space-y-4">
                 <div className="w-12 h-12 rounded-full bg-[var(--surface)] dark:bg-[var(--surface-2)] shadow-level-1 flex items-center justify-center">
@@ -83,7 +83,7 @@ export default function TechnologySection() {
         </div>
 
         {/* NVIDIA Inception Strip */}
-        <div className="bg-[var(--surface)] rounded-[24px] p-6 border border-black/5 dark:border-white/10 shadow-level-1 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="bg-[var(--surface)] rounded-card p-6 border border-black/5 dark:border-white/10 shadow-level-1 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-full bg-[#76b900] flex items-center justify-center text-white text-sm font-black shrink-0">
               N

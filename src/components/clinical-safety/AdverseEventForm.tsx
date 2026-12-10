@@ -74,9 +74,9 @@ export default function AdverseEventForm() {
 
   if (reportId) {
     return (
-      <div className="bg-[var(--surface)] border border-[var(--brand-green)]/30 rounded-[24px] p-6 sm:p-7 shadow-level-1">
+      <div className="bg-[var(--surface)] border border-[var(--brand-green)]/30 rounded-card p-6 sm:p-7 shadow-level-1">
         <div className="flex items-start gap-4">
-          <div className="w-10 h-10 rounded-xl bg-[var(--surface-2)] flex items-center justify-center text-[var(--brand-green)] shrink-0 mt-0.5">
+          <div className="w-10 h-10 rounded-min bg-[var(--surface-2)] flex items-center justify-center text-[var(--brand-green)] shrink-0 mt-0.5">
             <CheckCircle2 className="w-5 h-5" />
           </div>
           <div className="space-y-2">
@@ -84,7 +84,7 @@ export default function AdverseEventForm() {
               Thank you. Your report is in our clinical queue.
             </p>
             <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
-              Reference: <code className="font-mono font-bold text-[var(--brand-green)] bg-[var(--surface-2)] px-2 py-0.5 rounded border border-black/10 dark:border-white/15">{reportId}</code>. Our medical-affairs team aims to acknowledge within 1 business day and to respond (correction, takedown, or escalation) within 5. For urgent clinical issues, also email{' '}
+              Reference: <code className="font-mono font-bold text-[var(--brand-green)] bg-[var(--surface-2)] px-2 py-0.5 rounded-min border border-black/10 dark:border-white/15">{reportId}</code>. Our medical-affairs team aims to acknowledge within 1 business day and to respond (correction, takedown, or escalation) within 5. For urgent clinical issues, also email{' '}
               <a
                 href="mailto:safety@faceifylabs.com"
                 className="text-[var(--text)] font-semibold underline hover:text-[var(--action-link)] transition-colors"
@@ -102,7 +102,7 @@ export default function AdverseEventForm() {
   return (
     <form
       onSubmit={onSubmit}
-      className="bg-[var(--surface)] border border-black/10 dark:border-white/10 rounded-[28px] p-6 sm:p-8 shadow-level-1 space-y-4"
+      className="bg-[var(--surface)] border border-black/10 dark:border-white/10 rounded-card p-6 sm:p-8 shadow-level-1 space-y-4"
     >
       <div>
         <label
@@ -119,7 +119,7 @@ export default function AdverseEventForm() {
           maxLength={4000}
           placeholder="Describe what you experienced or noticed. Don't include patient photos or medical record numbers — we don't need them and we don't want them."
           required
-          className="w-full px-3.5 py-2.5 border border-black/10 dark:border-white/15 rounded-xl text-xs sm:text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--focus-ring)] focus:ring-1 focus:ring-[var(--focus-ring)] transition-all bg-[var(--surface)] dark:bg-[var(--surface-2)]"
+          className="w-full px-3.5 py-2.5 border border-black/10 dark:border-white/15 rounded-min text-xs sm:text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--focus-ring)] focus:ring-1 focus:ring-[var(--focus-ring)] transition-all bg-[var(--surface)] dark:bg-[var(--surface-2)]"
         />
       </div>
 
@@ -135,7 +135,7 @@ export default function AdverseEventForm() {
             id="aeCategory"
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            className="w-full px-3.5 py-2.5 border border-black/10 dark:border-white/15 rounded-xl text-xs sm:text-sm text-[var(--text)] bg-[var(--surface)] dark:bg-[var(--surface-2)] focus:outline-none focus:border-[var(--focus-ring)] focus:ring-1 focus:ring-[var(--focus-ring)] transition-all cursor-pointer"
+            className="w-full px-3.5 py-2.5 border border-black/10 dark:border-white/15 rounded-min text-xs sm:text-sm text-[var(--text)] bg-[var(--surface)] dark:bg-[var(--surface-2)] focus:outline-none focus:border-[var(--focus-ring)] focus:ring-1 focus:ring-[var(--focus-ring)] transition-all cursor-pointer"
           >
             <option value="">Choose one&hellip;</option>
             {CATEGORIES.map((c) => (
@@ -160,7 +160,7 @@ export default function AdverseEventForm() {
             onChange={(e) => setRelatedUrl(e.target.value)}
             placeholder="https://www.faceifylabs.com/..."
             maxLength={500}
-            className="w-full px-3.5 py-2.5 border border-black/10 dark:border-white/15 rounded-xl text-xs sm:text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] bg-[var(--surface)] dark:bg-[var(--surface-2)] focus:outline-none focus:border-[var(--focus-ring)] focus:ring-1 focus:ring-[var(--focus-ring)] transition-all"
+            className="w-full px-3.5 py-2.5 border border-black/10 dark:border-white/15 rounded-min text-xs sm:text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] bg-[var(--surface)] dark:bg-[var(--surface-2)] focus:outline-none focus:border-[var(--focus-ring)] focus:ring-1 focus:ring-[var(--focus-ring)] transition-all"
           />
         </div>
       </div>
@@ -179,7 +179,7 @@ export default function AdverseEventForm() {
           onChange={(e) => setContactEmail(e.target.value)}
           placeholder="you@example.com"
           maxLength={200}
-          className="w-full px-3.5 py-2.5 border border-black/10 dark:border-white/15 rounded-xl text-xs sm:text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] bg-[var(--surface)] dark:bg-[var(--surface-2)] focus:outline-none focus:border-[var(--focus-ring)] focus:ring-1 focus:ring-[var(--focus-ring)] transition-all"
+          className="w-full px-3.5 py-2.5 border border-black/10 dark:border-white/15 rounded-min text-xs sm:text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] bg-[var(--surface)] dark:bg-[var(--surface-2)] focus:outline-none focus:border-[var(--focus-ring)] focus:ring-1 focus:ring-[var(--focus-ring)] transition-all"
         />
         <p className="mt-1 text-[11px] text-[var(--text-muted)]">
           You can stay anonymous. We will only use your email to follow up on this clinical report.
@@ -187,7 +187,7 @@ export default function AdverseEventForm() {
       </div>
 
       {error && (
-        <div className="p-3.5 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-500/30 rounded-xl flex items-start gap-2.5 text-xs text-red-700 dark:text-red-300">
+        <div className="p-3.5 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-500/30 rounded-min flex items-start gap-2.5 text-xs text-red-700 dark:text-red-300">
           <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0" />
           <span>{error}</span>
         </div>

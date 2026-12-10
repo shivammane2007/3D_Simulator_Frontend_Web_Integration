@@ -150,7 +150,7 @@ export default function DemoRequestForm({ isOpen, onClose, source = "modal" }: D
                             role="dialog"
                             aria-modal="true"
                             aria-labelledby="demo-modal-title"
-                            className="bg-[var(--surface)] border border-black/5 dark:border-white/10 rounded-2xl shadow-2xl w-full max-h-[90vh] overflow-y-auto focus:outline-none"
+                            className="bg-[var(--surface)] border border-black/5 dark:border-white/10 rounded-card shadow-2xl w-full max-h-[90vh] overflow-y-auto focus:outline-none"
                             onClick={(e) => e.stopPropagation()}
                         >
                             {/* Header */}
@@ -163,7 +163,7 @@ export default function DemoRequestForm({ isOpen, onClose, source = "modal" }: D
                                     type="button"
                                     onClick={handleClose}
                                     aria-label="Close demo request form"
-                                    className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg hover:bg-[var(--surface-2)] transition-colors text-[var(--text-muted)] hover:text-[var(--text)] cursor-pointer"
+                                    className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-min hover:bg-[var(--surface-2)] transition-colors text-[var(--text-muted)] hover:text-[var(--text)] cursor-pointer"
                                 >
                                     <X className="w-5 h-5" aria-hidden="true" />
                                 </button>
@@ -200,7 +200,7 @@ export default function DemoRequestForm({ isOpen, onClose, source = "modal" }: D
                                             value={formData.fullName}
                                             onChange={(e) => setFormData((d) => ({ ...d, fullName: e.target.value }))}
                                             placeholder="Dr. Jane Smith"
-                                            className="w-full min-h-[44px] border border-slate-200 dark:border-white/15 bg-[var(--surface)] dark:bg-[var(--surface-2)] rounded-lg px-4 py-2.5 text-base text-[var(--text)] placeholder:text-slate-400 dark:placeholder:text-[var(--text-muted)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring)]/30 focus:border-[var(--focus-ring)] transition-all"
+                                            className="w-full min-h-[44px] border border-slate-200 dark:border-white/15 bg-[var(--surface)] dark:bg-[var(--surface-2)] rounded-min px-4 py-2.5 text-base text-[var(--text)] placeholder:text-slate-400 dark:placeholder:text-[var(--text-muted)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring)]/30 focus:border-[var(--focus-ring)] transition-all"
                                         />
                                         {submitted && !formData.fullName.trim() && (
                                             <p className="mt-1 text-[13px] text-red-500">Full name is required</p>
@@ -219,7 +219,7 @@ export default function DemoRequestForm({ isOpen, onClose, source = "modal" }: D
                                             value={formData.email}
                                             onChange={(e) => setFormData((d) => ({ ...d, email: e.target.value }))}
                                             placeholder="dr.smith@clinic.com"
-                                            className="w-full min-h-[44px] border border-slate-200 dark:border-white/15 bg-[var(--surface)] dark:bg-[var(--surface-2)] rounded-lg px-4 py-2.5 text-base text-[var(--text)] placeholder:text-slate-400 dark:placeholder:text-[var(--text-muted)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring)]/30 focus:border-[var(--focus-ring)] transition-all"
+                                            className="w-full min-h-[44px] border border-slate-200 dark:border-white/15 bg-[var(--surface)] dark:bg-[var(--surface-2)] rounded-min px-4 py-2.5 text-base text-[var(--text)] placeholder:text-slate-400 dark:placeholder:text-[var(--text-muted)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring)]/30 focus:border-[var(--focus-ring)] transition-all"
                                         />
                                         {submitted && !formData.email.trim() && (
                                             <p className="mt-1 text-[13px] text-red-500">Professional email is required</p>
@@ -261,7 +261,7 @@ export default function DemoRequestForm({ isOpen, onClose, source = "modal" }: D
                                             value={formData.practiceName}
                                             onChange={(e) => setFormData((d) => ({ ...d, practiceName: e.target.value }))}
                                             placeholder="Smith Aesthetics"
-                                            className="w-full min-h-[44px] border border-slate-200 dark:border-white/15 bg-[var(--surface)] dark:bg-[var(--surface-2)] rounded-lg px-4 py-2.5 text-base text-[var(--text)] placeholder:text-slate-400 dark:placeholder:text-[var(--text-muted)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring)]/30 focus:border-[var(--focus-ring)] transition-all"
+                                            className="w-full min-h-[44px] border border-slate-200 dark:border-white/15 bg-[var(--surface)] dark:bg-[var(--surface-2)] rounded-min px-4 py-2.5 text-base text-[var(--text)] placeholder:text-slate-400 dark:placeholder:text-[var(--text-muted)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring)]/30 focus:border-[var(--focus-ring)] transition-all"
                                         />
                                     </div>
 
@@ -275,7 +275,7 @@ export default function DemoRequestForm({ isOpen, onClose, source = "modal" }: D
                                                 id="demo-role"
                                                 value={formData.role}
                                                 onChange={(e) => setFormData((d) => ({ ...d, role: e.target.value }))}
-                                                className="w-full min-h-[44px] border border-slate-200 dark:border-white/15 rounded-lg px-4 py-2.5 text-base text-[var(--text)] focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring)]/30 focus:border-[var(--focus-ring)] transition-all bg-[var(--surface)] dark:bg-[var(--surface-2)]"
+                                                className="w-full min-h-[44px] border border-slate-200 dark:border-white/15 rounded-min px-4 py-2.5 text-base text-[var(--text)] focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring)]/30 focus:border-[var(--focus-ring)] transition-all bg-[var(--surface)] dark:bg-[var(--surface-2)]"
                                             >
                                                 <option value="Surgeon">Surgeon</option>
                                                 <option value="Clinic Owner">Clinic Owner</option>
@@ -292,7 +292,7 @@ export default function DemoRequestForm({ isOpen, onClose, source = "modal" }: D
                                                 id="demo-procedures"
                                                 value={formData.proceduresPerMonth}
                                                 onChange={(e) => setFormData((d) => ({ ...d, proceduresPerMonth: e.target.value }))}
-                                                className="w-full min-h-[44px] border border-slate-200 dark:border-white/15 rounded-lg px-4 py-2.5 text-base text-[var(--text)] focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring)]/30 focus:border-[var(--focus-ring)] transition-all appearance-none cursor-pointer bg-[var(--surface)] dark:bg-[var(--surface-2)]"
+                                                className="w-full min-h-[44px] border border-slate-200 dark:border-white/15 rounded-min px-4 py-2.5 text-base text-[var(--text)] focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring)]/30 focus:border-[var(--focus-ring)] transition-all appearance-none cursor-pointer bg-[var(--surface)] dark:bg-[var(--surface-2)]"
                                             >
                                                 <option value="">Select...</option>
                                                 <option value="1-10">1 - 10</option>
@@ -314,7 +314,7 @@ export default function DemoRequestForm({ isOpen, onClose, source = "modal" }: D
                                             value={formData.message}
                                             onChange={(e) => setFormData((d) => ({ ...d, message: e.target.value }))}
                                             placeholder="Tell us about your practice or any specific procedures you're interested in..."
-                                            className="w-full border border-slate-200 dark:border-white/15 bg-[var(--surface)] dark:bg-[var(--surface-2)] rounded-lg px-4 py-2.5 text-base text-[var(--text)] placeholder:text-slate-400 dark:placeholder:text-[var(--text-muted)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring)]/30 focus:border-[var(--focus-ring)] transition-all resize-none"
+                                            className="w-full border border-slate-200 dark:border-white/15 bg-[var(--surface)] dark:bg-[var(--surface-2)] rounded-min px-4 py-2.5 text-base text-[var(--text)] placeholder:text-slate-400 dark:placeholder:text-[var(--text-muted)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring)]/30 focus:border-[var(--focus-ring)] transition-all resize-none"
                                         />
                                     </div>
 

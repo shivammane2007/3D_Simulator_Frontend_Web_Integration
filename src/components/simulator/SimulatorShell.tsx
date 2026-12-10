@@ -41,7 +41,7 @@ export default function SimulatorShell({ initialProcedureSlug = 'rhinoplasty' }:
   };
 
   return (
-    <div className="bg-[var(--surface)] border border-black/5 dark:border-white/10 rounded-[40px] shadow-level-2 overflow-hidden">
+    <div className="bg-[var(--surface)] border border-black/5 dark:border-white/10 rounded-panel shadow-level-2 overflow-hidden">
       {/* Top Bar */}
       <div className="bg-[var(--surface)] border-b border-black/5 dark:border-white/10 p-5 md:px-8 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
@@ -95,6 +95,7 @@ export default function SimulatorShell({ initialProcedureSlug = 'rhinoplasty' }:
             <BeforeAfterSlider
               procedureTitle={`${currentProcedure.name} Preview`}
               transformationIntensity={slider1}
+              className="rounded-compact md:rounded-min"
             />
 
             {/* 468 Landmark Mesh Overlay SVG */}
@@ -165,7 +166,7 @@ export default function SimulatorShell({ initialProcedureSlug = 'rhinoplasty' }:
                 max="100"
                 value={slider1}
                 onChange={(e) => setSlider1(Number(e.target.value))}
-                className="w-full sim-slider accent-[var(--brand-green)] h-1.5 bg-[var(--disabled-bg)] rounded-lg appearance-none cursor-pointer"
+                className="w-full sim-slider accent-[var(--brand-green)] h-1.5 bg-[var(--disabled-bg)] rounded-full appearance-none cursor-pointer"
               />
               <div className="flex justify-between text-[13px] text-[var(--text-muted)]">
                 <span>Conservative</span>
@@ -185,7 +186,7 @@ export default function SimulatorShell({ initialProcedureSlug = 'rhinoplasty' }:
                 max="100"
                 value={slider2}
                 onChange={(e) => setSlider2(Number(e.target.value))}
-                className="w-full sim-slider accent-[var(--brand-green)] h-1.5 bg-[var(--disabled-bg)] rounded-lg appearance-none cursor-pointer"
+                className="w-full sim-slider accent-[var(--brand-green)] h-1.5 bg-[var(--disabled-bg)] rounded-full appearance-none cursor-pointer"
               />
             </div>
 
@@ -201,7 +202,7 @@ export default function SimulatorShell({ initialProcedureSlug = 'rhinoplasty' }:
                 max="100"
                 value={slider3}
                 onChange={(e) => setSlider3(Number(e.target.value))}
-                className="w-full sim-slider accent-[var(--brand-green)] h-1.5 bg-[var(--disabled-bg)] rounded-lg appearance-none cursor-pointer"
+                className="w-full sim-slider accent-[var(--brand-green)] h-1.5 bg-[var(--disabled-bg)] rounded-full appearance-none cursor-pointer"
               />
             </div>
 
@@ -231,7 +232,7 @@ export default function SimulatorShell({ initialProcedureSlug = 'rhinoplasty' }:
           </div>
 
           {/* Clinical Disclaimer Notice */}
-          <div className="p-4 rounded-[20px] bg-[var(--surface-2)] border border-[var(--teal-decor)]/25 text-[13px] text-[var(--text-muted)] space-y-1 shadow-level-1">
+          <div className="p-4 rounded-compact md:rounded-min bg-[var(--surface-2)] border border-[var(--teal-decor)]/25 text-[13px] text-[var(--text-muted)] space-y-1 shadow-level-1">
             <div className="flex items-center gap-1.5 text-[var(--brand-green)] font-bold">
               <ShieldAlert className="w-3.5 h-3.5 shrink-0" />
               <span>Medical Disclaimer</span>

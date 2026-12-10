@@ -85,7 +85,7 @@ export default function ProcedureCostEstimator({
                         </h2>
                     </div>
 
-                    <div className="bg-warm border border-black/10 dark:border-white/10 rounded-2xl p-6 md:p-8 shadow-sm">
+                    <div className="bg-warm border border-black/10 dark:border-white/10 rounded-subcard p-6 md:p-8 shadow-sm">
                         <label className="block">
                             <span className="text-[13px] font-body font-semibold text-[var(--text-muted)] uppercase tracking-wider mb-2 flex items-center gap-1.5">
                                 <MapPin className="w-3.5 h-3.5 text-[var(--brand-green)]" aria-hidden="true" />
@@ -95,7 +95,7 @@ export default function ProcedureCostEstimator({
                                 <select
                                     value={city}
                                     onChange={(e) => setCity(e.target.value)}
-                                    className="w-full min-h-[48px] appearance-none bg-[var(--surface)] border border-black/15 dark:border-white/15 rounded-xl px-4 py-3 pr-10 text-base font-body text-[var(--text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] focus-visible:border-[var(--focus-ring)] transition-colors"
+                                    className="w-full min-h-[48px] appearance-none bg-[var(--surface)] border border-black/15 dark:border-white/15 rounded-min px-4 py-3 pr-10 text-base font-body text-[var(--text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] focus-visible:border-[var(--focus-ring)] transition-colors"
                                     aria-label={L.cityAriaLabel}
                                 >
                                     {ESTIMATOR_CITIES.map((c) => (

@@ -27,7 +27,7 @@ export default function TermsPage() {
 
       <Section background="muted">
         <Container>
-          <div className="max-w-3xl mx-auto bg-[var(--surface)] p-8 md:p-12 rounded-[var(--radius-2xl)] border border-[var(--border)] shadow-xs space-y-8 text-xs md:text-sm text-[var(--foreground-muted)] leading-relaxed">
+          <div className="max-w-3xl mx-auto bg-[var(--surface)] p-8 md:p-12 rounded-card border border-[var(--border)] shadow-xs space-y-8 text-xs md:text-sm text-[var(--foreground-muted)] leading-relaxed">
             <div className="space-y-3">
               <h2 className="text-lg font-bold font-display text-[var(--foreground)]">
                 1. Medical &amp; Clinical Visualization Disclaimer

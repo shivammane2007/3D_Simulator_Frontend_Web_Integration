@@ -321,7 +321,7 @@ export default function ForPatientsPage() {
             {steps.map((st) => (
               <div
                 key={st.step}
-                className="bg-[var(--surface)] dark:bg-[var(--surface-2)] rounded-[32px] p-8 border border-black/5 dark:border-white/10 shadow-level-1 flex flex-col justify-between space-y-6 hover:shadow-level-2 transition-all relative"
+                className="bg-[var(--surface)] dark:bg-[var(--surface-2)] rounded-panel p-8 border border-black/5 dark:border-white/10 shadow-level-1 flex flex-col justify-between space-y-6 hover:shadow-level-2 transition-all relative"
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
@@ -374,7 +374,7 @@ export default function ForPatientsPage() {
             {jtbdCards.map((card, idx) => (
               <div
                 key={idx}
-                className="bg-[var(--surface)] p-8 rounded-[32px] border border-black/5 dark:border-white/10 shadow-level-1 space-y-5 hover:shadow-level-2 transition-all"
+                className="bg-[var(--surface)] p-8 rounded-panel border border-black/5 dark:border-white/10 shadow-level-1 space-y-5 hover:shadow-level-2 transition-all"
               >
                 <div className="w-11 h-11 rounded-full bg-[var(--brand-green)]/10 flex items-center justify-center">
                   {card.icon}
@@ -407,7 +407,7 @@ export default function ForPatientsPage() {
             {deliverItems.map((item, idx) => (
               <div
                 key={idx}
-                className="bg-[var(--surface)] dark:bg-[var(--surface-2)] rounded-[32px] p-7 border border-black/5 dark:border-white/10 shadow-level-1 space-y-4 hover:shadow-level-2 transition-all"
+                className="bg-[var(--surface)] dark:bg-[var(--surface-2)] rounded-panel p-7 border border-black/5 dark:border-white/10 shadow-level-1 space-y-4 hover:shadow-level-2 transition-all"
               >
                 <div className="w-11 h-11 rounded-full bg-[var(--brand-green)]/10 flex items-center justify-center">
                   {item.icon}
@@ -453,7 +453,7 @@ export default function ForPatientsPage() {
               <Link
                 key={proc.slug}
                 href={routes.simulateProcedure(proc.slug)}
-                className="bg-[var(--surface)] rounded-[28px] p-6 border border-black/5 dark:border-white/10 shadow-level-1 flex flex-col justify-between space-y-5 hover:shadow-level-2 hover:border-[var(--brand-green)]/40 transition-all group"
+                className="bg-[var(--surface)] rounded-card p-6 border border-black/5 dark:border-white/10 shadow-level-1 flex flex-col justify-between space-y-5 hover:shadow-level-2 hover:border-[var(--brand-green)]/40 transition-all group"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
@@ -486,7 +486,7 @@ export default function ForPatientsPage() {
       {/* ─── 6. WHAT SURPRISES PATIENTS (Dark Stadium Card) ────────────────── */}
       <section className="py-20 md:py-28 bg-[var(--background)]">
         <div className="container-master">
-          <div className="bg-[var(--brand-panel)] text-white rounded-[40px] p-10 md:p-16 shadow-level-2 space-y-12">
+          <div className="bg-[var(--brand-panel)] text-white rounded-panel p-10 md:p-16 shadow-level-2 space-y-12">
             <div className="max-w-2xl space-y-3">
               <span className="text-eyebrow-master text-eyebrow-dot text-white/80">
                 WHAT SURPRISES PATIENTS
@@ -537,7 +537,7 @@ export default function ForPatientsPage() {
             {privacyPoints.map((pp, idx) => (
               <div
                 key={idx}
-                className="bg-[var(--surface)] dark:bg-[var(--surface-2)] rounded-[32px] p-7 border border-black/5 dark:border-white/10 shadow-level-1 space-y-4 hover:shadow-level-2 transition-all"
+                className="bg-[var(--surface)] dark:bg-[var(--surface-2)] rounded-panel p-7 border border-black/5 dark:border-white/10 shadow-level-1 space-y-4 hover:shadow-level-2 transition-all"
               >
                 <div className="w-11 h-11 rounded-full bg-[var(--brand-green)]/10 flex items-center justify-center">
                   {pp.icon}
@@ -558,7 +558,7 @@ export default function ForPatientsPage() {
       <section className="py-20 md:py-28 bg-[var(--background)] border-t border-black/5 dark:border-white/10">
         <div className="container-master space-y-16">
           {/* Patient Quote Card */}
-          <div className="p-8 md:p-12 rounded-[36px] bg-[var(--surface)] border border-black/5 dark:border-white/10 shadow-level-1 text-center max-w-3xl mx-auto space-y-4">
+          <div className="p-8 md:p-12 rounded-panel bg-[var(--surface)] border border-black/5 dark:border-white/10 shadow-level-1 text-center max-w-3xl mx-auto space-y-4">
             <span className="text-eyebrow-master text-eyebrow-dot">
               IN PATIENTS&apos; OWN WORDS
             </span>
@@ -585,7 +585,7 @@ export default function ForPatientsPage() {
             </div>
 
             {/* Official Disclaimer Box */}
-            <div className="p-6 md:p-8 rounded-[28px] bg-[var(--surface)] border-l-4 border-l-[var(--brand-green)] border border-black/5 dark:border-white/10 shadow-sm max-w-3xl mx-auto text-center">
+            <div className="p-6 md:p-8 rounded-card bg-[var(--surface)] border-l-4 border-l-[var(--brand-green)] border border-black/5 dark:border-white/10 shadow-sm max-w-3xl mx-auto text-center">
               <p className="text-base font-medium text-[var(--text)] italic leading-relaxed">
                 &ldquo;Computer simulations are not meant to predict or guarantee an outcome after rhinoplasty. They are a means of visual communication to support the consultation.&rdquo;
               </p>
@@ -596,7 +596,7 @@ export default function ForPatientsPage() {
               {honestyCards.map((hc, idx) => (
                 <div
                   key={idx}
-                  className="bg-[var(--surface)] p-7 rounded-[28px] border border-black/5 dark:border-white/10 shadow-level-1 space-y-3 hover:shadow-level-2 transition-all"
+                  className="bg-[var(--surface)] p-7 rounded-card border border-black/5 dark:border-white/10 shadow-level-1 space-y-3 hover:shadow-level-2 transition-all"
                 >
                   <div className="flex items-center gap-2 text-[var(--brand-green)]">
                     <AlertCircle className="w-4 h-4" />
@@ -620,7 +620,7 @@ export default function ForPatientsPage() {
       {/* ─── 9. AESTHETIC MARKETPLACE DEALS ─────────────────────────────────── */}
       <section className="py-20 md:py-28 bg-[var(--surface)] border-t border-black/5 dark:border-white/10">
         <div className="container-master">
-          <div className="p-8 md:p-14 rounded-[40px] bg-[var(--surface)] dark:bg-[var(--surface-2)] border border-black/5 dark:border-white/10 shadow-level-1 flex flex-col lg:flex-row lg:items-center justify-between gap-10">
+          <div className="p-8 md:p-14 rounded-panel bg-[var(--surface)] dark:bg-[var(--surface-2)] border border-black/5 dark:border-white/10 shadow-level-1 flex flex-col lg:flex-row lg:items-center justify-between gap-10">
             <div className="space-y-4 max-w-xl">
               <span className="text-eyebrow-master text-eyebrow-dot">
                 AESTHETIC MARKETPLACE
@@ -668,7 +668,7 @@ export default function ForPatientsPage() {
       {/* ─── 10. FINAL CTA ─────────────────────────────────────────────────── */}
       <section className="py-20 md:py-28 bg-[var(--background)] border-t border-black/5 dark:border-white/10">
         <div className="container-master">
-          <div className="bg-[var(--brand-panel)] text-white rounded-[40px] p-10 md:p-20 text-center shadow-level-2 relative overflow-hidden">
+          <div className="bg-[var(--brand-panel)] text-white rounded-panel p-10 md:p-20 text-center shadow-level-2 relative overflow-hidden">
             <div className="max-w-2xl mx-auto space-y-6 relative z-10">
               <span className="text-eyebrow-master text-eyebrow-dot text-white/80">
                 READY TO SEE YOUR FACE?

@@ -12,7 +12,7 @@ export default function FinalCTA() {
     <section className="py-20 md:py-28 bg-[var(--background)] border-t border-black/5 dark:border-white/10">
       <div className="container-master">
         {/* 40px Stadium Brand Green Card — White button with green text (never violet on green) */}
-        <div className="bg-[var(--brand-panel)] text-white rounded-[40px] p-10 md:p-20 text-center shadow-level-2 relative overflow-hidden">
+        <div className="bg-[var(--brand-panel)] text-white rounded-panel p-10 md:p-20 text-center shadow-level-2 relative overflow-hidden">
           <div className="max-w-2xl mx-auto space-y-6 relative z-10">
             <span className="text-eyebrow-master text-eyebrow-dot text-white/80">
               {t('EXPERIENCE THE PREVIEW')}

@@ -55,7 +55,7 @@ export default function FaceHudView({ src, landmarks, analysis }: Props) {
 
   return (
     <div className="relative mx-auto w-full max-w-md">
-      <div className="relative aspect-square w-full overflow-hidden rounded-3xl border border-[#D8D0C5]/70 bg-[#EDE8E0] shadow-[0_8px_40px_rgba(44,44,44,0.10)]">
+      <div className="relative aspect-square w-full overflow-hidden rounded-card border border-[#D8D0C5]/70 bg-[#EDE8E0] shadow-[0_8px_40px_rgba(44,44,44,0.10)]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={src}

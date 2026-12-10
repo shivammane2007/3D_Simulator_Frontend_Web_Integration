@@ -56,7 +56,7 @@ export default function ConcernMapper({ slug }: ConcernMapperProps = {}) {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: i * 0.08, duration: 0.3 }}
-                            className="rounded-2xl bg-[var(--surface)] border border-black/10 dark:border-white/10 p-5 sm:p-6"
+                            className="rounded-subcard bg-[var(--surface)] border border-black/10 dark:border-white/10 p-5 sm:p-6"
                         >
                             <h3 className="font-headline font-normal text-[var(--text)] text-lg mb-2">{c.label}</h3>
                             <p className="text-[var(--text-muted)] font-body text-base leading-relaxed">{c.answer}</p>

@@ -13,7 +13,7 @@ export default function AudienceSplit() {
       <div className="container-master">
         <div className="grid md:grid-cols-2 gap-8">
           {/* Card 1: For Surgeons (Stadium 40px Frame) */}
-          <div className="bg-[var(--surface)] p-8 md:p-12 rounded-[40px] border border-black/5 dark:border-white/10 shadow-level-1 flex flex-col justify-between space-y-8 group hover:shadow-level-2 transition-all">
+          <div className="bg-[var(--surface)] p-8 md:p-12 rounded-panel border border-black/5 dark:border-white/10 shadow-level-1 flex flex-col justify-between space-y-8 group hover:shadow-level-2 transition-all">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <span className="text-eyebrow-master text-eyebrow-dot">
@@ -45,7 +45,7 @@ export default function AudienceSplit() {
           </div>
 
           {/* Card 2: For Patients (Stadium 40px Frame) */}
-          <div className="bg-[var(--surface)] p-8 md:p-12 rounded-[40px] border border-black/5 dark:border-white/10 shadow-level-1 flex flex-col justify-between space-y-8 group hover:shadow-level-2 transition-all">
+          <div className="bg-[var(--surface)] p-8 md:p-12 rounded-panel border border-black/5 dark:border-white/10 shadow-level-1 flex flex-col justify-between space-y-8 group hover:shadow-level-2 transition-all">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <span className="text-eyebrow-master text-eyebrow-dot">

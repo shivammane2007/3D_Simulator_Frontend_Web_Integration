@@ -31,7 +31,7 @@
 .hero-51 .brand i {
   width: 10px;
   height: 10px;
-  border-radius: 50%;
+  border-radius: var(--radius-circle);
   background: var(--brand-green);
   box-shadow: 14px 0 0 var(--text);
   margin-right: 14px;
@@ -56,7 +56,7 @@
   color: #fff;
   background: var(--action);
   padding: 10px 20px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   text-decoration: none;
 }
 .hero-51 .nav .cta:hover {
@@ -79,7 +79,7 @@
 .hero-51 .kicker i {
   width: 8px;
   height: 8px;
-  border-radius: 50%;
+  border-radius: var(--radius-circle);
   background: var(--brand-green);
 }
 .hero-51 h1 {
@@ -134,7 +134,7 @@
   gap: 10px;
   height: 52px;
   padding: 0 24px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--action);
   color: #fff;
   font-size: 16px;
@@ -157,7 +157,7 @@
   justify-content: center;
   min-height: 46px;
   padding: 0 22px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--surface);
   color: var(--brand-green);
   border: 1.5px solid color-mix(in srgb, var(--brand-green) 32%, transparent);

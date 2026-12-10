@@ -893,7 +893,7 @@ export default function GrinIris({
               aspectRatio: "1",
               maxHeight: FIT * scale + "%",
               margin: "auto",
-              borderRadius: "50%",
+              borderRadius: "var(--radius-circle)",
               background:
                   "radial-gradient(circle at 70% 50%, #000 0 6%, " +
                   irisColor +

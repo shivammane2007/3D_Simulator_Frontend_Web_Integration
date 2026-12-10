@@ -194,7 +194,7 @@ export default function ForSurgeonsPage() {
                     {solutionPoints.map((s, i) => (
                         <MarketingReveal key={s.title} delay={Math.min(i * 0.04, 0.16)}>
                             <MarketingCard hover>
-                                <div className="w-11 h-11 rounded-xl bg-[var(--brand-green)]/10 flex items-center justify-center mb-4">
+                                <div className="w-11 h-11 rounded-min bg-[var(--brand-green)]/10 flex items-center justify-center mb-4">
                                     <s.icon className="w-5 h-5 text-[var(--brand-green)]" />
                                 </div>
                                 <h3 className="text-xl font-normal text-ink mb-1.5 font-headline">{s.title}</h3>
@@ -266,9 +266,9 @@ export default function ForSurgeonsPage() {
                                     <MarketingReveal
                                         key={key}
                                         delay={Math.min(i * 0.04, 0.16)}
-                                        className="bg-[var(--surface)] border border-mist dark:border-white/10 rounded-xl p-5"
+                                        className="bg-[var(--surface)] border border-mist dark:border-white/10 rounded-control p-5"
                                     >
-                                        <div className="w-9 h-9 rounded-lg bg-[var(--brand-green)]/10 flex items-center justify-center mb-3">
+                                        <div className="w-9 h-9 rounded-min bg-[var(--brand-green)]/10 flex items-center justify-center mb-3">
                                             <Icon className="w-4 h-4 text-[var(--brand-green)]" />
                                         </div>
                                         <h3 className="text-xl font-normal text-ink mb-1 font-headline">
@@ -309,7 +309,7 @@ export default function ForSurgeonsPage() {
                                 {t("freeWidget.cta")} <ArrowRight className="w-4 h-4" />
                             </Link>
                         </div>
-                        <div className="bg-warm rounded-2xl border border-mist dark:border-white/10 p-6">
+                        <div className="bg-warm rounded-subcard border border-mist dark:border-white/10 p-6">
                             <p className="text-[13px] font-semibold text-slate-hp font-body mb-3 uppercase tracking-wider">
                                 {t("freeWidget.label")}
                             </p>
@@ -321,7 +321,7 @@ export default function ForSurgeonsPage() {
                                     { icon: Globe, text: t("freeWidget.bullets.languages") },
                                 ].map((item, i) => (
                                     <div key={i} className="flex items-center gap-3">
-                                        <div className="w-8 h-8 rounded-lg bg-[var(--brand-green)]/10 flex items-center justify-center shrink-0">
+                                        <div className="w-8 h-8 rounded-min bg-[var(--brand-green)]/10 flex items-center justify-center shrink-0">
                                             <item.icon className="w-4 h-4 text-[var(--brand-green)]" />
                                         </div>
                                         <span className="text-base text-ink font-body">{item.text}</span>
@@ -343,7 +343,7 @@ export default function ForSurgeonsPage() {
                                 <span className="text-[13px] font-body font-semibold text-[var(--brand-green)] tracking-widest uppercase mb-4 block">
                                     {t("howItWorks.stepPrefix")} {s.num}
                                 </span>
-                                <div className="w-12 h-12 rounded-xl bg-[var(--brand-green)]/10 flex items-center justify-center mb-5">
+                                <div className="w-12 h-12 rounded-min bg-[var(--brand-green)]/10 flex items-center justify-center mb-5">
                                     <s.icon className="w-6 h-6 text-[var(--brand-green)]" />
                                 </div>
                                 <h3 className="text-xl font-normal text-ink mb-2 font-headline">{s.title}</h3>
@@ -391,7 +391,7 @@ export default function ForSurgeonsPage() {
                 <MarketingReveal className="max-w-4xl mx-auto">
                     <ul className="md:hidden space-y-3 list-none">
                         {comparisonRows.map((row) => (
-                            <li key={row.feature} className="bg-[var(--surface)] rounded-2xl border border-mist dark:border-white/10 p-4">
+                            <li key={row.feature} className="bg-[var(--surface)] rounded-subcard border border-mist dark:border-white/10 p-4">
                                 <p className="text-sm font-body font-semibold text-ink mb-2.5">{row.feature}</p>
                                 <dl className="space-y-1.5">
                                     <div className="flex items-center justify-between gap-4 border-t border-mist dark:border-white/10 pt-1.5">
@@ -422,7 +422,8 @@ export default function ForSurgeonsPage() {
                             </li>
                         ))}
                     </ul>
-                    <table className="hidden md:table w-full text-sm bg-[var(--surface)] rounded-[20px] border border-mist dark:border-white/10 overflow-hidden">
+                    <div className="hidden md:block bg-[var(--surface)] rounded-card border border-mist dark:border-white/10 overflow-hidden">
+                        <table className="w-full text-sm">
                         <thead>
                             <tr className="border-b border-mist dark:border-white/10">
                                 <th className="text-left py-4 px-5 text-[13px] font-body font-semibold text-slate-hp uppercase tracking-wider w-[35%]">
@@ -464,13 +465,14 @@ export default function ForSurgeonsPage() {
                             ))}
                         </tbody>
                     </table>
+                    </div>
                 </MarketingReveal>
             </MarketingSection>
 
             {/* Final CTA — solid green brand panel with white/green primary CTA (no violet on green) */}
             <MarketingSection variant="white">
                 <MarketingReveal
-                    className="max-w-3xl mx-auto text-center bg-[var(--brand-panel)] dark:border dark:border-white/10 rounded-[24px] p-6 sm:p-12 lg:p-16 relative overflow-hidden"
+                    className="max-w-3xl mx-auto text-center bg-[var(--brand-panel)] dark:border dark:border-white/10 rounded-card p-6 sm:p-12 lg:p-16 relative overflow-hidden"
                 >
                     <div className="relative z-10">
                         <Gauge className="w-10 h-10 text-white/90 mx-auto mb-5" />

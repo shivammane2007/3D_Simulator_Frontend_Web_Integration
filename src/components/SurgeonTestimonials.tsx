@@ -104,7 +104,7 @@ function TestimonialCard({
 }) {
     return (
         <motion.div
-            className="bg-[var(--surface)] border border-black/10 dark:border-white/10 rounded-[24px] p-6 flex flex-col hover:border-[var(--brand-green)]/40 transition-colors min-w-[300px] sm:min-w-0 shadow-level-1"
+            className="bg-[var(--surface)] border border-black/10 dark:border-white/10 rounded-card p-6 flex flex-col hover:border-[var(--brand-green)]/40 transition-colors min-w-[300px] sm:min-w-0 shadow-level-1"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}

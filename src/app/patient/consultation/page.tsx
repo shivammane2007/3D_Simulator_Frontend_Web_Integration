@@ -201,8 +201,8 @@ export default function PatientConsultationPage() {
 
       {/* Step 1: Welcome Screen */}
       {currentStep === 1 && (
-        <div className="bg-[var(--surface)] rounded-3xl border border-slate-200 dark:border-white/10 p-8 sm:p-14 text-center max-w-2xl mx-auto shadow-xs">
-          <div className="w-16 h-16 rounded-2xl bg-[var(--brand-green)]/10 text-[var(--brand-green)] flex items-center justify-center mx-auto mb-6">
+        <div className="bg-[var(--surface)] rounded-card border border-slate-200 dark:border-white/10 p-8 sm:p-14 text-center max-w-2xl mx-auto shadow-xs">
+          <div className="w-16 h-16 rounded-min bg-[var(--brand-green)]/10 text-[var(--brand-green)] flex items-center justify-center mx-auto mb-6">
             <Sparkles className="w-8 h-8" />
           </div>
 
@@ -263,14 +263,14 @@ export default function PatientConsultationPage() {
                   key={region.id}
                   type="button"
                   onClick={() => setSelectedRegion(region.id)}
-                  className={`p-6 sm:p-7 rounded-2xl border-2 transition-all cursor-pointer flex flex-col items-center justify-center text-center ${
+                  className={`p-6 sm:p-7 rounded-subcard border-2 transition-all cursor-pointer flex flex-col items-center justify-center text-center ${
                     isSelected
                       ? 'border-[var(--brand-green)] bg-[var(--brand-green)]/[0.05] shadow-xs'
                       : 'border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 bg-[var(--surface)]'
                   }`}
                 >
                   {/* Icon Container */}
-                  <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-3 transition-colors ${
+                  <div className={`w-12 h-12 rounded-min flex items-center justify-center mb-3 transition-colors ${
                     isSelected ? 'bg-[var(--brand-green)]/10 text-[var(--brand-green)]' : 'bg-slate-100 dark:bg-[var(--surface-2)] text-slate-400 dark:text-[var(--text-muted)]'
                   }`}>
                     <Icon className="w-6 h-6" />
@@ -340,7 +340,7 @@ export default function PatientConsultationPage() {
                   key={proc.id}
                   type="button"
                   onClick={() => setSelectedProcedure(proc.id)}
-                  className={`p-6 rounded-2xl border-2 transition-all cursor-pointer flex flex-col text-left ${
+                  className={`p-6 rounded-subcard border-2 transition-all cursor-pointer flex flex-col text-left ${
                     isSelected
                       ? 'border-[var(--brand-green)] bg-[var(--brand-green)]/[0.05] shadow-xs'
                       : 'border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 bg-[var(--surface)]'
@@ -398,7 +398,7 @@ export default function PatientConsultationPage() {
           </div>
 
           {uploadError && (
-            <div className="mb-4 p-3 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-500/30 rounded-xl text-xs text-red-600 dark:text-red-400 font-medium">
+            <div className="mb-4 p-3 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-500/30 rounded-control text-xs text-red-600 dark:text-red-400 font-medium">
               {uploadError}
             </div>
           )}
@@ -409,7 +409,7 @@ export default function PatientConsultationPage() {
               onDrop={handleDrop}
               onDragOver={(e) => e.preventDefault()}
               onClick={() => fileInputRef.current?.click()}
-              className="border-2 border-dashed border-slate-300 dark:border-white/20 hover:border-[var(--brand-green)] rounded-2xl p-10 text-center cursor-pointer transition-all bg-[var(--surface)] hover:bg-[var(--brand-green)]/[0.03]"
+              className="border-2 border-dashed border-slate-300 dark:border-white/20 hover:border-[var(--brand-green)] rounded-subcard p-10 text-center cursor-pointer transition-all bg-[var(--surface)] hover:bg-[var(--brand-green)]/[0.03]"
               role="button"
               tabIndex={0}
               onKeyDown={(e) => {
@@ -429,7 +429,7 @@ export default function PatientConsultationPage() {
                   if (file) handleFileSelect(file);
                 }}
               />
-              <div className="w-14 h-14 mx-auto mb-4 rounded-xl bg-slate-100 dark:bg-[var(--surface-2)] flex items-center justify-center transition-colors">
+              <div className="w-14 h-14 mx-auto mb-4 rounded-min bg-slate-100 dark:bg-[var(--surface-2)] flex items-center justify-center transition-colors">
                 <Upload className="w-6 h-6 text-[var(--text-muted)]" />
               </div>
               <p className="text-sm font-bold text-slate-700 dark:text-[var(--text)] mb-1 font-sans">
@@ -440,8 +440,8 @@ export default function PatientConsultationPage() {
               </p>
             </div>
           ) : (
-            <div className="text-center bg-[var(--surface)] rounded-2xl border border-slate-200 dark:border-white/10 p-6">
-              <div className="relative inline-block rounded-xl overflow-hidden border border-slate-200 dark:border-white/10 shadow-md mb-4 max-w-xs">
+            <div className="text-center bg-[var(--surface)] rounded-card border border-slate-200 dark:border-white/10 p-6">
+              <div className="relative inline-block rounded-min overflow-hidden border border-slate-200 dark:border-white/10 shadow-md mb-4 max-w-xs">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={imageSrc} alt="Uploaded" className="max-h-64 w-auto object-cover" />
                 <button
@@ -461,7 +461,7 @@ export default function PatientConsultationPage() {
           )}
 
           {/* Tips for Best Results Box */}
-          <div className="mt-6 p-4 bg-slate-50 dark:bg-[var(--surface-2)] rounded-xl border border-slate-100 dark:border-white/10 text-left">
+          <div className="mt-6 p-4 bg-slate-50 dark:bg-[var(--surface-2)] rounded-control border border-slate-100 dark:border-white/10 text-left">
             <p className="text-xs font-bold text-slate-500 dark:text-[var(--text)] mb-2 font-sans">Tips for best results:</p>
             <ul className="text-xs text-[var(--text-muted)] space-y-1 font-sans">
               <li className="flex items-start gap-2">
@@ -524,7 +524,7 @@ export default function PatientConsultationPage() {
           {/* Before / After Comparison Slider */}
           <div
             ref={containerRef}
-            className="relative rounded-2xl overflow-hidden border border-slate-200 dark:border-white/10 shadow-md select-none touch-none bg-slate-900 mb-6 aspect-[4/3] max-h-[460px] mx-auto cursor-ew-resize"
+            className="relative rounded-card overflow-hidden border border-slate-200 dark:border-white/10 shadow-md select-none touch-none bg-slate-900 mb-6 aspect-[4/3] max-h-[460px] mx-auto cursor-ew-resize"
             onPointerDown={onPointerDown}
             onPointerUp={onPointerUp}
             onPointerLeave={onPointerUp}
@@ -576,16 +576,16 @@ export default function PatientConsultationPage() {
             </div>
 
             {/* Corner Badges */}
-            <div className="absolute top-3 left-3 z-10 px-2.5 py-1 bg-black/60 backdrop-blur rounded-lg text-[10px] font-bold text-white pointer-events-none font-sans">
+            <div className="absolute top-3 left-3 z-10 px-2.5 py-1 bg-black/60 backdrop-blur rounded-control text-[10px] font-bold text-white pointer-events-none font-sans">
               BEFORE
             </div>
-            <div className="absolute top-3 right-3 z-10 px-2.5 py-1 bg-[var(--brand-green)]/90 backdrop-blur rounded-lg text-[10px] font-bold text-[var(--on-brand-green)] pointer-events-none font-sans">
+            <div className="absolute top-3 right-3 z-10 px-2.5 py-1 bg-[var(--brand-green)]/90 backdrop-blur rounded-control text-[10px] font-bold text-[var(--on-brand-green)] pointer-events-none font-sans">
               AFTER (AI PREVIEW)
             </div>
           </div>
 
           {/* Intensity Slider */}
-          <div className="bg-[var(--surface)] rounded-2xl border border-slate-200 dark:border-white/10 p-5 mb-6 shadow-xs">
+          <div className="bg-[var(--surface)] rounded-subcard border border-slate-200 dark:border-white/10 p-5 mb-6 shadow-xs">
             <div className="flex items-center justify-between mb-2">
               <div className="flex items-center gap-2 text-xs font-bold text-slate-600 dark:text-[var(--text)] font-sans">
                 <Sliders className="w-3.5 h-3.5 text-[var(--brand-green)]" />
@@ -599,7 +599,7 @@ export default function PatientConsultationPage() {
               max={100}
               value={intensity}
               onChange={(e) => setIntensity(Number(e.target.value))}
-              className="w-full h-2 bg-slate-200 dark:bg-white/15 rounded-lg appearance-none cursor-pointer accent-[var(--brand-green)]"
+              className="w-full h-2 bg-slate-200 dark:bg-white/15 rounded-pill appearance-none cursor-pointer accent-[var(--brand-green)]"
             />
             <div className="flex justify-between text-[10px] text-[var(--text-muted)] mt-1 font-sans">
               <span>Subtle</span>
@@ -643,7 +643,7 @@ export default function PatientConsultationPage() {
           {/* Side by side: Before & After (AI Preview) */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
             {/* Before Card */}
-            <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-white/10 bg-slate-900 shadow-xs flex flex-col">
+            <div className="rounded-subcard overflow-hidden border border-slate-200 dark:border-white/10 bg-slate-900 shadow-xs flex flex-col">
               <div className="px-3 py-2 bg-[var(--surface-2)] text-[13px] font-bold text-[var(--text-muted)] text-center tracking-wider font-sans">
                 BEFORE
               </div>
@@ -661,7 +661,7 @@ export default function PatientConsultationPage() {
             </div>
 
             {/* After (AI Preview) Card */}
-            <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-white/10 bg-slate-900 shadow-xs flex flex-col">
+            <div className="rounded-subcard overflow-hidden border border-slate-200 dark:border-white/10 bg-slate-900 shadow-xs flex flex-col">
               <div className="px-3 py-2 bg-[var(--brand-panel)] text-[13px] font-bold text-white text-center tracking-wider font-sans">
                 AFTER (AI PREVIEW)
               </div>
@@ -684,7 +684,7 @@ export default function PatientConsultationPage() {
           </div>
 
           {/* Details Card (Matches Screenshot 1 Exactly) */}
-          <div className="bg-[var(--surface)] rounded-xl border border-slate-200 dark:border-white/10 p-6 mb-6 space-y-4 shadow-xs">
+          <div className="bg-[var(--surface)] rounded-subcard border border-slate-200 dark:border-white/10 p-6 mb-6 space-y-4 shadow-xs">
             <div className="flex items-center justify-between">
               <span className="text-sm text-[var(--text-muted)] font-sans">Procedure</span>
               <span className="text-sm font-bold text-[var(--text)] font-sans">{activeProcObj.name}</span>
@@ -744,7 +744,7 @@ export default function PatientConsultationPage() {
       {currentStep === 7 && (
         <div className="max-w-3xl mx-auto">
           {bookingSubmitted ? (
-            <div className="bg-[var(--surface)] rounded-3xl border border-slate-200 dark:border-white/10 p-8 sm:p-10 text-center shadow-xs">
+            <div className="bg-[var(--surface)] rounded-card border border-slate-200 dark:border-white/10 p-8 sm:p-10 text-center shadow-xs">
               <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-[var(--surface-2)] text-[var(--brand-green)] flex items-center justify-center">
                 <Check className="w-8 h-8" />
               </div>
@@ -785,8 +785,8 @@ export default function PatientConsultationPage() {
               {/* 2-Column Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
                 {/* Left Column: Calendar Card */}
-                <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-[var(--surface)] overflow-hidden flex flex-col items-center justify-center text-center p-8 min-h-[380px] shadow-xs">
-                  <div className="w-12 h-12 rounded-xl bg-slate-50 dark:bg-[var(--surface-2)] flex items-center justify-center mb-3">
+                <div className="rounded-subcard border border-slate-200 dark:border-white/10 bg-[var(--surface)] overflow-hidden flex flex-col items-center justify-center text-center p-8 min-h-[380px] shadow-xs">
+                  <div className="w-12 h-12 rounded-min bg-slate-50 dark:bg-[var(--surface-2)] flex items-center justify-center mb-3">
                     <Calendar className="w-6 h-6 text-slate-300 dark:text-[var(--text-muted)]" />
                   </div>
                   <p className="text-sm font-bold text-slate-700 dark:text-[var(--text)] font-sans mb-1">
@@ -817,7 +817,7 @@ export default function PatientConsultationPage() {
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder="Jane Doe"
-                        className="w-full pl-10 pr-4 py-2.5 border border-slate-200 dark:border-white/15 rounded-xl text-sm text-slate-700 dark:text-[var(--text)] placeholder:text-slate-300 dark:placeholder:text-[var(--text-muted)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring)]/25 focus:border-[var(--focus-ring)] transition-all bg-[var(--surface)] font-sans"
+                        className="w-full pl-10 pr-4 py-2.5 border border-slate-200 dark:border-white/15 rounded-control text-sm text-slate-700 dark:text-[var(--text)] placeholder:text-slate-300 dark:placeholder:text-[var(--text-muted)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring)]/25 focus:border-[var(--focus-ring)] transition-all bg-[var(--surface)] font-sans"
                       />
                     </div>
                   </div>
@@ -834,7 +834,7 @@ export default function PatientConsultationPage() {
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="jane@email.com"
-                        className="w-full pl-10 pr-4 py-2.5 border border-slate-200 dark:border-white/15 rounded-xl text-sm text-slate-700 dark:text-[var(--text)] placeholder:text-slate-300 dark:placeholder:text-[var(--text-muted)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring)]/25 focus:border-[var(--focus-ring)] transition-all bg-[var(--surface)] font-sans"
+                        className="w-full pl-10 pr-4 py-2.5 border border-slate-200 dark:border-white/15 rounded-control text-sm text-slate-700 dark:text-[var(--text)] placeholder:text-slate-300 dark:placeholder:text-[var(--text-muted)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring)]/25 focus:border-[var(--focus-ring)] transition-all bg-[var(--surface)] font-sans"
                       />
                     </div>
                   </div>
@@ -850,7 +850,7 @@ export default function PatientConsultationPage() {
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         placeholder="+1 (555) 000-0000"
-                        className="w-full pl-10 pr-4 py-2.5 border border-slate-200 dark:border-white/15 rounded-xl text-sm text-slate-700 dark:text-[var(--text)] placeholder:text-slate-300 dark:placeholder:text-[var(--text-muted)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring)]/25 focus:border-[var(--focus-ring)] transition-all bg-[var(--surface)] font-sans"
+                        className="w-full pl-10 pr-4 py-2.5 border border-slate-200 dark:border-white/15 rounded-control text-sm text-slate-700 dark:text-[var(--text)] placeholder:text-slate-300 dark:placeholder:text-[var(--text-muted)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring)]/25 focus:border-[var(--focus-ring)] transition-all bg-[var(--surface)] font-sans"
                       />
                     </div>
                   </div>
@@ -864,7 +864,7 @@ export default function PatientConsultationPage() {
                       onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
                       placeholder="Share any specific concerns or questions for the surgeon…"
                       rows={3}
-                      className="w-full border border-slate-200 dark:border-white/15 rounded-xl px-4 py-3 text-sm text-slate-700 dark:text-[var(--text)] placeholder:text-slate-300 dark:placeholder:text-[var(--text-muted)]/60 resize-none focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring)]/25 focus:border-[var(--focus-ring)] transition-all bg-[var(--surface)] font-sans"
+                      className="w-full border border-slate-200 dark:border-white/15 rounded-control px-4 py-3 text-sm text-slate-700 dark:text-[var(--text)] placeholder:text-slate-300 dark:placeholder:text-[var(--text-muted)]/60 resize-none focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring)]/25 focus:border-[var(--focus-ring)] transition-all bg-[var(--surface)] font-sans"
                     />
                   </div>
 

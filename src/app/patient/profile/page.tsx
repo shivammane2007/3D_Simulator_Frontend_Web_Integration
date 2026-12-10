@@ -171,11 +171,11 @@ export default function PatientProfilePage() {
       </div>
 
       {/* Card 1: Identity Card */}
-      <div className="bg-[var(--surface)] rounded-2xl border border-slate-200 dark:border-white/10 p-6 sm:p-7 shadow-xs">
+      <div className="bg-[var(--surface)] rounded-subcard border border-slate-200 dark:border-white/10 p-6 sm:p-7 shadow-xs">
         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
           {/* Avatar Box with Camera Badge */}
           <div className="relative shrink-0">
-            <div className="w-20 h-20 rounded-2xl bg-[var(--brand-green)] text-[var(--on-brand-green)] flex items-center justify-center font-bold text-3xl shadow-sm">
+            <div className="w-20 h-20 rounded-min bg-[var(--brand-green)] text-[var(--on-brand-green)] flex items-center justify-center font-bold text-3xl shadow-sm">
               {userInitial}
             </div>
             <button 
@@ -212,9 +212,9 @@ export default function PatientProfilePage() {
       </div>
 
       {/* Card 2: Form: About You */}
-      <div className="bg-[var(--surface)] rounded-2xl border border-slate-200 dark:border-white/10 p-6 sm:p-7 shadow-xs">
+      <div className="bg-[var(--surface)] rounded-subcard border border-slate-200 dark:border-white/10 p-6 sm:p-7 shadow-xs">
         <div className="flex items-center gap-3 mb-2">
-          <div className="w-9 h-9 rounded-xl bg-[var(--brand-green)]/10 text-[var(--brand-green)] flex items-center justify-center">
+          <div className="w-9 h-9 rounded-min bg-[var(--brand-green)]/10 text-[var(--brand-green)] flex items-center justify-center">
             <User className="w-4 h-4" />
           </div>
           <h2 className="text-base font-bold text-[var(--text)] font-sans">About You</h2>
@@ -235,7 +235,7 @@ export default function PatientProfilePage() {
                 placeholder="dd-mm-yyyy"
                 value={dob}
                 onChange={(e) => setDob(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-[16px] border border-black/10 dark:border-white/15 text-sm text-[var(--text)] bg-[var(--surface)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--focus-ring)] focus:ring-1 focus:ring-[var(--focus-ring)]/20 transition-all"
+                className="w-full px-4 py-2.5 rounded-min border border-black/10 dark:border-white/15 text-sm text-[var(--text)] bg-[var(--surface)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--focus-ring)] focus:ring-1 focus:ring-[var(--focus-ring)]/20 transition-all"
               />
               <Calendar className="w-4 h-4 text-[var(--text-muted)] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             </div>
@@ -249,7 +249,7 @@ export default function PatientProfilePage() {
             <select
               value={gender}
               onChange={(e) => setGender(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-[16px] border border-black/10 dark:border-white/15 text-sm text-[var(--text)] bg-[var(--surface)] focus:outline-none focus:border-[var(--focus-ring)] focus:ring-1 focus:ring-[var(--focus-ring)]/20 transition-all cursor-pointer"
+              className="w-full px-4 py-2.5 rounded-min border border-black/10 dark:border-white/15 text-sm text-[var(--text)] bg-[var(--surface)] focus:outline-none focus:border-[var(--focus-ring)] focus:ring-1 focus:ring-[var(--focus-ring)]/20 transition-all cursor-pointer"
             >
               <option value="">Select gender..</option>
               <option value="female">Female</option>
@@ -272,7 +272,7 @@ export default function PatientProfilePage() {
                 value={country}
                 onChange={(e) => setCountry(e.target.value.toUpperCase())}
                 maxLength={3}
-                className="w-full pl-10 pr-4 py-2.5 rounded-[16px] border border-black/10 dark:border-white/15 text-sm text-[var(--text)] bg-[var(--surface)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--focus-ring)] focus:ring-1 focus:ring-[var(--focus-ring)]/20 transition-all uppercase"
+                className="w-full pl-10 pr-4 py-2.5 rounded-min border border-black/10 dark:border-white/15 text-sm text-[var(--text)] bg-[var(--surface)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--focus-ring)] focus:ring-1 focus:ring-[var(--focus-ring)]/20 transition-all uppercase"
               />
             </div>
             <p className="text-[11px] text-[var(--text-muted)] mt-1 font-normal">
@@ -290,7 +290,7 @@ export default function PatientProfilePage() {
               placeholder="e.g. Mumbai, Bangkok, Singapore"
               value={city}
               onChange={(e) => setCity(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-[16px] border border-black/10 dark:border-white/15 text-sm text-[var(--text)] bg-[var(--surface)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--focus-ring)] focus:ring-1 focus:ring-[var(--focus-ring)]/20 transition-all"
+              className="w-full px-4 py-2.5 rounded-min border border-black/10 dark:border-white/15 text-sm text-[var(--text)] bg-[var(--surface)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--focus-ring)] focus:ring-1 focus:ring-[var(--focus-ring)]/20 transition-all"
             />
           </div>
 
@@ -316,9 +316,9 @@ export default function PatientProfilePage() {
       </div>
 
       {/* Card 3: Notification Preferences (Matches Screenshot 2) */}
-      <div className="bg-[var(--surface)] rounded-2xl border border-slate-200 dark:border-white/10 p-6 sm:p-7 shadow-xs">
+      <div className="bg-[var(--surface)] rounded-subcard border border-slate-200 dark:border-white/10 p-6 sm:p-7 shadow-xs">
         <div className="flex items-center gap-3 mb-5">
-          <div className="w-9 h-9 rounded-xl bg-[var(--brand-green)]/10 text-[var(--brand-green)] flex items-center justify-center">
+          <div className="w-9 h-9 rounded-min bg-[var(--brand-green)]/10 text-[var(--brand-green)] flex items-center justify-center">
             <Bell className="w-4 h-4" />
           </div>
           <h2 className="text-base font-bold text-[var(--text)] font-sans">Notification Preferences</h2>
@@ -407,9 +407,9 @@ export default function PatientProfilePage() {
       </div>
 
       {/* Card 4: Privacy & Data (Matches Screenshot 2) */}
-      <div className="bg-[var(--surface)] rounded-2xl border border-slate-200 dark:border-white/10 p-6 sm:p-7 shadow-xs">
+      <div className="bg-[var(--surface)] rounded-subcard border border-slate-200 dark:border-white/10 p-6 sm:p-7 shadow-xs">
         <div className="flex items-center gap-3 mb-5">
-          <div className="w-9 h-9 rounded-xl bg-[var(--brand-green)]/10 text-[var(--brand-green)] flex items-center justify-center">
+          <div className="w-9 h-9 rounded-min bg-[var(--brand-green)]/10 text-[var(--brand-green)] flex items-center justify-center">
             <Shield className="w-4 h-4" />
           </div>
           <h2 className="text-base font-bold text-[var(--text)] font-sans">Privacy & Data</h2>
@@ -420,7 +420,7 @@ export default function PatientProfilePage() {
           <button
             type="button"
             onClick={handleDownloadData}
-            className="w-full flex items-center justify-between p-3.5 rounded-[16px] border border-black/5 dark:border-white/10 hover:border-black/15 dark:hover:border-white/20 bg-[var(--surface)] dark:bg-[var(--surface-2)]/60 hover:bg-[var(--surface-2)] transition-all text-left cursor-pointer group"
+            className="w-full flex items-center justify-between p-3.5 rounded-min border border-black/5 dark:border-white/10 hover:border-black/15 dark:hover:border-white/20 bg-[var(--surface)] dark:bg-[var(--surface-2)]/60 hover:bg-[var(--surface-2)] transition-all text-left cursor-pointer group"
           >
             <div className="flex items-center gap-3">
               <Download className="w-4 h-4 text-[var(--brand-green)]" />
@@ -432,7 +432,7 @@ export default function PatientProfilePage() {
           {/* Action 2: Privacy controls & AI photo consent */}
           <Link
             href="/patient/settings"
-            className="w-full flex items-center justify-between p-3.5 rounded-[16px] border border-black/5 dark:border-white/10 hover:border-black/15 dark:hover:border-white/20 bg-[var(--surface)] dark:bg-[var(--surface-2)]/60 hover:bg-[var(--surface-2)] transition-all text-left group"
+            className="w-full flex items-center justify-between p-3.5 rounded-min border border-black/5 dark:border-white/10 hover:border-black/15 dark:hover:border-white/20 bg-[var(--surface)] dark:bg-[var(--surface-2)]/60 hover:bg-[var(--surface-2)] transition-all text-left group"
           >
             <div className="flex items-center gap-3">
               <Shield className="w-4 h-4 text-[var(--brand-green)]" />
@@ -449,7 +449,7 @@ export default function PatientProfilePage() {
             <button
               type="button"
               onClick={() => setDeleteModalOpen(true)}
-              className="px-5 py-2 rounded-[16px] border border-red-200 dark:border-red-500/30 bg-red-50 dark:bg-red-950/50 hover:bg-red-100 dark:hover:bg-red-950/80 text-red-600 dark:text-red-400 text-xs font-semibold transition-all cursor-pointer"
+              className="px-5 py-2 rounded-full border border-red-200 dark:border-red-500/30 bg-red-50 dark:bg-red-950/50 hover:bg-red-100 dark:hover:bg-red-950/80 text-red-600 dark:text-red-400 text-xs font-semibold transition-all cursor-pointer"
             >
               Delete my account
             </button>
@@ -460,7 +460,7 @@ export default function PatientProfilePage() {
       {/* Delete Account Modal */}
       {deleteModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 dark:bg-black/65 backdrop-blur-xs">
-          <div className="bg-[var(--surface)] rounded-[24px] border border-black/10 dark:border-white/15 p-6 sm:p-7 max-w-md w-full shadow-level-3 space-y-4">
+          <div className="bg-[var(--surface)] rounded-card border border-black/10 dark:border-white/15 p-6 sm:p-7 max-w-md w-full shadow-level-3 space-y-4">
             <div className="flex items-start justify-between">
               <div className="w-10 h-10 rounded-full bg-red-50 dark:bg-red-950/50 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
                 <AlertTriangle className="w-5 h-5" />
@@ -468,7 +468,7 @@ export default function PatientProfilePage() {
               <button
                 type="button"
                 onClick={() => setDeleteModalOpen(false)}
-                className="p-1 rounded-lg text-slate-400 dark:text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-slate-100 dark:hover:bg-white/10"
+                className="p-1 rounded-min text-slate-400 dark:text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-slate-100 dark:hover:bg-white/10"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -487,7 +487,7 @@ export default function PatientProfilePage() {
                 placeholder="Type DELETE"
                 value={deleteConfirmText}
                 onChange={(e) => setDeleteConfirmText(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-[16px] border border-black/15 dark:border-white/20 bg-[var(--surface)] text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-red-500 font-mono uppercase"
+                className="w-full px-4 py-2.5 rounded-min border border-black/15 dark:border-white/20 bg-[var(--surface)] text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-red-500 font-mono uppercase"
               />
             </div>
 
@@ -495,7 +495,7 @@ export default function PatientProfilePage() {
               <button
                 type="button"
                 onClick={() => setDeleteModalOpen(false)}
-                className="px-5 py-2.5 rounded-[20px] border border-black/10 dark:border-white/15 text-xs font-medium text-[var(--text-muted)] hover:bg-black/5 dark:hover:bg-white/5"
+                className="px-5 py-2.5 rounded-full border border-black/10 dark:border-white/15 text-xs font-medium text-[var(--text-muted)] hover:bg-black/5 dark:hover:bg-white/5"
               >
                 Cancel
               </button>
@@ -503,7 +503,7 @@ export default function PatientProfilePage() {
                 type="button"
                 disabled={deleteConfirmText.trim().toUpperCase() !== 'DELETE' || isDeleting}
                 onClick={handleDeleteAccount}
-                className="px-5 py-2.5 rounded-[20px] bg-red-600 hover:bg-red-700 text-white text-xs font-semibold transition-all disabled:opacity-40 cursor-pointer flex items-center gap-1.5"
+                className="px-5 py-2.5 rounded-full bg-red-600 hover:bg-red-700 text-white text-xs font-semibold transition-all disabled:opacity-40 cursor-pointer flex items-center gap-1.5"
               >
                 {isDeleting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : null}
                 <span>Delete Account</span>

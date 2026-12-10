@@ -124,7 +124,7 @@ export default function DayPassPicker({ currency: initialCurrency = "INR" }: { c
                 </div>
 
                 {pendingLabel && !error && (
-                    <div className="mb-6 mx-auto max-w-xl rounded-2xl border border-[var(--brand-green)]/30 bg-[var(--surface-2)] px-5 py-3.5 text-center text-base text-[var(--text)]">
+                    <div className="mb-6 mx-auto max-w-xl rounded-subcard border border-[var(--brand-green)]/30 bg-[var(--surface-2)] px-5 py-3.5 text-center text-base text-[var(--text)]">
                         {tc.rich("pendingBanner", {
                             strong: (chunks: React.ReactNode) => <strong>{chunks}</strong>,
                             procedure: pendingLabel,
@@ -205,7 +205,7 @@ function ProcedureCard({
             initial={{ opacity: 0, y: 8 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className={`group relative flex flex-col rounded-2xl border bg-[var(--surface)] p-5 shadow-sm transition-shadow hover:shadow-md ${isPending ? "border-sage/60 ring-2 ring-sage/40" : "border-slate-200 dark:border-white/10"}`}
+            className={`group relative flex flex-col rounded-subcard border bg-[var(--surface)] p-5 shadow-sm transition-shadow hover:shadow-md ${isPending ? "border-sage/60 ring-2 ring-sage/40" : "border-slate-200 dark:border-white/10"}`}
         >
             {isPending && (
                 <span className="absolute top-2.5 right-2.5 text-[13px] px-2.5 py-0.5 rounded-full bg-[var(--surface-2)] text-[var(--brand-green)] font-semibold">

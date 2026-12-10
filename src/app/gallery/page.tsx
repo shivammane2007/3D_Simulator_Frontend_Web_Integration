@@ -267,7 +267,7 @@ function ComingSoonPlaceholder({
   return (
     <div className="w-full aspect-[2/1] bg-gradient-to-br from-[var(--surface-2)] via-[var(--surface)] to-[var(--surface-2)] flex items-center justify-center relative overflow-hidden">
       <div className="relative z-10 flex flex-col items-center gap-3 px-6 text-center">
-        <div className="w-11 h-11 rounded-xl bg-[var(--surface)] border border-black/10 dark:border-white/15 flex items-center justify-center shadow-sm">
+        <div className="w-11 h-11 rounded-control bg-[var(--surface)] border border-black/10 dark:border-white/15 flex items-center justify-center shadow-sm">
           <FlaskConical className="w-5 h-5 text-[var(--text-muted)]" aria-hidden="true" />
         </div>
         <p className="text-sm font-semibold text-[var(--text)]">{procedure}</p>
@@ -379,7 +379,7 @@ export default function GalleryPage() {
             {sorted.map((c, i) => (
               <div
                 key={c.id}
-                className="bg-[var(--surface)] rounded-[20px] border border-black/10 dark:border-white/10 overflow-hidden hover:border-[var(--brand-green)]/45 hover:shadow-md transition-all flex flex-col justify-between"
+                className="bg-[var(--surface)] rounded-card border border-black/10 dark:border-white/10 overflow-hidden hover:border-[var(--brand-green)]/45 hover:shadow-md transition-all flex flex-col justify-between"
               >
                 {/* Side-by-Side Images */}
                 {c.status === 'live' && c.beforeSrc && c.afterSrc ? (
@@ -453,7 +453,7 @@ export default function GalleryPage() {
           </div>
 
           {/* ── 4. Bottom CTA ── */}
-          <div className="max-w-2xl mx-auto text-center bg-[var(--brand-panel)] rounded-[24px] p-10 sm:p-14 relative overflow-hidden mt-16 shadow-level-2">
+          <div className="max-w-2xl mx-auto text-center bg-[var(--brand-panel)] rounded-card p-10 sm:p-14 relative overflow-hidden mt-16 shadow-level-2">
             <div className="relative z-10 space-y-4">
               <h2 className="text-2xl sm:text-3xl font-headline text-white font-normal">
                 Want to see Faceify in action at your practice?

@@ -150,7 +150,7 @@ export default function SimulateHub({ procedures }: { procedures?: HubProcedure[
                             value={query}
                             onChange={(e) => setQuery(e.target.value)}
                             placeholder={t("searchPlaceholder") || "Search simulators..."}
-                            className="w-full min-h-[46px] pl-10 pr-4 py-3 border border-[var(--disabled-bg)] dark:border-white/15 bg-[var(--surface)] rounded-xl text-base text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring)]/30 focus:border-[var(--focus-ring)] transition-all shadow-xs"
+                            className="w-full min-h-[46px] pl-10 pr-4 py-3 border border-[var(--disabled-bg)] dark:border-white/15 bg-[var(--surface)] rounded-control text-base text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring)]/30 focus:border-[var(--focus-ring)] transition-all shadow-xs"
                         />
                     </div>
                 </div>
@@ -362,7 +362,7 @@ function SimulatorCard({
             <div
                 aria-disabled="true"
                 title={t("comingSoonTitle") || "Coming Soon"}
-                className="simulator-card-enter simulator-card-cv bg-[var(--surface)]/60 rounded-[20px] border border-[var(--disabled-bg)] dark:border-white/10 p-6 opacity-70 h-full cursor-not-allowed flex flex-col"
+                className="simulator-card-enter simulator-card-cv bg-[var(--surface)]/60 rounded-card border border-[var(--disabled-bg)] dark:border-white/10 p-6 opacity-70 h-full cursor-not-allowed flex flex-col"
             >
                 {cardBody}
             </div>
@@ -377,7 +377,7 @@ function SimulatorCard({
                     ? `${procedure.shortName} ${t("simulator") || "Simulator"}: ${t("workInProgress") || "Work in Progress"}`
                     : `${procedure.shortName} ${t("simulator") || "Simulator"}`
             }
-            className={`simulator-card-enter simulator-card-cv group/card relative bg-[var(--surface)] rounded-[20px] border border-[var(--disabled-bg)] dark:border-white/10 p-6 hover:shadow-lg hover:shadow-brand-green/5 dark:hover:shadow-brand-green/10 hover:-translate-y-1 transition-all duration-200 h-full min-h-[160px] flex flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] ${colors.border}`}
+            className={`simulator-card-enter simulator-card-cv group/card relative bg-[var(--surface)] rounded-card border border-[var(--disabled-bg)] dark:border-white/10 p-6 hover:shadow-lg hover:shadow-brand-green/5 dark:hover:shadow-brand-green/10 hover:-translate-y-1 transition-all duration-200 h-full min-h-[160px] flex flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] ${colors.border}`}
         >
             {cardBody}
         </Link>

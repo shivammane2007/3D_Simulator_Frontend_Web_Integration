@@ -84,12 +84,12 @@ export default async function SimulateProcedurePage({ params }: SimulateProcedur
         </div>
 
         {/* Main Simulator Workspace */}
-        <div className="mb-12 rounded-[32px] overflow-hidden border border-black/10 dark:border-white/10 shadow-level-2 bg-[var(--surface)]">
+        <div className="mb-12 rounded-panel overflow-hidden border border-black/10 dark:border-white/10 shadow-level-2 bg-[var(--surface)]">
           <SimulatorShell initialProcedureSlug={procedure.slug} />
         </div>
 
         {/* Guide Card */}
-        <div className="p-6 sm:p-8 rounded-[24px] bg-[var(--surface)] border border-black/10 dark:border-white/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-level-1">
+        <div className="p-6 sm:p-8 rounded-card bg-[var(--surface)] border border-black/10 dark:border-white/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-level-1">
           <div>
             <h3 className="text-xl font-normal font-headline text-[var(--text)]">
               Want in-depth clinical information about {procedure.name}?

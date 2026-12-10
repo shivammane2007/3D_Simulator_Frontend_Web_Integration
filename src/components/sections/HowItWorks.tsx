@@ -54,7 +54,7 @@ export default function HowItWorks() {
           {steps.map((step) => (
             <div
               key={step.number}
-              className="bg-[var(--surface)] rounded-[32px] p-7 border border-black/5 dark:border-white/10 shadow-level-1 flex flex-col justify-between space-y-6 hover:shadow-level-2 transition-all"
+              className="bg-[var(--surface)] rounded-panel p-7 border border-black/5 dark:border-white/10 shadow-level-1 flex flex-col justify-between space-y-6 hover:shadow-level-2 transition-all"
             >
               <div className="flex items-center justify-between">
                 <div className="w-10 h-10 rounded-full bg-[var(--surface-2)] text-[var(--brand-green)] shadow-level-1 flex items-center justify-center">

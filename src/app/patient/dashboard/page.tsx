@@ -100,9 +100,9 @@ export default function PatientDashboardPage() {
       </div>
 
       {/* Card 1: Simulation Credits */}
-      <div className="bg-[var(--surface)] rounded-[24px] border border-[var(--disabled-bg)] dark:border-white/10 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
+      <div className="bg-[var(--surface)] rounded-card border border-[var(--disabled-bg)] dark:border-white/10 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="w-11 h-11 rounded-xl bg-[var(--brand-green)]/10 flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-min bg-[var(--brand-green)]/10 flex items-center justify-center shrink-0">
             <CreditCard className="w-5 h-5 text-[var(--brand-green)]" />
           </div>
           <div className="min-w-0">
@@ -123,9 +123,9 @@ export default function PatientDashboardPage() {
       </div>
 
       {/* Card 2: Ready to simulate? Upload a photo and preview your results */}
-      <div className="bg-[var(--brand-tint)] border border-[var(--brand-green)]/25 rounded-[24px] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-[var(--brand-tint)] border border-[var(--brand-green)]/25 rounded-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-xl bg-[var(--brand-green)]/15 flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-min bg-[var(--brand-green)]/15 flex items-center justify-center shrink-0">
             <Sparkles className="w-5 h-5 text-[var(--brand-green)]" />
           </div>
           <p className="text-base font-medium text-[var(--text)] font-sans">
@@ -143,9 +143,9 @@ export default function PatientDashboardPage() {
       </div>
 
       {/* Card 3: Invite Code from Surgeon */}
-      <div className="bg-[var(--surface)] rounded-[24px] border border-[var(--disabled-bg)] dark:border-white/10 p-5 sm:p-6 shadow-xs">
+      <div className="bg-[var(--surface)] rounded-card border border-[var(--disabled-bg)] dark:border-white/10 p-5 sm:p-6 shadow-xs">
         <div className="flex items-start gap-3 mb-3">
-          <div className="w-11 h-11 rounded-xl bg-[var(--brand-green)]/10 flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-min bg-[var(--brand-green)]/10 flex items-center justify-center shrink-0">
             <Ticket className="w-5 h-5 text-[var(--brand-green)]" />
           </div>
           <div>
@@ -164,7 +164,7 @@ export default function PatientDashboardPage() {
             placeholder="000000"
             value={inviteCode}
             onChange={(e) => setInviteCode(e.target.value.replace(/\D/g, ''))}
-            className="flex-1 min-h-[44px] px-4 py-2.5 text-base font-mono tracking-wider border border-[var(--disabled-bg)] dark:border-white/15 rounded-xl bg-[var(--surface)] text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--focus-ring)] focus:ring-2 focus:ring-[var(--focus-ring)]/20 transition-all"
+            className="flex-1 min-h-[44px] px-4 py-2.5 text-base font-mono tracking-wider border border-[var(--disabled-bg)] dark:border-white/15 rounded-min bg-[var(--surface)] text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--focus-ring)] focus:ring-2 focus:ring-[var(--focus-ring)]/20 transition-all"
             maxLength={6}
           />
           <button
@@ -190,8 +190,8 @@ export default function PatientDashboardPage() {
           <h2 className="text-[13px] font-bold font-sans uppercase tracking-wider text-[var(--brand-green)]">MY SIMULATIONS</h2>
         </div>
 
-        <div className="bg-[var(--surface)] rounded-[24px] border border-[var(--disabled-bg)] dark:border-white/10 p-8 flex flex-col items-center text-center shadow-xs">
-          <div className="w-12 h-12 rounded-xl bg-[var(--surface-2)] text-[var(--brand-green)] flex items-center justify-center mb-3">
+        <div className="bg-[var(--surface)] rounded-card border border-[var(--disabled-bg)] dark:border-white/10 p-8 flex flex-col items-center text-center shadow-xs">
+          <div className="w-12 h-12 rounded-min bg-[var(--surface-2)] text-[var(--brand-green)] flex items-center justify-center mb-3">
             <ImageIcon className="w-6 h-6" />
           </div>
           <h3 className="text-xl font-normal font-headline text-[var(--text)] mb-1">No simulations yet</h3>
@@ -215,8 +215,8 @@ export default function PatientDashboardPage() {
           <h2 className="text-[13px] font-bold font-sans uppercase tracking-wider text-[var(--brand-green)]">MY CONSULTATIONS</h2>
         </div>
 
-        <div className="bg-[var(--surface)] rounded-[24px] border border-[var(--disabled-bg)] dark:border-white/10 p-8 flex flex-col items-center text-center shadow-xs">
-          <div className="w-12 h-12 rounded-xl bg-[var(--surface-2)] text-[var(--brand-green)] flex items-center justify-center mb-3">
+        <div className="bg-[var(--surface)] rounded-card border border-[var(--disabled-bg)] dark:border-white/10 p-8 flex flex-col items-center text-center shadow-xs">
+          <div className="w-12 h-12 rounded-min bg-[var(--surface-2)] text-[var(--brand-green)] flex items-center justify-center mb-3">
             <MessageSquare className="w-6 h-6" />
           </div>
           <h3 className="text-xl font-normal font-headline text-[var(--text)] mb-1">No consultation requests yet</h3>
@@ -248,9 +248,9 @@ export default function PatientDashboardPage() {
               <Link
                 key={item.slug}
                 href={`/simulate/${item.slug}`}
-                className="min-h-[104px] bg-[var(--surface)] rounded-2xl border border-[var(--disabled-bg)] dark:border-white/10 p-4 flex flex-col items-center justify-center text-center hover:border-[var(--brand-green)] hover:shadow-xs transition-all group cursor-pointer"
+                className="min-h-[104px] bg-[var(--surface)] rounded-subcard border border-[var(--disabled-bg)] dark:border-white/10 p-4 flex flex-col items-center justify-center text-center hover:border-[var(--brand-green)] hover:shadow-xs transition-all group cursor-pointer"
               >
-                <div className="w-10 h-10 rounded-xl bg-[var(--brand-green)]/10 text-[var(--brand-green)] flex items-center justify-center mb-2.5 group-hover:scale-105 transition-transform">
+                <div className="w-10 h-10 rounded-min bg-[var(--brand-green)]/10 text-[var(--brand-green)] flex items-center justify-center mb-2.5 group-hover:scale-105 transition-transform">
                   <Icon className="w-5 h-5" />
                 </div>
                 <span className="text-[13px] font-semibold text-[var(--text)] group-hover:text-[var(--brand-green)] transition-colors">
@@ -275,9 +275,9 @@ export default function PatientDashboardPage() {
               <Link
                 key={action.title}
                 href={action.href}
-                className="bg-[var(--surface)] rounded-[24px] border border-[var(--disabled-bg)] dark:border-white/10 p-5 flex flex-col hover:border-[var(--brand-green)] hover:shadow-xs transition-all group cursor-pointer"
+                className="bg-[var(--surface)] rounded-card border border-[var(--disabled-bg)] dark:border-white/10 p-5 flex flex-col hover:border-[var(--brand-green)] hover:shadow-xs transition-all group cursor-pointer"
               >
-                <div className="w-10 h-10 rounded-xl bg-[var(--brand-green)]/10 text-[var(--brand-green)] flex items-center justify-center mb-3">
+                <div className="w-10 h-10 rounded-min bg-[var(--brand-green)]/10 text-[var(--brand-green)] flex items-center justify-center mb-3">
                   <Icon className="w-5 h-5" />
                 </div>
                 <h3 className="text-xl font-normal font-headline text-[var(--text)] group-hover:text-[var(--brand-green)] transition-colors mb-1">
@@ -297,7 +297,7 @@ export default function PatientDashboardPage() {
       </div>
 
       {/* Section 5: Bottom Privacy Banner */}
-      <div className="bg-[var(--surface-2)] border border-[var(--disabled-bg)] dark:border-white/10 rounded-[24px] p-5 flex items-start gap-3.5 shadow-xs">
+      <div className="bg-[var(--surface-2)] border border-[var(--disabled-bg)] dark:border-white/10 rounded-card p-5 flex items-start gap-3.5 shadow-xs">
         <Info className="w-5 h-5 text-[var(--brand-green)] shrink-0 mt-0.5" />
         <div>
           <p className="text-sm font-semibold text-[var(--text)] mb-0.5 font-sans">

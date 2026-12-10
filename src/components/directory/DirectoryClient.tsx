@@ -15,7 +15,7 @@ import { trackEvent } from "@/lib/analytics";
 const SurgeonLocator = dynamic(() => import("@/components/SurgeonLocator"), {
     ssr: false,
     loading: () => (
-        <div className="w-full h-[500px] bg-slate-100 dark:bg-[var(--surface-2)] rounded-2xl animate-pulse flex items-center justify-center text-[var(--text-muted)] text-sm">
+        <div className="w-full h-[500px] bg-slate-100 dark:bg-[var(--surface-2)] rounded-subcard animate-pulse flex items-center justify-center text-[var(--text-muted)] text-sm">
             Loading map…
         </div>
     ),
@@ -104,11 +104,11 @@ function DirectoryClientInner({
                     </div>
 
                     {/* View toggle */}
-                    <div className="flex items-center gap-1 p-1 bg-[var(--surface)] border border-slate-200 dark:border-white/10 rounded-xl shrink-0 self-start lg:self-auto shadow-sm">
+                    <div className="flex items-center gap-1 p-1 bg-[var(--surface)] border border-slate-200 dark:border-white/10 rounded-control shrink-0 self-start lg:self-auto shadow-sm">
                         <button
                             onClick={() => setViewMode("list")}
                             aria-label="List view"
-                            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all font-body ${
+                            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-compact text-xs font-semibold transition-all font-body ${
                                 viewMode === "list"
                                     ? "bg-[var(--brand-green)] text-[var(--on-brand-green)] shadow-sm"
                                     : "text-[var(--text-muted)] hover:text-ink"
@@ -120,7 +120,7 @@ function DirectoryClientInner({
                         <button
                             onClick={() => setViewMode("map")}
                             aria-label="Map view"
-                            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all font-body ${
+                            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-compact text-xs font-semibold transition-all font-body ${
                                 viewMode === "map"
                                     ? "bg-[var(--brand-green)] text-[var(--on-brand-green)] shadow-sm"
                                     : "text-[var(--text-muted)] hover:text-ink"

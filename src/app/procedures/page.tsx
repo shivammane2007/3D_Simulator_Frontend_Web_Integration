@@ -43,7 +43,7 @@ function ProcedureCard({ procedure }: { procedure: Procedure }) {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: 12 }}
-        className="bg-[var(--surface)] rounded-[20px] border border-black/5 dark:border-white/10 p-6 hover:-translate-y-1 hover:shadow-level-2 hover:border-[var(--brand-green)]/40 transition-all duration-300 h-full flex flex-col justify-between"
+        className="bg-[var(--surface)] rounded-card border border-black/5 dark:border-white/10 p-6 hover:-translate-y-1 hover:shadow-level-2 hover:border-[var(--brand-green)]/40 transition-all duration-300 h-full flex flex-col justify-between"
       >
         <div>
           <div className="flex items-center gap-2 mb-3">

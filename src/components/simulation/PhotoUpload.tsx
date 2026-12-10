@@ -70,7 +70,7 @@ export default function PhotoUpload({
           type="checkbox"
           checked={consentChecked}
           onChange={(e) => setConsentChecked(e.target.checked)}
-          className="mt-1 h-4 w-4 rounded border-black/20 dark:border-white/25 accent-[var(--brand-green)] shrink-0 cursor-pointer"
+          className="mt-1 h-4 w-4 rounded-min border-black/20 dark:border-white/25 accent-[var(--brand-green)] shrink-0 cursor-pointer"
         />
         <span className="text-[var(--text-muted)] text-xs leading-relaxed font-normal font-sans">
           I consent to Faceify processing my facial photograph as sensitive personal data under the{' '}
@@ -92,7 +92,7 @@ export default function PhotoUpload({
         onClick={() => consentChecked && !isProcessing && fileInputRef.current?.click()}
         onDrop={handleDrop}
         onDragOver={(e) => e.preventDefault()}
-        className={`relative w-full border-2 border-dashed rounded-[28px] p-8 sm:p-12 text-center transition-all bg-[var(--surface)] shadow-sm overflow-hidden ${
+        className={`relative w-full border-2 border-dashed rounded-panel p-8 sm:p-12 text-center transition-all bg-[var(--surface)] shadow-sm overflow-hidden ${
           !consentChecked || isProcessing
             ? 'opacity-60 cursor-not-allowed border-black/10 dark:border-white/10'
             : 'cursor-pointer border-[var(--disabled-bg)] dark:border-white/15 hover:border-[var(--brand-green)] hover:bg-[var(--surface-2)]'
@@ -126,7 +126,7 @@ export default function PhotoUpload({
           onChange={handleFileInput}
         />
 
-        <div className="w-14 h-14 mx-auto mb-4 rounded-2xl bg-[var(--surface-2)] flex items-center justify-center text-[var(--brand-green)]">
+        <div className="w-14 h-14 mx-auto mb-4 rounded-min bg-[var(--surface-2)] flex items-center justify-center text-[var(--brand-green)]">
           <Upload className="w-6 h-6" />
         </div>
 

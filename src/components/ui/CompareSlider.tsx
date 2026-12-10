@@ -25,7 +25,7 @@ export interface CompareSliderProps {
 // The disc stays whole at either end; a label hides once its side shows less than 10%.
 const HANDLE_INSET = '1.5rem'
 const LABEL_MIN_SHARE = 10
-const LABEL_CLASS = 'pointer-events-none absolute bottom-3 rounded-xl bg-scrim px-2.5 py-1 font-body text-[13px] font-semibold text-white motion-safe:transition-opacity'
+const LABEL_CLASS = 'pointer-events-none absolute bottom-3 rounded-min bg-scrim px-2.5 py-1 font-body text-[13px] font-semibold text-white motion-safe:transition-opacity'
 
 function useReducedMotion() {
   const [reduced, setReduced] = useState(false)
@@ -92,7 +92,7 @@ export default function CompareSlider({
   }, [dragging, toPercent])
 
   return (
-    <div ref={frameRef} className={`relative ${aspectClassName} overflow-hidden rounded-2xl border border-mist select-none has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-ink`}>
+    <div ref={frameRef} className={`relative ${aspectClassName} overflow-hidden rounded-card border border-mist select-none has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-ink`}>
       <Image src={afterSrc} alt={afterAlt} fill sizes="(max-width: 768px) 100vw, 640px" preload={eager} fetchPriority={eager ? 'high' : undefined} className="object-cover object-top" draggable={false} />
       <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}>
         <Image src={beforeSrc} alt={beforeAlt} fill sizes="(max-width: 768px) 100vw, 640px" preload={eager} fetchPriority={eager ? 'high' : undefined} className="object-cover object-top" draggable={false} />

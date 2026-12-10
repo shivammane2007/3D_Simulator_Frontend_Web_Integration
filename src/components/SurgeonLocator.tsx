@@ -12,7 +12,7 @@ export default function SurgeonLocator({ surgeons }: SurgeonLocatorProps) {
 
     if (!apiKey) {
         return (
-            <div className="w-full h-[500px] bg-[var(--brand-panel)] rounded-2xl border border-white/15 flex flex-col items-center justify-center p-8 text-center shadow-level-1">
+            <div className="w-full h-[500px] bg-[var(--brand-panel)] rounded-subcard border border-white/15 flex flex-col items-center justify-center p-8 text-center shadow-level-1">
                 <div className="w-14 h-14 rounded-full bg-white/10 flex items-center justify-center mb-4">
                     <MapPin className="w-6 h-6 text-white" />
                 </div>

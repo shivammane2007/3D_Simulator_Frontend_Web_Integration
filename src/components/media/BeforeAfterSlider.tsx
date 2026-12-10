@@ -75,7 +75,7 @@ export default function BeforeAfterSlider({
     <div
       ref={containerRef}
       className={cn(
-        'relative select-none overflow-hidden rounded-[32px] md:rounded-[40px] aspect-[4/3] bg-[var(--dark-background)] shadow-level-2 border border-black/5 dark:border-white/10 group cursor-ew-resize',
+        'relative select-none overflow-hidden rounded-card aspect-[4/3] bg-[var(--dark-background)] shadow-level-2 border border-black/5 dark:border-white/10 group cursor-ew-resize',
         className
       )}
       onMouseDown={(e) => {

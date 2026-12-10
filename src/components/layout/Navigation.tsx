@@ -246,7 +246,7 @@ export default function Navigation() {
                             exit={{ opacity: 0, y: 4, scale: 0.98 }}
                             transition={{ duration: 0.15, ease: [0.2, 0, 0, 1] }}
                             className={cn(
-                              'absolute top-full mt-2.5 min-w-[200px] w-52 bg-[var(--surface)] rounded-[20px] shadow-level-2 border border-black/5 dark:border-white/10 p-2 space-y-0.5 z-50',
+                              'absolute top-full mt-2.5 min-w-[200px] w-52 bg-[var(--surface)] rounded-card shadow-level-2 border border-black/5 dark:border-white/10 p-2 space-y-0.5 z-50',
                               item.label === 'For Surgeons' ? 'left-0' : 'right-0'
                             )}
                             role="menu"
@@ -258,7 +258,7 @@ export default function Navigation() {
                                 onClick={() => setActiveDropdown(null)}
                                 role="menuitem"
                                 className={cn(
-                                  'flex items-center px-4 min-h-[44px] py-2.5 rounded-[14px] text-sm font-medium text-[var(--text)] hover:text-[var(--brand-green)] hover:bg-[var(--surface-2)] transition-colors',
+                                  'flex items-center px-4 min-h-[44px] py-2.5 rounded-subcard text-sm font-medium text-[var(--text)] hover:text-[var(--brand-green)] hover:bg-[var(--surface-2)] transition-colors',
                                   pathname === subItem.href && 'bg-[var(--surface-2)] text-[var(--brand-green)] font-semibold'
                                 )}
                               >
@@ -316,7 +316,7 @@ export default function Navigation() {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 4, scale: 0.96 }}
                     transition={{ duration: 0.15, ease: [0.2, 0, 0, 1] }}
-                    className="absolute top-full right-0 mt-2.5 w-40 bg-[var(--surface)] rounded-[24px] shadow-level-2 border border-black/5 dark:border-white/10 p-2 space-y-0.5 z-50"
+                    className="absolute top-full right-0 mt-2.5 w-40 bg-[var(--surface)] rounded-card shadow-level-2 border border-black/5 dark:border-white/10 p-2 space-y-0.5 z-50"
                     role="listbox"
                   >
                     {languages.map((lang) => {
@@ -332,7 +332,7 @@ export default function Navigation() {
                           role="option"
                           aria-selected={isSelected}
                           className={cn(
-                            'w-full flex items-center justify-between px-3.5 min-h-[44px] py-2 rounded-[16px] text-[13px] transition-colors cursor-pointer text-left',
+                            'w-full flex items-center justify-between px-3.5 min-h-[44px] py-2 rounded-subcard text-[13px] transition-colors cursor-pointer text-left',
                             isSelected
                               ? 'bg-[var(--surface-2)] font-bold text-[var(--brand-green)]'
                               : 'text-[var(--text)] hover:bg-[var(--surface-2)]'
@@ -371,7 +371,7 @@ export default function Navigation() {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 4, scale: 0.98 }}
                       transition={{ duration: 0.15, ease: [0.2, 0, 0, 1] }}
-                      className="absolute top-full right-0 mt-2.5 w-60 bg-[var(--surface)] rounded-2xl shadow-level-2 border border-black/10 dark:border-white/15 p-3 z-50 text-left"
+                      className="absolute top-full right-0 mt-2.5 w-60 bg-[var(--surface)] rounded-card shadow-level-2 border border-black/10 dark:border-white/15 p-3 z-50 text-left"
                       role="menu"
                     >
                       {/* User Info Header */}
@@ -390,7 +390,7 @@ export default function Navigation() {
                           href="/patient/dashboard"
                           onClick={() => setUserMenuOpen(false)}
                           role="menuitem"
-                          className="flex items-center gap-2.5 px-2.5 min-h-[44px] py-2 rounded-xl text-[13px] font-medium text-[var(--text)] hover:bg-[var(--surface-2)] hover:text-[var(--brand-green)] transition-colors"
+                          className="flex items-center gap-2.5 px-2.5 min-h-[44px] py-2 rounded-control text-[13px] font-medium text-[var(--text)] hover:bg-[var(--surface-2)] hover:text-[var(--brand-green)] transition-colors"
                         >
                           <User className="w-4 h-4 text-[var(--brand-green)]" />
                           <span>Dashboard</span>
@@ -400,7 +400,7 @@ export default function Navigation() {
                           href="/patient/settings"
                           onClick={() => setUserMenuOpen(false)}
                           role="menuitem"
-                          className="flex items-center gap-2.5 px-2.5 min-h-[44px] py-2 rounded-xl text-[13px] font-medium text-[var(--text)] hover:bg-[var(--surface-2)] hover:text-[var(--brand-green)] transition-colors"
+                          className="flex items-center gap-2.5 px-2.5 min-h-[44px] py-2 rounded-control text-[13px] font-medium text-[var(--text)] hover:bg-[var(--surface-2)] hover:text-[var(--brand-green)] transition-colors"
                         >
                           <Settings className="w-4 h-4 text-[var(--brand-green)]" />
                           <span>Settings</span>
@@ -410,7 +410,7 @@ export default function Navigation() {
                           type="button"
                           role="menuitem"
                           onClick={handleSignOut}
-                          className="w-full flex items-center gap-2.5 px-2.5 min-h-[44px] py-2 rounded-xl text-[13px] font-semibold text-[var(--action-link)] hover:bg-[var(--surface-2)] transition-colors cursor-pointer text-left"
+                          className="w-full flex items-center gap-2.5 px-2.5 min-h-[44px] py-2 rounded-control text-[13px] font-semibold text-[var(--action-link)] hover:bg-[var(--surface-2)] transition-colors cursor-pointer text-left"
                         >
                           <LogOut className="w-4 h-4 text-[var(--action-link)]" />
                           <span>Sign Out</span>
@@ -503,7 +503,7 @@ export default function Navigation() {
                             }
                             aria-expanded={isExpanded}
                             className={cn(
-                              'w-full min-h-[48px] px-4 py-3 rounded-xl flex items-center justify-between text-[15px] font-medium transition-colors cursor-pointer text-left',
+                              'w-full min-h-[48px] px-4 py-3 rounded-control flex items-center justify-between text-[15px] font-medium transition-colors cursor-pointer text-left',
                               isExpanded
                                 ? 'bg-[var(--surface-2)] text-[var(--brand-green)]'
                                 : 'text-[var(--text)] hover:bg-[var(--surface-2)]/70'
@@ -539,7 +539,7 @@ export default function Navigation() {
                                           setMobileSectionOpen(null);
                                         }}
                                         className={cn(
-                                          'min-h-[44px] px-4 py-2.5 rounded-xl flex items-center text-[15px] transition-colors',
+                                          'min-h-[44px] px-4 py-2.5 rounded-control flex items-center text-[15px] transition-colors',
                                           isActive
                                             ? 'text-[var(--brand-green)] font-semibold bg-[var(--surface-2)]'
                                             : 'text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface-2)]/60'
@@ -567,7 +567,7 @@ export default function Navigation() {
                           setMobileSectionOpen(null);
                         }}
                         className={cn(
-                          'w-full min-h-[48px] px-4 py-3 rounded-xl flex items-center text-[15px] font-medium transition-colors',
+                          'w-full min-h-[48px] px-4 py-3 rounded-control flex items-center text-[15px] font-medium transition-colors',
                           isActive
                             ? 'text-[var(--brand-green)] font-semibold bg-[var(--surface-2)]'
                             : 'text-[var(--text)] hover:bg-[var(--surface-2)]/70'
@@ -593,7 +593,7 @@ export default function Navigation() {
                     }
                     aria-expanded={mobileSectionOpen === '__lang__'}
                     className={cn(
-                      'w-full min-h-[48px] px-4 py-3 rounded-xl flex items-center justify-between text-[15px] font-medium transition-colors cursor-pointer text-left',
+                      'w-full min-h-[48px] px-4 py-3 rounded-control flex items-center justify-between text-[15px] font-medium transition-colors cursor-pointer text-left',
                       mobileSectionOpen === '__lang__'
                         ? 'bg-[var(--surface-2)] text-[var(--brand-green)]'
                         : 'text-[var(--text)] hover:bg-[var(--surface-2)]/70'
@@ -634,7 +634,7 @@ export default function Navigation() {
                                   setMobileSectionOpen(null);
                                 }}
                                 className={cn(
-                                  'w-full min-h-[44px] px-4 py-2.5 rounded-xl flex items-center justify-between text-[15px] transition-colors cursor-pointer text-left',
+                                  'w-full min-h-[44px] px-4 py-2.5 rounded-control flex items-center justify-between text-[15px] transition-colors cursor-pointer text-left',
                                   isSelected
                                     ? 'text-[var(--brand-green)] font-semibold bg-[var(--surface-2)]'
                                     : 'text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface-2)]/60'
@@ -655,7 +655,7 @@ export default function Navigation() {
                 <div className="mt-4 flex flex-col gap-3">
                   {user ? (
                     <>
-                      <div className="px-4 py-3 bg-[var(--surface-2)] rounded-xl flex items-center gap-3">
+                      <div className="px-4 py-3 bg-[var(--surface-2)] rounded-control flex items-center gap-3">
                         <div className="w-9 h-9 rounded-full bg-[var(--brand-green)] text-[var(--on-brand-green)] flex items-center justify-center font-bold text-[13px] shrink-0">
                           {user.name ? user.name.charAt(0).toUpperCase() : 'P'}
                         </div>

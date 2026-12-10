@@ -39,7 +39,7 @@ function ImpactBar({ score }: { score: number }) {
       {Array.from({ length: 10 }, (_, i) => (
         <div
           key={i}
-          className={`h-2 w-2 rounded-sm ${i < score ? 'bg-[#7C9082]' : 'bg-[#D8D0C5]/60'}`}
+          className={`h-2 w-2 rounded-full ${i < score ? 'bg-[#7C9082]' : 'bg-[#D8D0C5]/60'}`}
         />
       ))}
       <span className="ml-1.5 font-sans text-xs tabular-nums text-[#8C8480]">{score}/10</span>
@@ -49,7 +49,7 @@ function ImpactBar({ score }: { score: number }) {
 
 function RecommendationCard({ rec, t }: { rec: ProcedureRecommendation; t: (key: string) => string }) {
   return (
-    <div className="rounded-2xl border border-black/10 dark:border-white/10 bg-[var(--surface)] p-5 shadow-sm transition-shadow hover:shadow-md">
+    <div className="rounded-subcard border border-black/10 dark:border-white/10 bg-[var(--surface)] p-5 shadow-sm transition-shadow hover:shadow-md">
       <div className="mb-3 flex items-start justify-between gap-3">
         <div>
           <span
@@ -167,7 +167,7 @@ export default function TreatmentRecommendations({ recommendations }: Props) {
       )}
 
       {/* Medical disclaimer */}
-      <div className="mt-8 rounded-xl border border-black/10 dark:border-white/10 bg-[var(--surface-2)] p-4">
+      <div className="mt-8 rounded-control border border-black/10 dark:border-white/10 bg-[var(--surface-2)] p-4">
         <p className="font-body text-[13px] leading-relaxed text-[var(--text-muted)]">
           <strong className="text-[var(--text)]">{t('disclaimerLabel')}</strong> {t('disclaimer')}
         </p>

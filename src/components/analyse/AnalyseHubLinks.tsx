@@ -28,10 +28,10 @@ export function AnalyseHubLinks() {
       {/* Acne Analyser card */}
       <Link
         href={`${prefix}/analyse/acne`}
-        className="group flex items-center gap-4 bg-white dark:bg-[var(--surface)] border border-[#EDE8E0] dark:border-white/10 rounded-2xl px-5 py-4 shadow-sm hover:border-[#7C9082] dark:hover:border-[var(--brand-green)] hover:shadow-md transition-all"
+        className="group flex items-center gap-4 bg-white dark:bg-[var(--surface)] border border-[#EDE8E0] dark:border-white/10 rounded-subcard px-5 py-4 shadow-sm hover:border-[#7C9082] dark:hover:border-[var(--brand-green)] hover:shadow-md transition-all"
       >
         {/* Icon badge */}
-        <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-[#EEF3EF] dark:bg-[var(--surface-2)] flex items-center justify-center group-hover:bg-[#7C9082] transition-colors">
+        <div className="flex-shrink-0 w-10 h-10 rounded-min bg-[#EEF3EF] dark:bg-[var(--surface-2)] flex items-center justify-center group-hover:bg-[#7C9082] transition-colors">
           <Sparkles className="w-5 h-5 text-[#7C9082] dark:text-[var(--brand-green)] group-hover:text-white transition-colors" />
         </div>
 

@@ -1335,7 +1335,7 @@ export default async function ProcedurePage({ params }: { params: Promise<{ slug
                                     <>
                                         <h2 className="text-2xl sm:text-3xl font-headline font-normal text-[var(--text)] mt-10 mb-5">{t('prosConsTitle')}</h2>
                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                            <div className="bg-[var(--surface-2)]/60 border border-[var(--brand-green)]/20 rounded-xl p-5">
+                                            <div className="bg-[var(--surface-2)]/60 border border-[var(--brand-green)]/20 rounded-subcard p-5">
                                                 <div className="flex items-center gap-2 mb-4">
                                                     <ThumbsUp className="w-4 h-4 text-[var(--brand-green)]" />
                                                     <h3 className="text-base font-headline font-normal text-[var(--brand-green)]">{t('prosLabel')}</h3>
@@ -1349,7 +1349,7 @@ export default async function ProcedurePage({ params }: { params: Promise<{ slug
                                                     ))}
                                                 </ul>
                                             </div>
-                                            <div className="bg-red-50/50 dark:bg-red-950/30 border border-red-200/40 dark:border-red-500/30 rounded-xl p-5">
+                                            <div className="bg-red-50/50 dark:bg-red-950/30 border border-red-200/40 dark:border-red-500/30 rounded-subcard p-5">
                                                 <div className="flex items-center gap-2 mb-4">
                                                     <ThumbsDown className="w-4 h-4 text-red-500" />
                                                     <h3 className="text-base font-headline font-normal text-red-500">{t('consLabel')}</h3>
@@ -1368,14 +1368,14 @@ export default async function ProcedurePage({ params }: { params: Promise<{ slug
                                 )}
 
                                 <h2 className="text-2xl sm:text-3xl font-headline font-normal text-[var(--text)] mt-10 mb-4">{t('idealForTitle')}</h2>
-                                <div className="flex items-start gap-3 p-5 bg-warm rounded-xl border border-black/10 dark:border-white/10">
+                                <div className="flex items-start gap-3 p-5 bg-warm rounded-subcard border border-black/10 dark:border-white/10">
                                     <Users className="w-4 h-4 text-[var(--brand-green)] shrink-0 mt-1" />
                                     <p className="text-[var(--text-muted)] font-body text-base leading-relaxed">{procedure.idealFor}</p>
                                 </div>
                             </div>
 
                             <div className="lg:col-span-1">
-                                <div className="sticky top-24 bg-warm rounded-2xl border border-black/10 dark:border-white/10 p-6 space-y-5">
+                                <div className="sticky top-24 bg-warm rounded-subcard border border-black/10 dark:border-white/10 p-6 space-y-5">
                                     <h3 className="text-[13px] font-headline font-semibold text-[var(--brand-green)] uppercase tracking-widest">{t('quickFactsTitle')}</h3>
 
                                     <div className="flex items-start gap-3">
@@ -1449,7 +1449,7 @@ export default async function ProcedurePage({ params }: { params: Promise<{ slug
                                     <Link
                                         key={rel.slug}
                                         href={`/procedures/${rel.slug}`}
-                                        className="group bg-warm rounded-2xl border border-black/10 dark:border-white/10 p-5 hover:-translate-y-1 hover:shadow-md hover:border-[var(--brand-green)]/40 transition-all duration-300"
+                                        className="group bg-warm rounded-subcard border border-black/10 dark:border-white/10 p-5 hover:-translate-y-1 hover:shadow-md hover:border-[var(--brand-green)]/40 transition-all duration-300"
                                     >
                                         <span className="text-2xl mb-2 block">{rel.icon}</span>
                                         <h3 className="text-lg font-headline font-normal text-[var(--text)] group-hover:text-[var(--brand-green)] transition-colors mb-1 flex items-center justify-between">
@@ -1471,7 +1471,7 @@ export default async function ProcedurePage({ params }: { params: Promise<{ slug
                     <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4">
                         <Link
                             href={`/q/${slug}`}
-                            className="group block bg-[var(--surface)] rounded-2xl border border-black/10 dark:border-white/10 p-5 hover:-translate-y-0.5 hover:shadow-md hover:border-[var(--brand-green)]/40 transition-all"
+                            className="group block bg-[var(--surface)] rounded-subcard border border-black/10 dark:border-white/10 p-5 hover:-translate-y-0.5 hover:shadow-md hover:border-[var(--brand-green)]/40 transition-all"
                         >
                             <p className="text-[13px] font-semibold text-[var(--brand-green)] uppercase tracking-wide mb-2">
                                 {t('qaLinkEyebrow')}
@@ -1486,7 +1486,7 @@ export default async function ProcedurePage({ params }: { params: Promise<{ slug
                         </Link>
                         <Link
                             href={`/gallery#real-patient-stories`}
-                            className="group block bg-[var(--surface)] rounded-2xl border border-black/10 dark:border-white/10 p-5 hover:-translate-y-0.5 hover:shadow-md hover:border-[var(--brand-green)]/40 transition-all"
+                            className="group block bg-[var(--surface)] rounded-subcard border border-black/10 dark:border-white/10 p-5 hover:-translate-y-0.5 hover:shadow-md hover:border-[var(--brand-green)]/40 transition-all"
                         >
                             <p className="text-[13px] font-semibold text-[var(--brand-green)] uppercase tracking-wide mb-2">
                                 {t('galleryLinkEyebrow')}
@@ -1526,18 +1526,18 @@ function DealsSectionSkeleton() {
             <div className="container mx-auto px-5 md:px-8">
                 <div className="max-w-5xl mx-auto">
                     <div className="flex items-center justify-between mb-6">
-                        <div className="h-5 w-40 bg-slate-200 dark:bg-[var(--surface-2)] rounded animate-pulse" />
-                        <div className="h-4 w-20 bg-slate-200 dark:bg-[var(--surface-2)] rounded animate-pulse" />
+                        <div className="h-5 w-40 bg-slate-200 dark:bg-[var(--surface-2)] rounded-min animate-pulse" />
+                        <div className="h-4 w-20 bg-slate-200 dark:bg-[var(--surface-2)] rounded-min animate-pulse" />
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                         {Array.from({ length: 3 }).map((_, i) => (
                             <div
                                 key={i}
-                                className="bg-warm rounded-2xl border border-slate-200 dark:border-white/10 p-5 space-y-3"
+                                className="bg-warm rounded-subcard border border-slate-200 dark:border-white/10 p-5 space-y-3"
                             >
-                                <div className="h-32 w-full bg-slate-200 dark:bg-[var(--surface-2)] rounded-xl animate-pulse" />
-                                <div className="h-4 w-3/4 bg-slate-200 dark:bg-[var(--surface-2)] rounded animate-pulse" />
-                                <div className="h-3 w-1/2 bg-slate-200 dark:bg-[var(--surface-2)] rounded animate-pulse" />
+                                <div className="h-32 w-full bg-slate-200 dark:bg-[var(--surface-2)] rounded-min animate-pulse" />
+                                <div className="h-4 w-3/4 bg-slate-200 dark:bg-[var(--surface-2)] rounded-min animate-pulse" />
+                                <div className="h-3 w-1/2 bg-slate-200 dark:bg-[var(--surface-2)] rounded-min animate-pulse" />
                                 <div className="h-9 w-full bg-slate-200 dark:bg-[var(--surface-2)] rounded-full animate-pulse mt-2" />
                             </div>
                         ))}
@@ -1563,21 +1563,21 @@ function SurgeonsSectionSkeleton() {
         >
             <div className="container mx-auto px-5 md:px-8">
                 <div className="max-w-5xl mx-auto">
-                    <div className="h-5 w-56 bg-slate-200 dark:bg-[var(--surface-2)] rounded animate-pulse mb-6" />
+                    <div className="h-5 w-56 bg-slate-200 dark:bg-[var(--surface-2)] rounded-min animate-pulse mb-6" />
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                         {Array.from({ length: 3 }).map((_, i) => (
                             <div
                                 key={i}
-                                className="bg-[var(--surface)] rounded-2xl border border-slate-200 dark:border-white/10 p-5 space-y-3"
+                                className="bg-[var(--surface)] rounded-subcard border border-slate-200 dark:border-white/10 p-5 space-y-3"
                             >
                                 <div className="flex items-center gap-3">
                                     <div className="w-12 h-12 rounded-full bg-slate-200 dark:bg-[var(--surface-2)] animate-pulse" />
                                     <div className="space-y-2 flex-1">
-                                        <div className="h-3 w-24 bg-slate-200 dark:bg-[var(--surface-2)] rounded animate-pulse" />
-                                        <div className="h-3 w-32 bg-slate-200 dark:bg-[var(--surface-2)] rounded animate-pulse" />
+                                        <div className="h-3 w-24 bg-slate-200 dark:bg-[var(--surface-2)] rounded-min animate-pulse" />
+                                        <div className="h-3 w-32 bg-slate-200 dark:bg-[var(--surface-2)] rounded-min animate-pulse" />
                                     </div>
                                 </div>
-                                <div className="h-3 w-full bg-slate-200 dark:bg-[var(--surface-2)] rounded animate-pulse" />
+                                <div className="h-3 w-full bg-slate-200 dark:bg-[var(--surface-2)] rounded-min animate-pulse" />
                                 <div className="h-9 w-full bg-slate-200 dark:bg-[var(--surface-2)] rounded-full animate-pulse mt-2" />
                             </div>
                         ))}

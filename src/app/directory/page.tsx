@@ -88,7 +88,7 @@ export default async function DirectoryPage({
 
             {/* CTA */}
             <MarketingSection variant="white" className="py-16">
-                <div className="max-w-2xl mx-auto text-center bg-[var(--brand-panel)] rounded-[24px] p-10 sm:p-14 relative overflow-hidden shadow-level-2">
+                <div className="max-w-2xl mx-auto text-center bg-[var(--brand-panel)] rounded-card p-10 sm:p-14 relative overflow-hidden shadow-level-2">
                     <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[400px] h-[200px] bg-white/10 rounded-full blur-[80px] pointer-events-none" />
                     <div className="relative z-10">
                         <h2 className="text-2xl sm:text-3xl font-serif text-white mb-3">

@@ -32,7 +32,7 @@ export default function ProcedureHero({ procedure }: ProcedureHeroProps) {
                         {procedure.landmarks?.map((lm) => (
                             <span
                                 key={lm}
-                                className="px-3 py-1.5 bg-[var(--surface-2)] border border-[var(--brand-green)]/25 rounded-lg text-[13px] text-[var(--brand-green)] font-medium"
+                                className="px-3 py-1.5 bg-[var(--surface-2)] border border-[var(--brand-green)]/25 rounded-compact text-[13px] text-[var(--brand-green)] font-medium"
                             >
                                 {lm}
                             </span>

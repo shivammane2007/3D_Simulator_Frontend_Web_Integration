@@ -17,7 +17,7 @@ export default function MarketingCard({
 }) {
   return (
     <div
-      className={`editorial-paper editorial-card rounded-[20px] p-8 ${variants[variant]} ${
+      className={`editorial-paper editorial-card rounded-card p-8 ${variants[variant]} ${
         hover ? 'motion-safe:hover:-translate-y-1 motion-safe:hover:shadow-lg editorial-lift' : ''
       } ${className}`}
     >

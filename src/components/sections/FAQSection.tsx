@@ -52,7 +52,7 @@ export default function FAQSection() {
                 <div
                   key={faq.id}
                   className={cn(
-                    'rounded-[24px] border border-black/5 dark:border-white/10 transition-all overflow-hidden bg-[var(--surface)] shadow-level-1',
+                    'rounded-card border border-black/5 dark:border-white/10 transition-all overflow-hidden bg-[var(--surface)] shadow-level-1',
                     isOpen && 'shadow-level-2'
                   )}
                 >

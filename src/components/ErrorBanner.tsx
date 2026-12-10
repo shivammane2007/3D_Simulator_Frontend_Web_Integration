@@ -32,7 +32,7 @@ export default function ErrorBanner({ message, onDismiss, variant = "error" }: E
                     exit={{ opacity: 0, y: -8 }}
                     transition={{ duration: 0.2 }}
                     role="alert"
-                    className={`flex items-center gap-2 px-4 py-3 rounded-lg border text-sm ${colors}`}
+                    className={`flex items-center gap-2 px-4 py-3 rounded-control border text-sm ${colors}`}
                 >
                     <AlertTriangle className={`w-4 h-4 shrink-0 ${iconColor}`} />
                     <span className="flex-1">{message}</span>
@@ -41,7 +41,7 @@ export default function ErrorBanner({ message, onDismiss, variant = "error" }: E
                             type="button"
                             onClick={onDismiss}
                             aria-label="Dismiss error"
-                            className="p-0.5 rounded hover:bg-black/5 dark:hover:bg-white/10 transition-colors shrink-0"
+                            className="p-0.5 rounded-min hover:bg-black/5 dark:hover:bg-white/10 transition-colors shrink-0"
                         >
                             <X className="w-3.5 h-3.5" />
                         </button>

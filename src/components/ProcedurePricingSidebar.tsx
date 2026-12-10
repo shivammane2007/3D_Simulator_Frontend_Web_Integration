@@ -50,7 +50,7 @@ export function ProcedurePricingSidebar({ procedure }: ProcedurePricingSidebarPr
                         key={r.id}
                         onClick={() => handleRegionChange(r.id)}
                         className={`
-                            inline-flex items-center gap-1 px-2 py-1 rounded-md text-xs font-medium
+                            inline-flex items-center gap-1 px-2 py-1 rounded-min text-xs font-medium
                             transition-all duration-200 border
                             ${region === r.id
                                 ? 'bg-[var(--brand-green)] text-[var(--on-brand-green)] border-[var(--brand-green)] shadow-sm'

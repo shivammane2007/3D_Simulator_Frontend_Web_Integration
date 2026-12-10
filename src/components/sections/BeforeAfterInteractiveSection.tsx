@@ -74,7 +74,7 @@ export default function BeforeAfterInteractiveSection() {
               afterLabel={t('Simulated')}
               label={t(`Before and after comparison: drag to reveal ${activeProcedure.tabLabel.toLowerCase()} simulation`)}
               initialPosition={28}
-              aspectClassName="aspect-square !rounded-[28px] overflow-hidden shadow-level-1 border border-black/5 dark:border-white/10"
+              aspectClassName="aspect-square !rounded-card overflow-hidden shadow-level-1 border border-black/5 dark:border-white/10"
             />
             <p className="mt-3 text-[13px] text-[var(--text-muted)] tracking-tight">
               {t('Simulator output on an AI-generated face. Illustrative only.')}

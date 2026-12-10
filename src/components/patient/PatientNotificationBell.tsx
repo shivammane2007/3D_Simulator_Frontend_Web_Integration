@@ -138,7 +138,7 @@ export default function PatientNotificationBell({
         aria-label="Patient notifications"
         aria-expanded={open}
         onClick={() => setOpen((prev) => !prev)}
-        className="relative p-1.5 rounded-lg text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface-2)] transition-colors cursor-pointer select-none"
+        className="relative p-1.5 rounded-compact text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface-2)] transition-colors cursor-pointer select-none"
       >
         <Bell className="w-4 h-4" />
         {unreadCount > 0 && (
@@ -152,7 +152,7 @@ export default function PatientNotificationBell({
       {/* Dropdown Panel */}
       {open && (
         <div
-          className={`absolute top-10 ${alignClass} z-50 w-80 sm:w-92 max-w-[calc(100vw-2rem)] bg-[var(--surface)] rounded-[24px] border border-black/10 dark:border-white/15 shadow-level-2 overflow-hidden`}
+          className={`absolute top-10 ${alignClass} z-50 w-80 sm:w-92 max-w-[calc(100vw-2rem)] bg-[var(--surface)] rounded-card border border-black/10 dark:border-white/15 shadow-level-2 overflow-hidden`}
           role="dialog"
           aria-label="Notifications panel"
         >
@@ -181,7 +181,7 @@ export default function PatientNotificationBell({
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="p-1 rounded-lg text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface-2)] transition-colors cursor-pointer"
+                className="p-1 rounded-compact text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface-2)] transition-colors cursor-pointer"
                 aria-label="Close notifications"
               >
                 <X className="w-4 h-4" />
@@ -193,7 +193,7 @@ export default function PatientNotificationBell({
           <div className="max-h-[380px] overflow-y-auto divide-y divide-black/5 dark:divide-white/10">
             {notifications.length === 0 ? (
               <div className="p-8 text-center flex flex-col items-center justify-center">
-                <div className="w-12 h-12 rounded-[16px] bg-[var(--surface-2)] text-[var(--text-muted)] flex items-center justify-center mb-3">
+                <div className="w-12 h-12 rounded-min bg-[var(--surface-2)] text-[var(--text-muted)] flex items-center justify-center mb-3">
                   <Bell className="w-6 h-6" />
                 </div>
                 <p className="text-sm font-medium text-[var(--text)]">No notifications yet</p>
@@ -214,7 +214,7 @@ export default function PatientNotificationBell({
                   >
                     {/* Icon Container */}
                     <div
-                      className={`w-8 h-8 rounded-[12px] flex items-center justify-center shrink-0 mt-0.5 ${
+                      className={`w-8 h-8 rounded-compact flex items-center justify-center shrink-0 mt-0.5 ${
                         isUnread ? 'bg-[var(--surface-2)]' : 'bg-[var(--background)]'
                       }`}
                     >

@@ -78,7 +78,7 @@ export default function PartnersPage() {
                 ].map((item, idx) => (
                   <div
                     key={idx}
-                    className="p-8 rounded-[32px] bg-[var(--surface)] border border-black/5 dark:border-white/10 space-y-3 shadow-level-1 hover:shadow-level-2 transition-shadow"
+                    className="p-8 rounded-panel bg-[var(--surface)] border border-black/5 dark:border-white/10 space-y-3 shadow-level-1 hover:shadow-level-2 transition-shadow"
                   >
                     <h3 className="text-h3-card text-[var(--text)] flex items-center gap-3">
                       <CheckCircle2 className="w-5 h-5 text-[var(--brand-green)] shrink-0" />
@@ -93,7 +93,7 @@ export default function PartnersPage() {
             </div>
 
             {/* Right: Interactive Application Form */}
-            <div className="bg-[var(--surface)] p-8 md:p-12 rounded-[40px] border border-black/5 dark:border-white/10 shadow-level-2 space-y-8">
+            <div className="bg-[var(--surface)] p-8 md:p-12 rounded-panel border border-black/5 dark:border-white/10 shadow-level-2 space-y-8">
                 <div className="space-y-2">
                   <span className="text-[13px] font-bold uppercase tracking-wider text-[var(--brand-green)]">
                     Clinic Application
@@ -107,7 +107,7 @@ export default function PartnersPage() {
                 </div>
 
               {submitted ? (
-                <div className="p-10 rounded-[32px] bg-[var(--surface-2)] border border-black/5 dark:border-white/10 text-center space-y-4">
+                <div className="p-10 rounded-min bg-[var(--surface-2)] border border-black/5 dark:border-white/10 text-center space-y-4">
                   <div className="w-14 h-14 rounded-full bg-[var(--brand-green)] text-[var(--on-brand-green)] flex items-center justify-center mx-auto shadow-level-1">
                     <CheckCircle2 className="w-7 h-7" />
                   </div>
@@ -131,7 +131,7 @@ export default function PartnersPage() {
                         placeholder="e.g. Siam Aesthetic Clinic"
                         value={formData.clinicName}
                         onChange={(e) => setFormData({ ...formData, clinicName: e.target.value })}
-                        className="w-full px-5 py-3.5 rounded-[20px] border border-black/10 dark:border-white/15 text-sm text-[var(--text)] bg-[var(--surface)] dark:bg-[var(--surface-2)] focus-visible:outline-none focus-visible:border-[var(--focus-ring)] transition-colors shadow-sm"
+                        className="w-full px-5 py-3.5 rounded-min border border-black/10 dark:border-white/15 text-sm text-[var(--text)] bg-[var(--surface)] dark:bg-[var(--surface-2)] focus-visible:outline-none focus-visible:border-[var(--focus-ring)] transition-colors shadow-sm"
                       />
                     </div>
 
@@ -145,7 +145,7 @@ export default function PartnersPage() {
                         placeholder="e.g. Dr. Thanawat"
                         value={formData.contactName}
                         onChange={(e) => setFormData({ ...formData, contactName: e.target.value })}
-                        className="w-full px-5 py-3.5 rounded-[20px] border border-black/10 dark:border-white/15 text-sm text-[var(--text)] bg-[var(--surface)] dark:bg-[var(--surface-2)] focus-visible:outline-none focus-visible:border-[var(--focus-ring)] transition-colors shadow-sm"
+                        className="w-full px-5 py-3.5 rounded-min border border-black/10 dark:border-white/15 text-sm text-[var(--text)] bg-[var(--surface)] dark:bg-[var(--surface-2)] focus-visible:outline-none focus-visible:border-[var(--focus-ring)] transition-colors shadow-sm"
                       />
                     </div>
                   </div>
@@ -161,7 +161,7 @@ export default function PartnersPage() {
                         placeholder="contact@clinic.com"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full px-5 py-3.5 rounded-[20px] border border-black/10 dark:border-white/15 text-sm text-[var(--text)] bg-[var(--surface)] dark:bg-[var(--surface-2)] focus-visible:outline-none focus-visible:border-[var(--focus-ring)] transition-colors shadow-sm"
+                        className="w-full px-5 py-3.5 rounded-min border border-black/10 dark:border-white/15 text-sm text-[var(--text)] bg-[var(--surface)] dark:bg-[var(--surface-2)] focus-visible:outline-none focus-visible:border-[var(--focus-ring)] transition-colors shadow-sm"
                       />
                     </div>
 
@@ -174,7 +174,7 @@ export default function PartnersPage() {
                         placeholder="+66 95 751 9638"
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        className="w-full px-5 py-3.5 rounded-[20px] border border-black/10 dark:border-white/15 text-sm text-[var(--text)] bg-[var(--surface)] dark:bg-[var(--surface-2)] focus-visible:outline-none focus-visible:border-[var(--focus-ring)] transition-colors shadow-sm"
+                        className="w-full px-5 py-3.5 rounded-min border border-black/10 dark:border-white/15 text-sm text-[var(--text)] bg-[var(--surface)] dark:bg-[var(--surface-2)] focus-visible:outline-none focus-visible:border-[var(--focus-ring)] transition-colors shadow-sm"
                       />
                     </div>
                   </div>
@@ -189,7 +189,7 @@ export default function PartnersPage() {
                       placeholder="e.g. Bangkok, Thailand"
                       value={formData.city}
                       onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                      className="w-full px-5 py-3.5 rounded-[20px] border border-black/10 dark:border-white/15 text-sm text-[var(--text)] bg-[var(--surface)] dark:bg-[var(--surface-2)] focus-visible:outline-none focus-visible:border-[var(--focus-ring)] transition-colors shadow-sm"
+                      className="w-full px-5 py-3.5 rounded-min border border-black/10 dark:border-white/15 text-sm text-[var(--text)] bg-[var(--surface)] dark:bg-[var(--surface-2)] focus-visible:outline-none focus-visible:border-[var(--focus-ring)] transition-colors shadow-sm"
                     />
                   </div>
 
@@ -202,7 +202,7 @@ export default function PartnersPage() {
                       placeholder="e.g. Rhinoplasty, Blepharoplasty, Facelift"
                       value={formData.procedures}
                       onChange={(e) => setFormData({ ...formData, procedures: e.target.value })}
-                      className="w-full px-5 py-3.5 rounded-[20px] border border-black/10 dark:border-white/15 text-sm text-[var(--text)] bg-[var(--surface)] dark:bg-[var(--surface-2)] focus-visible:outline-none focus-visible:border-[var(--focus-ring)] transition-colors shadow-sm"
+                      className="w-full px-5 py-3.5 rounded-min border border-black/10 dark:border-white/15 text-sm text-[var(--text)] bg-[var(--surface)] dark:bg-[var(--surface-2)] focus-visible:outline-none focus-visible:border-[var(--focus-ring)] transition-colors shadow-sm"
                     />
                   </div>
 

@@ -136,22 +136,22 @@ export default function HeroSection() {
 
         {/* Architectural Interactive Preview Stage */}
         <div className="mx-auto mt-12 sm:mt-16 max-w-5xl">
-          <div className="relative rounded-[28px] sm:rounded-[36px] bg-[var(--surface)] border border-black/10 dark:border-white/10 shadow-level-2 p-4 sm:p-6 md:p-8">
+          <div className="relative rounded-panel bg-[var(--surface)] border border-black/10 dark:border-white/10 shadow-level-2 p-4 sm:p-6 md:p-8">
             {/* Subtle Swiss registration corner hairlines (decorative teal) */}
             <span
-              className="hidden sm:block pointer-events-none absolute top-4 left-4 w-3 h-3 border-t border-l border-[var(--teal-decor)]/50 rounded-tl-sm"
+              className="hidden sm:block pointer-events-none absolute top-4 left-4 w-3 h-3 border-t border-l border-[var(--teal-decor)]/50 rounded-tl-min"
               aria-hidden="true"
             />
             <span
-              className="hidden sm:block pointer-events-none absolute top-4 right-4 w-3 h-3 border-t border-r border-[var(--teal-decor)]/50 rounded-tr-sm"
+              className="hidden sm:block pointer-events-none absolute top-4 right-4 w-3 h-3 border-t border-r border-[var(--teal-decor)]/50 rounded-tr-min"
               aria-hidden="true"
             />
             <span
-              className="hidden sm:block pointer-events-none absolute bottom-4 left-4 w-3 h-3 border-b border-l border-[var(--teal-decor)]/50 rounded-bl-sm"
+              className="hidden sm:block pointer-events-none absolute bottom-4 left-4 w-3 h-3 border-b border-l border-[var(--teal-decor)]/50 rounded-bl-min"
               aria-hidden="true"
             />
             <span
-              className="hidden sm:block pointer-events-none absolute bottom-4 right-4 w-3 h-3 border-b border-r border-[var(--teal-decor)]/50 rounded-br-sm"
+              className="hidden sm:block pointer-events-none absolute bottom-4 right-4 w-3 h-3 border-b border-r border-[var(--teal-decor)]/50 rounded-br-min"
               aria-hidden="true"
             />
 
@@ -201,7 +201,7 @@ export default function HeroSection() {
                   afterLabel={t('Preview')}
                   label={t(`Interactive ${study.tab.toLowerCase()} comparison slider`)}
                   initialPosition={study.initialPos}
-                  aspectClassName="aspect-[4/3] sm:aspect-[5/4] !rounded-[20px] overflow-hidden border border-black/5 dark:border-white/10"
+                  aspectClassName="aspect-[4/3] sm:aspect-[5/4] !rounded-subcard sm:!rounded-compact md:!rounded-min overflow-hidden border border-black/5 dark:border-white/10"
                   eager
                 />
               </div>

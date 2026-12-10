@@ -50,7 +50,7 @@ export default function ConsultationPage() {
           <div className="grid lg:grid-cols-[1fr_1.3fr] gap-12 lg:gap-16 items-start">
             {/* Left: Contact Info & WhatsApp */}
             <div className="space-y-8">
-              <div className="bg-[var(--surface)] p-8 md:p-10 rounded-[40px] border border-black/5 dark:border-white/10 shadow-level-1 space-y-6">
+              <div className="bg-[var(--surface)] p-8 md:p-10 rounded-panel border border-black/5 dark:border-white/10 shadow-level-1 space-y-6">
                 <h3 className="text-h3-card text-[var(--text)]">
                   Instant WhatsApp Booking
                 </h3>
@@ -61,14 +61,14 @@ export default function ConsultationPage() {
                   href={routes.external.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-4 px-6 rounded-[20px] bg-[#25D366] hover:bg-[#20bd5a] text-white font-medium text-sm flex items-center justify-center gap-2 shadow-sm transition-all"
+                  className="w-full min-h-[48px] py-3.5 px-6 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white font-medium text-sm flex items-center justify-center gap-2 shadow-sm transition-all"
                 >
                   <MessageCircle className="w-5 h-5" />
                   <span>Chat on WhatsApp ({siteConfig.whatsapp})</span>
                 </a>
               </div>
 
-              <div className="bg-[var(--surface)] p-8 md:p-10 rounded-[40px] border border-black/5 dark:border-white/10 shadow-level-1 space-y-5">
+              <div className="bg-[var(--surface)] p-8 md:p-10 rounded-panel border border-black/5 dark:border-white/10 shadow-level-1 space-y-5">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--brand-green)]">
                   Clinical Support Desk
                 </span>
@@ -90,13 +90,13 @@ export default function ConsultationPage() {
             </div>
 
             {/* Right: Booking Form */}
-            <div className="bg-[var(--surface)] p-8 md:p-12 rounded-[40px] border border-black/5 dark:border-white/10 shadow-level-2 space-y-8">
+            <div className="bg-[var(--surface)] p-8 md:p-12 rounded-panel border border-black/5 dark:border-white/10 shadow-level-2 space-y-8">
               {/* Role Toggle */}
-              <div className="grid grid-cols-2 gap-2 p-1.5 rounded-[24px] bg-[var(--surface-2)] border border-black/5 dark:border-white/10">
+              <div className="grid grid-cols-2 gap-2 p-1.5 rounded-full bg-[var(--surface-2)] border border-black/5 dark:border-white/10">
                 <button
                   type="button"
                   onClick={() => setRole('surgeon')}
-                  className={`py-3 px-4 rounded-[20px] text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer ${
+                  className={`py-3 px-4 rounded-full text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer ${
                     role === 'surgeon'
                       ? 'bg-[var(--surface)] text-[var(--brand-green)] shadow-sm'
                       : 'text-[var(--text-muted)] hover:text-[var(--text)]'
@@ -108,7 +108,7 @@ export default function ConsultationPage() {
                 <button
                   type="button"
                   onClick={() => setRole('patient')}
-                  className={`py-3 px-4 rounded-[20px] text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer ${
+                  className={`py-3 px-4 rounded-full text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer ${
                     role === 'patient'
                       ? 'bg-[var(--surface)] text-[var(--brand-green)] shadow-sm'
                       : 'text-[var(--text-muted)] hover:text-[var(--text)]'
@@ -120,7 +120,7 @@ export default function ConsultationPage() {
               </div>
 
               {submitted ? (
-                <div className="p-10 rounded-[32px] bg-[var(--surface-2)] border border-black/5 dark:border-white/10 text-center space-y-4">
+                <div className="p-10 rounded-min bg-[var(--surface-2)] border border-black/5 dark:border-white/10 text-center space-y-4">
                   <div className="w-14 h-14 rounded-full bg-[var(--brand-green)] text-[var(--on-brand-green)] flex items-center justify-center mx-auto shadow-level-1">
                     <CheckCircle2 className="w-7 h-7" />
                   </div>
@@ -144,7 +144,7 @@ export default function ConsultationPage() {
                         placeholder="Dr. Samantha Tan"
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full min-h-[44px] px-5 py-3 rounded-[20px] border border-black/10 dark:border-white/15 text-base text-[var(--text)] bg-[var(--surface)] dark:bg-[var(--surface-2)] focus-visible:outline-none focus-visible:border-[var(--focus-ring)] transition-colors shadow-sm"
+                        className="w-full min-h-[44px] px-5 py-3 rounded-min border border-black/10 dark:border-white/15 text-base text-[var(--text)] bg-[var(--surface)] dark:bg-[var(--surface-2)] focus-visible:outline-none focus-visible:border-[var(--focus-ring)] transition-colors shadow-sm"
                       />
                     </div>
 
@@ -158,7 +158,7 @@ export default function ConsultationPage() {
                         placeholder="samantha@tanplasticsurgery.com"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full min-h-[44px] px-5 py-3 rounded-[20px] border border-black/10 dark:border-white/15 text-base text-[var(--text)] bg-[var(--surface)] dark:bg-[var(--surface-2)] focus-visible:outline-none focus-visible:border-[var(--focus-ring)] transition-colors shadow-sm"
+                        className="w-full min-h-[44px] px-5 py-3 rounded-min border border-black/10 dark:border-white/15 text-base text-[var(--text)] bg-[var(--surface)] dark:bg-[var(--surface-2)] focus-visible:outline-none focus-visible:border-[var(--focus-ring)] transition-colors shadow-sm"
                       />
                     </div>
                   </div>
@@ -177,7 +177,7 @@ export default function ConsultationPage() {
                             ? setFormData({ ...formData, organization: e.target.value })
                             : setFormData({ ...formData, phone: e.target.value })
                         }
-                        className="w-full px-5 py-3.5 rounded-[20px] border border-black/10 dark:border-white/15 text-sm text-[var(--text)] bg-[var(--surface)] dark:bg-[var(--surface-2)] focus-visible:outline-none focus-visible:border-[var(--focus-ring)] transition-colors shadow-sm"
+                        className="w-full px-5 py-3.5 rounded-min border border-black/10 dark:border-white/15 text-sm text-[var(--text)] bg-[var(--surface)] dark:bg-[var(--surface-2)] focus-visible:outline-none focus-visible:border-[var(--focus-ring)] transition-colors shadow-sm"
                       />
                     </div>
 
@@ -190,7 +190,7 @@ export default function ConsultationPage() {
                         placeholder="e.g. Rhinoplasty, Facelift"
                         value={formData.procedureInterest}
                         onChange={(e) => setFormData({ ...formData, procedureInterest: e.target.value })}
-                        className="w-full px-5 py-3.5 rounded-[20px] border border-black/10 dark:border-white/15 text-sm text-[var(--text)] bg-[var(--surface)] dark:bg-[var(--surface-2)] focus-visible:outline-none focus-visible:border-[var(--focus-ring)] transition-colors shadow-sm"
+                        className="w-full px-5 py-3.5 rounded-min border border-black/10 dark:border-white/15 text-sm text-[var(--text)] bg-[var(--surface)] dark:bg-[var(--surface-2)] focus-visible:outline-none focus-visible:border-[var(--focus-ring)] transition-colors shadow-sm"
                       />
                     </div>
                   </div>
@@ -204,7 +204,7 @@ export default function ConsultationPage() {
                       placeholder="Share any specific requirements, consultation volume, or questions..."
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      className="w-full px-5 py-3.5 rounded-[20px] border border-black/10 dark:border-white/15 text-sm text-[var(--text)] bg-[var(--surface)] dark:bg-[var(--surface-2)] focus-visible:outline-none focus-visible:border-[var(--focus-ring)] transition-colors shadow-sm resize-none"
+                      className="w-full px-5 py-3.5 rounded-min border border-black/10 dark:border-white/15 text-sm text-[var(--text)] bg-[var(--surface)] dark:bg-[var(--surface-2)] focus-visible:outline-none focus-visible:border-[var(--focus-ring)] transition-colors shadow-sm resize-none"
                     />
                   </div>
 

@@ -49,7 +49,7 @@ export default function AccountPasswordPage() {
         </Link>
 
         {/* Card */}
-        <div className="bg-[var(--surface)] rounded-[24px] border border-[var(--disabled-bg)] dark:border-white/10 shadow-sm p-8 sm:p-10 text-left">
+        <div className="bg-[var(--surface)] rounded-card border border-[var(--disabled-bg)] dark:border-white/10 shadow-sm p-8 sm:p-10 text-left">
           {success ? (
             <div className="text-center py-6 space-y-4">
               <div className="w-14 h-14 mx-auto rounded-full bg-[var(--surface-2)] border border-[var(--brand-green)]/25 flex items-center justify-center text-[var(--brand-green)]">
@@ -81,7 +81,7 @@ export default function AccountPasswordPage() {
               </div>
 
               {error && (
-                <div className="mb-5 p-3.5 rounded-xl bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-500/30 text-[13px] text-red-600 dark:text-red-300 font-medium">
+                <div className="mb-5 p-3.5 rounded-min bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-500/30 text-[13px] text-red-600 dark:text-red-300 font-medium">
                   {error}
                 </div>
               )}
@@ -99,7 +99,7 @@ export default function AccountPasswordPage() {
                       onChange={(e) => setNewPassword(e.target.value)}
                       required
                       placeholder=""
-                      className="w-full min-h-[48px] px-4 py-3 rounded-xl border border-slate-200 dark:border-white/15 text-base text-[var(--text)] bg-[var(--surface)] dark:bg-[var(--surface-2)] focus:outline-none focus:border-[var(--focus-ring)] focus:ring-2 focus:ring-[var(--focus-ring)]/20 transition-all font-sans pr-12"
+                      className="w-full min-h-[48px] px-4 py-3 rounded-min border border-slate-200 dark:border-white/15 text-base text-[var(--text)] bg-[var(--surface)] dark:bg-[var(--surface-2)] focus:outline-none focus:border-[var(--focus-ring)] focus:ring-2 focus:ring-[var(--focus-ring)]/20 transition-all font-sans pr-12"
                     />
                     <button
                       type="button"
@@ -131,7 +131,7 @@ export default function AccountPasswordPage() {
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       required
                       placeholder=""
-                      className="w-full min-h-[48px] px-4 py-3 rounded-xl border border-slate-200 dark:border-white/15 text-base text-[var(--text)] bg-[var(--surface)] dark:bg-[var(--surface-2)] focus:outline-none focus:border-[var(--focus-ring)] focus:ring-2 focus:ring-[var(--focus-ring)]/20 transition-all font-sans pr-12"
+                      className="w-full min-h-[48px] px-4 py-3 rounded-min border border-slate-200 dark:border-white/15 text-base text-[var(--text)] bg-[var(--surface)] dark:bg-[var(--surface-2)] focus:outline-none focus:border-[var(--focus-ring)] focus:ring-2 focus:ring-[var(--focus-ring)]/20 transition-all font-sans pr-12"
                     />
                     <button
                       type="button"

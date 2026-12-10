@@ -62,7 +62,7 @@ export default function PatientSidebar() {
             <Link
               key={item.href}
               href={item.href}
-              className={`min-h-[44px] flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+              className={`min-h-[44px] flex items-center gap-3 px-3 py-2.5 rounded-control text-sm font-medium transition-colors ${
                 isActive
                   ? 'bg-[var(--brand-green)]/10 text-[var(--brand-green)] font-semibold border border-[var(--brand-green)]/25'
                   : 'text-[var(--text-muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)] border border-transparent'
