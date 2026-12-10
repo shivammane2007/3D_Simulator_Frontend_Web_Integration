@@ -50,11 +50,11 @@ export default function ThemeToggleButton({
       modes={withSystem ? ["light", "dark", "system"] : ["light", "dark"]}
       aria-label={resolved === "dark" ? "Switch to light mode" : "Switch to dark mode"}
       title={resolved === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-      variant={variant}
+      variant={glass ? "ghost" : variant}
       size={size}
       className={cn(
         glass
-          ? "lg-button lg-button--surface lg-button--icon min-w-[44px] min-h-[44px] rounded-full text-[var(--brand-green)] hover:text-[var(--green-hover)] dark:hover:text-[var(--brand-green)]"
+          ? "lg-button lg-button--surface lg-button--icon min-w-[44px] min-h-[44px] rounded-full border-0 bg-transparent hover:bg-transparent dark:hover:bg-transparent text-[var(--brand-green)] hover:text-[var(--green-hover)] dark:hover:text-[var(--brand-green)]"
           : "min-w-[44px] min-h-[44px] rounded-full border border-black/5 dark:border-white/10 bg-[var(--surface)]/95 dark:bg-[var(--surface)]/95 hover:bg-[var(--surface)] dark:hover:bg-[var(--surface)] text-[var(--brand-green)] dark:text-[var(--brand-green)] hover:text-[var(--brand-green-hover)] dark:hover:text-[var(--brand-green)] shadow-level-1 transition-all cursor-pointer",
         className
       )}
