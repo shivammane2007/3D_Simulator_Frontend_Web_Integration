@@ -1,33 +1,30 @@
 'use client';
 
 import Link from 'next/link';
-import { 
-  ImageIcon, 
-  ScanFace, 
-  ArrowRight,
-  Sparkles
-} from 'lucide-react';
+import { ImageIcon, ScanFace } from 'lucide-react';
+import {
+  PortalPageHeader,
+  PortalSheet,
+} from '@/components/patient/PortalPrimitives';
 
 export default function PatientResultsPage() {
   return (
-    <div className="space-y-6 pb-12 font-sans">
-      {/* Header */}
-      <div>
-        <h1 className="text-3xl sm:text-4xl font-normal font-headline tracking-tight text-[var(--text)] mb-1">
-          My Results
-        </h1>
-        <p className="text-base text-[var(--text-muted)] font-sans">
-          View your AI simulation previews and consultation history.
-        </p>
-      </div>
+    <div className="portal-stagger space-y-6 pb-12 font-sans">
+      <PortalPageHeader
+        eyebrow="RESULTS"
+        title="My Results"
+        subtitle="View your AI simulation previews and consultation history."
+        className="mb-2"
+      />
 
-      {/* Empty State Card */}
-      <div className="bg-[var(--surface)] rounded-card border border-[var(--disabled-bg)] dark:border-white/10 p-12 sm:p-20 text-center shadow-xs">
+      <PortalSheet className="p-10 sm:p-16 text-center">
         <div className="w-14 h-14 rounded-min bg-[var(--surface-2)] text-[var(--brand-green)] flex items-center justify-center mx-auto mb-4">
           <ImageIcon className="w-7 h-7" />
         </div>
 
-        <h2 className="text-2xl font-normal font-headline text-[var(--text)] mb-1">No results yet</h2>
+        <h2 className="text-2xl font-normal font-headline text-[var(--text)] mb-1">
+          No results yet
+        </h2>
         <p className="text-base text-[var(--text-muted)] font-sans max-w-sm mx-auto mb-6 leading-relaxed">
           Complete a consultation to see your AI-generated surgical previews here.
         </p>
@@ -39,7 +36,7 @@ export default function PatientResultsPage() {
           <ScanFace className="w-4 h-4" />
           <span>Start Consultation</span>
         </Link>
-      </div>
+      </PortalSheet>
     </div>
   );
 }
