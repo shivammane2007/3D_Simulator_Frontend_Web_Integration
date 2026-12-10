@@ -16,20 +16,31 @@ import {
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useTheme } from "next-themes";
 import { cn } from "@/lib/utils";
+import { GlassButtonLayers } from "@/components/ui/GlassLayers";
 
 export default function ThemeToggleButton({
   variant = "outline",
   size = "default",
   system = false,
+  glass = false,
   className,
 }: VariantProps<typeof themeTogglerButtonVariants> & {
   system?: boolean | string;
+  glass?: boolean;
   className?: string;
 }) {
   const { theme, resolvedTheme, setTheme } = useTheme();
   const withSystem = system === true || system === "true";
   const currentTheme = (theme ?? "light") as ThemeSelection;
   const resolved = (resolvedTheme ?? "light") as Resolved;
+
+  const iconNode = (
+    <ThemeTogglerButtonIcon
+      light={<HugeiconsIcon icon={Sun03Icon} strokeWidth={2} className="w-[18px] h-[18px]" />}
+      dark={<HugeiconsIcon icon={Moon02Icon} strokeWidth={2} className="w-[18px] h-[18px]" />}
+      system={<HugeiconsIcon icon={ComputerIcon} strokeWidth={2} className="w-[18px] h-[18px]" />}
+    />
+  );
 
   return (
     <ThemeTogglerButton
@@ -42,15 +53,20 @@ export default function ThemeToggleButton({
       variant={variant}
       size={size}
       className={cn(
-        "min-w-[44px] min-h-[44px] rounded-full border border-black/5 dark:border-white/10 bg-[var(--surface)]/95 dark:bg-[var(--surface)]/95 hover:bg-[var(--surface)] dark:hover:bg-[var(--surface)] text-[var(--brand-green)] dark:text-[var(--brand-green)] hover:text-[var(--brand-green-hover)] dark:hover:text-[var(--brand-green)] shadow-level-1 transition-all cursor-pointer",
+        glass
+          ? "lg-button lg-button--surface lg-button--icon min-w-[44px] min-h-[44px] rounded-full text-[var(--brand-green)] hover:text-[var(--green-hover)] dark:hover:text-[var(--brand-green)]"
+          : "min-w-[44px] min-h-[44px] rounded-full border border-black/5 dark:border-white/10 bg-[var(--surface)]/95 dark:bg-[var(--surface)]/95 hover:bg-[var(--surface)] dark:hover:bg-[var(--surface)] text-[var(--brand-green)] dark:text-[var(--brand-green)] hover:text-[var(--brand-green-hover)] dark:hover:text-[var(--brand-green)] shadow-level-1 transition-all cursor-pointer",
         className
       )}
     >
-      <ThemeTogglerButtonIcon
-        light={<HugeiconsIcon icon={Sun03Icon} strokeWidth={2} className="w-[18px] h-[18px]" />}
-        dark={<HugeiconsIcon icon={Moon02Icon} strokeWidth={2} className="w-[18px] h-[18px]" />}
-        system={<HugeiconsIcon icon={ComputerIcon} strokeWidth={2} className="w-[18px] h-[18px]" />}
-      />
+      {glass ? (
+        <>
+          <GlassButtonLayers />
+          <span className="lg-button__label">{iconNode}</span>
+        </>
+      ) : (
+        iconNode
+      )}
     </ThemeTogglerButton>
   );
 }

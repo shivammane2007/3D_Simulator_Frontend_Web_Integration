@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { Eye, EyeOff, CheckCircle2, ArrowLeft } from 'lucide-react';
 import { getStoredUser, persistUserSession } from '@/lib/auth-client';
+import { GlassButton } from '@/components/ui/GlassButton';
 
 export default function AccountPasswordPage() {
   const [newPassword, setNewPassword] = useState('');
@@ -60,12 +61,14 @@ export default function AccountPasswordPage() {
                 You can now use this password to sign in without waiting for an email code.
               </p>
               <div className="pt-2">
-                <Link
-                  href="/patient/settings"
-                  className="min-h-[48px] inline-flex items-center justify-center px-7 py-3 rounded-full bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-base font-semibold transition-colors"
+                <GlassButton
+                  asChild
+                  variant="prominent"
+                  size="md"
+                  className="min-h-[48px] px-7 text-base"
                 >
-                  Return to Settings
-                </Link>
+                  <Link href="/patient/settings">Return to Settings</Link>
+                </GlassButton>
               </div>
             </div>
           ) : (
@@ -150,13 +153,16 @@ export default function AccountPasswordPage() {
 
                 {/* Submit button */}
                 <div className="pt-2">
-                  <button
+                  <GlassButton
                     type="submit"
+                    variant="prominent"
+                    size="md"
+                    fullWidth
                     disabled={isSubmitting || newPassword.length < 8 || newPassword !== confirmPassword}
-                    className="w-full min-h-[48px] py-3.5 px-6 rounded-full bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] disabled:bg-[var(--disabled-bg)] disabled:text-[var(--disabled-text)] disabled:cursor-not-allowed text-white text-base font-semibold transition-all shadow-xs cursor-pointer text-center"
+                    className="min-h-[48px] px-6 text-base"
                   >
                     {isSubmitting ? 'Saving...' : 'Set password'}
-                  </button>
+                  </GlassButton>
                 </div>
               </form>
             </>

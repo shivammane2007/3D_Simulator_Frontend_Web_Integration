@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { useTranslations } from "@/i18n/messages";
 import { Link } from "@/i18n/routing";
 import { openDemoModal } from "@/lib/analytics";
+import { GlassButton } from "@/components/ui/GlassButton";
 
 interface DemoGuideProps {
   defaultTab?: "patient" | "surgeon";
@@ -82,22 +83,23 @@ export default function DemoGuide({ defaultTab = "patient" }: DemoGuideProps) {
           className="flex justify-center gap-3 mb-10"
         >
           {(["patient", "surgeon"] as TabId[]).map((tab) => (
-            <button
+            <GlassButton
               key={tab}
               type="button"
               role="tab"
+              variant="surface"
+              size="md"
+              active={activeTab === tab}
               aria-selected={activeTab === tab}
               aria-controls={`tabpanel-${tab}`}
               id={`tab-${tab}`}
               onClick={() => setActiveTab(tab)}
-              className={`min-h-[44px] px-7 py-2.5 rounded-full text-sm sm:text-base font-semibold transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] focus-visible:ring-offset-2 ${
-                activeTab === tab
-                  ? "bg-[var(--brand-green)] text-[var(--on-brand-green)] shadow-sm"
-                  : "bg-[var(--surface)] border border-black/10 dark:border-white/15 text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--brand-green)]/45"
+              className={`px-7 py-2.5 text-sm sm:text-base font-semibold ${
+                activeTab !== tab ? "text-[var(--text-muted)] hover:text-[var(--text)]" : ""
               }`}
             >
               {tab === "patient" ? t("patientTab") : t("surgeonTab")}
-            </button>
+            </GlassButton>
           ))}
         </div>
 
@@ -195,20 +197,21 @@ export default function DemoGuide({ defaultTab = "patient" }: DemoGuideProps) {
                 </ol>
 
                 {tab === "patient" ? (
-                  <Link
-                    href="/login"
-                    className="shimmer-btn min-h-[48px] inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-base font-semibold rounded-full transition-colors cursor-pointer shadow-sm"
-                  >
-                    {t("patientCta")}
-                  </Link>
+                  <GlassButton asChild variant="prominent" size="lg" className="shimmer-btn px-8 text-base">
+                    <Link href="/login">
+                      {t("patientCta")}
+                    </Link>
+                  </GlassButton>
                 ) : (
-                  <button
+                  <GlassButton
                     type="button"
+                    variant="prominent"
+                    size="lg"
                     onClick={() => openDemoModal("demo-guide-surgeon")}
-                    className="shimmer-btn min-h-[48px] inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-base font-semibold rounded-full transition-colors cursor-pointer shadow-sm"
+                    className="shimmer-btn px-8 text-base"
                   >
                     {t("surgeonCta")}
-                  </button>
+                  </GlassButton>
                 )}
               </div>
             </div>

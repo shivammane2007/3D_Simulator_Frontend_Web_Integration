@@ -5,6 +5,7 @@ import { Section, Container } from '@/components/layout/Container';
 import { Eyebrow, Heading, Prose } from '@/components/ui/Typography';
 import { routes } from '@/config/routes';
 import { siteConfig } from '@/config/site';
+import { GlassButton } from '@/components/ui/GlassButton';
 
 export const metadata: Metadata = {
   title: 'Virendra Ghaisas: Executive Director',
@@ -63,22 +64,22 @@ export default function ExecutiveDirectorPage() {
               </div>
 
               <div className="flex items-center gap-3 pt-2">
-                <a
-                  href={routes.external.emailCeo}
-                  className="min-h-[48px] px-6 py-3 rounded-full bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-base font-semibold inline-flex items-center gap-2 transition-colors shadow-xs"
-                >
-                  <Mail className="w-4 h-4" />
-                  <span>Contact Executive Office</span>
-                </a>
-                <a
-                  href={siteConfig.social.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center p-2.5 rounded-full bg-[var(--surface)] hover:bg-[var(--surface-2)] border border-black/10 dark:border-white/15 text-[var(--text-muted)] transition-colors"
-                  aria-label="Virendra Ghaisas on LinkedIn"
-                >
-                  <LinkedinIcon className="w-4 h-4" />
-                </a>
+                <GlassButton asChild variant="prominent" size="lg" className="px-6 py-3 text-base">
+                  <a href={routes.external.emailCeo}>
+                    <Mail className="w-4 h-4" />
+                    <span>Contact Executive Office</span>
+                  </a>
+                </GlassButton>
+                <GlassButton asChild variant="surface" size="icon" className="w-11 h-11 text-[var(--text-muted)]">
+                  <a
+                    href={siteConfig.social.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Virendra Ghaisas on LinkedIn"
+                  >
+                    <LinkedinIcon className="w-4 h-4" />
+                  </a>
+                </GlassButton>
               </div>
             </div>
           </div>

@@ -6,6 +6,7 @@ import { ArrowRight, CheckCircle2, Sparkles } from 'lucide-react';
 import CompareSlider from '@/components/ui/CompareSlider';
 import { routes } from '@/config/routes';
 import { useLanguage } from '@/context/LanguageContext';
+import { GlassButton } from '@/components/ui/GlassButton';
 
 interface HeroStudy {
   id: string;
@@ -100,21 +101,29 @@ export default function HeroSection() {
 
           {/* Primary & Secondary Buttons */}
           <div className="mb-7 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 sm:gap-4">
-            <Link
-              href={routes.simulate}
-              className="min-h-[54px] px-8 py-3.5 rounded-full bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-base font-semibold tracking-tight shadow-sm transition-all inline-flex items-center justify-center gap-2.5"
+            <GlassButton
+              asChild
+              variant="prominent"
+              size="lg"
+              className="min-h-[54px] px-8 py-3.5 text-base font-semibold tracking-tight gap-2.5"
             >
-              <Sparkles className="w-4 h-4 shrink-0 text-white" aria-hidden="true" />
-              <span>{t('Try it free on your photo')}</span>
-              <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-            </Link>
+              <Link href={routes.simulate}>
+                <Sparkles className="w-4 h-4 shrink-0 text-white" aria-hidden="true" />
+                <span>{t('Try it free on your photo')}</span>
+                <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+              </Link>
+            </GlassButton>
 
-            <Link
-              href={routes.procedures}
-              className="min-h-[54px] px-7 py-3.5 rounded-full bg-[var(--surface)] text-[var(--brand-green)] border border-[var(--brand-green)]/40 hover:bg-[var(--surface-2)] hover:border-[var(--brand-green)] text-base font-medium tracking-tight shadow-xs transition-all inline-flex items-center justify-center gap-2"
+            <GlassButton
+              asChild
+              variant="soft"
+              size="lg"
+              className="min-h-[54px] px-7 py-3.5 text-base font-medium tracking-tight"
             >
-              <span>{t('Browse all simulators')}</span>
-            </Link>
+              <Link href={routes.procedures}>
+                <span>{t('Browse all simulators')}</span>
+              </Link>
+            </GlassButton>
           </div>
 
           {/* Reassurance ticks: clean vertical list on phone, inline on sm+ */}
@@ -165,20 +174,21 @@ export default function HeroSection() {
                 {HERO_STUDIES.map((item) => {
                   const active = item.id === study.id;
                   return (
-                    <button
+                    <GlassButton
                       key={item.id}
                       type="button"
                       role="tab"
+                      variant="surface"
+                      size="sm"
+                      active={active}
                       aria-selected={active}
                       onClick={() => setActiveId(item.id)}
-                      className={`min-h-[44px] shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-sm font-medium transition-all cursor-pointer ${
-                        active
-                          ? 'bg-[var(--brand-green)] text-[var(--on-brand-green)] shadow-xs'
-                          : 'bg-[var(--surface-2)] text-[var(--text-muted)] hover:text-[var(--text)]'
+                      className={`shrink-0 whitespace-nowrap px-4 text-sm font-medium ${
+                        !active ? 'text-[var(--text-muted)] hover:text-[var(--text)]' : ''
                       }`}
                     >
                       {t(item.tab)}
-                    </button>
+                    </GlassButton>
                   );
                 })}
               </div>

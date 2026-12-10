@@ -3,6 +3,7 @@ import { USE_CASES } from '@/data/use-cases';
 import Link from 'next/link';
 import { ArrowRight, Clock, Users } from 'lucide-react';
 import { getTranslations } from '@/i18n/messages';
+import { GlassButton } from '@/components/ui/GlassButton';
 
 export const metadata: Metadata = {
   title: 'Use Cases: How Surgeons Use Faceify Labs | Faceify Labs',
@@ -119,13 +120,12 @@ export default async function UseCasesIndexPage() {
           <p className="text-[var(--text-muted)] text-base mb-7 max-w-lg mx-auto">
             {t('ctaDescription')}
           </p>
-          <Link
-            href="/simulate"
-            className="min-h-[48px] inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-base font-semibold rounded-full transition-all shadow-sm"
-          >
-            {t('ctaButton')}
-            <ArrowRight className="w-4 h-4" />
-          </Link>
+          <GlassButton asChild variant="prominent" size="lg" className="px-8 text-base">
+            <Link href="/simulate">
+              {t('ctaButton')}
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </GlassButton>
         </div>
       </section>
     </div>

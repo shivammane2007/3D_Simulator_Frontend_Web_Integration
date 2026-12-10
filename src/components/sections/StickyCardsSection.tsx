@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { ArrowRight, Camera, Cpu, SlidersHorizontal, Sparkles } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
+import { GlassButtonLayers, getGlassButtonClasses } from '@/components/ui/GlassLayers';
 
 const WALKTHROUGH_STEPS = [
   {
@@ -100,9 +101,18 @@ export default function StickyCardsSection() {
               </p>
             </div>
 
-            <span className="shrink-0 min-h-[48px] px-6 py-3 rounded-full bg-white text-[var(--brand-panel-btn-text)] group-hover:bg-[var(--brand-panel-btn-hover-bg)] group-hover:text-[var(--brand-panel-btn-hover-text)] text-base font-semibold inline-flex items-center gap-2 shadow-sm transition-colors">
-              <span>{t('Try Rhinoplasty Simulator')}</span>
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+            <span
+              className={getGlassButtonClasses({
+                variant: 'panelPrimary',
+                size: 'lg',
+                className: 'shrink-0 px-6 pointer-events-none',
+              })}
+            >
+              <GlassButtonLayers />
+              <span className="lg-button__label">
+                <span>{t('Try Rhinoplasty Simulator')}</span>
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+              </span>
             </span>
           </div>
         </Link>

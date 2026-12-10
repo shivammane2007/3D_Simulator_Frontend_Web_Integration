@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import { COMPETITORS, COMPETITOR_SLUGS } from '@/data/competitors';
 import { routes } from '@/config/routes';
 import { buildAlternates } from '@/lib/seo/alternates';
+import { GlassButton } from '@/components/ui/GlassButton';
 
 export const metadata: Metadata = {
   title: 'Faceify Labs vs Competitors: Honest Comparisons',
@@ -88,19 +89,17 @@ export default function VsHubPage() {
             86 procedure simulators, no signup, no hardware. See for yourself before comparing further.
           </p>
           <div className="flex flex-col sm:flex-row gap-3.5 justify-center">
-            <Link
-              href={routes.simulate}
-              className="min-h-[48px] inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-base font-semibold transition-colors shadow-sm"
-            >
-              <span>Try the simulators free</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link
-              href={routes.surgeons}
-              className="min-h-[48px] inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-[var(--surface)] border border-[var(--brand-green)]/40 hover:bg-[var(--surface-2)] hover:border-[var(--brand-green)] text-[var(--brand-green)] text-base font-semibold transition-colors shadow-xs"
-            >
-              <span>Explore for Surgeons</span>
-            </Link>
+            <GlassButton asChild variant="prominent" size="lg" className="px-8 text-base">
+              <Link href={routes.simulate}>
+                <span>Try the simulators free</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </GlassButton>
+            <GlassButton asChild variant="soft" size="lg" className="px-8 text-base">
+              <Link href={routes.surgeons}>
+                <span>Explore for Surgeons</span>
+              </Link>
+            </GlassButton>
           </div>
         </div>
       </section>

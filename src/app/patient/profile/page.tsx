@@ -29,6 +29,7 @@ import {
   PortalPageHeader,
   PortalSheet,
 } from '@/components/patient/PortalPrimitives';
+import { GlassButton } from '@/components/ui/GlassButton';
 
 export default function PatientProfilePage() {
   const router = useRouter();
@@ -197,14 +198,19 @@ export default function PatientProfilePage() {
             <div className="w-20 h-20 rounded-full bg-[var(--brand-green)] text-[var(--on-brand-green)] flex items-center justify-center font-headline text-3xl shadow-sm">
               {userInitial}
             </div>
-            <button
-              type="button"
-              title="Update photo"
-              aria-label="Update profile photo"
-              className="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-[var(--brand-green)] hover:bg-[var(--green-hover)] text-[var(--on-brand-green)] flex items-center justify-center shadow-md hover:scale-105 transition-all cursor-pointer"
-            >
-              <Camera className="w-3.5 h-3.5" />
-            </button>
+            <div className="absolute -bottom-1 -right-1">
+              <GlassButton
+                type="button"
+                variant="surface"
+                size="icon"
+                active
+                title="Update photo"
+                aria-label="Update profile photo"
+                className="min-w-8 min-h-8 size-8 shadow-md"
+              >
+                <Camera className="w-3.5 h-3.5" />
+              </GlassButton>
+            </div>
           </div>
 
           <div className="space-y-1 font-sans">
@@ -323,10 +329,12 @@ export default function PatientProfilePage() {
           </div>
 
           <div className="pt-2 flex flex-wrap items-center gap-3">
-            <button
+            <GlassButton
               type="submit"
+              variant="prominent"
+              size="sm"
               disabled={isSaving}
-              className="min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-sm font-semibold transition-colors cursor-pointer disabled:opacity-50"
+              className="gap-2 px-6"
             >
               {isSaving ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -334,7 +342,7 @@ export default function PatientProfilePage() {
                 <Save className="w-4 h-4" />
               )}
               <span>Save Changes</span>
-            </button>
+            </GlassButton>
 
             {saveSuccess && (
               <span className="text-[13px] text-[var(--brand-green)] font-semibold flex items-center gap-1.5 font-sans">
@@ -500,13 +508,15 @@ export default function PatientProfilePage() {
             <p className="text-[13px] text-[var(--text-muted)] mb-3 leading-relaxed">
               Permanently delete your account and all data. This action cannot be undone.
             </p>
-            <button
+            <GlassButton
               type="button"
+              variant="dangerOutline"
+              size="sm"
               onClick={() => setDeleteModalOpen(true)}
-              className="min-h-[44px] px-5 py-2 rounded-full border border-red-200 dark:border-red-500/30 bg-red-50 dark:bg-red-950/50 hover:bg-red-100 dark:hover:bg-red-950/80 text-red-600 dark:text-red-400 text-xs font-semibold transition-all cursor-pointer"
+              className="px-5 text-xs"
             >
               Delete my account
-            </button>
+            </GlassButton>
           </div>
         </div>
       </PortalSheet>
@@ -519,14 +529,16 @@ export default function PatientProfilePage() {
               <div className="w-10 h-10 rounded-full bg-red-50 dark:bg-red-950/50 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
                 <AlertTriangle className="w-5 h-5" />
               </div>
-              <button
+              <GlassButton
                 type="button"
+                variant="ghost"
+                size="icon"
                 onClick={() => setDeleteModalOpen(false)}
                 aria-label="Close modal"
-                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface-2)] cursor-pointer"
+                className="text-[var(--text-muted)] hover:text-[var(--text)]"
               >
                 <X className="w-4 h-4" />
-              </button>
+              </GlassButton>
             </div>
 
             <div>
@@ -553,24 +565,28 @@ export default function PatientProfilePage() {
             </div>
 
             <div className="flex items-center justify-end gap-2.5 pt-2">
-              <button
+              <GlassButton
                 type="button"
+                variant="soft"
+                size="sm"
                 onClick={() => setDeleteModalOpen(false)}
-                className="min-h-[44px] px-5 py-2.5 rounded-full border border-[var(--brand-green)]/35 text-xs font-semibold text-[var(--brand-green)] hover:bg-[var(--surface-2)] cursor-pointer"
+                className="px-5 text-xs"
               >
                 Cancel
-              </button>
-              <button
+              </GlassButton>
+              <GlassButton
                 type="button"
+                variant="danger"
+                size="sm"
                 disabled={
                   deleteConfirmText.trim().toUpperCase() !== 'DELETE' || isDeleting
                 }
                 onClick={handleDeleteAccount}
-                className="min-h-[44px] px-5 py-2.5 rounded-full bg-red-600 hover:bg-red-700 text-white text-xs font-semibold transition-all disabled:opacity-40 cursor-pointer flex items-center gap-1.5"
+                className="gap-1.5 px-5 text-xs"
               >
                 {isDeleting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : null}
                 <span>Delete Account</span>
-              </button>
+              </GlassButton>
             </div>
           </div>
         </div>

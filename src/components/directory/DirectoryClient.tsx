@@ -10,6 +10,7 @@ import { DirectoryFilters } from "./DirectoryFilters";
 import { SurgeonCard, SurgeonCardData } from "./SurgeonCard";
 import { PROCEDURES } from "@/data/procedures";
 import { trackEvent } from "@/lib/analytics";
+import { GlassButton } from "@/components/ui/GlassButton";
 
 // Dynamically load the map component
 const SurgeonLocator = dynamic(() => import("@/components/SurgeonLocator"), {
@@ -104,31 +105,35 @@ function DirectoryClientInner({
                     </div>
 
                     {/* View toggle */}
-                    <div className="flex items-center gap-1 p-1 bg-[var(--surface)] border border-slate-200 dark:border-white/10 rounded-control shrink-0 self-start lg:self-auto shadow-sm">
-                        <button
+                    <div className="flex items-center gap-1 p-1 bg-[var(--surface)] border border-slate-200 dark:border-white/10 rounded-full shrink-0 self-start lg:self-auto shadow-sm">
+                        <GlassButton
+                            type="button"
+                            variant="surface"
+                            size="sm"
+                            active={viewMode === "list"}
                             onClick={() => setViewMode("list")}
                             aria-label="List view"
-                            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-compact text-xs font-semibold transition-all font-body ${
-                                viewMode === "list"
-                                    ? "bg-[var(--brand-green)] text-[var(--on-brand-green)] shadow-sm"
-                                    : "text-[var(--text-muted)] hover:text-ink"
+                            className={`px-3.5 py-1.5 text-xs font-semibold font-body ${
+                                viewMode !== "list" ? "text-[var(--text-muted)] hover:text-[var(--text)]" : ""
                             }`}
                         >
                             <LayoutGrid className="w-3.5 h-3.5" />
                             List
-                        </button>
-                        <button
+                        </GlassButton>
+                        <GlassButton
+                            type="button"
+                            variant="surface"
+                            size="sm"
+                            active={viewMode === "map"}
                             onClick={() => setViewMode("map")}
                             aria-label="Map view"
-                            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-compact text-xs font-semibold transition-all font-body ${
-                                viewMode === "map"
-                                    ? "bg-[var(--brand-green)] text-[var(--on-brand-green)] shadow-sm"
-                                    : "text-[var(--text-muted)] hover:text-ink"
+                            className={`px-3.5 py-1.5 text-xs font-semibold font-body ${
+                                viewMode !== "map" ? "text-[var(--text-muted)] hover:text-[var(--text)]" : ""
                             }`}
                         >
                             <MapPin className="w-3.5 h-3.5" />
                             Map
-                        </button>
+                        </GlassButton>
                     </div>
                 </div>
             </div>
@@ -167,12 +172,11 @@ function DirectoryClientInner({
                             <p className="text-sm text-[var(--text-muted)] mb-6 leading-relaxed font-body">
                                 We are onboarding verified surgeons and clinics. Check back soon or join as a provider.
                             </p>
-                            <Link
-                                href="/for-surgeons"
-                                className="inline-flex items-center gap-2 px-6 py-2.5 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-sm font-semibold rounded-full transition-colors shadow-sm"
-                            >
-                                Join as a Surgeon
-                            </Link>
+                            <GlassButton asChild variant="prominent" size="sm" className="px-6 py-2.5 text-sm">
+                                <Link href="/for-surgeons">
+                                    Join as a Surgeon
+                                </Link>
+                            </GlassButton>
                         </div>
                     )}
                 </>

@@ -5,6 +5,7 @@ import { Cpu, ShieldCheck, ArrowRight, Zap } from 'lucide-react';
 import { routes } from '@/config/routes';
 import { siteConfig } from '@/config/site';
 import { useLanguage } from '@/context/LanguageContext';
+import { GlassButton } from '@/components/ui/GlassButton';
 
 export default function TechnologySection() {
   const { t } = useLanguage();
@@ -98,13 +99,12 @@ export default function TechnologySection() {
             </div>
           </div>
 
-          <Link
-            href={routes.technology}
-            className="min-h-[48px] px-7 py-3 rounded-full bg-[var(--action)] text-white text-base font-semibold tracking-tight hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] transition-all inline-flex items-center gap-2 shrink-0 shadow-sm"
-          >
-            <span>{t('Read Architecture Paper')}</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
+          <GlassButton asChild variant="prominent" size="lg" className="px-7 tracking-tight shrink-0">
+            <Link href={routes.technology}>
+              <span>{t('Read Architecture Paper')}</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </GlassButton>
         </div>
       </div>
     </section>

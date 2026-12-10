@@ -1,7 +1,7 @@
 import * as React from "react";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { GlassButton } from "@/components/ui/GlassButton";
+import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export interface ButtonWithIconProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -37,48 +37,52 @@ export const ButtonWithIcon = ({
     </>
   );
 
+  const sharedClass = cn(
+    "relative text-sm font-semibold rounded-full h-12 p-1 ps-6 pe-14 group transition-all duration-500 hover:ps-14 hover:pe-6 w-fit cursor-pointer",
+    className
+  );
+
   if (href) {
     return (
-      <Button
+      <GlassButton
         asChild
-        className={cn(
-          "relative text-sm font-semibold rounded-full h-12 p-1 ps-6 pe-14 group transition-all duration-500 hover:ps-14 hover:pe-6 w-fit overflow-hidden cursor-pointer",
-          className
-        )}
+        variant="prominent"
+        size="md"
+        className={sharedClass}
         {...props}
       >
-        <Link href={href}>
-          {content}
-        </Link>
-      </Button>
+        <Link href={href}>{content}</Link>
+      </GlassButton>
     );
   }
 
   return (
-    <Button
-      className={cn(
-        "relative text-sm font-medium rounded-full h-12 p-1 ps-6 pe-14 group transition-all duration-500 hover:ps-14 hover:pe-6 w-fit overflow-hidden cursor-pointer",
-        className
-      )}
+    <GlassButton
+      variant="prominent"
+      size="md"
+      className={sharedClass}
       {...props}
     >
       {content}
-    </Button>
+    </GlassButton>
   );
 };
 
 const ButtonWithIconDemo = () => {
   return (
-    <Button className="relative text-sm font-medium rounded-full h-12 p-1 ps-6 pe-14 group transition-all duration-500 hover:ps-14 hover:pe-6 w-fit overflow-hidden cursor-pointer">
+    <GlassButton
+      variant="prominent"
+      size="md"
+      className="relative text-sm font-medium rounded-full h-12 p-1 ps-6 pe-14 group transition-all duration-500 hover:ps-14 hover:pe-6 w-fit cursor-pointer"
+    >
       <span className="relative z-10 transition-all duration-500">
         Let&apos;s Collaborate
       </span>
-      <div className="absolute right-1 w-10 h-10 bg-background text-foreground rounded-full flex items-center justify-center transition-all duration-500 group-hover:right-[calc(100%-44px)] group-hover:rotate-45">
+      <div className="absolute right-1 w-10 h-10 bg-white text-[var(--action)] rounded-full flex items-center justify-center transition-all duration-500 group-hover:right-[calc(100%-44px)] group-hover:rotate-45 shadow-sm">
         <ArrowUpRight size={16} />
       </div>
-    </Button>
+    </GlassButton>
   );
 };
 
 export default ButtonWithIconDemo;
-

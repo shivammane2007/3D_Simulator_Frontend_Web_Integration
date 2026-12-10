@@ -11,6 +11,7 @@ import DemographicsSelector from './DemographicsSelector';
 import FaceHudView from './FaceHudView';
 import { RadialGauge, HudLabel } from '@/components/ui/hud';
 import IntendedUseNotice from '@/components/IntendedUseNotice';
+import { GlassButton } from '@/components/ui/GlassButton';
 import { initFaceLandmarker, detectLandmarks } from '@/lib/simulation/face-mesh';
 import { analyzeFace } from '@/lib/analyse/facial-analysis';
 import { calculateTransformation, applyTransformationToCanvas } from '@/lib/analyse/transformation-engine';
@@ -372,21 +373,23 @@ export function FaceAnalyser() {
           {/* Tab navigation */}
           <div role="tablist" className="flex gap-1 bg-[var(--surface-2)] p-1 rounded-control mb-6 border border-black/5 dark:border-white/10">
             {TABS.map((tab) => (
-              <button
+              <GlassButton
                 key={tab.id}
+                type="button"
                 role="tab"
+                variant="surface"
+                size="sm"
+                active={activeTab === tab.id}
                 aria-selected={activeTab === tab.id}
                 aria-controls={`tabpanel-${tab.id}`}
                 id={`tab-${tab.id}`}
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex-1 min-h-[44px] py-2.5 px-3 text-[13px] sm:text-sm font-semibold rounded-compact transition-all cursor-pointer ${
-                  activeTab === tab.id
-                    ? 'bg-[var(--brand-green)] text-[var(--on-brand-green)] shadow-sm'
-                    : 'text-[var(--text-muted)] hover:text-[var(--text)]'
+                className={`flex-1 py-2.5 px-3 text-[13px] sm:text-sm font-semibold rounded-compact ${
+                  activeTab !== tab.id ? 'text-[var(--text-muted)] hover:text-[var(--text)]' : ''
                 }`}
               >
                 {tab.label}
-              </button>
+              </GlassButton>
             ))}
           </div>
 
@@ -432,21 +435,25 @@ export function FaceAnalyser() {
 
           {/* Action buttons */}
           <div className="mt-10 flex flex-col sm:flex-row gap-3">
-            <button
+            <GlassButton
               type="button"
+              variant="soft"
+              size="lg"
               onClick={handleReset}
-              className="flex-1 min-h-[48px] py-3 px-6 rounded-full bg-[var(--surface)] border border-[var(--brand-green)]/35 hover:border-[var(--brand-green)] hover:bg-[var(--surface-2)] text-[var(--brand-green)] text-base font-semibold transition-colors cursor-pointer"
+              className="flex-1 py-3 px-6 text-base"
             >
               {t('analyzeAnother')}
-            </button>
-            <button
+            </GlassButton>
+            <GlassButton
               type="button"
+              variant="prominent"
+              size="lg"
               onClick={handleExport}
               disabled={isExporting}
-              className="flex-1 min-h-[48px] py-3 px-6 rounded-full bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-base font-semibold transition-colors disabled:opacity-50 disabled:cursor-wait cursor-pointer shadow-sm"
+              className="flex-1 py-3 px-6 text-base"
             >
               {isExporting ? t('exporting') : t('exportReport')}
-            </button>
+            </GlassButton>
           </div>
         </div>
       )}

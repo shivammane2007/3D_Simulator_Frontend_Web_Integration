@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { Mail, ArrowRight, Eye, EyeOff, Loader2, CheckCircle2, LogOut, UserCheck } from 'lucide-react';
 import { routes } from '@/config/routes';
+import { GlassButton } from '@/components/ui/GlassButton';
 
 type AuthMode = 'code' | 'password' | 'signup';
 
@@ -152,24 +153,32 @@ function LoginContent() {
             </div>
 
             <div className="pt-2 space-y-3">
-              <button
+              <GlassButton
+                type="button"
+                variant="prominent"
+                size="lg"
+                fullWidth
                 onClick={() => {
                   const destination = callbackUrl ? decodeURIComponent(callbackUrl) : '/patient/dashboard';
                   router.push(destination);
                 }}
-                className="w-full min-h-[48px] py-3.5 px-4 rounded-min bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white font-semibold text-base transition-all flex items-center justify-center gap-2 shadow-md shadow-action/20 cursor-pointer"
+                className="rounded-min text-base"
               >
                 <span>{callbackUrl ? 'Continue to Destination' : 'Go to Patient Dashboard'}</span>
                 <ArrowRight className="w-4 h-4" />
-              </button>
+              </GlassButton>
 
-              <button
+              <GlassButton
+                type="button"
+                variant="surface"
+                size="md"
+                fullWidth
                 onClick={handleSignOut}
-                className="w-full min-h-[44px] py-3 px-4 rounded-min bg-[var(--surface-2)] hover:bg-[var(--disabled-bg)] text-[var(--text)] font-semibold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+                className="rounded-min text-sm"
               >
                 <LogOut className="w-4 h-4" />
                 <span>Sign Out</span>
-              </button>
+              </GlassButton>
             </div>
           </div>
         ) : (
@@ -187,37 +196,46 @@ function LoginContent() {
             {mode !== 'signup' && (
               <div className="space-y-3 mb-6">
                 {/* Apple */}
-                <button
+                <GlassButton
                   type="button"
+                  variant="darkOAuth"
+                  size="md"
+                  fullWidth
                   onClick={() => handleOAuth('Apple')}
                   disabled={isLoading}
-                  className="w-full py-3 px-4 rounded-min bg-black dark:bg-[var(--surface-fixed-dark)] border border-black dark:border-white/25 text-white hover:bg-neutral-800 dark:hover:bg-[#111928] transition-colors flex items-center justify-center gap-2.5 text-sm font-semibold cursor-pointer shadow-xs disabled:opacity-50"
+                  className="rounded-min py-3 px-4 gap-2.5 text-sm font-semibold"
                 >
                   <svg className="w-4 h-4 fill-current shrink-0" viewBox="0 0 170 170" aria-hidden="true">
                     <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.74 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.7-3.08-7.71-7.94-12.04-14.58-6.19-9.5-10.97-20.08-14.34-31.74-3.37-11.66-5.06-22.38-5.06-32.17 0-14.4 3.52-26.04 10.55-34.92 7.03-8.88 15.79-13.43 26.27-13.66 4.93 0 10.33 1.34 16.2 4.02 5.87 2.68 9.77 4.08 11.71 4.2 2.37-.36 6.39-1.85 12.05-4.48 5.66-2.62 10.74-3.83 15.24-3.62 11.53.58 20.89 4.75 28.08 12.51-10.02 6.07-14.93 14.51-14.74 25.32.22 8.35 3.33 15.35 9.33 21 6 5.65 13.06 8.78 21.19 9.38-2.19 6.83-4.87 13.67-8.03 20.52zM119.22 31.84c0-7.39 2.64-14.28 7.92-20.67 5.28-6.39 11.83-10.37 19.65-11.95.83 1.83 1.25 3.69 1.25 5.58 0 7.37-2.73 14.3-8.19 20.78-5.46 6.48-12.09 10.35-19.89 11.62-.24-1.79-.74-3.58-.74-5.36z" />
                   </svg>
                   <span>Continue with Apple</span>
-                </button>
+                </GlassButton>
 
                 {/* WhatsApp */}
-                <button
+                <GlassButton
                   type="button"
+                  variant="surface"
+                  size="md"
+                  fullWidth
                   onClick={() => handleOAuth('WhatsApp')}
                   disabled={isLoading}
-                  className="w-full py-3 px-4 rounded-min bg-[var(--surface)] border border-slate-200 dark:border-white/15 text-[var(--text)] hover:bg-slate-50 dark:hover:bg-[var(--surface-2)] transition-colors flex items-center justify-center gap-2.5 text-sm font-semibold cursor-pointer shadow-xs disabled:opacity-50"
+                  className="rounded-min py-3 px-4 gap-2.5 text-sm font-semibold"
                 >
                   <svg className="w-4 h-4 fill-[#25D366] shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm.01 1.67c2.2 0 4.26.86 5.82 2.42a8.23 8.23 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.45 0-2.87-.38-4.12-1.11l-.3-.17-3.12.82.83-3.04-.19-.31a8.19 8.19 0 0 1-1.25-4.43c0-4.54 3.7-8.24 8.24-8.24zm4.52 11.63c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.39-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43s-.56-1.34-.76-1.84c-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.12.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.43.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.11-.23-.17-.48-.29z" />
                   </svg>
                   <span>Continue with WhatsApp</span>
-                </button>
+                </GlassButton>
 
                 {/* Google */}
-                <button
+                <GlassButton
                   type="button"
+                  variant="surface"
+                  size="md"
+                  fullWidth
                   onClick={() => handleOAuth('Google')}
                   disabled={isLoading}
-                  className="w-full py-3 px-4 rounded-min bg-[var(--surface)] border border-slate-200 dark:border-white/15 text-[var(--text)] hover:bg-slate-50 dark:hover:bg-[var(--surface-2)] transition-colors flex items-center justify-center gap-2.5 text-sm font-semibold cursor-pointer shadow-xs disabled:opacity-50"
+                  className="rounded-min py-3 px-4 gap-2.5 text-sm font-semibold"
                 >
                   <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                     <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z" />
@@ -226,7 +244,7 @@ function LoginContent() {
                     <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z" />
                   </svg>
                   <span>Continue with Google</span>
-                </button>
+                </GlassButton>
               </div>
             )}
 
@@ -331,10 +349,13 @@ function LoginContent() {
 
               {/* Primary Action Button */}
               <div className="pt-2">
-                <button
+                <GlassButton
                   type="submit"
+                  variant="prominent"
+                  size="lg"
+                  fullWidth
                   disabled={isLoading}
-                  className="w-full min-h-[48px] py-3.5 px-4 rounded-min bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white font-semibold text-base transition-all flex items-center justify-center gap-2 shadow-md shadow-action/20 cursor-pointer disabled:opacity-50"
+                  className="rounded-min px-4 text-base"
                 >
                   {isLoading ? (
                     <>
@@ -357,7 +378,7 @@ function LoginContent() {
                       <ArrowRight className="w-4 h-4" />
                     </>
                   )}
-                </button>
+                </GlassButton>
               </div>
 
               {/* Password Switcher Link */}

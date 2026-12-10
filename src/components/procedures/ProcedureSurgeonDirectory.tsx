@@ -1,6 +1,7 @@
 import { Link } from "@/i18n/routing";
 import { ArrowRight } from "lucide-react";
 import { getTranslations } from "@/i18n/messages";
+import { GlassButton } from "@/components/ui/GlassButton";
 
 interface ProcedureSurgeonDirectoryProps {
   procedureSlug: string;
@@ -32,12 +33,11 @@ export default async function ProcedureSurgeonDirectory({
           <p className="text-base text-[var(--text-muted)] font-body mb-6 leading-relaxed">
             {t("surgeonDirectory.emptyBody", { procedure: procedureName.toLowerCase() })}
           </p>
-          <Link
-            href={`/login?callbackUrl=${encodeURIComponent("/onboarding?cohort=pune")}`}
-            className="min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-base font-semibold rounded-full transition-colors font-body shadow-sm"
-          >
-            {t("surgeonDirectory.applyToList")} <ArrowRight className="w-4 h-4" />
-          </Link>
+          <GlassButton asChild variant="prominent" size="lg" className="px-6 py-3 text-base font-body">
+            <Link href={`/login?callbackUrl=${encodeURIComponent("/onboarding?cohort=pune")}`}>
+              {t("surgeonDirectory.applyToList")} <ArrowRight className="w-4 h-4" />
+            </Link>
+          </GlassButton>
         </div>
       </div>
     </section>

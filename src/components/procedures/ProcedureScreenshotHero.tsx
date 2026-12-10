@@ -34,6 +34,7 @@
 import Image from 'next/image';
 import { Link } from '@/i18n/routing';
 import { ArrowRight } from 'lucide-react';
+import { GlassButton } from '@/components/ui/GlassButton';
 
 export interface ProcedureScreenshotHeroProps {
   /** Procedure slug — used to derive screenshot filenames */
@@ -130,13 +131,12 @@ export default function ProcedureScreenshotHero({
             <p className="text-base text-[var(--text-muted)]">
               AI simulation: results illustrative only. Outcomes vary.
             </p>
-            <Link
-              href={`/simulate/${simulateSlug}`}
-              className="min-h-[48px] inline-flex items-center gap-2 px-7 py-3 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-base font-semibold rounded-full transition-all whitespace-nowrap shadow-sm"
-            >
-              Try {procedureName} Simulator Free
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+            <GlassButton asChild variant="prominent" size="lg" className="px-7 py-3 text-base whitespace-nowrap">
+              <Link href={`/simulate/${simulateSlug}`}>
+                Try {procedureName} Simulator Free
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </GlassButton>
           </div>
 
         </div>

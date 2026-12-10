@@ -1,17 +1,18 @@
 import { Link } from '@/i18n/routing'
+import { GlassButton, type GlassButtonSize, type GlassButtonVariant } from '@/components/ui/GlassButton'
 
-const variants = {
-  primary: 'bg-[var(--action)] text-white editorial-primary hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)]',
-  secondary: 'border border-[var(--brand-green)]/35 bg-[var(--surface)] text-[var(--brand-green)] hover:border-[var(--brand-green)] hover:bg-[var(--surface-2)]',
-  sage: 'bg-[var(--brand-green)] text-[var(--on-brand-green)] hover:bg-[var(--green-hover)]',
-  ghost: 'text-[var(--action-link)] hover:text-[var(--action-hover)] hover:underline underline-offset-4',
-} as const
+const variantMap: Record<'primary' | 'secondary' | 'sage' | 'ghost', GlassButtonVariant> = {
+  primary: 'prominent',
+  secondary: 'soft',
+  sage: 'surface',
+  ghost: 'ghost',
+}
 
-const sizes = {
-  md: 'px-8 py-3 text-sm',
-  lg: 'px-11 py-4 text-base',
-  block: 'w-full justify-center px-6 py-4 text-center text-base',
-} as const
+const sizeMap: Record<'md' | 'lg' | 'block', { size: GlassButtonSize; extra: string }> = {
+  md: { size: 'md', extra: 'px-8 py-3 text-sm' },
+  lg: { size: 'lg', extra: 'px-11 py-4 text-base' },
+  block: { size: 'lg', extra: 'w-full justify-center px-6 py-4 text-center text-base' },
+}
 
 export default function MarketingButton({
   children,
@@ -23,18 +24,25 @@ export default function MarketingButton({
 }: {
   children: React.ReactNode
   href: string
-  variant?: keyof typeof variants
-  size?: keyof typeof sizes
+  variant?: keyof typeof variantMap
+  size?: keyof typeof sizeMap
   className?: string
   onClick?: () => void
 }) {
+  const mappedSize = sizeMap[size]
+
   return (
-    <Link
-      href={href}
-      onClick={onClick}
-      className={`editorial-button inline-flex items-center gap-2 rounded-full font-sans font-semibold motion-safe:transition-colors motion-safe:duration-200 ${variants[variant]} ${sizes[size]} ${className}`}
+    <GlassButton
+      asChild
+      variant={variantMap[variant]}
+      size={mappedSize.size}
+      active={variant === 'sage'}
+      fullWidth={size === 'block'}
+      className={`editorial-button font-sans font-semibold ${mappedSize.extra} ${className}`}
     >
-      {children}
-    </Link>
+      <Link href={href} onClick={onClick}>
+        {children}
+      </Link>
+    </GlassButton>
   )
 }

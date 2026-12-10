@@ -37,6 +37,7 @@ import {
   PortalSheet,
 } from '@/components/patient/PortalPrimitives';
 import { PortalSculpture } from '@/components/patient/PortalSculpture';
+import { GlassButton } from '@/components/ui/GlassButton';
 
 const QUICK_SIMULATE = [
   { name: 'Rhinoplasty', slug: 'rhinoplasty', icon: Sparkles },
@@ -198,13 +199,17 @@ export default function PatientDashboardPage() {
         subtitle="Your personal space to explore, simulate, and plan your cosmetic journey."
         className="mb-1"
         actions={
-          <Link
-            href="/patient/consultation"
-            className="portal-raised min-h-[44px] inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-[var(--brand-green)] transition-all hover:-translate-y-0.5 whitespace-nowrap"
+          <GlassButton
+            asChild
+            variant="soft"
+            size="sm"
+            className="gap-2 px-5 whitespace-nowrap"
           >
-            <Calendar className="w-4 h-4 shrink-0" />
-            <span>Book Consultation</span>
-          </Link>
+            <Link href="/patient/consultation">
+              <Calendar className="w-4 h-4 shrink-0" />
+              <span>Book Consultation</span>
+            </Link>
+          </GlassButton>
         }
       />
 
@@ -222,18 +227,22 @@ export default function PatientDashboardPage() {
           <PortalSculpture className="!absolute top-2 left-1/2 size-[268px] -translate-x-1/2 sm:size-[292px]" />
 
           <div className="relative z-10 mt-auto flex flex-wrap items-end justify-between gap-3 pt-44">
-            <Link
-              href={routes.simulate}
-              className="portal-raised flex min-h-[48px] items-center gap-3 rounded-full pl-5 pr-2 text-sm font-semibold text-[var(--text)] whitespace-nowrap transition-transform hover:-translate-y-0.5"
+            <GlassButton
+              asChild
+              variant="surface"
+              size="md"
+              className="min-h-[48px] gap-3 pl-5 pr-2 text-sm whitespace-nowrap"
             >
-              <span>Try a Simulation</span>
-              <span
-                aria-hidden
-                className="grid size-8 place-items-center rounded-full bg-[var(--action)] text-white"
-              >
-                <ArrowUpRight className="w-4 h-4" />
-              </span>
-            </Link>
+              <Link href={routes.simulate}>
+                <span>Try a Simulation</span>
+                <span
+                  aria-hidden
+                  className="grid size-8 place-items-center rounded-full bg-[var(--action)] text-white"
+                >
+                  <ArrowUpRight className="w-4 h-4" />
+                </span>
+              </Link>
+            </GlassButton>
 
             <Link
               href="/day-pass"
@@ -281,12 +290,14 @@ export default function PatientDashboardPage() {
               </div>
             </div>
 
-            <Link
-              href="/day-pass"
-              className="shrink-0 min-h-[44px] inline-flex items-center justify-center px-6 py-2.5 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-sm font-semibold rounded-full transition-colors cursor-pointer whitespace-nowrap shadow-xs"
+            <GlassButton
+              asChild
+              variant="prominent"
+              size="sm"
+              className="shrink-0 px-6 text-sm whitespace-nowrap"
             >
-              Get credits
-            </Link>
+              <Link href="/day-pass">Get credits</Link>
+            </GlassButton>
           </PortalSheet>
 
           {/* Card 2: Invite Code from Surgeon */}
@@ -314,12 +325,14 @@ export default function PatientDashboardPage() {
                 className="flex-1 min-h-[44px] h-11 px-4 text-base font-mono tracking-wider border border-black/15 dark:border-white/15 rounded-full bg-[var(--surface)] text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--focus-ring)] focus:ring-2 focus:ring-[var(--focus-ring)]/20 transition-all"
                 maxLength={6}
               />
-              <button
+              <GlassButton
                 type="submit"
-                className="min-h-[44px] h-11 px-6 bg-[var(--surface)] text-[var(--brand-green)] border border-[var(--brand-green)]/40 hover:bg-[var(--surface-2)] text-sm font-semibold rounded-full transition-colors cursor-pointer whitespace-nowrap"
+                variant="soft"
+                size="sm"
+                className="h-11 px-6 text-sm whitespace-nowrap"
               >
                 Look up
-              </button>
+              </GlassButton>
             </form>
 
             {lookupStatus && (
@@ -347,13 +360,16 @@ export default function PatientDashboardPage() {
               <span className="rounded-full bg-[var(--surface-2)] px-2.5 py-0.5 text-xs font-semibold text-[var(--text)] tabular-nums">
                 <PortalCountUp value={simCount} /> saved
               </span>
-              <Link
-                href="/patient/results"
-                aria-label="Open My Results"
-                className="min-w-[36px] min-h-[36px] grid place-items-center rounded-full text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface-2)] transition-all"
+              <GlassButton
+                asChild
+                variant="ghost"
+                size="icon"
+                className="text-[var(--text-muted)] hover:text-[var(--text)]"
               >
-                <ArrowUpRight className="w-4 h-4" />
-              </Link>
+                <Link href="/patient/results" aria-label="Open My Results">
+                  <ArrowUpRight className="w-4 h-4" />
+                </Link>
+              </GlassButton>
             </div>
           </div>
 
@@ -367,13 +383,17 @@ export default function PatientDashboardPage() {
             <p className="text-[15px] text-[var(--text-muted)] font-sans mb-5 max-w-sm leading-relaxed">
               Your simulation results will appear here after you try a procedure.
             </p>
-            <Link
-              href={routes.simulate}
-              className="min-h-[44px] inline-flex items-center gap-1.5 px-6 py-2.5 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-sm font-semibold rounded-full transition-colors cursor-pointer"
+            <GlassButton
+              asChild
+              variant="prominent"
+              size="sm"
+              className="gap-1.5 px-6 text-sm"
             >
-              <span>Try a Simulation</span>
-              <ArrowRight className="w-4 h-4 shrink-0" />
-            </Link>
+              <Link href={routes.simulate}>
+                <span>Try a Simulation</span>
+                <ArrowRight className="w-4 h-4 shrink-0" />
+              </Link>
+            </GlassButton>
           </div>
         </PortalSheet>
 
@@ -386,13 +406,16 @@ export default function PatientDashboardPage() {
                 MY CONSULTATIONS
               </h2>
             </div>
-            <Link
-              href="/patient/consultation"
-              aria-label="Open My Consultation"
-              className="min-w-[36px] min-h-[36px] grid place-items-center rounded-full text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface-2)] transition-all"
+            <GlassButton
+              asChild
+              variant="ghost"
+              size="icon"
+              className="text-[var(--text-muted)] hover:text-[var(--text)]"
             >
-              <ArrowUpRight className="w-4 h-4" />
-            </Link>
+              <Link href="/patient/consultation" aria-label="Open My Consultation">
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
+            </GlassButton>
           </div>
 
           <div className="flex flex-1 flex-col items-center justify-center text-center py-4">
@@ -405,13 +428,17 @@ export default function PatientDashboardPage() {
             <p className="text-[15px] text-[var(--text-muted)] font-sans mb-5 max-w-sm leading-relaxed">
               When you submit a consultation request, it will appear here.
             </p>
-            <Link
-              href="/patient/consultation"
-              className="min-h-[44px] inline-flex items-center gap-1.5 px-6 py-2.5 bg-[var(--surface)] border border-[var(--brand-green)]/40 text-[var(--brand-green)] hover:bg-[var(--surface-2)] text-sm font-semibold rounded-full transition-colors cursor-pointer"
+            <GlassButton
+              asChild
+              variant="soft"
+              size="sm"
+              className="gap-1.5 px-6 text-sm"
             >
-              <span>Start Consultation</span>
-              <ArrowRight className="w-4 h-4 shrink-0" />
-            </Link>
+              <Link href="/patient/consultation">
+                <span>Start Consultation</span>
+                <ArrowRight className="w-4 h-4 shrink-0" />
+              </Link>
+            </GlassButton>
           </div>
         </PortalSheet>
       </div>

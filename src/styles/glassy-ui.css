@@ -1,0 +1,837 @@
+/* ==========================================================================
+   Faceify Labs — Glassy UI Optical System (Light & Dark Tokens)
+   Adapted from glassyui.com (`glass-button` & `glass-breadcrumb`) to bind
+   strictly to Faceify's palette tokens in globals.css (60% Beige, 30% Sage,
+   <10% Violet Actions; Dark Slate-Green theme).
+   All component classes live inside `@layer components` so Tailwind v4
+   utilities (sizing, padding, gap, width, radius overrides) win cleanly.
+   ========================================================================== */
+
+@property --lg-press {
+  syntax: '<number>';
+  initial-value: 0;
+  inherits: true;
+}
+
+@property --lg-button-rise {
+  syntax: '<number>';
+  initial-value: 1;
+  inherits: true;
+}
+
+@property --lg-button-light-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: true;
+}
+
+@layer base {
+  :root {
+    --lg-surface-blur: 14px;
+    --lg-glass-sat: 1.45;
+    --lg-motion-duration: 190ms;
+    --lg-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+    --lg-light-x: 0.28;
+    --lg-light-y: 0.25;
+    --lg-light-dir-x: -0.4;
+    --lg-light-dir-y: -0.4;
+    --lg-light-level: 0.18;
+
+    --lg-rim-width: 1px;
+    --lg-reflex-light: 1;
+    --lg-reflex-dark: 0.72;
+    --lg-button-reflex-light: 1;
+    --lg-specular-peak: 0.82;
+    --lg-specular-counter: 0.56;
+    --lg-specular-floor: 0.28;
+    --lg-glow-alpha: 0.16;
+    --lg-disabled-opacity: 0.52;
+
+    /* Faceify RGB primitives for layered glass alpha */
+    --lg-action-rgb: 109 40 217;        /* #6D28D9 */
+    --lg-action-hover-rgb: 91 33 182;   /* #5B21B6 */
+    --lg-action-shade-rgb: 76 29 149;   /* #4C1D95 */
+    --lg-action-glow-rgb: 196 181 253;  /* #C4B5FD */
+
+    --lg-green-rgb: 61 107 94;          /* #3D6B5E */
+    --lg-green-hover-rgb: 47 87 76;     /* #2F574C */
+
+    --lg-danger-rgb: 220 38 38;         /* #DC2626 */
+    --lg-danger-hover-rgb: 185 28 28;   /* #B91C1C */
+    --lg-danger-text: #dc2626;
+    --lg-danger-hover-bg: rgb(254 242 242 / 0.92);
+
+    --lg-shade-rgb: 10 15 26;           /* #0A0F1A */
+    --lg-glass-neutral-fill: rgb(255 255 255 / 0.78);
+    --lg-glass-neutral-fill-hover: rgb(255 255 255 / 0.94);
+    --lg-glass-neutral-border: rgb(10 15 26 / 0.11);
+
+    --lg-breadcrumb-surface: rgb(255 255 255 / 0.74);
+    --lg-breadcrumb-border: rgb(10 15 26 / 0.10);
+    --lg-breadcrumb-hover: rgb(61 107 94 / 0.10);
+    --lg-breadcrumb-shadow:
+      0 1px 2px rgb(10 15 26 / 0.05),
+      0 8px 22px -12px rgb(10 15 26 / 0.16);
+  }
+
+  .dark {
+    --lg-reflex-light: 0.78;
+    --lg-reflex-dark: 0.96;
+    --lg-button-reflex-light: 0.82;
+    --lg-specular-peak: 0.52;
+    --lg-specular-counter: 0.36;
+    --lg-specular-floor: 0.14;
+    --lg-glow-alpha: 0.14;
+
+    /* Faceify Dark Mode RGB primitives */
+    --lg-action-rgb: 124 58 237;        /* #7C3AED */
+    --lg-action-hover-rgb: 109 40 217;  /* #6D28D9 */
+    --lg-action-shade-rgb: 91 33 182;   /* #5B21B6 */
+    --lg-action-glow-rgb: 196 181 253;  /* #C4B5FD */
+
+    --lg-green-rgb: 127 179 163;        /* #7FB3A3 */
+    --lg-green-hover-rgb: 107 163 146;  /* #6BA392 */
+
+    --lg-danger-rgb: 220 38 38;         /* #DC2626 */
+    --lg-danger-hover-rgb: 185 28 28;   /* #B91C1C */
+    --lg-danger-text: #f87171;
+    --lg-danger-hover-bg: rgb(127 29 29 / 0.28);
+
+    --lg-shade-rgb: 0 0 0;
+    --lg-glass-neutral-fill: rgb(28 38 35 / 0.74);
+    --lg-glass-neutral-fill-hover: rgb(35 48 44 / 0.92);
+    --lg-glass-neutral-border: rgb(242 238 231 / 0.14);
+
+    --lg-breadcrumb-surface: rgb(21 29 27 / 0.78);
+    --lg-breadcrumb-border: rgb(242 238 231 / 0.12);
+    --lg-breadcrumb-hover: rgb(127 179 163 / 0.16);
+    --lg-breadcrumb-shadow:
+      0 1px 2px rgb(0 0 0 / 0.25),
+      0 10px 26px -12px rgb(0 0 0 / 0.55);
+  }
+}
+
+@layer components {
+  /* ========================================================================
+     1. GLASSY BUTTONS (.lg-button)
+     ======================================================================== */
+  .lg-button {
+    --lg-radius: 9999px;
+    --lg-fill-x: calc(0.5 + (var(--lg-light-x) - 0.5) * 0.35);
+    --lg-fill-y: calc(0.5 + (var(--lg-light-y) - 0.5) * 0.35);
+    --lg-rim-scale: 1;
+    --lg-rim-offset-max: 1px;
+    --lg-rim-offset-x: clamp(
+      calc(-1 * var(--lg-rim-offset-max)),
+      calc(var(--lg-light-dir-x) * -1 * var(--lg-rim-offset-max) * (0.7 + var(--lg-light-level))),
+      var(--lg-rim-offset-max)
+    );
+    --lg-rim-offset-y: clamp(
+      calc(-1 * var(--lg-rim-offset-max)),
+      calc(var(--lg-light-dir-y) * -1 * var(--lg-rim-offset-max) * (0.7 + var(--lg-light-level))),
+      var(--lg-rim-offset-max)
+    );
+    --lg-rim-alpha: calc(0.08 + var(--lg-light-level) * 0.12);
+
+    --lg-button-fill: var(--lg-glass-neutral-fill);
+    --lg-button-fill-hover: var(--lg-glass-neutral-fill-hover);
+    --lg-button-sheen: 0.28;
+    --lg-button-glow: 0.35;
+    --lg-button-glow-pressed: 0.65;
+    --lg-button-shine: var(--lg-button-glow);
+    --lg-button-shade: var(--lg-shade-rgb);
+    --lg-button-shade-near: 0.14;
+    --lg-button-shade-far: 0.16;
+
+    --lg-button-rise: 1;
+    --lg-button-light-angle: 0deg;
+    --lg-button-rise-time: calc(var(--lg-motion-duration) * 1.5);
+
+    --lg-glass-rim:
+      inset 0 0 11px -4px rgb(255 255 255 / var(--lg-glow-alpha)),
+      inset 1.5px 2px 1px -1.5px rgb(255 255 255 / calc(var(--lg-button-reflex-light) * 0.68)),
+      inset -1.5px -1.5px 1px -1.5px rgb(255 255 255 / calc(var(--lg-button-reflex-light) * 0.45)),
+      inset -0.3px -1px 4px 0 rgb(0 0 0 / calc(var(--lg-reflex-dark) * 0.10)),
+      inset 0 2px 3px -2px rgb(0 0 0 / calc(var(--lg-reflex-dark) * 0.12)),
+      inset var(--lg-rim-offset-x) var(--lg-rim-offset-y) 3px rgb(255 255 255 / var(--lg-rim-alpha));
+
+    --lg-specular-ring:
+      radial-gradient(
+        circle at calc(var(--lg-light-x) * 100%) calc(var(--lg-light-y) * 100%),
+        rgb(255 255 255 / calc(var(--lg-light-level) * 0.85)),
+        transparent 44%
+      ),
+      linear-gradient(
+        to bottom right,
+        rgb(255 255 255 / var(--lg-specular-peak)) 0%,
+        rgb(255 255 255 / var(--lg-specular-floor)) 32%,
+        rgb(255 255 255 / var(--lg-specular-floor)) 68%,
+        rgb(255 255 255 / var(--lg-specular-counter)) 100%
+      );
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: var(--lg-radius);
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    isolation: isolate;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition:
+      --lg-button-rise var(--lg-button-rise-time) var(--lg-ease-out),
+      transform 140ms var(--lg-ease-out),
+      color var(--lg-motion-duration) ease;
+  }
+
+  .dark .lg-button {
+    --lg-button-sheen: 0.12;
+    --lg-button-glow: 0.18;
+    --lg-button-glow-pressed: 0.34;
+    --lg-button-shade-near: 0.32;
+    --lg-button-shade-far: 0.38;
+  }
+
+  @media (hover: hover) {
+    .lg-button:not(:disabled, [aria-disabled='true']):hover {
+      --lg-button-rise: 0.5;
+    }
+  }
+
+  .lg-button[data-pressed='true']:not(:disabled, [aria-disabled='true']),
+  .lg-button:not(:disabled, [aria-disabled='true']):active {
+    --lg-button-rise: 0.2;
+    --lg-button-rise-time: calc(var(--lg-motion-duration) * 0.6);
+    --lg-button-shine: var(--lg-button-glow-pressed);
+    transform: scale(0.985);
+  }
+
+  .lg-button:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  /* Dim layers & label on disabled — never the host — so backdrop-filter stays crisp */
+  .lg-button:disabled,
+  .lg-button[aria-disabled='true'] {
+    cursor: not-allowed;
+    --lg-button-rise: 1;
+    transform: none;
+  }
+
+  .lg-button:disabled :is(.lg-button__label, .lg-button__tint, .lg-button__rim, .lg-button__distortion),
+  .lg-button[aria-disabled='true'] :is(.lg-button__label, .lg-button__tint, .lg-button__rim, .lg-button__distortion) {
+    opacity: var(--lg-disabled-opacity);
+  }
+
+  .lg-button__layers {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .lg-button__layers > span {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  .lg-button__label {
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: inherit;
+    gap: inherit;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .lg-button__layers > .lg-button__light {
+    display: none;
+  }
+
+  /* 1. Frost backdrop + fill */
+  .lg-button__distortion {
+    background: var(--lg-button-fill);
+    -webkit-backdrop-filter: blur(var(--lg-surface-blur)) saturate(var(--lg-glass-sat));
+    backdrop-filter: blur(var(--lg-surface-blur)) saturate(var(--lg-glass-sat));
+    transition:
+      background-color var(--lg-motion-duration) ease,
+      background var(--lg-motion-duration) ease;
+  }
+
+  .lg-button:not(:disabled, [aria-disabled='true']):hover .lg-button__distortion {
+    background: var(--lg-button-fill-hover);
+  }
+
+  /* 2. Inner bevel & top-lit sheen */
+  .lg-button__tint {
+    background:
+      radial-gradient(
+        circle at calc(var(--lg-fill-x) * 100%) calc(var(--lg-fill-y) * 100%),
+        rgb(255 255 255 / calc(var(--lg-light-level) * 0.14)),
+        transparent 70%
+      ),
+      linear-gradient(180deg, rgb(255 255 255 / var(--lg-button-sheen)), transparent 62%);
+    box-shadow: var(--lg-glass-rim);
+  }
+
+  /* 3. Radial inner hover/press glow */
+  .lg-button__shine {
+    background: radial-gradient(
+      circle at calc(var(--lg-fill-x) * 100%) calc(var(--lg-fill-y) * 100%),
+      rgb(255 255 255 / var(--lg-button-shine)),
+      transparent 62%
+    );
+    opacity: 0;
+    transition: opacity var(--lg-motion-duration) ease;
+  }
+
+  .lg-button:not(:disabled, [aria-disabled='true']):hover .lg-button__shine,
+  .lg-button[data-pressed='true']:not(:disabled, [aria-disabled='true']) .lg-button__shine {
+    opacity: 1;
+  }
+
+  /* 4. Fingertip click bloom */
+  .lg-button__layers > .lg-button__bloom {
+    inset: auto;
+    top: var(--lg-bloom-y, 50%);
+    left: var(--lg-bloom-x, 50%);
+    width: var(--lg-bloom-size, 0px);
+    height: var(--lg-bloom-size, 0px);
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      rgb(255 255 255 / 0.24),
+      rgb(255 255 255 / 0.06) 60%,
+      transparent
+    );
+    opacity: 0;
+    translate: -50% -50%;
+  }
+
+  /* 5. Masked 1px specular hairline rim */
+  .lg-button__rim {
+    padding: var(--lg-rim-width);
+    background: var(--lg-specular-ring);
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
+
+  /* Shared elevation shadow driven by --lg-button-rise */
+  .lg-button--surface,
+  .lg-button--soft,
+  .lg-button--danger,
+  .lg-button--danger-outline,
+  .lg-button--panel-primary,
+  .lg-button--dark-oauth {
+    box-shadow:
+      0 calc(var(--lg-button-rise) * 1.8px) calc(var(--lg-button-rise) * 2.5px)
+        calc(var(--lg-button-rise) * -1px) rgb(var(--lg-button-shade) / var(--lg-button-shade-near)),
+      0 calc(var(--lg-button-rise) * 7px) calc(var(--lg-button-rise) * 12px)
+        calc(var(--lg-button-rise) * -5px) rgb(var(--lg-button-shade) / var(--lg-button-shade-far));
+  }
+
+  /* ── Variant: Prominent Violet Action (--action) ───────────────────────── */
+  .lg-button.lg-button--prominent {
+    --lg-button-ray-x: calc(sin(var(--lg-button-light-angle)) * -1);
+    --lg-button-ray-y: cos(var(--lg-button-light-angle));
+    --lg-button-rise-time: calc(var(--lg-motion-duration) * 1.5);
+    --lg-button-light-time: calc(var(--lg-motion-duration) * 1.75);
+    --lg-button-light-ease: cubic-bezier(0.25, 0.8, 0.3, 1);
+
+    color: #ffffff;
+    --lg-button-fill: linear-gradient(
+      calc(180deg + var(--lg-button-light-angle)),
+      color-mix(in srgb, var(--action) 88%, white 12%) 0%,
+      var(--action) 48%,
+      var(--action-hover) 100%
+    );
+    --lg-button-fill-hover: linear-gradient(
+      calc(180deg + var(--lg-button-light-angle)),
+      color-mix(in srgb, var(--action-hover) 90%, white 10%) 0%,
+      var(--action-hover) 55%,
+      var(--action-pressed) 100%
+    );
+
+    box-shadow:
+      0 calc(var(--lg-button-rise) * 2px) calc(var(--lg-button-rise) * 3px)
+        calc(var(--lg-button-rise) * -1px) rgb(var(--lg-action-shade-rgb) / 0.38),
+      0 calc(var(--lg-button-rise) * 8px) calc(var(--lg-button-rise) * 16px)
+        calc(var(--lg-button-rise) * -6px) rgb(var(--lg-action-rgb) / 0.36);
+
+    transition:
+      --lg-button-rise var(--lg-button-rise-time) cubic-bezier(0.25, 0.8, 0.3, 1),
+      --lg-button-light-angle var(--lg-button-light-time) var(--lg-button-light-ease),
+      transform 140ms var(--lg-ease-out);
+  }
+
+  @media (hover: hover) {
+    .lg-button.lg-button--prominent:not(:disabled, [aria-disabled='true']):hover {
+      --lg-button-light-angle: -50deg;
+      --lg-button-light-time: calc(var(--lg-motion-duration) * 2.5);
+      --lg-button-light-ease: cubic-bezier(0.45, 0, 0.55, 1);
+    }
+  }
+
+  .lg-button--prominent > .lg-button__layers > .lg-button__light {
+    --lg-rise-cubed: calc(var(--lg-button-rise) * var(--lg-button-rise) * var(--lg-button-rise));
+    display: block;
+    translate: calc(var(--lg-button-ray-x) * 1px) calc(var(--lg-rise-cubed) * 1.5px);
+    background: rgb(var(--lg-action-shade-rgb) / 0.35);
+    box-shadow:
+      inset 0 0 0 calc(1px + var(--lg-rise-cubed) * 1.2px) rgb(var(--lg-action-shade-rgb) / 0.45),
+      inset 0 0 0 calc(2px + var(--lg-rise-cubed) * 1.8px) rgb(var(--lg-action-glow-rgb) / 0.55);
+  }
+
+  .lg-button--prominent > .lg-button__layers > .lg-button__distortion {
+    -webkit-backdrop-filter: blur(8px) saturate(1.35);
+    backdrop-filter: blur(8px) saturate(1.35);
+  }
+
+  .lg-button--prominent > .lg-button__layers > .lg-button__tint {
+    --lg-button-sunk: calc(1 - var(--lg-button-rise));
+    background: none;
+    box-shadow:
+      inset 0 0 0 1px rgb(var(--lg-action-shade-rgb) / 0.34),
+      inset calc(var(--lg-button-ray-x) * -4px) calc(var(--lg-button-ray-y) * -4px) 7px -3px
+        rgb(var(--lg-action-glow-rgb) / calc(0.38 + var(--lg-button-sunk) * 0.28)),
+      inset 0 0 calc(4px + var(--lg-button-sunk) * 9px) 0
+        rgb(var(--lg-action-glow-rgb) / calc(var(--lg-button-sunk) * 0.26)),
+      inset calc(var(--lg-button-ray-x) * 6px) calc(var(--lg-button-ray-y) * 6px) 8px -6px
+        rgb(255 255 255 / 0.24);
+  }
+
+  .lg-button--prominent > .lg-button__layers > .lg-button__rim {
+    inset: 1px;
+    padding: 1px;
+    background: linear-gradient(
+      calc(180deg + var(--lg-button-light-angle)),
+      rgb(255 255 255 / 0.72),
+      rgb(255 255 255 / 0.14) 36% 64%,
+      rgb(var(--lg-action-glow-rgb) / 0.62)
+    );
+  }
+
+  .lg-button--prominent[data-pressed='true']:not(:disabled, [aria-disabled='true']) .lg-button__distortion,
+  .lg-button--prominent:not(:disabled, [aria-disabled='true']):active .lg-button__distortion {
+    background: var(--action-pressed);
+  }
+
+  /* ── Variant: Soft White-with-Green Secondary CTA ──────────────────────── */
+  .lg-button--soft {
+    color: var(--brand-green);
+    --lg-button-fill: color-mix(in srgb, var(--surface) 84%, transparent);
+    --lg-button-fill-hover: color-mix(in srgb, var(--surface-2) 92%, var(--surface));
+    --lg-button-shade-near: 0.08;
+    --lg-button-shade-far: 0.10;
+  }
+
+  .lg-button--soft > .lg-button__layers > .lg-button__tint {
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--brand-green) 36%, transparent),
+      var(--lg-glass-rim);
+  }
+
+  .lg-button--soft:not(:disabled, [aria-disabled='true']):hover > .lg-button__layers > .lg-button__tint {
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--brand-green) 62%, transparent),
+      var(--lg-glass-rim);
+  }
+
+  /* ── Variant: Neutral Glass Surface & Interactive Filter Pills ───────────── */
+  .lg-button--surface {
+    color: var(--text);
+  }
+
+  .lg-button--surface > .lg-button__layers > .lg-button__tint {
+    box-shadow:
+      inset 0 0 0 1px var(--lg-glass-neutral-border),
+      var(--lg-glass-rim);
+  }
+
+  .lg-button--surface:not(:disabled, [aria-disabled='true']):hover > .lg-button__layers > .lg-button__tint {
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--brand-green) 38%, transparent),
+      var(--lg-glass-rim);
+  }
+
+  /* Selected / active pill state (Category chip, Procedure tab, Radix Tabs, Mesh active) */
+  .lg-button[data-active='true'],
+  .lg-button[data-state='active'] {
+    color: var(--on-brand-green);
+    --lg-button-fill: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--brand-green) 92%, white 8%),
+      var(--brand-green)
+    );
+    --lg-button-fill-hover: var(--green-hover);
+    box-shadow:
+      0 2px 6px -2px rgb(var(--lg-green-rgb) / 0.34),
+      0 6px 14px -6px rgb(var(--lg-green-rgb) / 0.28);
+  }
+
+  .lg-button[data-active='true'] > .lg-button__layers > .lg-button__tint,
+  .lg-button[data-state='active'] > .lg-button__layers > .lg-button__tint {
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.22), transparent 60%);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.22),
+      inset 0 1.5px 1px -1px rgb(255 255 255 / 0.55);
+  }
+
+  .lg-button[data-active='true']:not(:disabled, [aria-disabled='true']):hover > .lg-button__layers > .lg-button__tint,
+  .lg-button[data-state='active']:not(:disabled, [aria-disabled='true']):hover > .lg-button__layers > .lg-button__tint {
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.28),
+      inset 0 1.5px 1px -1px rgb(255 255 255 / 0.65);
+  }
+
+  /* ── Variant: Green Panel Primary (White Glass + Green Text — NEVER violet) ─ */
+  .lg-button--panel-primary {
+    color: var(--brand-panel-btn-text);
+    --lg-button-fill: rgb(255 255 255 / 0.96);
+    --lg-button-fill-hover: var(--brand-panel-btn-hover-bg);
+    --lg-button-shade: 10 15 26;
+    --lg-button-shade-near: 0.22;
+    --lg-button-shade-far: 0.24;
+  }
+
+  .lg-button--panel-primary:not(:disabled, [aria-disabled='true']):hover {
+    color: var(--brand-panel-btn-hover-text);
+  }
+
+  .lg-button--panel-primary > .lg-button__layers > .lg-button__tint {
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.8),
+      inset 0 2px 2px -1px rgb(255 255 255 / 0.9),
+      inset 0 -1px 2px 0 rgb(61 107 94 / 0.14);
+  }
+
+  /* ── Variant: Green Panel Secondary (Clear Frosted White Glass) ────────── */
+  .lg-button--panel-outline {
+    color: #ffffff;
+    --lg-button-fill: rgb(255 255 255 / 0.10);
+    --lg-button-fill-hover: rgb(255 255 255 / 0.20);
+    box-shadow: 0 2px 8px -4px rgb(0 0 0 / 0.22);
+  }
+
+  .lg-button--panel-outline > .lg-button__layers > .lg-button__tint {
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.18), transparent 60%);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.36),
+      inset 0 1.5px 1px -1px rgb(255 255 255 / 0.55);
+  }
+
+  /* ── Variant: Obsidian Dark Glass (Apple OAuth Sign-In) ────────────────── */
+  .lg-button--dark-oauth {
+    color: #ffffff;
+    --lg-button-fill: color-mix(in srgb, var(--surface-fixed-dark) 92%, black 8%);
+    --lg-button-fill-hover: #1a2232;
+    --lg-button-sheen: 0.14;
+  }
+
+  .lg-button--dark-oauth > .lg-button__layers > .lg-button__tint {
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.18),
+      inset 0 1.5px 1px -1px rgb(255 255 255 / 0.35);
+  }
+
+  /* ── Variant: Destructive / Danger Zone Actions ────────────────────────── */
+  .lg-button--danger {
+    color: #ffffff;
+    --lg-button-fill: linear-gradient(
+      180deg,
+      color-mix(in srgb, rgb(var(--lg-danger-rgb)) 92%, white 8%),
+      rgb(var(--lg-danger-rgb))
+    );
+    --lg-button-fill-hover: rgb(var(--lg-danger-hover-rgb));
+    --lg-button-shade-near: 0.18;
+    --lg-button-shade-far: 0.24;
+  }
+
+  .lg-button--danger > .lg-button__layers > .lg-button__tint {
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.22),
+      inset 0 1.5px 1px -1px rgb(255 255 255 / 0.5);
+  }
+
+  .lg-button--danger-outline {
+    color: var(--lg-danger-text);
+    --lg-button-fill: color-mix(in srgb, var(--surface) 84%, transparent);
+    --lg-button-fill-hover: var(--lg-danger-hover-bg);
+    --lg-button-shade-near: 0.08;
+    --lg-button-shade-far: 0.10;
+  }
+
+  .lg-button--danger-outline > .lg-button__layers > .lg-button__tint {
+    box-shadow:
+      inset 0 0 0 1px rgb(var(--lg-danger-rgb) / 0.36),
+      var(--lg-glass-rim);
+  }
+
+  .lg-button--danger-outline:not(:disabled, [aria-disabled='true']):hover > .lg-button__layers > .lg-button__tint {
+    box-shadow:
+      inset 0 0 0 1px rgb(var(--lg-danger-rgb) / 0.62),
+      var(--lg-glass-rim);
+  }
+
+  /* ── Variant: Ghost Glass Pill ─────────────────────────────────────────── */
+  .lg-button--ghost {
+    color: var(--text);
+    --lg-button-fill: transparent;
+    --lg-button-fill-hover: rgb(var(--lg-green-rgb) / 0.08);
+    box-shadow: none;
+  }
+
+  .lg-button--ghost .lg-button__distortion {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .lg-button--ghost :is(.lg-button__rim, .lg-button__tint) {
+    display: none;
+  }
+
+  /* ── Sizes ─────────────────────────────────────────────────────────────── */
+  .lg-button--sm {
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+  }
+
+  .lg-button--md {
+    min-height: 44px;
+    padding: 0.625rem 1.375rem;
+    font-size: 0.9375rem;
+  }
+
+  .lg-button--lg {
+    min-height: 48px;
+    padding: 0.875rem 2rem;
+    font-size: 1rem;
+  }
+
+  .lg-button--icon {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+  }
+
+  /* ========================================================================
+     2. GLASSY BREADCRUMBS (.lg-breadcrumb)
+     ======================================================================== */
+  .lg-breadcrumb {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    line-height: 1.4;
+    max-width: 100%;
+  }
+
+  .lg-breadcrumb--bar {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    padding: 0.1875rem 0.5rem;
+    border-radius: 9999px;
+    background: var(--lg-breadcrumb-surface);
+    border: 1px solid var(--lg-breadcrumb-border);
+    -webkit-backdrop-filter: blur(14px) saturate(1.45);
+    backdrop-filter: blur(14px) saturate(1.45);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.65),
+      inset 0 -1px 0 rgb(0 0 0 / 0.03),
+      var(--lg-breadcrumb-shadow);
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .dark .lg-breadcrumb--bar {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.12),
+      inset 0 -1px 0 rgb(0 0 0 / 0.25),
+      var(--lg-breadcrumb-shadow);
+  }
+
+  .lg-breadcrumb--bar::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom right,
+      rgb(255 255 255 / 0.55) 0%,
+      transparent 40%,
+      rgb(255 255 255 / 0.25) 100%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
+
+  .dark .lg-breadcrumb--bar::before {
+    background: linear-gradient(
+      to bottom right,
+      rgb(255 255 255 / 0.20) 0%,
+      transparent 45%,
+      rgb(255 255 255 / 0.08) 100%
+    );
+  }
+
+  .lg-breadcrumb-list {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.125rem;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lg-breadcrumb-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.125rem;
+    min-width: 0;
+    flex-shrink: 0;
+  }
+
+  .lg-breadcrumb-item:last-child {
+    flex-shrink: 1;
+    min-width: 0;
+  }
+
+  .lg-breadcrumb-link,
+  .lg-breadcrumb-ellipsis,
+  .lg-breadcrumb-page {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    box-sizing: border-box;
+    min-height: 2.75rem; /* 44px touch target on mobile */
+    padding: 0 0.625rem;
+    border-radius: 9999px;
+    white-space: nowrap;
+  }
+
+  @media (min-width: 768px) {
+    .lg-breadcrumb-link,
+    .lg-breadcrumb-ellipsis,
+    .lg-breadcrumb-page {
+      min-height: 2rem; /* Compact visual bar on desktop */
+    }
+  }
+
+  .lg-breadcrumb-link,
+  .lg-breadcrumb-ellipsis {
+    border: 0;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    font: inherit;
+    font-weight: 500;
+    text-decoration: none;
+    transition:
+      background-color 180ms ease,
+      color 180ms ease;
+  }
+
+  .lg-breadcrumb-link:hover,
+  .lg-breadcrumb-ellipsis:hover,
+  .lg-breadcrumb-ellipsis[data-state='open'] {
+    background: var(--lg-breadcrumb-hover);
+    color: var(--brand-green);
+  }
+
+  .lg-breadcrumb-link:focus-visible,
+  .lg-breadcrumb-ellipsis:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 1px;
+  }
+
+  .lg-breadcrumb-page {
+    color: var(--text);
+    font-weight: 600;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .lg-breadcrumb-page-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .lg-breadcrumb-separator {
+    display: inline-flex;
+    align-items: center;
+    color: var(--text-muted);
+    opacity: 0.6;
+    flex-shrink: 0;
+  }
+
+  .lg-breadcrumb-separator > svg {
+    width: 0.9375rem;
+    height: 0.9375rem;
+  }
+
+  [dir='rtl'] .lg-breadcrumb-separator {
+    scale: -1 1;
+  }
+
+  .lg-breadcrumb-item:last-child > .lg-breadcrumb-separator {
+    display: none;
+  }
+
+  /* ── Fallback & Reduced Motion Safety ──────────────────────────────────── */
+  @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    .lg-button--prominent .lg-button__distortion {
+      background: var(--action);
+    }
+    .lg-button--soft .lg-button__distortion,
+    .lg-button--surface .lg-button__distortion {
+      background: var(--surface);
+    }
+    .lg-breadcrumb--bar {
+      background: var(--surface);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lg-button,
+    .lg-button--prominent,
+    .lg-button__distortion,
+    .lg-button__shine {
+      transition: none !important;
+      transform: none !important;
+    }
+  }
+}

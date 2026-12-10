@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { Link } from '@/i18n/routing'
+import { GlassButton } from '@/components/ui/GlassButton'
 
 /** The sage closing band. Wording comes from the caller so pages can share it. */
 export default function ClosingCtaBand({
@@ -19,23 +20,35 @@ export default function ClosingCtaBand({
           {heading}
         </h2>
         <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
-          <Link
-            href={primary.href}
-            aria-label={primary.ariaLabel ?? primary.label}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-white text-[var(--brand-panel-btn-text)] hover:bg-[var(--brand-panel-btn-hover-bg)] hover:text-[var(--brand-panel-btn-hover-text)] px-7 py-3.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--brand-panel)]"
+          <GlassButton
+            asChild
+            variant="panelPrimary"
+            size="lg"
+            className="px-7 py-3.5 text-sm font-semibold focus-visible:ring-white focus-visible:ring-offset-[var(--brand-panel)]"
           >
-            {primary.label}
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-          {secondary && (
             <Link
-              href={secondary.href}
-              aria-label={secondary.ariaLabel ?? secondary.label}
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/35 hover:bg-white/10 px-7 py-3.5 text-sm font-semibold text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--brand-panel)]"
+              href={primary.href}
+              aria-label={primary.ariaLabel ?? primary.label}
             >
-              {secondary.label}
+              {primary.label}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
+          </GlassButton>
+          {secondary && (
+            <GlassButton
+              asChild
+              variant="panelOutline"
+              size="lg"
+              className="px-7 py-3.5 text-sm font-semibold focus-visible:ring-white focus-visible:ring-offset-[var(--brand-panel)]"
+            >
+              <Link
+                href={secondary.href}
+                aria-label={secondary.ariaLabel ?? secondary.label}
+              >
+                {secondary.label}
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </GlassButton>
           )}
         </div>
       </div>

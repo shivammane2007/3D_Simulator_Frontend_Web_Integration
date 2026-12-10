@@ -4,6 +4,13 @@ import { notFound } from 'next/navigation';
 import { Clock, ArrowRight, ArrowLeft } from 'lucide-react';
 import { getBlogPost, getAllBlogPosts } from '@/data/blogPosts';
 import { routes } from '@/config/routes';
+import {
+  GlassBreadcrumb,
+  GlassBreadcrumbItem,
+  GlassBreadcrumbLink,
+  GlassBreadcrumbPage,
+} from '@/components/ui/GlassBreadcrumb';
+import { GlassButton } from '@/components/ui/GlassButton';
 
 interface BlogPostPageProps {
   params: Promise<{ slug: string }>;
@@ -108,13 +115,16 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
       {/* Breadcrumbs Navigation */}
       <div className="container-master max-w-[65ch] mx-auto px-5 pt-12 md:pt-16 pb-4">
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-[var(--text-muted)]">
-          <Link href="/blog" className="hover:text-[var(--text)] transition-colors font-medium">
-            Blog
-          </Link>
-          <span className="text-[var(--text-muted)]">/</span>
-          <span className="text-[var(--text)] font-medium line-clamp-1">{post.title}</span>
-        </nav>
+        <GlassBreadcrumb>
+          <GlassBreadcrumbItem>
+            <GlassBreadcrumbLink asChild>
+              <Link href="/blog">Blog</Link>
+            </GlassBreadcrumbLink>
+          </GlassBreadcrumbItem>
+          <GlassBreadcrumbItem>
+            <GlassBreadcrumbPage>{post.title}</GlassBreadcrumbPage>
+          </GlassBreadcrumbItem>
+        </GlassBreadcrumb>
       </div>
 
       {/* Main Article Container */}
@@ -225,18 +235,16 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               Every simulation runs entirely within your hardware. No uploads, no server round-trips, no third-party data exposure, ever.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3 pt-4">
-              <Link
-                href="/for-surgeons"
-                className="min-h-[48px] inline-flex items-center justify-center gap-2 px-7 py-3 bg-white text-[var(--brand-panel-btn-text)] hover:bg-[var(--brand-panel-btn-hover-bg)] hover:text-[var(--brand-panel-btn-hover-text)] text-base font-semibold rounded-full transition-colors shadow-level-1"
-              >
-                Book a Demo <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link
-                href="/procedures"
-                className="min-h-[48px] inline-flex items-center justify-center gap-2 px-7 py-3 border border-white/25 text-white hover:bg-white/10 text-base font-medium rounded-full transition-colors"
-              >
-                Try a Simulator
-              </Link>
+              <GlassButton asChild variant="panelPrimary" size="lg" className="px-7 py-3 text-base">
+                <Link href="/for-surgeons">
+                  Book a Demo <ArrowRight className="w-4 h-4" />
+                </Link>
+              </GlassButton>
+              <GlassButton asChild variant="panelOutline" size="lg" className="px-7 py-3 text-base font-medium">
+                <Link href="/procedures">
+                  Try a Simulator
+                </Link>
+              </GlassButton>
             </div>
           </div>
         </section>

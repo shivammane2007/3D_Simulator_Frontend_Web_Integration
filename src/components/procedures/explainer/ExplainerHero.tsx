@@ -4,6 +4,12 @@ import { Link } from '@/i18n/routing'
 import CompareSlider from '@/components/ui/CompareSlider'
 import MarketingButton from '@/components/marketing/MarketingButton'
 import ChapterLabel from '@/components/homepage/ChapterLabel'
+import {
+    GlassBreadcrumb,
+    GlassBreadcrumbItem,
+    GlassBreadcrumbLink,
+    GlassBreadcrumbPage,
+} from '@/components/ui/GlassBreadcrumb'
 
 interface ExplainerHeroProps {
     breadcrumb: { procedures: string; category: string; current: string }
@@ -42,15 +48,21 @@ export default function ExplainerHero({
     return (
         <header className="editorial-container mx-auto grid gap-8 px-5 pt-28 pb-12 md:px-8 lg:grid-cols-[minmax(0,1fr)_480px] lg:grid-rows-[1fr_auto_auto_1fr] lg:gap-x-16 lg:gap-y-0 lg:pb-16">
             <div className="max-w-[680px] lg:col-start-1 lg:row-start-2">
-                <nav aria-label="Breadcrumb" className="font-body text-sm text-[#696969]">
-                    <ol className="flex flex-wrap items-center gap-2">
-                        <li><Link href="/procedures" className="hover:text-[var(--brand-green)] transition-colors">{breadcrumb.procedures}</Link></li>
-                        <li aria-hidden="true">/</li>
-                        <li><Link href="/procedures" className="hover:text-[var(--brand-green)] transition-colors">{breadcrumb.category}</Link></li>
-                        <li aria-hidden="true">/</li>
-                        <li className="text-[var(--text)] font-medium">{breadcrumb.current}</li>
-                    </ol>
-                </nav>
+                <GlassBreadcrumb className="font-body">
+                    <GlassBreadcrumbItem>
+                        <GlassBreadcrumbLink asChild>
+                            <Link href="/procedures">{breadcrumb.procedures}</Link>
+                        </GlassBreadcrumbLink>
+                    </GlassBreadcrumbItem>
+                    <GlassBreadcrumbItem>
+                        <GlassBreadcrumbLink asChild>
+                            <Link href="/procedures">{breadcrumb.category}</Link>
+                        </GlassBreadcrumbLink>
+                    </GlassBreadcrumbItem>
+                    <GlassBreadcrumbItem>
+                        <GlassBreadcrumbPage>{breadcrumb.current}</GlassBreadcrumbPage>
+                    </GlassBreadcrumbItem>
+                </GlassBreadcrumb>
 
                 <ChapterLabel text={eyebrow} className="mt-8" />
                 <h1 className="mt-3 text-balance font-headline text-[2rem] font-normal leading-[1.1] tracking-[-0.02em] text-ink md:text-5xl lg:text-[3.5rem]">{heading}</h1>

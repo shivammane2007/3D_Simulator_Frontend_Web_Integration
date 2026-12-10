@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import { BookOpen, ArrowRight, Rss, Bell } from 'lucide-react';
 import { routes } from '@/config/routes';
+import { GlassButton } from '@/components/ui/GlassButton';
 
 export const metadata: Metadata = {
   title: 'Blog & Clinical Insights',
@@ -251,13 +252,12 @@ export default function BlogPage() {
                 One email per article. No newsletters, no digests. Just the piece itself when it&apos;s ready.
               </p>
               <div className="pt-2">
-                <Link
-                  href={routes.surgeons}
-                  className="min-h-[48px] inline-flex items-center justify-center gap-2 px-7 py-3 bg-white text-[var(--brand-panel-btn-text)] hover:bg-[var(--brand-panel-btn-hover-bg)] hover:text-[var(--brand-panel-btn-hover-text)] text-base font-semibold rounded-full transition-all shadow-sm"
-                >
-                  <span>Join the Pilot</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
+                <GlassButton asChild variant="panelPrimary" size="lg" className="px-7 py-3 text-base">
+                  <Link href={routes.surgeons}>
+                    <span>Join the Pilot</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </GlassButton>
               </div>
             </div>
           </div>

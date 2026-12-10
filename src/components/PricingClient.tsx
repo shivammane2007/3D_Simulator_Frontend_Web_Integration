@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { openDemoModal } from "@/lib/analytics";
+import { GlassButton } from "@/components/ui/GlassButton";
 import PageHero from "@/components/marketing/PageHero";
 import MarketingSection from "@/components/marketing/MarketingSection";
 import SectionHeading from "@/components/marketing/SectionHeading";
@@ -223,18 +224,16 @@ export default function PricingClient({
                                         ))}
                                     </ul>
 
-                                    <Link
-                                        href="/day-pass"
-                                        className="w-full min-h-[48px] py-3.5 px-6 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white font-semibold rounded-full text-base transition-all flex items-center justify-center gap-2 font-body shadow-sm"
-                                    >
-                                        {t("patientCta.getStarted")} <ArrowRight className="w-4 h-4" />
-                                    </Link>
-                                    <Link
-                                        href="/simulate"
-                                        className="w-full min-h-[48px] mt-3 py-3 px-6 text-center bg-[var(--surface)] text-[var(--brand-green)] border border-[var(--brand-green)]/40 hover:bg-[var(--surface-2)] hover:border-[var(--brand-green)] font-semibold rounded-full text-base transition-all font-body inline-flex items-center justify-center gap-1.5"
-                                    >
-                                        {t("patientCta.explore")}
-                                    </Link>
+                                    <GlassButton asChild variant="prominent" size="lg" fullWidth className="px-6 font-body">
+                                        <Link href="/day-pass">
+                                            {t("patientCta.getStarted")} <ArrowRight className="w-4 h-4" />
+                                        </Link>
+                                    </GlassButton>
+                                    <GlassButton asChild variant="soft" size="lg" fullWidth className="mt-3 px-6 font-body">
+                                        <Link href="/simulate">
+                                            {t("patientCta.explore")}
+                                        </Link>
+                                    </GlassButton>
                                 </div>
                             </motion.div>
                         ))}
@@ -309,18 +308,24 @@ export default function PricingClient({
                         </p>
                         <p className="text-[13px] text-[var(--text-muted)] mb-4">{t("seat.priceNotice")}</p>
                         <p className="text-base text-[var(--text-muted)] mb-6">{tb("annualSeatProcedures")}</p>
-                        <Link href="/surgeon/settings#billing" className="w-full min-h-[48px] py-3 px-6 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white rounded-full font-semibold text-base flex items-center justify-center gap-2 transition-colors shadow-sm">
-                            {t("seat.viewPlan")} <ArrowRight className="w-4 h-4" />
-                        </Link>
+                        <GlassButton asChild variant="prominent" size="lg" fullWidth className="px-6">
+                            <Link href="/surgeon/settings#billing">
+                                {t("seat.viewPlan")} <ArrowRight className="w-4 h-4" />
+                            </Link>
+                        </GlassButton>
                     </div>
                     <div data-testid="pricing-card-clinic-setup" className="rounded-card bg-[var(--surface)] border border-black/10 dark:border-white/10 p-7 shadow-sm">
                         <Building2 className="w-8 h-8 text-[var(--brand-green)] mb-4" />
                         <h3 className="text-2xl font-medium font-headline text-[var(--text)] mb-2">{t("seat.clinicTitle")}</h3>
                         <p className="text-base text-[var(--text-muted)] mb-6 leading-relaxed">{t("seat.clinicDescription")}</p>
-                        <Link href="/clinic/onboard" className="w-full min-h-[48px] py-3 px-6 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white rounded-full font-semibold text-base flex items-center justify-center gap-2 transition-colors shadow-sm">
-                            {t("seat.setupClinic")} <ArrowRight className="w-4 h-4" />
-                        </Link>
-                        <a href="mailto:partners@faceifylabs.com" className="w-full min-h-[48px] mt-3 py-3 px-6 rounded-full bg-[var(--surface)] text-[var(--brand-green)] border border-[var(--brand-green)]/40 hover:bg-[var(--surface-2)] hover:border-[var(--brand-green)] inline-flex items-center justify-center text-center text-base font-semibold transition-colors">{t("seat.contactSales")}</a>
+                        <GlassButton asChild variant="prominent" size="lg" fullWidth className="px-6">
+                            <Link href="/clinic/onboard">
+                                {t("seat.setupClinic")} <ArrowRight className="w-4 h-4" />
+                            </Link>
+                        </GlassButton>
+                        <GlassButton asChild variant="soft" size="lg" fullWidth className="mt-3 px-6 text-center">
+                            <a href="mailto:partners@faceifylabs.com">{t("seat.contactSales")}</a>
+                        </GlassButton>
                     </div>
                 </div>
 
@@ -523,13 +528,15 @@ export default function PricingClient({
                     <p className="text-white/85 mb-8 max-w-md mx-auto font-body">
                         {t("bottomCta.body")}
                     </p>
-                    <button
+                    <GlassButton
                         type="button"
+                        variant="panelPrimary"
+                        size="lg"
                         onClick={() => openDemoModal("pricing_bottom_cta")}
-                        className="inline-flex min-h-[52px] items-center gap-2 px-8 py-3.5 bg-white text-[var(--brand-panel-btn-text)] hover:bg-[var(--brand-panel-btn-hover-bg)] hover:text-[var(--brand-panel-btn-hover-text)] font-semibold rounded-full text-base transition-all font-body cursor-pointer shadow-sm"
+                        className="min-h-[52px] px-8 py-3.5 text-base font-body"
                     >
                         {t("bottomCta.button")} <ArrowRight className="w-4 h-4" />
-                    </button>
+                    </GlassButton>
                     <p className="text-white/85 text-[13px] mt-3 font-body">{t("bottomCta.note")}</p>
                 </div>
             </MarketingSection>

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowRight, Home, Sparkles } from 'lucide-react';
 import { Section, Container } from '@/components/layout/Container';
 import { routes } from '@/config/routes';
+import { GlassButton } from '@/components/ui/GlassButton';
 
 export default function NotFound() {
   return (
@@ -22,20 +23,18 @@ export default function NotFound() {
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-            <Link
-              href={routes.home}
-              className="px-5 py-2.5 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-xs font-bold flex items-center gap-2 transition-all shadow-xs"
-            >
-              <Home className="w-3.5 h-3.5" />
-              <span>Return Home</span>
-            </Link>
+            <GlassButton asChild variant="prominent" size="sm" className="px-5 text-xs font-bold gap-2">
+              <Link href={routes.home}>
+                <Home className="w-3.5 h-3.5" />
+                <span>Return Home</span>
+              </Link>
+            </GlassButton>
 
-            <Link
-              href={routes.procedures}
-              className="px-5 py-2.5 rounded-full border border-[var(--border-strong)] text-[var(--foreground)] text-xs font-bold hover:bg-[var(--surface-muted)] transition-all"
-            >
-              Browse 85+ Procedures
-            </Link>
+            <GlassButton asChild variant="soft" size="sm" className="px-5 text-xs font-bold">
+              <Link href={routes.procedures}>
+                Browse 85+ Procedures
+              </Link>
+            </GlassButton>
           </div>
         </div>
       </Container>

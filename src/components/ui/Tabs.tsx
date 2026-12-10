@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useId, useRef } from "react";
+import { GlassButton } from "@/components/ui/GlassButton";
 
 export interface TabItem {
     id: string;
@@ -118,6 +119,38 @@ export default function Tabs({
                     const tabId = `${baseId}-tab-${tab.id}`;
                     const panelId = `${baseId}-panel-${tab.id}`;
 
+                    if (pill) {
+                        return (
+                            <GlassButton
+                                key={tab.id}
+                                type="button"
+                                id={tabId}
+                                role="tab"
+                                variant="surface"
+                                size="sm"
+                                active={isActive}
+                                aria-selected={isActive}
+                                aria-controls={panelId}
+                                aria-disabled={tab.disabled}
+                                disabled={tab.disabled}
+                                tabIndex={isActive ? 0 : -1}
+                                data-tab-id={tab.id}
+                                onClick={() => !tab.disabled && selectTab(tab.id)}
+                                onKeyDown={(e) => handleKeyDown(e, i)}
+                                className={[
+                                    "shrink-0 grow whitespace-nowrap px-3 text-[13px] leading-tight font-semibold md:flex-none md:px-5 md:text-sm",
+                                    !isActive ? "text-slate-hp" : "",
+                                    tabClassName,
+                                    isActive ? activeTabClassName : "",
+                                ]
+                                    .filter(Boolean)
+                                    .join(" ")}
+                            >
+                                {tab.label}
+                            </GlassButton>
+                        );
+                    }
+
                     return (
                         <button
                             key={tab.id}
@@ -132,9 +165,7 @@ export default function Tabs({
                             onClick={() => !tab.disabled && selectTab(tab.id)}
                             onKeyDown={(e) => handleKeyDown(e, i)}
                             className={[
-                                pill ? PILL.tab : "",
                                 tabClassName,
-                                isActive && pill ? PILL.active : "",
                                 isActive ? activeTabClassName : "",
                                 tab.disabled ? "cursor-not-allowed opacity-50" : "",
                             ]

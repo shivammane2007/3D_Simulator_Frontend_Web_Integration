@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { Zap, Shield, Eye, Globe2, ArrowRight } from 'lucide-react';
 import { routes } from '@/config/routes';
+import { GlassButton } from '@/components/ui/GlassButton';
 
 const fadeUp = {
   initial: { opacity: 0, y: 30 },
@@ -271,20 +272,18 @@ export default function OurStoryPage() {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center pt-2">
-            <Link
-              href={routes.consultation}
-              className="min-h-[48px] inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-base font-semibold rounded-full transition-colors shadow-sm"
-            >
-              <span>Schedule a Demo</span>
-              <ArrowRight className="w-4 h-4 text-white" />
-            </Link>
+            <GlassButton asChild variant="prominent" size="lg" className="px-8 text-base">
+              <Link href={routes.consultation}>
+                <span>Schedule a Demo</span>
+                <ArrowRight className="w-4 h-4 text-white" />
+              </Link>
+            </GlassButton>
 
-            <Link
-              href={routes.simulate}
-              className="min-h-[48px] inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-[var(--surface)] border border-[var(--brand-green)]/35 hover:border-[var(--brand-green)] hover:bg-[var(--surface-2)] text-[var(--brand-green)] text-base font-semibold rounded-full transition-colors"
-            >
-              <span>Try the Simulator</span>
-            </Link>
+            <GlassButton asChild variant="soft" size="lg" className="px-8 text-base">
+              <Link href={routes.simulate}>
+                <span>Try the Simulator</span>
+              </Link>
+            </GlassButton>
           </div>
         </div>
       </section>

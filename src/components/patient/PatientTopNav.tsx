@@ -20,6 +20,13 @@ import {
 } from '@/lib/auth-client';
 import { useLanguage, languages } from '@/context/LanguageContext';
 import ThemeToggleButton from '@/components/ThemeToggleButton';
+import { GlassButton } from '@/components/ui/GlassButton';
+import {
+  GlassBreadcrumb,
+  GlassBreadcrumbItem,
+  GlassBreadcrumbLink,
+  GlassBreadcrumbPage,
+} from '@/components/ui/GlassBreadcrumb';
 import PatientNotificationBell from './PatientNotificationBell';
 import PatientSearchModal from './PatientSearchModal';
 import { PortalSlideOver } from './PortalPrimitives';
@@ -97,13 +104,15 @@ export default function PatientTopNav() {
           open={mobileMenuOpen}
           onOpenChange={setMobileMenuOpen}
           trigger={
-            <button
+            <GlassButton
               type="button"
+              variant="surface"
+              size="icon"
               aria-label="Open navigation menu"
-              className="lg:hidden min-w-[44px] min-h-[44px] grid place-items-center rounded-full portal-raised text-[var(--text)] cursor-pointer shrink-0"
+              className="lg:hidden shrink-0"
             >
               <Menu className="w-5 h-5" />
-            </button>
+            </GlassButton>
           }
         >
           <div className="-mx-2 flex-1 min-h-0 flex flex-col">
@@ -114,52 +123,46 @@ export default function PatientTopNav() {
           </div>
         </PortalSlideOver>
 
-        <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-2.5 text-[13px] font-medium">
+        <GlassBreadcrumb className="min-w-0 text-[13px]">
           {activeScreen ? (
             <>
-              <Link
-                href="/patient/dashboard"
-                className="hidden sm:inline text-[var(--text-muted)] hover:text-[var(--text)] transition-colors"
-              >
-                Dashboard
-              </Link>
-              <span aria-hidden className="hidden sm:inline text-[var(--text-muted)]">
-                /
-              </span>
-              <Link
-                href={activeScreen.href}
-                aria-current="page"
-                className="truncate font-semibold text-[var(--text)]"
-              >
-                {activeScreen.label}
-              </Link>
+              <GlassBreadcrumbItem className="hidden sm:inline-flex">
+                <GlassBreadcrumbLink asChild>
+                  <Link href="/patient/dashboard">Dashboard</Link>
+                </GlassBreadcrumbLink>
+              </GlassBreadcrumbItem>
+              <GlassBreadcrumbItem>
+                <GlassBreadcrumbPage>{activeScreen.label}</GlassBreadcrumbPage>
+              </GlassBreadcrumbItem>
             </>
           ) : (
-            <span className="truncate font-semibold text-[var(--text)]">
-              Dashboard
-            </span>
+            <GlassBreadcrumbItem>
+              <GlassBreadcrumbPage>Dashboard</GlassBreadcrumbPage>
+            </GlassBreadcrumbItem>
           )}
-        </nav>
+        </GlassBreadcrumb>
       </div>
 
       {/* Right Utilities Cluster */}
       <div className="ml-auto flex items-center gap-1.5 sm:gap-2.5 shrink-0">
         <PatientSearchModal />
 
-        <ThemeToggleButton className="w-[44px] h-[44px] min-w-[44px] min-h-[44px] portal-raised shadow-none" />
+        <ThemeToggleButton glass className="shrink-0" />
 
         {/* Language Switcher */}
         <div className="relative" ref={langRef}>
-          <button
+          <GlassButton
             type="button"
+            variant="surface"
+            size="sm"
             onClick={() => setLangOpen((prev) => !prev)}
             aria-label="Change display language"
             aria-expanded={langOpen}
-            className="min-h-[44px] flex items-center gap-1.5 px-3 py-2 rounded-full portal-raised text-[13px] font-semibold text-[var(--text)] transition-all cursor-pointer whitespace-nowrap"
+            className="gap-1.5 px-3 text-[13px] font-semibold whitespace-nowrap"
           >
             <Globe className="w-4 h-4 text-[var(--brand-green)] shrink-0" />
             <span className="hidden sm:inline">{language.toUpperCase()}</span>
-          </button>
+          </GlassButton>
 
           {langOpen && (
             <div className="absolute right-0 mt-2 w-40 bg-[var(--surface)] border border-black/10 dark:border-white/15 rounded-subcard portal-pop p-1.5 z-50">
@@ -190,10 +193,12 @@ export default function PatientTopNav() {
 
         {/* User Avatar & Dropdown */}
         <div className="relative" ref={dropdownRef}>
-          <button
+          <GlassButton
             type="button"
+            variant="surface"
+            size="icon"
             onClick={() => setDropdownOpen((prev) => !prev)}
-            className="min-w-[44px] min-h-[44px] flex items-center justify-center gap-1.5 px-1.5 rounded-full portal-raised transition-all cursor-pointer"
+            className="w-auto gap-1.5 px-1.5"
             aria-label="User profile menu"
             aria-expanded={dropdownOpen}
           >
@@ -205,7 +210,7 @@ export default function PatientTopNav() {
                 dropdownOpen ? 'rotate-180' : ''
               }`}
             />
-          </button>
+          </GlassButton>
 
           {dropdownOpen && (
             <div className="absolute right-0 mt-2 w-60 bg-[var(--surface)] text-[var(--text)] rounded-card portal-pop border border-black/10 dark:border-white/15 p-3 z-50">

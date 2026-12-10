@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Link } from "@/i18n/routing";
+import { GlassButton } from "@/components/ui/GlassButton";
 
 export default function MiniMorphos({ slug }: { slug?: string }) {
     return (
@@ -23,12 +24,11 @@ export default function MiniMorphos({ slug }: { slug?: string }) {
                         Upload a patient photo and explore surgical outcomes with our browser-based simulation engine.
                         No downloads, no uploads. Everything runs locally.
                     </p>
-                    <Link
-                        href={slug ? `/simulate/${slug}` : "/simulate"}
-                        className="min-h-[48px] inline-flex items-center justify-center gap-2 px-7 py-3 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-base font-semibold rounded-full transition-colors shadow-sm"
-                    >
-                        Launch Simulator
-                    </Link>
+                    <GlassButton asChild variant="prominent" size="lg" className="px-7 py-3 text-base">
+                        <Link href={slug ? `/simulate/${slug}` : "/simulate"}>
+                            Launch Simulator
+                        </Link>
+                    </GlassButton>
                 </motion.div>
             </div>
         </section>

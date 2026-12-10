@@ -12,6 +12,7 @@ import { getStoredUser, signOutClient, UserSession } from '@/lib/auth-client';
 
 import { useLanguage, languages } from '@/context/LanguageContext';
 import ThemeToggleButton from '@/components/ThemeToggleButton';
+import { GlassButton } from '@/components/ui/GlassButton';
 
 function isDropdown(item: (typeof mainNav)[0]): item is NavDropdown & { isDropdown: true } {
   return 'isDropdown' in item && item.isDropdown === true;
@@ -172,11 +173,14 @@ export default function Navigation() {
 
           <div className="flex items-center gap-1.5 shrink-0">
             <ThemeToggleButton
-              className="w-[44px] h-[44px] min-w-[44px] min-h-[44px] bg-[var(--surface-2)] dark:bg-[var(--surface-2)] hover:bg-[var(--disabled-bg)] dark:hover:bg-[#24312D] border border-black/5 dark:border-white/10 shadow-none"
+              glass
+              className="w-[44px] h-[44px] min-w-[44px] min-h-[44px]"
             />
-            <button
+            <GlassButton
               type="button"
-              className="min-w-[44px] min-h-[44px] px-3.5 flex items-center justify-center gap-2 rounded-full bg-[var(--surface-2)] hover:bg-[var(--disabled-bg)] text-[var(--text)] text-[13px] font-semibold transition-colors cursor-pointer shrink-0"
+              variant="surface"
+              size="sm"
+              className="px-3.5 text-[13px] shrink-0"
               onClick={() => setMobileOpen(true)}
               aria-expanded={mobileOpen}
               aria-controls="mobile-menu"
@@ -184,7 +188,7 @@ export default function Navigation() {
             >
               <Menu className="w-4 h-4" />
               <span>{t('Menu')}</span>
-            </button>
+            </GlassButton>
           </div>
         </div>
 
@@ -290,24 +294,26 @@ export default function Navigation() {
 
           {/* Desktop Right CTA (Outside Right) */}
           <div className="hidden lg:flex items-center justify-end gap-2 xl:gap-3 pointer-events-auto shrink-0 pr-2 xl:pr-4">
-            <ThemeToggleButton className="shrink-0" />
+            <ThemeToggleButton glass className="shrink-0" />
 
             {/* Language Selector Dropdown */}
             <div className="relative shrink-0" ref={langContainerRef}>
-              <button
+              <GlassButton
                 type="button"
+                variant="surface"
+                size="sm"
                 onClick={() => setLangOpen(!langOpen)}
                 aria-expanded={langOpen}
                 aria-haspopup="listbox"
                 aria-label="Select language"
                 className={cn(
-                  'flex items-center gap-1.5 px-3.5 min-h-[44px] py-2 rounded-full bg-[var(--surface)]/95 backdrop-blur-md hover:bg-[var(--surface)] text-[13px] font-bold whitespace-nowrap text-[var(--text)] border border-black/5 dark:border-white/10 shadow-level-1 transition-all cursor-pointer',
+                  'px-3.5 text-[13px] font-bold whitespace-nowrap',
                   langOpen && 'ring-1 ring-black/10 dark:ring-white/15'
                 )}
               >
                 <Globe className="w-3.5 h-3.5 text-[var(--brand-green)]" />
                 <span className="tracking-wide">{language}</span>
-              </button>
+              </GlassButton>
 
               <AnimatePresence>
                 {langOpen && (
@@ -429,13 +435,17 @@ export default function Navigation() {
                 >
                   {t('Sign In')}
                 </Link>
-                <Link
-                  href={routes.simulate}
-                  className="px-5 min-h-[44px] py-2.5 bg-[var(--action)] text-white border-[1.5px] border-[var(--action)] hover:bg-[var(--action-hover)] hover:border-[var(--action-hover)] active:bg-[var(--action-pressed)] text-sm font-medium rounded-full shadow-sm transition-all inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0"
+                <GlassButton
+                  asChild
+                  variant="prominent"
+                  size="md"
+                  className="px-5 py-2.5 text-sm font-medium whitespace-nowrap shrink-0"
                 >
-                  <span>{t('Try Your Face')}</span>
-                  <ArrowRight className="w-3.5 h-3.5 shrink-0" />
-                </Link>
+                  <Link href={routes.simulate}>
+                    <span>{t('Try Your Face')}</span>
+                    <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                  </Link>
+                </GlassButton>
               </>
             )}
           </div>
@@ -473,16 +483,18 @@ export default function Navigation() {
               </Link>
               <div className="flex items-center gap-2 shrink-0">
                 <ThemeToggleButton
-                  className="bg-[var(--surface-2)] dark:bg-[var(--surface-2)] hover:bg-[var(--disabled-bg)] dark:hover:bg-[#24312D] border border-black/5 dark:border-white/10 shadow-none"
+                  glass
+                  className="shrink-0"
                 />
-                <button
+                <GlassButton
                   type="button"
+                  variant="surface"
+                  size="icon"
                   onClick={() => setMobileOpen(false)}
                   aria-label="Close menu"
-                  className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-[var(--surface-2)] hover:bg-[var(--disabled-bg)] text-[var(--text)] transition-colors cursor-pointer"
                 >
                   <X className="w-5 h-5" />
-                </button>
+                </GlassButton>
               </div>
             </div>
 
@@ -668,47 +680,54 @@ export default function Navigation() {
                           </p>
                         </div>
                       </div>
-                      <Link
-                        href="/patient/dashboard"
-                        onClick={() => setMobileOpen(false)}
-                        className="w-full min-h-[48px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white font-semibold rounded-full text-[15px] flex items-center justify-center gap-2 transition-colors"
-                      >
-                        <User className="w-4 h-4" />
-                        <span>Dashboard</span>
-                      </Link>
-                      <Link
-                        href="/patient/settings"
-                        onClick={() => setMobileOpen(false)}
-                        className="w-full min-h-[48px] bg-[var(--surface)] text-[var(--brand-green)] border border-[var(--brand-green)]/40 hover:bg-[var(--surface-2)] font-medium rounded-full text-[15px] flex items-center justify-center gap-2 transition-colors"
-                      >
-                        <Settings className="w-4 h-4" />
-                        <span>Settings</span>
-                      </Link>
-                      <button
+                      <GlassButton asChild variant="prominent" size="lg" fullWidth className="text-[15px]">
+                        <Link
+                          href="/patient/dashboard"
+                          onClick={() => setMobileOpen(false)}
+                        >
+                          <User className="w-4 h-4" />
+                          <span>Dashboard</span>
+                        </Link>
+                      </GlassButton>
+                      <GlassButton asChild variant="soft" size="lg" fullWidth className="text-[15px] font-medium">
+                        <Link
+                          href="/patient/settings"
+                          onClick={() => setMobileOpen(false)}
+                        >
+                          <Settings className="w-4 h-4" />
+                          <span>Settings</span>
+                        </Link>
+                      </GlassButton>
+                      <GlassButton
                         type="button"
+                        variant="surface"
+                        size="lg"
+                        fullWidth
                         onClick={handleSignOut}
-                        className="w-full min-h-[48px] bg-[var(--surface)] text-[var(--action-link)] border border-black/15 dark:border-white/15 font-medium rounded-full text-[15px] flex items-center justify-center gap-2 cursor-pointer"
+                        className="text-[var(--action-link)] text-[15px] font-medium"
                       >
                         <LogOut className="w-4 h-4" />
                         <span>Sign Out</span>
-                      </button>
+                      </GlassButton>
                     </>
                   ) : (
                     <>
-                      <Link
-                        href={routes.login}
-                        onClick={() => setMobileOpen(false)}
-                        className="w-full min-h-[48px] bg-[var(--surface)] text-[var(--brand-green)] border border-[var(--brand-green)]/40 hover:bg-[var(--surface-2)] font-medium rounded-full text-[15px] flex items-center justify-center transition-colors"
-                      >
-                        {t('Sign In')}
-                      </Link>
-                      <Link
-                        href={routes.simulate}
-                        onClick={() => setMobileOpen(false)}
-                        className="w-full min-h-[48px] bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white font-semibold rounded-full text-[15px] flex items-center justify-center shadow-xs transition-colors"
-                      >
-                        {t('Try Your Face')}
-                      </Link>
+                      <GlassButton asChild variant="soft" size="lg" fullWidth className="text-[15px] font-medium">
+                        <Link
+                          href={routes.login}
+                          onClick={() => setMobileOpen(false)}
+                        >
+                          {t('Sign In')}
+                        </Link>
+                      </GlassButton>
+                      <GlassButton asChild variant="prominent" size="lg" fullWidth className="text-[15px]">
+                        <Link
+                          href={routes.simulate}
+                          onClick={() => setMobileOpen(false)}
+                        >
+                          {t('Try Your Face')}
+                        </Link>
+                      </GlassButton>
                     </>
                   )}
                 </div>

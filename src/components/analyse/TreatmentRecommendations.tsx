@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useTranslations } from '@/i18n/messages';
 import type { ProcedureRecommendation } from '@/lib/analyse/types';
 import { procedureEducationHref } from '@/lib/analyse/procedure-links';
+import { GlassButton } from '@/components/ui/GlassButton';
 
 const CATEGORY_COLORS: Record<ProcedureRecommendation['category'], string> = {
   surgical: 'bg-[var(--surface-2)] text-[var(--brand-green)]',
@@ -83,15 +84,14 @@ function RecommendationCard({ rec, t }: { rec: ProcedureRecommendation; t: (key:
       {/* CTA */}
       <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
         {rec.simulatorPath ? (
-          <Link
-            href={rec.simulatorPath}
-            className="min-h-[44px] inline-flex items-center gap-2 rounded-full bg-[var(--action)] px-5 py-2.5 font-sans text-sm font-semibold text-white transition-colors hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] shadow-xs"
-          >
-            {t('trySimulator')}
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-              <path d="M2 6H10M7 3L10 6L7 9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </Link>
+          <GlassButton asChild variant="prominent" size="sm" className="px-5 py-2.5 font-sans text-sm">
+            <Link href={rec.simulatorPath}>
+              {t('trySimulator')}
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                <path d="M2 6H10M7 3L10 6L7 9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </Link>
+          </GlassButton>
         ) : (
           <span className="min-h-[44px] inline-flex cursor-not-allowed items-center rounded-full bg-[var(--disabled-bg)] px-5 py-2.5 font-sans text-sm font-semibold text-[var(--disabled-text)]">
             {t('comingSoon')}

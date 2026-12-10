@@ -1,5 +1,6 @@
 import { Link } from "@/i18n/routing";
 import { ArrowRight, Tag } from "lucide-react";
+import { GlassButton } from "@/components/ui/GlassButton";
 
 interface ProcedureRelatedDealsProps {
   procedureSlug: string;
@@ -43,12 +44,11 @@ export default async function ProcedureRelatedDeals({
               Be the first {procedureName.toLowerCase()} clinic listed in your city; Pune founder cohort: 0% commission until 1 August 2026.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Link
-                href={`/login?callbackUrl=${encodeURIComponent("/onboarding?cohort=pune")}`}
-                className="min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-base font-semibold rounded-full transition-colors font-body shadow-sm"
-              >
-                Apply for cohort <ArrowRight className="w-4 h-4" />
-              </Link>
+              <GlassButton asChild variant="prominent" size="lg" className="px-6 py-3 text-base font-body">
+                <Link href={`/login?callbackUrl=${encodeURIComponent("/onboarding?cohort=pune")}`}>
+                  Apply for cohort <ArrowRight className="w-4 h-4" />
+                </Link>
+              </GlassButton>
             </div>
           </div>
         </div>

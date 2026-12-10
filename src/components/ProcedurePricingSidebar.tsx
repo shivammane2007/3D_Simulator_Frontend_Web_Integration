@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { type Procedure, type Region, REGIONS, DEFAULT_REGION, formatPrice } from '@/data/procedures';
+import { GlassButton } from '@/components/ui/GlassButton';
 
 interface ProcedurePricingSidebarProps {
     procedure: Procedure;
@@ -46,22 +47,21 @@ export function ProcedurePricingSidebar({ procedure }: ProcedurePricingSidebarPr
             {/* Compact region switcher */}
             <div className="flex flex-wrap gap-1.5 mt-3">
                 {Object.values(REGIONS).map((r) => (
-                    <button
+                    <GlassButton
                         key={r.id}
+                        type="button"
+                        variant="surface"
+                        size="sm"
+                        active={region === r.id}
                         onClick={() => handleRegionChange(r.id)}
-                        className={`
-                            inline-flex items-center gap-1 px-2 py-1 rounded-min text-xs font-medium
-                            transition-all duration-200 border
-                            ${region === r.id
-                                ? 'bg-[var(--brand-green)] text-[var(--on-brand-green)] border-[var(--brand-green)] shadow-sm'
-                                : 'bg-[var(--surface)] text-[var(--text-muted)] border-black/10 dark:border-white/15 hover:border-[var(--brand-green)]/45 hover:text-[var(--text)]'
-                            }
-                        `}
+                        className={`min-h-[32px] px-2.5 py-1 rounded-min text-xs font-medium ${
+                            region !== r.id ? 'text-[var(--text-muted)] hover:text-[var(--text)]' : ''
+                        }`}
                         aria-pressed={region === r.id}
                         title={r.name}
                     >
                         <span className="leading-none">{r.flag}</span>
-                    </button>
+                    </GlassButton>
                 ))}
             </div>
         </div>

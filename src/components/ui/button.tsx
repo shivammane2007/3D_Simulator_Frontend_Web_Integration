@@ -3,28 +3,27 @@ import { Slot } from "@radix-ui/react-slot"
 import { cva, type VariantProps } from "class-variance-authority"
 import Link, { type LinkProps } from "next/link"
 import { cn } from "@/lib/utils"
+import { GlassButton, type GlassButtonSize, type GlassButtonVariant } from "@/components/ui/GlassButton"
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center whitespace-nowrap rounded-min text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center whitespace-nowrap rounded-full text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/90",
-        // "primary" maps to site's Signal Orange theme
-        primary: "bg-[var(--action)] text-white hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] transition-colors duration-200",
-        destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
-        outline: "border border-input bg-background hover:bg-accent hover:text-accent-foreground",
-        secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
-        ghost: "hover:bg-accent hover:text-accent-foreground",
-        link: "text-primary underline-offset-4 hover:underline",
+        default: "text-[var(--text)]",
+        primary: "text-white",
+        destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90 rounded-min",
+        outline: "text-[var(--brand-green)]",
+        secondary: "text-[var(--brand-green)]",
+        ghost: "text-[var(--text)]",
+        link: "text-[var(--action-link)] underline-offset-4 hover:underline",
       },
       size: {
-        default: "h-10 px-4 py-2",
-        // "md" alias for default
-        md: "h-10 px-4 py-2",
-        sm: "h-9 rounded-min px-3",
-        lg: "h-11 rounded-min px-8",
-        icon: "h-10 w-10",
+        default: "min-h-[44px] px-5 py-2.5",
+        md: "min-h-[44px] px-5 py-2.5",
+        sm: "min-h-[44px] px-4 py-2",
+        lg: "min-h-[48px] px-8 py-3",
+        icon: "h-11 w-11",
       },
       fullWidth: {
         true: "w-full",
@@ -39,6 +38,33 @@ const buttonVariants = cva(
   },
 )
 
+function mapGlassVariant(variant: VariantProps<typeof buttonVariants>["variant"]): GlassButtonVariant {
+  switch (variant) {
+    case "primary":
+      return "prominent"
+    case "secondary":
+    case "outline":
+      return "soft"
+    case "ghost":
+      return "ghost"
+    default:
+      return "surface"
+  }
+}
+
+function mapGlassSize(size: VariantProps<typeof buttonVariants>["size"]): GlassButtonSize {
+  switch (size) {
+    case "sm":
+      return "sm"
+    case "lg":
+      return "lg"
+    case "icon":
+      return "icon"
+    default:
+      return "md"
+  }
+}
+
 export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement>,
     VariantProps<typeof buttonVariants> {
@@ -47,21 +73,37 @@ export interface ButtonProps
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, fullWidth, asChild = false, ...props }, ref) => {
-    const Comp = asChild ? Slot : "button"
+  ({ className, variant, size, fullWidth, asChild = false, children, ...props }, ref) => {
+    if (variant === "link" || variant === "destructive") {
+      const Comp = asChild ? Slot : "button"
+      return (
+        <Comp
+          className={cn(buttonVariants({ variant, size, fullWidth, className }))}
+          ref={ref}
+          {...props}
+        >
+          {children}
+        </Comp>
+      )
+    }
+
     return (
-      <Comp
-        className={cn(buttonVariants({ variant, size, fullWidth, className }))}
+      <GlassButton
         ref={ref}
+        asChild={asChild}
+        variant={mapGlassVariant(variant)}
+        size={mapGlassSize(size)}
+        fullWidth={Boolean(fullWidth)}
+        className={className}
         {...props}
-      />
+      >
+        {children}
+      </GlassButton>
     )
   },
 )
 Button.displayName = "Button"
 
-// ─── SatelliteButton ────────────────────────────────────────────────────────
-// Pill-shaped button with optional href navigation — used in ProcedureExplorer etc.
 interface SatelliteButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   children?: React.ReactNode
   href?: string
@@ -70,50 +112,63 @@ interface SatelliteButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElem
 
 const SatelliteButton = React.forwardRef<HTMLButtonElement, SatelliteButtonProps>(
   ({ className, children, href, ariaLabel, ...props }, ref) => {
-    const classes = cn(
-      "inline-flex items-center gap-2 rounded-full bg-[var(--action)] px-5 py-2.5 text-sm font-medium text-white transition-all duration-200 hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
-      className,
-    )
-
     if (href) {
       return (
-        <Link href={href} className={classes} aria-label={ariaLabel}>
-          {children}
-        </Link>
+        <GlassButton asChild variant="prominent" size="md" className={className}>
+          <Link href={href} aria-label={ariaLabel}>
+            {children}
+          </Link>
+        </GlassButton>
       )
     }
 
     return (
-      <button
+      <GlassButton
         ref={ref}
-        className={classes}
+        variant="prominent"
+        size="md"
+        className={className}
         aria-label={ariaLabel}
         {...props}
       >
         {children}
-      </button>
+      </GlassButton>
     )
   },
 )
 SatelliteButton.displayName = "SatelliteButton"
 
-// ─── LinkButton ─────────────────────────────────────────────────────────────
-// Next.js Link styled as a button — used in login, procedures pages etc.
 export interface LinkButtonProps extends Omit<LinkProps, "className">, VariantProps<typeof buttonVariants> {
   className?: string
   children: React.ReactNode
 }
 
 const LinkButton = React.forwardRef<HTMLAnchorElement, LinkButtonProps>(
-  ({ className, variant, size, children, ...props }, ref) => {
+  ({ className, variant = "primary", size, fullWidth, children, ...props }, ref) => {
+    if (variant === "link" || variant === "destructive") {
+      return (
+        <Link
+          ref={ref}
+          className={cn(buttonVariants({ variant, size, fullWidth, className }))}
+          {...props}
+        >
+          {children}
+        </Link>
+      )
+    }
+
     return (
-      <Link
-        ref={ref}
-        className={cn(buttonVariants({ variant, size, className }))}
-        {...props}
+      <GlassButton
+        asChild
+        variant={mapGlassVariant(variant)}
+        size={mapGlassSize(size)}
+        fullWidth={Boolean(fullWidth)}
+        className={className}
       >
-        {children}
-      </Link>
+        <Link ref={ref} {...props}>
+          {children}
+        </Link>
+      </GlassButton>
     )
   },
 )

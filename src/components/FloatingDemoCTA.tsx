@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { CalendarDays, X } from "lucide-react";
 import { openDemoModal } from "@/lib/analytics";
+import { GlassButton } from "@/components/ui/GlassButton";
 
 const DISMISS_KEY = "fl-demo-cta-dismissed-until";
 const DISMISS_DURATION_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
@@ -110,23 +111,27 @@ export default function FloatingDemoCTA() {
             role="region"
             aria-label="Book a demo"
         >
-            <button
+            <GlassButton
                 type="button"
+                variant="prominent"
+                size="md"
                 onClick={handleClick}
-                className="flex min-h-11 items-center gap-2 pl-4 pr-5 py-3 rounded-full bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-sm font-bold shadow-lg shadow-[var(--action)]/25 ring-2 ring-[var(--surface)]/85 transition-colors cursor-pointer"
+                className="pl-4 pr-5 py-3 text-sm font-bold ring-2 ring-[var(--surface)]/85"
             >
                 <CalendarDays className="w-4 h-4" aria-hidden="true" />
                 <span>Book a Demo</span>
-            </button>
-            <button
+            </GlassButton>
+            <GlassButton
                 type="button"
+                variant="surface"
+                size="icon"
                 onClick={handleDismiss}
                 aria-label="Dismiss for 7 days"
                 title="Dismiss"
-                className="w-11 h-11 rounded-full bg-[var(--surface)] border border-[var(--disabled-bg)] text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--brand-green)] flex items-center justify-center shadow-sm transition-colors"
+                className="w-11 h-11 text-[var(--text-muted)] hover:text-[var(--text)]"
             >
                 <X className="w-4 h-4" aria-hidden="true" />
-            </button>
+            </GlassButton>
         </div>
     );
 }

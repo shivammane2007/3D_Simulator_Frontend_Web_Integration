@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Stethoscope, User, MessageCircle, CheckCircle2, ArrowRight } from 'lucide-react';
 import { routes } from '@/config/routes';
 import { siteConfig } from '@/config/site';
+import { GlassButton } from '@/components/ui/GlassButton';
 
 export default function ConsultationPage() {
   const [role, setRole] = useState<'surgeon' | 'patient'>('surgeon');
@@ -93,30 +94,32 @@ export default function ConsultationPage() {
             <div className="bg-[var(--surface)] p-8 md:p-12 rounded-panel border border-black/5 dark:border-white/10 shadow-level-2 space-y-8">
               {/* Role Toggle */}
               <div className="grid grid-cols-2 gap-2 p-1.5 rounded-full bg-[var(--surface-2)] border border-black/5 dark:border-white/10">
-                <button
+                <GlassButton
                   type="button"
+                  variant="surface"
+                  size="sm"
+                  active={role === 'surgeon'}
                   onClick={() => setRole('surgeon')}
-                  className={`py-3 px-4 rounded-full text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer ${
-                    role === 'surgeon'
-                      ? 'bg-[var(--surface)] text-[var(--brand-green)] shadow-sm'
-                      : 'text-[var(--text-muted)] hover:text-[var(--text)]'
+                  className={`py-3 px-4 text-xs font-bold uppercase tracking-wider ${
+                    role !== 'surgeon' ? 'text-[var(--text-muted)] hover:text-[var(--text)]' : ''
                   }`}
                 >
                   <Stethoscope className="w-4 h-4" />
                   <span>Surgeon / Clinic</span>
-                </button>
-                <button
+                </GlassButton>
+                <GlassButton
                   type="button"
+                  variant="surface"
+                  size="sm"
+                  active={role === 'patient'}
                   onClick={() => setRole('patient')}
-                  className={`py-3 px-4 rounded-full text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer ${
-                    role === 'patient'
-                      ? 'bg-[var(--surface)] text-[var(--brand-green)] shadow-sm'
-                      : 'text-[var(--text-muted)] hover:text-[var(--text)]'
+                  className={`py-3 px-4 text-xs font-bold uppercase tracking-wider ${
+                    role !== 'patient' ? 'text-[var(--text-muted)] hover:text-[var(--text)]' : ''
                   }`}
                 >
                   <User className="w-4 h-4" />
                   <span>Patient Inquiry</span>
-                </button>
+                </GlassButton>
               </div>
 
               {submitted ? (
@@ -209,10 +212,10 @@ export default function ConsultationPage() {
                   </div>
 
                   <div className="pt-4">
-                    <button type="submit" className="w-full min-h-[48px] py-3.5 rounded-full bg-[var(--action)] text-white hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-base font-semibold tracking-tight shadow-sm transition-colors flex justify-center items-center gap-2 cursor-pointer">
+                    <GlassButton type="submit" variant="prominent" size="lg" fullWidth className="text-base tracking-tight">
                       {role === 'surgeon' ? 'Request Practice Demo' : 'Submit Consultation Request'}
                       <ArrowRight className="w-4 h-4" />
-                    </button>
+                    </GlassButton>
                   </div>
                 </form>
               )}

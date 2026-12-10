@@ -8,6 +8,7 @@ import { ArrowRight, Check, Clock, Loader2, ShieldCheck, Sparkles } from "lucide
 import { motion } from "framer-motion";
 import ErrorBanner from "@/components/ErrorBanner";
 import IntendedUseNotice from "@/components/IntendedUseNotice";
+import { GlassButton } from "@/components/ui/GlassButton";
 import {
     CREDIT_UNIT_PRICE_MINOR,
     formatCreditPrice,
@@ -223,11 +224,13 @@ function ProcedureCard({
                     </p>
                 </div>
             </div>
-            <button
+            <GlassButton
                 type="button"
+                variant="prominent"
+                size="md"
                 onClick={onBuy}
                 disabled={loading || disabled}
-                className="mt-auto min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] px-5 py-2.5 text-base font-semibold text-white shadow-sm transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
+                className="mt-auto min-h-[46px] px-5 py-2.5 text-base font-semibold"
             >
                 {loading ? (
                     <>
@@ -239,7 +242,7 @@ function ProcedureCard({
                         <ArrowRight className="h-4 w-4" />
                     </>
                 )}
-            </button>
+            </GlassButton>
         </motion.div>
     );
 }

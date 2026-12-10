@@ -7,6 +7,7 @@ import Link from "next/link";
 import { Sparkles, Ticket, ArrowRight, Loader2, Shield, CheckCircle2, AlertCircle } from "lucide-react";
 import { getStoredUser, signOutClient } from "@/lib/auth-client";
 import { useTranslations } from "@/i18n/messages";
+import { GlassButton } from "@/components/ui/GlassButton";
 
 const SimulatorAccessContext = createContext<boolean>(false);
 
@@ -205,11 +206,10 @@ export default function SimulatorAccessGuard({
                       role="radio"
                       aria-checked={isSelected}
                       onClick={() => setSelectedQty(tier.qty)}
-                      className={`min-h-[48px] w-full flex items-center justify-between gap-3 px-4 py-2.5 rounded-min border text-left transition-all cursor-pointer ${
-                        isSelected
-                          ? "border-2 border-[var(--brand-green)] bg-[var(--brand-tint)] text-[var(--text)] shadow-xs"
-                          : "border-[var(--disabled-bg)] dark:border-white/15 bg-[var(--surface)] text-[var(--text)] hover:border-[var(--brand-green)]/50"
-                      }`}
+                      className={`min-h-[48px] w-full flex items-center justify-between gap-3 px-4 py-2.5 rounded-min border text-left transition-all cursor-pointer ${isSelected
+                        ? "border-2 border-[var(--brand-green)] bg-[var(--brand-tint)] text-[var(--text)] shadow-xs"
+                        : "border-[var(--disabled-bg)] dark:border-white/15 bg-[var(--surface)] text-[var(--text)] hover:border-[var(--brand-green)]/50"
+                        }`}
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <span
@@ -249,11 +249,14 @@ export default function SimulatorAccessGuard({
 
             {/* Primary Action Button (Get credits / Use credit) */}
             {creditBalance > 0 ? (
-              <button
+              <GlassButton
                 type="button"
+                variant="prominent"
+                size="lg"
+                fullWidth
                 disabled={isProcessing}
                 onClick={handleRedeemCredit}
-                className="min-h-[48px] w-full py-3 px-5 rounded-full bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-base font-semibold transition-all shadow-lg shadow-action/20 hover:shadow-action/30 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                className="text-base"
               >
                 {isProcessing ? (
                   <>
@@ -266,13 +269,16 @@ export default function SimulatorAccessGuard({
                     <ArrowRight className="w-4 h-4" />
                   </>
                 )}
-              </button>
+              </GlassButton>
             ) : (
-              <button
+              <GlassButton
                 type="button"
+                variant="prominent"
+                size="lg"
+                fullWidth
                 disabled={isProcessing}
                 onClick={handleBuyAndUnlock}
-                className="min-h-[48px] w-full py-3 px-5 rounded-full bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-base font-semibold transition-all shadow-lg shadow-action/20 hover:shadow-action/30 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                className="text-base"
               >
                 {isProcessing ? (
                   <>
@@ -285,7 +291,7 @@ export default function SimulatorAccessGuard({
                     <ArrowRight className="w-4 h-4" />
                   </>
                 )}
-              </button>
+              </GlassButton>
             )}
 
             {/* Voucher Input OR Secondary Action Row */}
@@ -299,13 +305,15 @@ export default function SimulatorAccessGuard({
                     onChange={(e) => setVoucherCode(e.target.value)}
                     className="min-h-[44px] flex-1 px-4 py-2 text-[15px] bg-[var(--background)] border border-[var(--disabled-bg)] dark:border-white/15 rounded-min text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--focus-ring)] focus:ring-1 focus:ring-[var(--focus-ring)]/30 uppercase font-mono tracking-wider"
                   />
-                  <button
+                  <GlassButton
                     type="submit"
+                    variant="prominent"
+                    size="sm"
                     disabled={isProcessing}
-                    className="min-h-[44px] px-5 py-2 bg-[var(--action)] hover:bg-[var(--action-hover)] text-white text-[15px] font-semibold rounded-min transition-colors cursor-pointer disabled:opacity-50"
+                    className="rounded-min px-5 text-[15px]"
                   >
                     Apply
-                  </button>
+                  </GlassButton>
                 </div>
                 {voucherError && <p className="text-[13px] text-red-600 dark:text-red-400 text-left">{voucherError}</p>}
                 {voucherSuccess && (
@@ -314,31 +322,40 @@ export default function SimulatorAccessGuard({
                     <span>{voucherSuccess}</span>
                   </p>
                 )}
-                <button
+                <GlassButton
                   type="button"
+                  variant="soft"
+                  size="md"
+                  fullWidth
                   onClick={() => router.push("/procedures")}
-                  className="min-h-[44px] w-full py-2.5 px-4 rounded-full border border-[var(--brand-green)]/35 bg-[var(--surface)] hover:border-[var(--brand-green)] hover:bg-[var(--surface-2)] text-[var(--brand-green)] font-medium text-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  className="text-sm font-medium"
                 >
                   <span>Browse Procedures</span>
-                </button>
+                </GlassButton>
               </form>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-2.5">
-                <button
+                <GlassButton
                   type="button"
+                  variant="soft"
+                  size="md"
+                  fullWidth
                   onClick={() => setShowVoucherInput(true)}
-                  className="min-h-[44px] w-full py-2.5 px-4 rounded-full border border-[var(--brand-green)]/35 bg-[var(--surface)] hover:border-[var(--brand-green)] hover:bg-[var(--surface-2)] text-[var(--brand-green)] font-medium text-sm transition-all flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
+                  className="text-sm font-medium whitespace-nowrap"
                 >
                   <Ticket className="w-4 h-4 shrink-0 text-[var(--brand-green)]" />
                   <span>Enter Voucher</span>
-                </button>
-                <button
+                </GlassButton>
+                <GlassButton
                   type="button"
+                  variant="soft"
+                  size="md"
+                  fullWidth
                   onClick={() => router.push("/procedures")}
-                  className="min-h-[44px] w-full py-2.5 px-4 rounded-full border border-[var(--brand-green)]/35 bg-[var(--surface)] hover:border-[var(--brand-green)] hover:bg-[var(--surface-2)] text-[var(--brand-green)] font-medium text-sm transition-all flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
+                  className="text-sm font-medium whitespace-nowrap"
                 >
                   <span>Browse Procedures</span>
-                </button>
+                </GlassButton>
               </div>
             )}
 

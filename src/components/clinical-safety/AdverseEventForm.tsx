@@ -10,6 +10,7 @@
 
 import { useState } from 'react';
 import { CheckCircle2, Loader2, AlertTriangle } from 'lucide-react';
+import { GlassButton } from '@/components/ui/GlassButton';
 
 const CATEGORIES: Array<{ value: string; label: string }> = [
   { value: 'simulator_inaccuracy', label: 'Simulator preview misleading' },
@@ -193,10 +194,13 @@ export default function AdverseEventForm() {
         </div>
       )}
 
-      <button
+      <GlassButton
         type="submit"
+        variant="prominent"
+        size="lg"
+        fullWidth
         disabled={submitting}
-        className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] disabled:bg-[var(--disabled-bg)] disabled:text-[var(--disabled-text)] text-white text-base font-semibold rounded-full transition-colors shadow-sm cursor-pointer"
+        className="px-6 text-base"
       >
         {submitting ? (
           <>
@@ -206,7 +210,7 @@ export default function AdverseEventForm() {
         ) : (
           <span>Submit Clinical Report</span>
         )}
-      </button>
+      </GlassButton>
     </form>
   );
 }

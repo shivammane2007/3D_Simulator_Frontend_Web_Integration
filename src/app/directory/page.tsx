@@ -8,6 +8,7 @@ import type { SurgeonCardData } from "@/components/directory/SurgeonCard";
 import FeaturedDirectoryRow from "@/components/directory/FeaturedDirectoryRow";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { GlassButton } from "@/components/ui/GlassButton";
 
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations("Directory");
@@ -97,12 +98,11 @@ export default async function DirectoryPage({
                         <p className="text-white/75 mb-8 max-w-lg mx-auto leading-relaxed font-body">
                             {t("joinDescription") || "Join Faceify's clinical program to get listed in our directory."}
                         </p>
-                        <Link
-                            href="/for-surgeons"
-                            className="min-h-[48px] inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-white text-[var(--brand-panel-btn-text)] hover:bg-[var(--brand-panel-btn-hover-bg)] hover:text-[var(--brand-panel-btn-hover-text)] text-base font-semibold rounded-full transition-all shadow-sm"
-                        >
-                            {t("joinButton") || "Join Faceify"} <ArrowRight className="w-4 h-4" />
-                        </Link>
+                        <GlassButton asChild variant="panelPrimary" size="lg" className="px-8 text-base font-semibold">
+                            <Link href="/for-surgeons">
+                                {t("joinButton") || "Join Faceify"} <ArrowRight className="w-4 h-4" />
+                            </Link>
+                        </GlassButton>
                     </div>
                 </div>
             </MarketingSection>

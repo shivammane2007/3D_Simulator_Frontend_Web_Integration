@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import CompareSlider from '@/components/ui/CompareSlider';
 import { useLanguage } from '@/context/LanguageContext';
+import { GlassButton } from '@/components/ui/GlassButton';
+import { cn } from '@/lib/utils';
 
 interface ProcedureCase {
   id: 'rhinoplasty' | 'lip-augmentation' | 'blepharoplasty';
@@ -100,18 +102,22 @@ export default function BeforeAfterInteractiveSection() {
               {PROCEDURES.map((proc) => {
                 const isActive = activeTab === proc.id;
                 return (
-                  <button
+                  <GlassButton
                     key={proc.id}
+                    type="button"
                     role="tab"
+                    variant="surface"
+                    size="sm"
+                    active={isActive}
                     aria-selected={isActive}
                     onClick={() => setActiveTab(proc.id)}
-                    className={`min-h-[44px] shrink-0 whitespace-nowrap px-4 sm:px-5 py-2 rounded-full text-sm font-medium transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] ${isActive
-                      ? 'bg-[var(--brand-green)] text-[var(--on-brand-green)] shadow-sm'
-                      : 'text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface-2)]'
-                      }`}
+                    className={cn(
+                      'shrink-0 whitespace-nowrap px-4 sm:px-5 text-sm font-medium',
+                      !isActive && 'text-[var(--text-muted)] hover:text-[var(--text)]'
+                    )}
                   >
                     {t(proc.tabLabel)}
-                  </button>
+                  </GlassButton>
                 );
               })}
             </div>

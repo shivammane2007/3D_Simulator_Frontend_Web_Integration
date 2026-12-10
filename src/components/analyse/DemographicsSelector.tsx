@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useTranslations } from '@/i18n/messages';
 import type { FacialAnalysisResult } from '@/lib/analyse/types';
+import { GlassButton } from '@/components/ui/GlassButton';
 
 type Gender = FacialAnalysisResult['detectedGender'] | 'non-binary';
 type Ethnicity = FacialAnalysisResult['selectedEthnicity'];
@@ -82,17 +83,19 @@ export default function DemographicsSelector({
             </p>
             <div className="flex flex-wrap gap-2">
               {GENDERS.map((g) => (
-                <button
+                <GlassButton
                   key={g.value}
+                  type="button"
+                  variant="surface"
+                  size="sm"
+                  active={selectedGender === g.value}
                   onClick={() => handleGenderSelect(g.value)}
-                  className={`rounded-full border px-3 py-1.5 font-sans text-xs font-semibold transition-colors ${
-                    selectedGender === g.value
-                      ? 'border-[#7C9082] bg-[#7C9082] text-white'
-                      : 'border-[#D8D0C5] dark:border-white/15 bg-white dark:bg-[var(--surface-2)] text-[#6C6460] dark:text-[var(--text-muted)] hover:border-[#7C9082]'
+                  className={`min-h-[40px] px-3.5 py-1.5 font-sans text-xs font-semibold ${
+                    selectedGender !== g.value ? 'text-[var(--text-muted)] hover:text-[var(--text)]' : ''
                   }`}
                 >
                   {g.label}
-                </button>
+                </GlassButton>
               ))}
             </div>
           </div>
@@ -104,17 +107,19 @@ export default function DemographicsSelector({
             </p>
             <div className="flex flex-wrap gap-2">
               {ETHNICITIES.map((e) => (
-                <button
+                <GlassButton
                   key={e.value}
+                  type="button"
+                  variant="surface"
+                  size="sm"
+                  active={ethnicity === e.value}
                   onClick={() => handleEthnicitySelect(e.value)}
-                  className={`rounded-full border px-3 py-1.5 font-sans text-xs font-semibold transition-colors ${
-                    ethnicity === e.value
-                      ? 'border-[#7C9082] bg-[#7C9082] text-white'
-                      : 'border-[#D8D0C5] dark:border-white/15 bg-white dark:bg-[var(--surface-2)] text-[#6C6460] dark:text-[var(--text-muted)] hover:border-[#7C9082]'
+                  className={`min-h-[40px] px-3.5 py-1.5 font-sans text-xs font-semibold ${
+                    ethnicity !== e.value ? 'text-[var(--text-muted)] hover:text-[var(--text)]' : ''
                   }`}
                 >
                   {e.label}
-                </button>
+                </GlassButton>
               ))}
             </div>
           </div>

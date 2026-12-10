@@ -4,6 +4,13 @@ import Link from 'next/link';
 import { USE_CASES, getUseCaseBySlug } from '@/data/use-cases';
 import { ArrowLeft, ArrowRight, Clock, Calendar, Users } from 'lucide-react';
 import { getTranslations } from '@/i18n/messages';
+import {
+  GlassBreadcrumb,
+  GlassBreadcrumbItem,
+  GlassBreadcrumbLink,
+  GlassBreadcrumbPage,
+} from '@/components/ui/GlassBreadcrumb';
+import { GlassButton } from '@/components/ui/GlassButton';
 
 export function generateStaticParams() {
   return USE_CASES.map((uc) => ({ slug: uc.slug }));
@@ -142,13 +149,18 @@ export default async function UseCasePage({
 
       {/* Breadcrumb */}
       <div className="container mx-auto px-5 md:px-8 pt-10 md:pt-14 pb-0 max-w-3xl">
-        <nav className="flex items-center gap-2 text-sm text-[var(--text-muted)] font-body">
-          <Link href="/use-cases" className="min-h-[44px] inline-flex items-center hover:text-[var(--action-link)] transition-colors">
-            Use Cases
-          </Link>
-          <span>/</span>
-          <span className="text-[var(--text-muted)] truncate max-w-[260px] sm:max-w-[360px]">{uc.title}</span>
-        </nav>
+        <GlassBreadcrumb className="font-body">
+          <GlassBreadcrumbItem>
+            <GlassBreadcrumbLink asChild>
+              <Link href="/use-cases">Use Cases</Link>
+            </GlassBreadcrumbLink>
+          </GlassBreadcrumbItem>
+          <GlassBreadcrumbItem>
+            <GlassBreadcrumbPage className="max-w-[260px] sm:max-w-[360px]">
+              {uc.title}
+            </GlassBreadcrumbPage>
+          </GlassBreadcrumbItem>
+        </GlassBreadcrumb>
       </div>
 
       {/* Hero */}
@@ -226,17 +238,21 @@ export default async function UseCasePage({
             </h2>
             <div className="flex flex-wrap gap-3">
               {uc.relatedProcedures.map((procSlug) => (
-                <Link
+                <GlassButton
                   key={procSlug}
-                  href={`/simulate/${procSlug}`}
-                  className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 bg-[var(--surface)] border border-[var(--brand-green)]/35 text-[var(--brand-green)] text-sm sm:text-base font-medium rounded-full hover:bg-[var(--surface-2)] hover:border-[var(--brand-green)] transition-all"
+                  asChild
+                  variant="soft"
+                  size="sm"
+                  className="px-5 py-2.5 text-sm sm:text-base font-medium"
                 >
-                  {procSlug
-                    .split('-')
-                    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-                    .join(' ')}
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
+                  <Link href={`/simulate/${procSlug}`}>
+                    {procSlug
+                      .split('-')
+                      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+                      .join(' ')}
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </GlassButton>
               ))}
             </div>
           </div>
@@ -286,13 +302,12 @@ export default async function UseCasePage({
           <p className="text-[var(--text-muted)] text-base mb-7 max-w-lg mx-auto leading-relaxed">
             No hardware, no installation, just open a browser and start simulating.
           </p>
-          <Link
-            href="/simulate"
-            className="min-h-[48px] inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-base font-semibold rounded-full transition-all shadow-sm"
-          >
-            Try a Simulation
-            <ArrowRight className="w-4 h-4" />
-          </Link>
+          <GlassButton asChild variant="prominent" size="lg" className="px-8 text-base">
+            <Link href="/simulate">
+              Try a Simulation
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </GlassButton>
         </div>
       </section>
 

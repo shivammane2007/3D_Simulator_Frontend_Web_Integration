@@ -5,6 +5,7 @@ import { X, Loader2, CheckCircle2, ArrowRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { trackEvent } from "@/lib/analytics";
 import PhoneInput, { COUNTRIES, formatE164 } from "@/components/ui/PhoneInput";
+import { GlassButton } from "@/components/ui/GlassButton";
 
 interface DemoRequestFormProps {
     isOpen: boolean;
@@ -178,13 +179,16 @@ export default function DemoRequestForm({ isOpen, onClose, source = "modal" }: D
                                     <p className="text-base text-[var(--text-muted)] mb-6 leading-relaxed">
                                         Our clinical team will reach out to <span className="font-medium text-[var(--text)]">{formData.email}</span> within 24 hours to schedule your personalized demo.
                                     </p>
-                                    <button
+                                    <GlassButton
                                         type="button"
+                                        variant="prominent"
+                                        size="lg"
+                                        fullWidth
                                         onClick={handleClose}
-                                        className="w-full min-h-[48px] px-6 py-3 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white font-semibold rounded-full transition-colors text-base cursor-pointer"
+                                        className="px-6 py-3 text-base"
                                     >
                                         Done. We&apos;ll be in touch
-                                    </button>
+                                    </GlassButton>
                                 </div>
                             ) : (
                                 <form onSubmit={handleSubmit} className="p-6 space-y-4">
@@ -326,10 +330,13 @@ export default function DemoRequestForm({ isOpen, onClose, source = "modal" }: D
 
                                     {/* Submit */}
                                     <div className="relative group pt-2">
-                                        <button
+                                        <GlassButton
                                             type="submit"
+                                            variant="prominent"
+                                            size="lg"
+                                            fullWidth
                                             disabled={status === "loading"}
-                                            className="w-full min-h-[48px] py-3 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white font-semibold rounded-full transition-all shadow-sm disabled:opacity-50 text-base flex items-center justify-center gap-2 cursor-pointer"
+                                            className="py-3 text-base"
                                         >
                                             {status === "loading" ? (
                                                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -339,7 +346,7 @@ export default function DemoRequestForm({ isOpen, onClose, source = "modal" }: D
                                                     <ArrowRight className="w-4 h-4" />
                                                 </>
                                             )}
-                                        </button>
+                                        </GlassButton>
                                         {!isValid && submitted && status !== "loading" && (
                                             <p className="mt-1.5 text-center text-[13px] text-red-500">
                                                 Please fill out all required fields marked with *

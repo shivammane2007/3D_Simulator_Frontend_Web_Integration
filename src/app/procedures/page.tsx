@@ -12,6 +12,7 @@ import {
   type Procedure,
 } from "@/data/procedures";
 import ProcedureIcon from "@/components/ProcedureIcon";
+import { GlassButton } from "@/components/ui/GlassButton";
 
 const CATEGORY_COLORS: Record<ProcedureCategoryKey, { bg: string; text: string }> = {
   surgical: { bg: "bg-[var(--surface-2)]", text: "text-[var(--brand-green)]" },
@@ -109,33 +110,37 @@ export default function ProceduresPage() {
         <div className="max-w-[1140px] mx-auto">
           {/* Category Filter Pills — single scrollable row on phone */}
           <div className="flex flex-nowrap sm:flex-wrap sm:justify-center gap-2 overflow-x-auto scrollbar-none pb-2 mb-10">
-            <button
+            <GlassButton
+              type="button"
+              variant="surface"
+              size="sm"
+              active={activeCategory === "all"}
               onClick={() => setActiveCategory("all")}
-              className={`shrink-0 whitespace-nowrap min-h-[44px] px-5 py-2 rounded-full text-sm font-semibold transition-all cursor-pointer inline-flex items-center ${
-                activeCategory === "all"
-                  ? "bg-[var(--brand-green)] text-[var(--on-brand-green)] shadow-level-1"
-                  : "bg-[var(--surface)] border border-black/5 dark:border-white/10 text-[var(--text-muted)] hover:text-[var(--text)] hover:border-black/15 dark:hover:border-white/25 shadow-sm"
+              className={`shrink-0 whitespace-nowrap px-5 text-sm font-semibold ${
+                activeCategory !== "all" ? "text-[var(--text-muted)] hover:text-[var(--text)]" : ""
               }`}
             >
               All <span className="ml-1.5 text-[13px] opacity-80">({PROCEDURES.length})</span>
-            </button>
+            </GlassButton>
             {PROCEDURE_CATEGORIES.map((cat) => {
               const count = PROCEDURES.filter((p) => p.category === cat.key).length;
               const displayLabel = CATEGORY_LABELS[cat.key] || cat.label;
               const isActive = activeCategory === cat.key;
               return (
-                <button
+                <GlassButton
+                  type="button"
                   key={cat.key}
+                  variant="surface"
+                  size="sm"
+                  active={isActive}
                   onClick={() => setActiveCategory(cat.key)}
-                  className={`shrink-0 whitespace-nowrap min-h-[44px] px-5 py-2 rounded-full text-sm font-semibold transition-all cursor-pointer inline-flex items-center ${
-                    isActive
-                      ? "bg-[var(--brand-green)] text-[var(--on-brand-green)] shadow-level-1"
-                      : "bg-[var(--surface)] border border-black/5 dark:border-white/10 text-[var(--text-muted)] hover:text-[var(--text)] hover:border-black/15 dark:hover:border-white/25 shadow-sm"
+                  className={`shrink-0 whitespace-nowrap px-5 text-sm font-semibold ${
+                    !isActive ? "text-[var(--text-muted)] hover:text-[var(--text)]" : ""
                   }`}
                 >
                   {cat.icon} {displayLabel}{" "}
                   <span className={`ml-1.5 text-[13px] ${isActive ? "opacity-80" : "text-[var(--text-muted)]"}`}>({count})</span>
-                </button>
+                </GlassButton>
               );
             })}
           </div>

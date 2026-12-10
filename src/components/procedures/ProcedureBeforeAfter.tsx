@@ -3,6 +3,7 @@
 import { Link } from "@/i18n/routing";
 import { ArrowRight } from "lucide-react";
 import CompareSlider from "@/components/ui/CompareSlider";
+import { GlassButton } from "@/components/ui/GlassButton";
 
 interface ProcedureBeforeAfterProps {
     /** Procedure slug. Builds the link to the simulator. */
@@ -93,12 +94,11 @@ export default function ProcedureBeforeAfter({
                                     </li>
                                 </ul>
                             </div>
-                            <Link
-                                href={`/simulate/${procedureSlug}`}
-                                className="min-h-[48px] inline-flex w-full items-center justify-center gap-2 px-5 py-3 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-base font-semibold rounded-full transition-colors font-body shadow-sm"
-                            >
-                                Try this on your face <ArrowRight className="w-4 h-4" />
-                            </Link>
+                            <GlassButton asChild variant="prominent" size="lg" fullWidth className="px-5 py-3 text-base font-body">
+                                <Link href={`/simulate/${procedureSlug}`}>
+                                    Try this on your face <ArrowRight className="w-4 h-4" />
+                                </Link>
+                            </GlassButton>
                         </div>
                     </div>
                 </div>

@@ -6,6 +6,7 @@ import * as Tabs from '@radix-ui/react-tabs';
 import { AnimatePresence, motion } from 'framer-motion';
 import { X } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { GlassButton } from '@/components/ui/GlassButton';
 
 /* ─── Workspace Section Header (Topo equivalent) ─────────────── */
 
@@ -288,13 +289,15 @@ export function PortalSlideOver({
                     )}
                   </div>
                   <Dialog.Close asChild>
-                    <button
+                    <GlassButton
                       type="button"
+                      variant="ghost"
+                      size="icon"
                       aria-label={closeLabel}
-                      className="min-w-[44px] min-h-[44px] -mr-2 -mt-1 grid place-items-center rounded-full text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface-2)] transition-colors cursor-pointer shrink-0"
+                      className="-mr-2 -mt-1 text-[var(--text-muted)] hover:text-[var(--text)] shrink-0"
                     >
                       <X className="w-4 h-4" />
-                    </button>
+                    </GlassButton>
                   </Dialog.Close>
                 </div>
                 {children}
@@ -331,12 +334,15 @@ export function PortalTabs({
         className="-m-1 mb-6 flex max-w-[calc(100%+0.5rem)] gap-2 overflow-x-auto p-1 scrollbar-hide"
       >
         {items.map((item) => (
-          <Tabs.Trigger
-            key={item.value}
-            value={item.value}
-            className="min-h-[44px] shrink-0 inline-flex items-center justify-center rounded-full border border-black/10 dark:border-white/15 bg-[var(--surface-2)]/90 px-5 text-sm font-medium text-[var(--text-muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)] transition-all cursor-pointer data-[state=active]:bg-[var(--brand-green)] data-[state=active]:text-[var(--on-brand-green)] data-[state=active]:border-transparent data-[state=active]:shadow-xs data-[state=active]:font-semibold"
-          >
-            {item.label}
+          <Tabs.Trigger key={item.value} value={item.value} asChild>
+            <GlassButton
+              type="button"
+              variant="surface"
+              size="sm"
+              className="shrink-0 px-5 font-medium text-[var(--text-muted)] hover:text-[var(--text)] data-[state=active]:text-[var(--on-brand-green)] data-[state=active]:font-semibold"
+            >
+              {item.label}
+            </GlassButton>
           </Tabs.Trigger>
         ))}
       </Tabs.List>

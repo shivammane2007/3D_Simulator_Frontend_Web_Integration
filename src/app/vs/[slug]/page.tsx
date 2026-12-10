@@ -10,6 +10,13 @@ import {
 } from '@/data/competitors';
 import { routes } from '@/config/routes';
 import { buildAlternates } from '@/lib/seo/alternates';
+import {
+  GlassBreadcrumb,
+  GlassBreadcrumbItem,
+  GlassBreadcrumbLink,
+  GlassBreadcrumbPage,
+} from '@/components/ui/GlassBreadcrumb';
+import { GlassButton } from '@/components/ui/GlassButton';
 
 export function generateStaticParams() {
   return COMPETITOR_SLUGS.map((slug) => ({ slug }));
@@ -142,17 +149,19 @@ export default async function VsCompetitorPage({
 
       {/* Breadcrumb */}
       <div className="container mx-auto px-5 md:px-8 pt-10 md:pt-14 pb-0 max-w-4xl">
-        <nav className="flex items-center gap-2 text-sm text-[var(--text-muted)] font-body">
-          <Link
-            href={routes.vs}
-            className="min-h-[44px] inline-flex items-center gap-1.5 font-medium text-[var(--action-link)] hover:underline transition-colors"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span>Comparisons</span>
-          </Link>
-          <span>/</span>
-          <span className="truncate">{c.name}</span>
-        </nav>
+        <GlassBreadcrumb className="font-body">
+          <GlassBreadcrumbItem>
+            <GlassBreadcrumbLink asChild className="text-[var(--action-link)] hover:text-[var(--action-hover)]">
+              <Link href={routes.vs}>
+                <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
+                <span>Comparisons</span>
+              </Link>
+            </GlassBreadcrumbLink>
+          </GlassBreadcrumbItem>
+          <GlassBreadcrumbItem>
+            <GlassBreadcrumbPage>{c.name}</GlassBreadcrumbPage>
+          </GlassBreadcrumbItem>
+        </GlassBreadcrumb>
       </div>
 
       {/* Hero */}
@@ -295,19 +304,17 @@ export default async function VsCompetitorPage({
             86 procedure simulators, no signup, no hardware. See for yourself before comparing further. Surgeon plans are priced by country.
           </p>
           <div className="flex flex-col sm:flex-row gap-3.5 justify-center">
-            <Link
-              href={routes.simulate}
-              className="min-h-[48px] inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white font-semibold text-base transition-colors shadow-sm"
-            >
-              <span>Try the simulators free</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link
-              href={`/for-surgeons?source=vs&competitor=${slug}`}
-              className="min-h-[48px] inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-[var(--surface)] border border-[var(--brand-green)]/40 hover:bg-[var(--surface-2)] hover:border-[var(--brand-green)] text-[var(--brand-green)] font-semibold text-base transition-colors shadow-xs"
-            >
-              <span>For my practice</span>
-            </Link>
+            <GlassButton asChild variant="prominent" size="lg" className="px-8 text-base">
+              <Link href={routes.simulate}>
+                <span>Try the simulators free</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </GlassButton>
+            <GlassButton asChild variant="soft" size="lg" className="px-8 text-base">
+              <Link href={`/for-surgeons?source=vs&competitor=${slug}`}>
+                <span>For my practice</span>
+              </Link>
+            </GlassButton>
           </div>
         </div>
       </section>
@@ -320,13 +327,17 @@ export default async function VsCompetitorPage({
           </h2>
           <div className="flex flex-wrap gap-2.5">
             {COMPETITOR_SLUGS.filter((s) => s !== slug).map((s) => (
-              <Link
+              <GlassButton
                 key={s}
-                href={routes.vsCompetitor(s)}
-                className="min-h-[44px] inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[var(--surface)] border border-black/10 dark:border-white/15 hover:border-[var(--brand-green)] text-[var(--text)] hover:text-[var(--action-link)] text-sm sm:text-base font-medium transition-colors shadow-2xs"
+                asChild
+                variant="surface"
+                size="sm"
+                className="px-5 py-2.5 text-sm sm:text-base font-medium hover:text-[var(--action-link)]"
               >
-                vs {COMPETITORS[s].name}
-              </Link>
+                <Link href={routes.vsCompetitor(s)}>
+                  vs {COMPETITORS[s].name}
+                </Link>
+              </GlassButton>
             ))}
           </div>
         </div>

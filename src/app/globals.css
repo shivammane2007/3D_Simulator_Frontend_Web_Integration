@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 @import "./originkit-section-theme.css";
+@import "../styles/glassy-ui.css";
 
 /* ─────────────────────────────────────────────────────────────
    Design System: Agreed Palette (60% Beige, 30% Sage Green, <10% Violet Actions)

@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Camera, Sliders, Eye, RefreshCw, Download, Share2, CheckCircle2, ShieldAlert, Sparkles, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { GlassButton } from '@/components/ui/GlassButton';
 import BeforeAfterSlider from '@/components/media/BeforeAfterSlider';
 import { procedures, type Procedure } from '@/data/procedures';
 import { cn } from '@/lib/utils';
@@ -63,27 +64,29 @@ export default function SimulatorShell({ initialProcedureSlug = 'rhinoplasty' }:
 
         {/* Action Controls */}
         <div className="flex items-center gap-2">
-          <button
+          <GlassButton
+            type="button"
+            variant="surface"
+            size="sm"
+            active={showMesh}
             onClick={() => setShowMesh(!showMesh)}
-            className={cn(
-              'min-h-[44px] px-4 py-2 rounded-full text-[13px] font-medium border flex items-center gap-1.5 transition-all cursor-pointer',
-              showMesh
-                ? 'bg-[var(--brand-green)] text-[var(--on-brand-green)] border-[var(--brand-green)]'
-                : 'bg-[var(--surface)] text-[var(--text)] border-black/10 dark:border-white/15'
-            )}
+            className="px-4 text-[13px] font-medium"
           >
             <Eye className="w-4 h-4" />
             <span>{showMesh ? 'Hide Mesh' : 'Show 468 Mesh'}</span>
-          </button>
+          </GlassButton>
 
-          <button
+          <GlassButton
+            type="button"
+            variant="surface"
+            size="icon"
             onClick={handleShare}
-            className="min-w-[44px] min-h-[44px] p-2.5 rounded-full bg-[var(--surface)] hover:bg-[var(--surface-2)] border border-black/10 dark:border-white/15 text-[var(--text)] text-[13px] font-semibold transition-all cursor-pointer flex items-center justify-center gap-1"
+            className="w-11 h-11 text-[13px] font-semibold"
             title="Share simulation parameters"
             aria-label="Share simulation parameters"
           >
             {copied ? <Check className="w-4 h-4 text-[var(--brand-green)]" /> : <Share2 className="w-4 h-4" />}
-          </button>
+          </GlassButton>
         </div>
       </div>
 
@@ -122,18 +125,17 @@ export default function SimulatorShell({ initialProcedureSlug = 'rhinoplasty' }:
             </span>
             <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
               {procedures.slice(0, 7).map((p) => (
-                <button
+                <GlassButton
                   key={p.slug}
+                  type="button"
+                  variant="surface"
+                  size="sm"
+                  active={selectedSlug === p.slug}
                   onClick={() => setSelectedSlug(p.slug)}
-                  className={cn(
-                    'min-h-[44px] px-4 py-2 rounded-full text-[13px] font-medium whitespace-nowrap transition-all border cursor-pointer',
-                    selectedSlug === p.slug
-                      ? 'bg-[var(--brand-green)] text-[var(--on-brand-green)] border-[var(--brand-green)]'
-                      : 'bg-[var(--surface)] text-[var(--text)] border-black/5 dark:border-white/10 hover:bg-[var(--surface-2)]'
-                  )}
+                  className="px-4 text-[13px] font-medium whitespace-nowrap"
                 >
                   {p.name}
-                </button>
+                </GlassButton>
               ))}
             </div>
           </div>

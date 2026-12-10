@@ -7,6 +7,7 @@ import { useSearchParams } from "next/navigation";
 import { useTranslations } from "@/i18n/messages";
 import { Link } from "@/i18n/routing";
 import { openDemoModal, trackEvent } from "@/lib/analytics";
+import { GlassButton } from "@/components/ui/GlassButton";
 import {
     Monitor,
     ShieldCheck,
@@ -158,27 +159,42 @@ export default function ForSurgeonsPage() {
             {/* Hero CTAs */}
             <MarketingSection variant="warm" className="!pt-0 !pb-12" noFade>
                 <div className="flex flex-wrap flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 sm:gap-4">
-                    <Link
-                        href="/founding-partners"
-                        className="editorial-button min-h-[48px] px-8 py-3.5 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-base font-semibold rounded-full transition-all flex items-center justify-center gap-2 font-body shadow-sm"
-                        data-testid="founding-partner-cta"
+                    <GlassButton
+                        asChild
+                        variant="prominent"
+                        size="lg"
+                        className="editorial-button px-8 font-body"
                     >
-                        <Star className="w-4 h-4" />
-                        {t("cta.foundingPartnerCta")}
-                    </Link>
-                    <Link
-                        href={`/login?callbackUrl=${encodeURIComponent("/onboarding")}`}
-                        className="editorial-button min-h-[48px] px-8 py-3.5 bg-[var(--surface)] text-[var(--brand-green)] border border-[var(--brand-green)]/40 hover:bg-[var(--surface-2)] text-[15px] font-semibold rounded-full transition-all font-body flex items-center justify-center gap-2 shadow-sm"
-                        data-testid="free-embed-widget-cta"
+                        <Link
+                            href="/founding-partners"
+                            data-testid="founding-partner-cta"
+                        >
+                            <Star className="w-4 h-4" />
+                            {t("cta.foundingPartnerCta")}
+                        </Link>
+                    </GlassButton>
+                    <GlassButton
+                        asChild
+                        variant="soft"
+                        size="lg"
+                        className="editorial-button px-8 text-[15px] font-body"
                     >
-                        {t("cta.getStarted")} <ArrowRight className="w-4 h-4" />
-                    </Link>
-                    <button
+                        <Link
+                            href={`/login?callbackUrl=${encodeURIComponent("/onboarding")}`}
+                            data-testid="free-embed-widget-cta"
+                        >
+                            {t("cta.getStarted")} <ArrowRight className="w-4 h-4" />
+                        </Link>
+                    </GlassButton>
+                    <GlassButton
+                        type="button"
+                        variant="soft"
+                        size="lg"
                         onClick={() => openDemoModal("for_surgeons_hero")}
-                        className="editorial-button min-h-[48px] px-8 py-3.5 bg-[var(--surface)] text-[var(--brand-green)] border border-[var(--brand-green)]/40 hover:bg-[var(--surface-2)] text-[15px] font-semibold rounded-full transition-all font-body shadow-sm"
+                        className="editorial-button px-8 text-[15px] font-body"
                     >
                         {t("cta.bookDemo")}
-                    </button>
+                    </GlassButton>
                 </div>
                 <p className="text-[13px] sm:text-sm text-[var(--text-muted)] mt-4 text-center font-body">
                     {t("cta.noCreditCard")}
@@ -241,20 +257,30 @@ export default function ForSurgeonsPage() {
                                 {t("foundingPartner.subtitle")}
                             </p>
                             <div className="flex flex-wrap gap-3 mt-4">
-                                <Link
-                                    href="/founding-partners"
-                                    className="editorial-button inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-[15px] font-semibold rounded-full transition-colors font-body shadow-sm"
-                                    data-testid="founding-partner-link"
+                                <GlassButton
+                                    asChild
+                                    variant="prominent"
+                                    size="lg"
+                                    className="editorial-button px-7 py-3 text-[15px] font-body"
                                 >
-                                    <Star className="w-4 h-4" />
-                                    {t("foundingPartner.ctaBecome")}
-                                </Link>
-                                <Link
-                                    href="/founding-partners"
-                                    className="editorial-button inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3 bg-[var(--surface)] text-[var(--brand-green)] border border-[var(--brand-green)]/40 hover:bg-[var(--surface-2)] text-[15px] font-semibold rounded-full transition-colors font-body shadow-sm"
+                                    <Link
+                                        href="/founding-partners"
+                                        data-testid="founding-partner-link"
+                                    >
+                                        <Star className="w-4 h-4" />
+                                        {t("foundingPartner.ctaBecome")}
+                                    </Link>
+                                </GlassButton>
+                                <GlassButton
+                                    asChild
+                                    variant="soft"
+                                    size="lg"
+                                    className="editorial-button px-7 py-3 text-[15px] font-body"
                                 >
-                                    {t("foundingPartner.ctaView")} <ArrowRight className="w-4 h-4" />
-                                </Link>
+                                    <Link href="/founding-partners">
+                                        {t("foundingPartner.ctaView")} <ArrowRight className="w-4 h-4" />
+                                    </Link>
+                                </GlassButton>
                             </div>
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -301,13 +327,19 @@ export default function ForSurgeonsPage() {
                             <p className="text-base sm:text-[17px] text-slate-hp font-body font-normal mb-6 leading-relaxed">
                                 {t("freeWidget.desc")}
                             </p>
-                            <Link
-                                href={`/login?callbackUrl=${encodeURIComponent("/onboarding")}`}
-                                className="editorial-button inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-[15px] font-semibold rounded-full transition-colors font-body shadow-sm"
-                                data-testid="free-widget-link"
+                            <GlassButton
+                                asChild
+                                variant="prominent"
+                                size="lg"
+                                className="editorial-button px-7 py-3 text-[15px] font-body"
                             >
-                                {t("freeWidget.cta")} <ArrowRight className="w-4 h-4" />
-                            </Link>
+                                <Link
+                                    href={`/login?callbackUrl=${encodeURIComponent("/onboarding")}`}
+                                    data-testid="free-widget-link"
+                                >
+                                    {t("freeWidget.cta")} <ArrowRight className="w-4 h-4" />
+                                </Link>
+                            </GlassButton>
                         </div>
                         <div className="bg-warm rounded-subcard border border-mist dark:border-white/10 p-6">
                             <p className="text-[13px] font-semibold text-slate-hp font-body mb-3 uppercase tracking-wider">
@@ -484,26 +516,39 @@ export default function ForSurgeonsPage() {
                         </p>
 
                         <div className="flex flex-wrap flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 sm:gap-4">
-                            <Link
-                                href="/founding-partners"
-                                className="editorial-button min-h-[48px] px-8 py-3.5 bg-white text-[var(--brand-panel-btn-text)] hover:bg-[var(--brand-panel-btn-hover-bg)] hover:text-[var(--brand-panel-btn-hover-text)] text-base font-semibold rounded-full transition-all flex items-center justify-center gap-2 font-body shadow-sm"
-                                data-testid="final-founding-partner-cta"
+                            <GlassButton
+                                asChild
+                                variant="panelPrimary"
+                                size="lg"
+                                className="editorial-button px-8 font-body"
                             >
-                                <Star className="w-4 h-4" />
-                                {t("cta.foundingPartnerCta")}
-                            </Link>
-                            <Link
-                                href={`/login?callbackUrl=${encodeURIComponent("/onboarding")}`}
-                                className="editorial-button min-h-[48px] px-8 py-3.5 border border-white/30 hover:border-white/50 text-white text-[15px] font-semibold rounded-full transition-all hover:bg-white/10 font-body flex items-center justify-center gap-2"
+                                <Link
+                                    href="/founding-partners"
+                                    data-testid="final-founding-partner-cta"
+                                >
+                                    <Star className="w-4 h-4" />
+                                    {t("cta.foundingPartnerCta")}
+                                </Link>
+                            </GlassButton>
+                            <GlassButton
+                                asChild
+                                variant="panelOutline"
+                                size="lg"
+                                className="editorial-button px-8 text-[15px] font-body"
                             >
-                                {t("cta.getStarted")} <ArrowRight className="w-4 h-4" />
-                            </Link>
-                            <button
+                                <Link href={`/login?callbackUrl=${encodeURIComponent("/onboarding")}`}>
+                                    {t("cta.getStarted")} <ArrowRight className="w-4 h-4" />
+                                </Link>
+                            </GlassButton>
+                            <GlassButton
+                                type="button"
+                                variant="panelOutline"
+                                size="lg"
                                 onClick={() => openDemoModal("for_surgeons_cta")}
-                                className="editorial-button min-h-[48px] px-8 py-3.5 border border-white/30 hover:border-white/50 text-white text-[15px] font-semibold rounded-full transition-all hover:bg-white/10 font-body"
+                                className="editorial-button px-8 text-[15px] font-body"
                             >
                                 {t("cta.bookDemoFinal")}
-                            </button>
+                            </GlassButton>
                         </div>
 
                         <p className="text-[13px] text-white/85 mt-6 font-body">

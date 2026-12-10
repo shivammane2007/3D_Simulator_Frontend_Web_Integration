@@ -6,6 +6,7 @@ import {
   PortalPageHeader,
   PortalSheet,
 } from '@/components/patient/PortalPrimitives';
+import { GlassButton } from '@/components/ui/GlassButton';
 
 export default function PatientResultsPage() {
   return (
@@ -29,13 +30,17 @@ export default function PatientResultsPage() {
           Complete a consultation to see your AI-generated surgical previews here.
         </p>
 
-        <Link
-          href="/patient/consultation"
-          className="min-h-[48px] inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-base font-semibold transition-all shadow-xs"
+        <GlassButton
+          asChild
+          variant="prominent"
+          size="md"
+          className="min-h-[48px] gap-2 px-7 text-base"
         >
-          <ScanFace className="w-4 h-4" />
-          <span>Start Consultation</span>
-        </Link>
+          <Link href="/patient/consultation">
+            <ScanFace className="w-4 h-4" />
+            <span>Start Consultation</span>
+          </Link>
+        </GlassButton>
       </PortalSheet>
     </div>
   );

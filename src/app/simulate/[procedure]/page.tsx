@@ -1,10 +1,17 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, ChevronRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Container } from '@/components/layout/Container';
 import SimulatorShell from '@/components/simulator/SimulatorShell';
 import { procedures } from '@/data/procedures';
 import { routes } from '@/config/routes';
+import {
+  GlassBreadcrumb,
+  GlassBreadcrumbItem,
+  GlassBreadcrumbLink,
+  GlassBreadcrumbPage,
+} from '@/components/ui/GlassBreadcrumb';
+import { GlassButton } from '@/components/ui/GlassButton';
 
 interface SimulateProcedureProps {
   params: Promise<{ procedure: string }>;
@@ -53,17 +60,23 @@ export default async function SimulateProcedurePage({ params }: SimulateProcedur
       <Container>
         {/* Breadcrumb Header */}
         <div className="mb-6">
-          <nav className="flex items-center gap-2 text-[13px] sm:text-sm font-medium text-[var(--text-muted)] mb-4">
-            <Link href={routes.home} className="min-h-[44px] inline-flex items-center hover:text-[var(--brand-green)] transition-colors">
-              Home
-            </Link>
-            <ChevronRight className="w-3.5 h-3.5 shrink-0" />
-            <Link href={routes.simulate} className="min-h-[44px] inline-flex items-center hover:text-[var(--brand-green)] transition-colors">
-              Simulator
-            </Link>
-            <ChevronRight className="w-3.5 h-3.5 shrink-0" />
-            <span className="text-[var(--brand-green)] font-semibold">{procedure.name}</span>
-          </nav>
+          <GlassBreadcrumb className="mb-4">
+            <GlassBreadcrumbItem>
+              <GlassBreadcrumbLink asChild>
+                <Link href={routes.home}>Home</Link>
+              </GlassBreadcrumbLink>
+            </GlassBreadcrumbItem>
+            <GlassBreadcrumbItem>
+              <GlassBreadcrumbLink asChild>
+                <Link href={routes.simulate}>Simulator</Link>
+              </GlassBreadcrumbLink>
+            </GlassBreadcrumbItem>
+            <GlassBreadcrumbItem>
+              <GlassBreadcrumbPage className="text-[var(--brand-green)]">
+                {procedure.name}
+              </GlassBreadcrumbPage>
+            </GlassBreadcrumbItem>
+          </GlassBreadcrumb>
 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
@@ -98,13 +111,12 @@ export default async function SimulateProcedurePage({ params }: SimulateProcedur
               Read our comprehensive clinical guide covering candidate criteria, recovery timelines, and surgical techniques.
             </p>
           </div>
-          <Link
-            href={routes.procedure(procedure.slug)}
-            className="min-h-[48px] px-7 py-3 rounded-full bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-base font-semibold shrink-0 transition-all inline-flex items-center gap-2 cursor-pointer shadow-sm"
-          >
-            <span>Read {procedure.name} Guide</span>
-            <ArrowRight className="w-4 h-4 shrink-0" />
-          </Link>
+          <GlassButton asChild variant="prominent" size="lg" className="shrink-0 text-base">
+            <Link href={routes.procedure(procedure.slug)}>
+              <span>Read {procedure.name} Guide</span>
+              <ArrowRight className="w-4 h-4 shrink-0" />
+            </Link>
+          </GlassButton>
         </div>
       </Container>
     </div>

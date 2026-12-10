@@ -30,6 +30,7 @@ import {
   PortalSheet,
   PortalTabs,
 } from '@/components/patient/PortalPrimitives';
+import { GlassButton } from '@/components/ui/GlassButton';
 
 export default function PatientSettingsPage() {
   const router = useRouter();
@@ -299,17 +300,19 @@ export default function PatientSettingsPage() {
                           onChange={(e) => setName(e.target.value)}
                           className="flex-1 min-h-[44px] h-11 px-4 rounded-full border border-black/15 dark:border-white/20 text-base text-[var(--text)] bg-[var(--surface)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--focus-ring)] focus:ring-2 focus:ring-[var(--focus-ring)]/20 transition-all"
                         />
-                        <button
+                        <GlassButton
                           type="submit"
+                          variant="prominent"
+                          size="sm"
                           disabled={isSaving}
-                          className="min-h-[44px] h-11 px-6 rounded-full bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-sm font-semibold transition-all cursor-pointer shrink-0 disabled:opacity-50"
+                          className="h-11 px-6 shrink-0"
                         >
                           {isSaving ? (
                             <Loader2 className="w-4 h-4 animate-spin mx-auto" />
                           ) : (
                             'Save'
                           )}
-                        </button>
+                        </GlassButton>
                       </form>
                       {savedSuccess && (
                         <p className="text-[13px] text-[var(--brand-green)] font-medium mt-2 flex items-center gap-1.5">
@@ -330,7 +333,7 @@ export default function PatientSettingsPage() {
                         Light or dark mode on this device
                       </p>
                     </div>
-                    <ThemeToggleButton className="portal-raised shadow-none" />
+                    <ThemeToggleButton glass />
                   </div>
                 </div>
               ),
@@ -359,15 +362,17 @@ export default function PatientSettingsPage() {
                       </p>
                     </div>
 
-                    <button
+                    <GlassButton
                       type="button"
+                      variant="surface"
+                      size="sm"
                       onClick={handleClearData}
                       disabled={simCount === 0 && !dataCleared}
-                      className="min-h-[44px] px-4 inline-flex items-center gap-1.5 rounded-full border border-black/10 dark:border-white/15 bg-[var(--surface)] text-[13px] text-[var(--text-muted)] hover:text-red-600 dark:hover:text-red-400 transition-colors cursor-pointer font-semibold disabled:opacity-40 disabled:cursor-not-allowed"
+                      className="gap-1.5 px-4 text-[13px] text-[var(--text-muted)] hover:text-red-600 dark:hover:text-red-400"
                     >
                       <Trash2 className="w-4 h-4" />
                       <span>{dataCleared ? 'Data Cleared' : 'Clear Data'}</span>
-                    </button>
+                    </GlassButton>
                   </div>
 
                   {/* Notification Preferences */}
@@ -480,14 +485,16 @@ export default function PatientSettingsPage() {
 
                   {/* Data Export Links */}
                   <div className="flex flex-wrap items-center gap-3 border-t border-black/8 dark:border-white/10 pt-5">
-                    <button
+                    <GlassButton
                       type="button"
+                      variant="soft"
+                      size="sm"
                       onClick={handleDownloadMyData}
-                      className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-[var(--brand-green)] bg-[var(--surface)] border border-[var(--brand-green)]/35 hover:bg-[var(--surface-2)] rounded-full transition-colors cursor-pointer"
+                      className="gap-2 px-5"
                     >
                       <Download className="w-4 h-4 text-[var(--brand-green)]" />
                       <span>Download my data</span>
-                    </button>
+                    </GlassButton>
 
                     <button
                       type="button"
@@ -516,13 +523,17 @@ export default function PatientSettingsPage() {
                         Sign in without waiting for an email code
                       </p>
                     </div>
-                    <Link
-                      href="/account/password"
-                      className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-[var(--brand-green)] bg-[var(--surface)] border border-[var(--brand-green)]/35 hover:bg-[var(--surface-2)] rounded-full transition-colors shadow-2xs"
+                    <GlassButton
+                      asChild
+                      variant="soft"
+                      size="sm"
+                      className="gap-2 px-5"
                     >
-                      <KeyRound className="w-4 h-4 text-[var(--brand-green)]" />
-                      <span>Change password</span>
-                    </Link>
+                      <Link href="/account/password">
+                        <KeyRound className="w-4 h-4 text-[var(--brand-green)]" />
+                        <span>Change password</span>
+                      </Link>
+                    </GlassButton>
                   </div>
 
                   {/* WhatsApp row */}
@@ -535,14 +546,16 @@ export default function PatientSettingsPage() {
                         One-tap login links and consultation booking updates
                       </p>
                     </div>
-                    <button
+                    <GlassButton
                       type="button"
+                      variant="soft"
+                      size="sm"
                       onClick={() => setWhatsAppModalOpen(true)}
-                      className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-[var(--brand-green)] bg-[var(--surface)] border border-[var(--brand-green)]/35 hover:bg-[var(--surface-2)] rounded-full transition-colors shadow-2xs cursor-pointer"
+                      className="gap-2 px-5"
                     >
                       <MessageCircle className="w-4 h-4 text-[var(--brand-green)]" />
                       <span>WhatsApp sign-in</span>
-                    </button>
+                    </GlassButton>
                   </div>
 
                   {/* Sign out row */}
@@ -555,14 +568,16 @@ export default function PatientSettingsPage() {
                         End your patient portal session on this browser
                       </p>
                     </div>
-                    <button
+                    <GlassButton
                       type="button"
+                      variant="dangerOutline"
+                      size="sm"
                       onClick={handleSignOut}
-                      className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-red-600 dark:text-red-400 bg-[var(--surface)] border border-red-200 dark:border-red-500/30 hover:bg-red-50/70 dark:hover:bg-red-950/40 rounded-full transition-colors cursor-pointer"
+                      className="gap-2 px-5"
                     >
                       <LogOut className="w-4 h-4" />
                       <span>Sign Out</span>
-                    </button>
+                    </GlassButton>
                   </div>
 
                   {/* Danger Zone */}
@@ -583,14 +598,16 @@ export default function PatientSettingsPage() {
                       Permanently erase your account and all associated data. This action cannot be undone.
                     </p>
 
-                    <button
+                    <GlassButton
                       type="button"
+                      variant="dangerOutline"
+                      size="sm"
                       onClick={() => setDeleteModalOpen(true)}
-                      className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-red-200 dark:border-red-500/30 bg-[var(--surface)] hover:bg-red-50 dark:hover:bg-red-950/50 text-red-600 dark:text-red-400 text-sm font-semibold transition-all cursor-pointer shadow-2xs"
+                      className="gap-2 px-5"
                     >
-                      <Trash2 className="w-4 h-4 text-red-600 dark:text-red-400" />
+                      <Trash2 className="w-4 h-4" />
                       <span>Delete Account</span>
-                    </button>
+                    </GlassButton>
                   </div>
                 </div>
               ),
@@ -608,14 +625,16 @@ export default function PatientSettingsPage() {
                 <div className="w-11 h-11 rounded-min bg-[var(--surface-2)] text-[var(--brand-green)] flex items-center justify-center">
                   <MessageCircle className="w-5 h-5" />
                 </div>
-                <button
+                <GlassButton
                   type="button"
+                  variant="ghost"
+                  size="icon"
                   onClick={() => setWhatsAppModalOpen(false)}
                   aria-label="Close modal"
-                  className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface-2)] cursor-pointer"
+                  className="text-[var(--text-muted)] hover:text-[var(--text)]"
                 >
                   <X className="w-4 h-4" />
-                </button>
+                </GlassButton>
               </div>
 
               <div>
@@ -645,24 +664,28 @@ export default function PatientSettingsPage() {
               </div>
 
               <div className="flex items-center justify-end gap-2 pt-2">
-                <button
+                <GlassButton
                   type="button"
+                  variant="soft"
+                  size="sm"
                   onClick={() => setWhatsAppModalOpen(false)}
-                  className="min-h-[44px] px-5 py-2.5 rounded-full border border-[var(--brand-green)]/35 text-sm font-semibold text-[var(--brand-green)] hover:bg-[var(--surface-2)] cursor-pointer"
+                  className="px-5"
                 >
                   Cancel
-                </button>
-                <button
+                </GlassButton>
+                <GlassButton
                   type="button"
+                  variant="prominent"
+                  size="sm"
                   onClick={() => {
                     setWhatsAppModalOpen(false);
                     setExportFeedback('WhatsApp sign-in verification link sent.');
                     setTimeout(() => setExportFeedback(null), 3000);
                   }}
-                  className="min-h-[44px] px-5 py-2.5 rounded-full bg-[var(--action)] hover:bg-[var(--action-hover)] text-white text-sm font-semibold transition-all cursor-pointer"
+                  className="px-5"
                 >
                   Send Verification Link
-                </button>
+                </GlassButton>
               </div>
             </div>
           </div>
@@ -678,14 +701,16 @@ export default function PatientSettingsPage() {
                 <div className="w-11 h-11 rounded-min bg-red-50 dark:bg-red-950/50 text-red-500 dark:text-red-400 flex items-center justify-center">
                   <AlertTriangle className="w-5 h-5" />
                 </div>
-                <button
+                <GlassButton
                   type="button"
+                  variant="ghost"
+                  size="icon"
                   onClick={() => setDeleteModalOpen(false)}
                   aria-label="Close modal"
-                  className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface-2)] cursor-pointer"
+                  className="text-[var(--text-muted)] hover:text-[var(--text)]"
                 >
                   <X className="w-4 h-4" />
-                </button>
+                </GlassButton>
               </div>
 
               <div>
@@ -717,24 +742,28 @@ export default function PatientSettingsPage() {
               </div>
 
               <div className="flex items-center justify-end gap-2.5 pt-2">
-                <button
+                <GlassButton
                   type="button"
+                  variant="soft"
+                  size="sm"
                   onClick={() => setDeleteModalOpen(false)}
-                  className="min-h-[44px] px-5 py-2.5 rounded-full border border-[var(--brand-green)]/35 text-sm font-semibold text-[var(--brand-green)] hover:bg-[var(--surface-2)] cursor-pointer"
+                  className="px-5"
                 >
                   Cancel
-                </button>
-                <button
+                </GlassButton>
+                <GlassButton
                   type="button"
+                  variant="danger"
+                  size="sm"
                   disabled={
                     deleteConfirmInput.trim().toUpperCase() !== 'DELETE' || isDeleting
                   }
                   onClick={handleDeleteAccount}
-                  className="min-h-[44px] px-5 py-2.5 rounded-full bg-red-600 hover:bg-red-700 text-white text-sm font-semibold transition-all disabled:opacity-40 cursor-pointer flex items-center gap-1.5"
+                  className="gap-1.5 px-5"
                 >
                   {isDeleting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : null}
                   <span>Delete My Account</span>
-                </button>
+                </GlassButton>
               </div>
             </div>
           </div>

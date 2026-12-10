@@ -13,6 +13,7 @@ import {
   ArrowRight,
 } from 'lucide-react';
 import { routes } from '@/config/routes';
+import { GlassButton } from '@/components/ui/GlassButton';
 
 export const metadata: Metadata = {
   title: 'Trust & Privacy Architecture: Transparent Security Posture',
@@ -561,13 +562,12 @@ export default function TrustPage() {
             Security questions, BAA and DPA requests, vulnerability disclosure, and procurement questionnaires:
           </p>
           <div>
-            <a
-              href="mailto:partners@faceifylabs.com"
-              className="min-h-[48px] inline-flex items-center justify-center gap-2.5 px-6 py-3 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-base font-semibold rounded-full transition-colors shadow-sm"
-            >
-              <Mail className="w-4 h-4 text-white" />
-              <span>partners@faceifylabs.com</span>
-            </a>
+            <GlassButton asChild variant="prominent" size="lg" className="px-6 py-3 text-base gap-2.5">
+              <a href="mailto:partners@faceifylabs.com">
+                <Mail className="w-4 h-4 text-white" />
+                <span>partners@faceifylabs.com</span>
+              </a>
+            </GlassButton>
           </div>
           <p className="text-[13px] text-[var(--text-muted)] leading-relaxed pt-2 border-t border-black/5 dark:border-white/10">
             A Data Protection Impact Assessment (DPIA) for the photoreal diffusion path is available upon request. Response within 5 business days.

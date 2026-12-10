@@ -7,8 +7,15 @@ import { Metadata } from "next";
 import { buildAlternates } from "@/lib/seo/alternates";
 import { ArrowRight, ArrowLeft, Clock, Calendar, DollarSign, Users, CheckCircle2, ThumbsUp, ThumbsDown } from "lucide-react";
 import { ProcedurePricingSidebar } from "@/components/ProcedurePricingSidebar";
+import { GlassButton } from "@/components/ui/GlassButton";
 import ProcedureIcon from "@/components/ProcedureIcon";
 import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema";
+import {
+    GlassBreadcrumb,
+    GlassBreadcrumbItem,
+    GlassBreadcrumbLink,
+    GlassBreadcrumbPage,
+} from "@/components/ui/GlassBreadcrumb";
 import SimulatorSchema from "@/components/seo/SimulatorSchema";
 import ProcedureFAQSchema from "@/components/seo/ProcedureFAQSchema";
 import ProcedureHowToSchema from "@/components/seo/ProcedureHowToSchema";
@@ -1106,15 +1113,21 @@ export default async function ProcedurePage({ params }: { params: Promise<{ slug
             {!explainer && <>
             {/* Breadcrumb */}
             <div className="container mx-auto px-5 md:px-8 pt-12 md:pt-16 pb-2">
-                <nav className="flex items-center gap-2 text-sm text-[var(--text-muted)] font-body">
-                    <Link href="/procedures" className="hover:text-[var(--brand-green)] transition-colors">
-                        {t('breadcrumbProcedures')}
-                    </Link>
-                    <span>/</span>
-                    <Link href="/procedures" className="hover:text-[var(--brand-green)] transition-colors">{categoryLabel}</Link>
-                    <span>/</span>
-                    <span className="text-[var(--text)] font-medium">{procedure.shortName}</span>
-                </nav>
+                <GlassBreadcrumb className="font-body">
+                    <GlassBreadcrumbItem>
+                        <GlassBreadcrumbLink asChild>
+                            <Link href="/procedures">{t('breadcrumbProcedures')}</Link>
+                        </GlassBreadcrumbLink>
+                    </GlassBreadcrumbItem>
+                    <GlassBreadcrumbItem>
+                        <GlassBreadcrumbLink asChild>
+                            <Link href="/procedures">{categoryLabel}</Link>
+                        </GlassBreadcrumbLink>
+                    </GlassBreadcrumbItem>
+                    <GlassBreadcrumbItem>
+                        <GlassBreadcrumbPage>{procedure.shortName}</GlassBreadcrumbPage>
+                    </GlassBreadcrumbItem>
+                </GlassBreadcrumb>
             </div>
 
             {/* Hero Section */}
@@ -1145,22 +1158,30 @@ export default async function ProcedurePage({ params }: { params: Promise<{ slug
                     </p>
 
                     <div className="flex flex-wrap gap-3">
-                        <Link
-                            href={procedure.comingSoon ? `/simulate` : `/simulate/${procedure.simulateSlug}`}
-                            className="min-h-[48px] inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-base font-semibold rounded-full transition-all font-body shadow-sm"
+                        <GlassButton
+                            asChild
+                            variant="prominent"
+                            size="lg"
+                            className="px-8 text-base font-body"
                         >
-                            {procedure.comingSoon
-                                ? t('heroViewAllSimulators')
-                                : t('heroTrySimulator', { name: procedure.shortName })}
-                            <ArrowRight className="w-4 h-4" />
-                        </Link>
-                        <Link
-                            href="/procedures"
-                            className="min-h-[48px] inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-[var(--surface)] border border-[var(--brand-green)]/35 text-[var(--brand-green)] text-base font-semibold rounded-full hover:bg-[var(--surface-2)] hover:border-[var(--brand-green)] transition-all font-body shadow-xs"
+                            <Link href={procedure.comingSoon ? `/simulate` : `/simulate/${procedure.simulateSlug}`}>
+                                {procedure.comingSoon
+                                    ? t('heroViewAllSimulators')
+                                    : t('heroTrySimulator', { name: procedure.shortName })}
+                                <ArrowRight className="w-4 h-4" />
+                            </Link>
+                        </GlassButton>
+                        <GlassButton
+                            asChild
+                            variant="soft"
+                            size="lg"
+                            className="px-8 text-base font-body"
                         >
-                            <ArrowLeft className="w-4 h-4" />
-                            {t('heroAllProcedures')}
-                        </Link>
+                            <Link href="/procedures">
+                                <ArrowLeft className="w-4 h-4" />
+                                {t('heroAllProcedures')}
+                            </Link>
+                        </GlassButton>
                     </div>
                     {procedure.comingSoon && (
                         <p className="text-sm text-[var(--text-muted)] font-body mt-3">{t('heroComingSoon')}</p>
@@ -1400,13 +1421,18 @@ export default async function ProcedurePage({ params }: { params: Promise<{ slug
                                     </div>
 
                                     <div className="border-t border-black/10 dark:border-white/10 pt-4">
-                                        <Link
-                                            href={procedure.comingSoon ? `/simulate` : `/simulate/${procedure.simulateSlug}`}
-                                            className="min-h-[48px] flex items-center justify-center gap-2 w-full px-5 py-3 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-base font-body font-semibold rounded-full transition-all shadow-sm"
+                                        <GlassButton
+                                            asChild
+                                            variant="prominent"
+                                            size="lg"
+                                            fullWidth
+                                            className="px-5 py-3 text-base font-body"
                                         >
-                                            {procedure.comingSoon ? t('sidebarViewSimulators') : t('sidebarTrySimulator')}
-                                            <ArrowRight className="w-4 h-4" />
-                                        </Link>
+                                            <Link href={procedure.comingSoon ? `/simulate` : `/simulate/${procedure.simulateSlug}`}>
+                                                {procedure.comingSoon ? t('sidebarViewSimulators') : t('sidebarTrySimulator')}
+                                                <ArrowRight className="w-4 h-4" />
+                                            </Link>
+                                        </GlassButton>
                                     </div>
                                 </div>
                             </div>
@@ -1424,15 +1450,19 @@ export default async function ProcedurePage({ params }: { params: Promise<{ slug
                     <p className="text-white/85 font-body text-base sm:text-[17px] mb-8 max-w-xl mx-auto leading-relaxed">
                         {t('ctaBody')}
                     </p>
-                    <Link
-                        href={procedure.comingSoon ? `/simulate` : `/simulate/${procedure.simulateSlug}`}
-                        className="min-h-[48px] inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-white text-[var(--brand-panel-btn-text)] hover:bg-[var(--brand-panel-btn-hover-bg)] hover:text-[var(--brand-panel-btn-hover-text)] text-base font-body font-semibold rounded-full transition-all shadow-sm"
+                    <GlassButton
+                        asChild
+                        variant="panelPrimary"
+                        size="lg"
+                        className="px-8 text-base font-body"
                     >
-                        {procedure.comingSoon
-                            ? t('ctaBrowseSimulators')
-                            : t('ctaTrySimulator', { name: procedure.shortName })}
-                        <ArrowRight className="w-4 h-4" />
-                    </Link>
+                        <Link href={procedure.comingSoon ? `/simulate` : `/simulate/${procedure.simulateSlug}`}>
+                            {procedure.comingSoon
+                                ? t('ctaBrowseSimulators')
+                                : t('ctaTrySimulator', { name: procedure.shortName })}
+                            <ArrowRight className="w-4 h-4" />
+                        </Link>
+                    </GlassButton>
                 </div>
             </section>
 

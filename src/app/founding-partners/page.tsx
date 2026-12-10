@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Sparkles, Check, ArrowRight, Award } from 'lucide-react';
 import { foundingPartnerBenefits } from '@/data/pricing';
 import { routes } from '@/config/routes';
+import { GlassButton } from '@/components/ui/GlassButton';
 
 export default function FoundingPartnersPage() {
   const [submitted, setSubmitted] = useState(false);
@@ -214,13 +215,16 @@ export default function FoundingPartnersPage() {
                 </div>
 
                 <div className="pt-3">
-                  <button
+                  <GlassButton
                     type="submit"
-                    className="w-full min-h-[48px] py-3.5 rounded-full bg-[var(--action)] text-white hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-base font-semibold tracking-tight shadow-sm transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
+                    variant="prominent"
+                    size="lg"
+                    fullWidth
+                    className="text-base tracking-tight"
                   >
                     <span>Apply for Founding Cohort</span>
                     <ArrowRight className="w-4 h-4" />
-                  </button>
+                  </GlassButton>
                 </div>
               </form>
             )}

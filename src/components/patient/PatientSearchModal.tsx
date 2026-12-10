@@ -14,6 +14,7 @@ import {
 import { SIDEBAR_ITEMS } from './PatientSidebar';
 import { routes } from '@/config/routes';
 import { cn } from '@/lib/utils';
+import { GlassButton } from '@/components/ui/GlassButton';
 
 interface SearchEntry {
   id: string;
@@ -164,17 +165,19 @@ export default function PatientSearchModal() {
   return (
     <Dialog.Root open={open} onOpenChange={handleOpenChange}>
       <Dialog.Trigger asChild>
-        <button
+        <GlassButton
           type="button"
+          variant="surface"
+          size="sm"
           aria-label="Search portal"
-          className="min-w-[44px] min-h-[44px] flex items-center justify-center sm:justify-start gap-2.5 rounded-full px-2.5 sm:px-3.5 text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface)]/80 transition-colors cursor-pointer sm:w-48"
+          className="justify-center sm:justify-start gap-2.5 px-2.5 sm:px-3.5 text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text)] sm:w-48"
         >
           <Search className="w-4 h-4 shrink-0" />
           <span className="hidden sm:inline truncate">Search portal</span>
           <kbd className="ml-auto hidden sm:inline whitespace-nowrap rounded-min border border-black/8 dark:border-white/10 bg-[var(--surface)]/90 px-1.5 py-0.5 font-sans text-[11px] leading-none tracking-wide text-[var(--text-muted)]">
             ⌘ K
           </kbd>
-        </button>
+        </GlassButton>
       </Dialog.Trigger>
 
       <Dialog.Portal>

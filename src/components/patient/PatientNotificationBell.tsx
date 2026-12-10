@@ -13,6 +13,8 @@ import {
   formatTimeAgo,
 } from '@/lib/patient-notifications';
 import { PortalSlideOver } from './PortalPrimitives';
+import { GlassButton } from '@/components/ui/GlassButton';
+import { getGlassButtonClasses, GlassButtonLayers } from '@/components/ui/GlassLayers';
 
 interface PatientNotificationBellProps {
   className?: string;
@@ -83,15 +85,22 @@ export default function PatientNotificationBell({
                 : 'Notifications'
             }
             title="Notifications"
-            className="relative min-w-[44px] min-h-[44px] grid place-items-center rounded-full portal-raised text-[var(--text)] transition-shadow cursor-pointer select-none"
+            className={getGlassButtonClasses({
+              variant: 'surface',
+              size: 'icon',
+              className: 'relative select-none',
+            })}
           >
-            <Bell className="w-[18px] h-[18px]" />
-            {unreadCount > 0 && (
-              <span
-                aria-hidden
-                className="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-[var(--brand-green)] ring-2 ring-[var(--surface)]"
-              />
-            )}
+            <GlassButtonLayers />
+            <span className="lg-button__label">
+              <Bell className="w-[18px] h-[18px]" />
+              {unreadCount > 0 && (
+                <span
+                  aria-hidden
+                  className="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-[var(--brand-green)] ring-2 ring-[var(--surface)]"
+                />
+              )}
+            </span>
           </motion.button>
         }
       >
@@ -171,13 +180,15 @@ export default function PatientNotificationBell({
             </ul>
 
             {unreadCount > 0 && (
-              <button
+              <GlassButton
                 type="button"
+                variant="soft"
+                size="sm"
                 onClick={handleMarkAllRead}
-                className="portal-raised self-start mt-5 min-h-[44px] inline-flex items-center justify-center rounded-full px-5 py-2 text-sm font-semibold text-[var(--brand-green)] hover:bg-[var(--surface-2)] transition-all cursor-pointer active:scale-[0.98]"
+                className="self-start mt-5 px-5 font-semibold"
               >
                 Mark all read
-              </button>
+              </GlassButton>
             )}
           </div>
         )}

@@ -23,6 +23,7 @@ import {
   Mail,
   Phone,
 } from 'lucide-react';
+import { GlassButton } from '@/components/ui/GlassButton';
 
 const STEPS = [
   { id: 1, label: 'Welcome' },
@@ -227,14 +228,16 @@ export default function PatientConsultationPage() {
             </span>
           </div>
 
-          <button
+          <GlassButton
             type="button"
+            variant="prominent"
+            size="lg"
             onClick={() => setCurrentStep(2)}
-            className="min-h-[48px] inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-base font-semibold rounded-full transition-colors cursor-pointer shadow-sm"
+            className="gap-2 px-8 text-base"
           >
             <span>Begin Consultation</span>
             <ArrowRight className="w-4 h-4" />
-          </button>
+          </GlassButton>
         </div>
       )}
 
@@ -297,23 +300,27 @@ export default function PatientConsultationPage() {
 
           {/* Bottom Navigation Buttons */}
           <div className="flex items-center justify-between pt-4">
-            <button
+            <GlassButton
               type="button"
+              variant="ghost"
+              size="sm"
               onClick={() => setCurrentStep(1)}
-              className="min-h-[44px] inline-flex items-center gap-1.5 px-3 text-base font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors cursor-pointer"
+              className="gap-1.5 px-4 text-base font-medium text-[var(--text-muted)] hover:text-[var(--text)]"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back</span>
-            </button>
+            </GlassButton>
 
-            <button
+            <GlassButton
               type="button"
+              variant="prominent"
+              size="lg"
               onClick={() => setCurrentStep(3)}
-              className="min-h-[48px] inline-flex items-center justify-center gap-2 px-7 py-3 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-base font-semibold rounded-full transition-colors cursor-pointer shadow-sm"
+              className="gap-2 px-7 text-base"
             >
               <span>Next</span>
               <ArrowRight className="w-4 h-4" />
-            </button>
+            </GlassButton>
           </div>
         </div>
       )}
@@ -361,23 +368,27 @@ export default function PatientConsultationPage() {
           </div>
 
           <div className="flex items-center justify-between pt-4">
-            <button
+            <GlassButton
               type="button"
+              variant="ghost"
+              size="sm"
               onClick={() => setCurrentStep(2)}
-              className="min-h-[44px] inline-flex items-center gap-1.5 px-3 text-base font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors cursor-pointer"
+              className="gap-1.5 px-4 text-base font-medium text-[var(--text-muted)] hover:text-[var(--text)]"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back</span>
-            </button>
+            </GlassButton>
 
-            <button
+            <GlassButton
               type="button"
+              variant="prominent"
+              size="lg"
               onClick={() => setCurrentStep(4)}
-              className="min-h-[48px] inline-flex items-center justify-center gap-2 px-7 py-3 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-base font-semibold rounded-full transition-colors cursor-pointer shadow-sm"
+              className="gap-2 px-7 text-base"
             >
               <span>Next</span>
               <ArrowRight className="w-4 h-4" />
-            </button>
+            </GlassButton>
           </div>
         </div>
       )}
@@ -442,14 +453,18 @@ export default function PatientConsultationPage() {
               <div className="relative inline-block rounded-min overflow-hidden border border-slate-200 dark:border-white/10 shadow-md mb-4 max-w-xs">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={imageSrc} alt="Uploaded" className="max-h-64 w-auto object-cover" />
-                <button
-                  type="button"
-                  onClick={() => setImageSrc(null)}
-                  className="absolute top-2 right-2 w-7 h-7 rounded-full bg-white/90 dark:bg-black/75 backdrop-blur shadow flex items-center justify-center text-slate-500 dark:text-white/80 hover:text-red-500 dark:hover:text-red-400 transition-colors text-sm font-bold"
-                  aria-label="Remove photo"
-                >
-                  &times;
-                </button>
+                <div className="absolute top-2 right-2">
+                  <GlassButton
+                    type="button"
+                    variant="surface"
+                    size="icon"
+                    onClick={() => setImageSrc(null)}
+                    className="min-w-8 min-h-8 size-8 text-slate-500 dark:text-white/80 hover:text-red-500 dark:hover:text-red-400 text-sm font-bold shadow"
+                    aria-label="Remove photo"
+                  >
+                    &times;
+                  </GlassButton>
+                </div>
               </div>
               <p className="text-sm text-green-600 dark:text-emerald-400 font-medium flex items-center justify-center gap-1.5 font-sans">
                 <CheckCircle2 className="w-4 h-4 text-green-600 dark:text-emerald-400" />
@@ -484,22 +499,26 @@ export default function PatientConsultationPage() {
 
           {/* Bottom Actions */}
           <div className="flex justify-between items-center mt-8">
-            <button
+            <GlassButton
               type="button"
+              variant="ghost"
+              size="sm"
               onClick={() => setCurrentStep(3)}
-              className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 text-base font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors cursor-pointer"
+              className="gap-1.5 px-4 text-base font-medium text-[var(--text-muted)] hover:text-[var(--text)]"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back</span>
-            </button>
-            <button
+            </GlassButton>
+            <GlassButton
               type="button"
+              variant="prominent"
+              size="lg"
               onClick={() => setCurrentStep(5)}
-              className="min-h-[48px] inline-flex items-center gap-2 px-7 py-3 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white font-semibold rounded-full transition-colors text-base cursor-pointer shadow-sm"
+              className="gap-2 px-7 text-base"
             >
               <span>Generate Preview</span>
               <ArrowRight className="w-4 h-4" />
-            </button>
+            </GlassButton>
           </div>
         </div>
       )}
@@ -620,22 +639,26 @@ export default function PatientConsultationPage() {
 
           {/* Navigation */}
           <div className="flex justify-between items-center">
-            <button
+            <GlassButton
               type="button"
+              variant="ghost"
+              size="sm"
               onClick={() => setCurrentStep(4)}
-              className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 text-base font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors cursor-pointer"
+              className="gap-1.5 px-4 text-base font-medium text-[var(--text-muted)] hover:text-[var(--text)]"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back</span>
-            </button>
-            <button
+            </GlassButton>
+            <GlassButton
               type="button"
+              variant="prominent"
+              size="lg"
               onClick={() => setCurrentStep(6)}
-              className="min-h-[48px] inline-flex items-center gap-2 px-7 py-3 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white font-semibold rounded-full transition-colors text-base cursor-pointer shadow-sm"
+              className="gap-2 px-7 text-base"
             >
               <span>View Summary</span>
               <ArrowRight className="w-4 h-4" />
-            </button>
+            </GlassButton>
           </div>
         </div>
       )}
@@ -718,34 +741,40 @@ export default function PatientConsultationPage() {
 
           {/* Save Preview Action Button */}
           <div className="flex items-center justify-center mb-8">
-            <button
+            <GlassButton
               type="button"
+              variant="soft"
+              size="lg"
               onClick={handleDownloadPreview}
-              className="min-h-[48px] inline-flex items-center gap-2 px-6 py-3 bg-[var(--surface)] border border-[var(--brand-green)]/35 rounded-full text-base font-semibold text-[var(--brand-green)] hover:bg-[var(--surface-2)] hover:border-[var(--brand-green)] transition-colors cursor-pointer shadow-xs font-sans"
+              className="gap-2 px-6 text-base font-sans"
             >
               <Download className="w-4 h-4 text-[var(--brand-green)]" />
               <span>Save Preview</span>
-            </button>
+            </GlassButton>
           </div>
 
           {/* Bottom Navigation */}
           <div className="flex justify-between items-center">
-            <button
+            <GlassButton
               type="button"
+              variant="ghost"
+              size="sm"
               onClick={() => setCurrentStep(5)}
-              className="min-h-[44px] inline-flex items-center gap-1.5 text-base font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors cursor-pointer font-sans"
+              className="gap-1.5 px-4 text-base font-medium text-[var(--text-muted)] hover:text-[var(--text)] font-sans"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back</span>
-            </button>
-            <button
+            </GlassButton>
+            <GlassButton
               type="button"
+              variant="prominent"
+              size="lg"
               onClick={() => setCurrentStep(7)}
-              className="min-h-[48px] inline-flex items-center gap-2 px-7 py-3 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white font-semibold rounded-full transition-colors text-base cursor-pointer shadow-xs font-sans"
+              className="gap-2 px-7 text-base font-sans"
             >
               <span>Book a Consultation</span>
               <ArrowRight className="w-4 h-4" />
-            </button>
+            </GlassButton>
           </div>
         </div>
       )}
@@ -765,19 +794,25 @@ export default function PatientConsultationPage() {
                 Your AI preview and procedure details for {activeProcObj.name} have been safely saved. A specialist will review your simulation and reach out shortly.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-                <Link
-                  href="/patient/dashboard"
-                  className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-7 py-3 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white font-semibold rounded-full text-base transition-colors"
+                <GlassButton
+                  asChild
+                  variant="prominent"
+                  size="lg"
+                  className="w-full sm:w-auto gap-2 px-7 text-base"
                 >
-                  <span>Go to Dashboard</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-                <Link
-                  href="/"
-                  className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center px-7 py-3 bg-[var(--surface)] border border-[var(--brand-green)]/35 text-[var(--brand-green)] font-semibold rounded-full text-base hover:bg-[var(--surface-2)] transition-colors"
+                  <Link href="/patient/dashboard">
+                    <span>Go to Dashboard</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </GlassButton>
+                <GlassButton
+                  asChild
+                  variant="soft"
+                  size="lg"
+                  className="w-full sm:w-auto px-7 text-base"
                 >
-                  Return to Homepage
-                </Link>
+                  <Link href="/">Return to Homepage</Link>
+                </GlassButton>
               </div>
             </div>
           ) : (
@@ -878,12 +913,15 @@ export default function PatientConsultationPage() {
                     />
                   </div>
 
-                  <button
+                  <GlassButton
                     type="submit"
-                    className="w-full min-h-[48px] py-3.5 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white font-semibold rounded-full transition-colors shadow-md shadow-action/20 text-base flex items-center justify-center gap-2 cursor-pointer font-sans"
+                    variant="prominent"
+                    size="lg"
+                    fullWidth
+                    className="gap-2 text-base font-sans"
                   >
                     Book a Consultation
-                  </button>
+                  </GlassButton>
 
                   <p className="text-[13px] text-[var(--text-muted)] text-center font-sans mt-2">
                     Your surgeon will review your AI preview before your appointment.
@@ -893,14 +931,16 @@ export default function PatientConsultationPage() {
 
               {/* Bottom Navigation */}
               <div className="flex justify-start mt-8">
-                <button
+                <GlassButton
                   type="button"
+                  variant="ghost"
+                  size="sm"
                   onClick={() => setCurrentStep(6)}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-[var(--text-muted)] hover:text-slate-600 dark:hover:text-[var(--text)] transition-colors cursor-pointer font-sans"
+                  className="gap-1.5 px-4 text-sm font-medium text-[var(--text-muted)] hover:text-slate-600 dark:hover:text-[var(--text)] font-sans"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   <span>Back</span>
-                </button>
+                </GlassButton>
               </div>
             </div>
           )}

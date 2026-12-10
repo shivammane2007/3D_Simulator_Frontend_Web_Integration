@@ -21,6 +21,7 @@
 
 import { useState, useRef, useCallback, useEffect } from "react";
 import { Camera, X, RotateCcw } from "lucide-react";
+import { GlassButton } from "@/components/ui/GlassButton";
 
 interface CameraFaceGuideProps {
   onCapture: (img: HTMLImageElement, src: string) => void;
@@ -131,25 +132,29 @@ export default function CameraFaceGuide({
     <div className="fixed inset-0 z-50 bg-black flex flex-col" role="dialog" aria-label="Camera capture with face guide">
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-3 bg-black/90">
-        <button
+        <GlassButton
           type="button"
+          variant="panelOutline"
+          size="icon"
           onClick={onClose}
-          className="p-2 -ml-2 rounded-full text-white/80 hover:text-white hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          className="-ml-2 text-white/85 hover:text-white"
           aria-label="Close camera"
         >
           <X className="w-6 h-6" />
-        </button>
+        </GlassButton>
         <p className="text-xs text-white/60 font-medium">
           Position your face within the guide
         </p>
-        <button
+        <GlassButton
           type="button"
+          variant="panelOutline"
+          size="icon"
           onClick={handleFlip}
-          className="p-2 -mr-2 rounded-full text-white/80 hover:text-white hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          className="-mr-2 text-white/85 hover:text-white"
           aria-label="Flip camera"
         >
           <RotateCcw className="w-5 h-5" />
-        </button>
+        </GlassButton>
       </div>
 
       {/* Camera view */}
@@ -160,13 +165,15 @@ export default function CameraFaceGuide({
               <Camera className="w-6 h-6 text-white/40" />
             </div>
             <p className="text-sm text-white/60 text-center">{error}</p>
-            <button
+            <GlassButton
               type="button"
+              variant="panelOutline"
+              size="sm"
               onClick={onClose}
-              className="px-4 py-2 rounded-full bg-white/10 text-white text-sm hover:bg-white/20 transition-colors"
+              className="px-4 py-2 text-sm text-white"
             >
               Use upload instead
-            </button>
+            </GlassButton>
           </div>
         ) : (
           <>

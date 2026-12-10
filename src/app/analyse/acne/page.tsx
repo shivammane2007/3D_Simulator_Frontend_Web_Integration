@@ -22,6 +22,7 @@ import {
   Info,
 } from 'lucide-react';
 import { routes } from '@/config/routes';
+import { GlassButton } from '@/components/ui/GlassButton';
 
 interface ZoneResult {
   name: string;
@@ -392,21 +393,25 @@ export default function AcneAssessmentPage() {
                 </div>
 
                 <div className="mt-4 flex items-center justify-center gap-4">
-                  <button
+                  <GlassButton
                     type="button"
+                    variant="panelOutline"
+                    size="sm"
                     onClick={stopCamera}
-                    className="min-h-[44px] px-5 py-2.5 rounded-full border border-white/25 text-white/90 hover:text-white text-sm font-semibold hover:bg-white/10 transition-colors cursor-pointer"
+                    className="px-5 py-2.5 text-sm font-semibold"
                   >
                     Cancel
-                  </button>
-                  <button
+                  </GlassButton>
+                  <GlassButton
                     type="button"
+                    variant="prominent"
+                    size="sm"
                     onClick={capturePhoto}
-                    className="min-h-[44px] inline-flex items-center gap-2 px-7 py-2.5 rounded-full bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-sm font-semibold shadow-md transition-colors cursor-pointer"
+                    className="px-7 py-2.5 text-sm font-semibold"
                   >
                     <Camera className="w-4 h-4" />
                     <span>Capture Photo</span>
-                  </button>
+                  </GlassButton>
                 </div>
               </div>
             )}
@@ -480,8 +485,10 @@ export default function AcneAssessmentPage() {
                   Photos processed in your browser. Nothing uploaded.
                 </p>
 
-                <button
+                <GlassButton
                   type="button"
+                  variant="prominent"
+                  size="lg"
                   disabled={!consentChecked || analyzing}
                   onClick={(e) => {
                     e.stopPropagation();
@@ -489,26 +496,28 @@ export default function AcneAssessmentPage() {
                       takePhotoInputRef.current?.click();
                     }
                   }}
-                  className="min-h-[48px] inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-base font-semibold shadow-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                  className="px-6 py-3 text-base"
                 >
                   <Camera className="w-4 h-4" />
                   <span>Take Photo</span>
-                </button>
+                </GlassButton>
               </div>
             )}
 
             {/* Secondary Action: Use camera with face guide */}
             {!isCameraActive && (
               <div className="pt-2 flex justify-center">
-                <button
+                <GlassButton
                   type="button"
+                  variant="soft"
+                  size="lg"
                   disabled={!consentChecked || analyzing}
                   onClick={startCamera}
-                  className="min-h-[48px] inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[var(--surface)] border border-[var(--brand-green)]/35 hover:border-[var(--brand-green)] hover:bg-[var(--surface-2)] text-[var(--brand-green)] text-base font-semibold shadow-xs transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="px-6 py-3 text-base"
                 >
                   <Camera className="w-4 h-4 text-[var(--brand-green)]" />
                   <span>Use camera with face guide</span>
-                </button>
+                </GlassButton>
               </div>
             )}
           </div>
@@ -688,22 +697,28 @@ export default function AcneAssessmentPage() {
 
               {/* Action buttons */}
               <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
-                <button
+                <GlassButton
                   type="button"
+                  variant="prominent"
+                  size="lg"
                   onClick={handleReset}
-                  className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-base font-semibold shadow-sm transition-colors cursor-pointer"
+                  className="w-full sm:w-auto px-6 py-3 text-base"
                 >
                   <RotateCcw className="w-4 h-4" />
                   <span>Assess Another Photo</span>
-                </button>
+                </GlassButton>
 
-                <Link
-                  href={routes.analyse}
-                  className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[var(--surface)] border border-[var(--brand-green)]/35 hover:border-[var(--brand-green)] hover:bg-[var(--surface-2)] text-[var(--brand-green)] text-base font-semibold shadow-xs transition-colors"
+                <GlassButton
+                  asChild
+                  variant="soft"
+                  size="lg"
+                  className="w-full sm:w-auto px-6 py-3 text-base"
                 >
-                  <span>Explore Facial Proportions</span>
-                  <ArrowRight className="w-4 h-4 text-[var(--brand-green)]" />
-                </Link>
+                  <Link href={routes.analyse}>
+                    <span>Explore Facial Proportions</span>
+                    <ArrowRight className="w-4 h-4 text-[var(--brand-green)]" />
+                  </Link>
+                </GlassButton>
               </div>
             </div>
           </div>
@@ -712,13 +727,12 @@ export default function AcneAssessmentPage() {
 
       {/* ── 5. Try Simulators CTA ── */}
       <div className="mt-10 flex justify-center">
-        <Link
-          href={routes.simulate}
-          className="min-h-[48px] inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-base font-semibold shadow-sm transition-colors"
-        >
-          <span>Try Simulators</span>
-          <ArrowRight className="w-4 h-4" />
-        </Link>
+        <GlassButton asChild variant="prominent" size="lg" className="px-8 text-base">
+          <Link href={routes.simulate}>
+            <span>Try Simulators</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </GlassButton>
       </div>
     </div>
   );

@@ -21,6 +21,7 @@ import {
   Globe2,
 } from 'lucide-react';
 import { routes } from '@/config/routes';
+import { GlassButton } from '@/components/ui/GlassButton';
 
 export const metadata: Metadata = {
   title: "For Patients: See Your Face, Not Someone Else's",
@@ -267,21 +268,29 @@ export default function ForPatientsPage() {
 
           {/* Primary CTAs */}
           <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-3.5 sm:gap-4 mb-8">
-            <Link
-              href={routes.simulateProcedure('rhinoplasty')}
-              className="min-h-[52px] px-8 py-3.5 rounded-full bg-[var(--action)] text-white hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-base font-medium tracking-tight shadow-sm transition-all inline-flex items-center justify-center gap-2"
+            <GlassButton
+              asChild
+              variant="prominent"
+              size="lg"
+              className="min-h-[52px] px-8 py-3.5 text-base font-medium tracking-tight"
             >
-              <Sparkles className="w-4 h-4 text-white" />
-              <span>Try the Rhinoplasty Simulator</span>
-            </Link>
+              <Link href={routes.simulateProcedure('rhinoplasty')}>
+                <Sparkles className="w-4 h-4 text-white" />
+                <span>Try the Rhinoplasty Simulator</span>
+              </Link>
+            </GlassButton>
 
-            <Link
-              href={routes.procedures}
-              className="min-h-[48px] px-7 py-3.5 rounded-full bg-[var(--surface)] text-[var(--brand-green)] border border-[var(--brand-green)]/40 hover:bg-[var(--surface-2)] text-[15px] font-medium tracking-tight transition-all inline-flex items-center justify-center gap-2 shadow-sm"
+            <GlassButton
+              asChild
+              variant="soft"
+              size="lg"
+              className="px-7 py-3.5 text-[15px] font-medium tracking-tight"
             >
-              <Eye className="w-4 h-4 text-[var(--brand-green)]" />
-              <span>Browse all simulators</span>
-            </Link>
+              <Link href={routes.procedures}>
+                <Eye className="w-4 h-4 text-[var(--brand-green)]" />
+                <span>Browse all simulators</span>
+              </Link>
+            </GlassButton>
           </div>
 
           {/* Reassurances Checkpoints - short vertical list on phone, horizontal on sm+ */}
@@ -341,13 +350,17 @@ export default function ForPatientsPage() {
                 </div>
 
                 <div className="pt-3 border-t border-black/5 dark:border-white/10">
-                  <Link
-                    href={st.href}
-                    className="min-h-[44px] w-full sm:w-auto px-5 py-2.5 rounded-full bg-[var(--surface)] text-[var(--brand-green)] border border-[var(--brand-green)]/40 hover:bg-[var(--surface-2)] text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors"
+                  <GlassButton
+                    asChild
+                    variant="soft"
+                    size="sm"
+                    className="w-full sm:w-auto px-5 py-2.5 text-sm font-semibold"
                   >
-                    <span>{st.cta}</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
+                    <Link href={st.href}>
+                      <span>{st.cta}</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  </GlassButton>
                 </div>
               </div>
             ))}
@@ -653,13 +666,17 @@ export default function ForPatientsPage() {
             </div>
 
             <div className="shrink-0">
-              <Link
-                href={routes.consultation}
-                className="min-h-[48px] px-8 py-3.5 rounded-full bg-[var(--action)] text-white hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-base font-medium tracking-tight shadow-sm transition-all inline-flex items-center justify-center gap-2"
+              <GlassButton
+                asChild
+                variant="prominent"
+                size="lg"
+                className="px-8 py-3.5 text-base font-medium tracking-tight"
               >
-                <span>Browse All Deals</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+                <Link href={routes.consultation}>
+                  <span>Browse All Deals</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </GlassButton>
             </div>
           </div>
         </div>
@@ -686,27 +703,39 @@ export default function ForPatientsPage() {
               </p>
 
               <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
-                <Link
-                  href={routes.simulateProcedure('rhinoplasty')}
-                  className="min-h-[48px] px-8 py-3.5 bg-white text-[var(--brand-panel-btn-text)] hover:bg-[var(--brand-panel-btn-hover-bg)] hover:text-[var(--brand-panel-btn-hover-text)] text-base font-semibold rounded-full shadow-sm transition-all inline-flex items-center justify-center gap-2"
+                <GlassButton
+                  asChild
+                  variant="panelPrimary"
+                  size="lg"
+                  className="px-8 py-3.5 text-base"
                 >
-                  <Sparkles className="w-4 h-4 text-[var(--brand-panel-btn-text)]" />
-                  <span>Try the Rhinoplasty Simulator</span>
-                </Link>
+                  <Link href={routes.simulateProcedure('rhinoplasty')}>
+                    <Sparkles className="w-4 h-4 text-[var(--brand-panel-btn-text)]" />
+                    <span>Try the Rhinoplasty Simulator</span>
+                  </Link>
+                </GlassButton>
 
-                <Link
-                  href={routes.directory}
-                  className="min-h-[48px] px-8 py-3.5 bg-transparent text-white border border-white/30 hover:bg-white/10 text-[15px] font-medium rounded-full transition-all inline-flex items-center justify-center gap-2"
+                <GlassButton
+                  asChild
+                  variant="panelOutline"
+                  size="lg"
+                  className="px-8 py-3.5 text-[15px] font-medium"
                 >
-                  <span>Find a Surgeon</span>
-                </Link>
+                  <Link href={routes.directory}>
+                    <span>Find a Surgeon</span>
+                  </Link>
+                </GlassButton>
 
-                <Link
-                  href={routes.consultation}
-                  className="min-h-[48px] px-8 py-3.5 bg-transparent text-white border border-white/30 hover:bg-white/10 text-[15px] font-medium rounded-full transition-all inline-flex items-center justify-center gap-2"
+                <GlassButton
+                  asChild
+                  variant="panelOutline"
+                  size="lg"
+                  className="px-8 py-3.5 text-[15px] font-medium"
                 >
-                  <span>Browse Deals</span>
-                </Link>
+                  <Link href={routes.consultation}>
+                    <span>Browse Deals</span>
+                  </Link>
+                </GlassButton>
               </div>
             </div>
           </div>

@@ -5,6 +5,7 @@
 import { useMemo, useState } from "react";
 import { Link } from "@/i18n/routing";
 import { ArrowRight, MapPin, Wallet } from "lucide-react";
+import { GlassButton } from "@/components/ui/GlassButton";
 import {
     ESTIMATOR_CITIES,
     formatCostRange,
@@ -126,12 +127,11 @@ export default function ProcedureCostEstimator({
                             </p>
                         </div>
 
-                        <Link
-                            href={`/deals?city=${encodeURIComponent(city)}&procedure=${encodeURIComponent(procedureSlug)}`}
-                            className="mt-6 min-h-[48px] inline-flex w-full items-center justify-center gap-2 px-5 py-3 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-base font-semibold rounded-full transition-colors font-body shadow-sm"
-                        >
-                            {interpolate(L.seeDeals, { city: cityCountry?.city ?? city })} <ArrowRight className="w-4 h-4" />
-                        </Link>
+                        <GlassButton asChild variant="prominent" size="lg" fullWidth className="mt-6 px-5 py-3 text-base font-body">
+                            <Link href={`/deals?city=${encodeURIComponent(city)}&procedure=${encodeURIComponent(procedureSlug)}`}>
+                                {interpolate(L.seeDeals, { city: cityCountry?.city ?? city })} <ArrowRight className="w-4 h-4" />
+                            </Link>
+                        </GlassButton>
                     </div>
 
                     <p className="text-[13px] text-[var(--text-muted)] font-body italic text-center mt-4">

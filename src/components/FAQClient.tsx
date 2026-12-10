@@ -7,6 +7,7 @@ import { useTranslations } from "@/i18n/messages";
 import { openDemoModal } from "@/lib/analytics";
 import PageHero from "@/components/marketing/PageHero";
 import MarketingSection from "@/components/marketing/MarketingSection";
+import { GlassButton } from "@/components/ui/GlassButton";
 
 type FAQKey =
     | "patientPrivacy"
@@ -142,13 +143,15 @@ export default function FAQClient() {
                 <div className="max-w-lg mx-auto text-center bg-[var(--surface)] rounded-card border border-black/10 dark:border-white/10 p-8 shadow-sm">
                     <h3 className="font-headline font-normal text-2xl text-[var(--text)] mb-3">{t("ctaHeading") || "Ready to see it in action?"}</h3>
                     <p className="text-base text-[var(--text-muted)] font-body mb-6 leading-relaxed">{t("ctaDescription") || "Schedule a personalized demo and we'll show you how Faceify fits your practice."}</p>
-                    <button
+                    <GlassButton
                         type="button"
+                        variant="prominent"
+                        size="lg"
                         onClick={() => openDemoModal("faq")}
-                        className="min-h-[48px] inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white font-semibold rounded-full text-base transition-all font-body shadow-sm cursor-pointer"
+                        className="px-8 text-base font-body"
                     >
                         {t("ctaButton") || "Schedule a Demo"} <ArrowRight className="w-4 h-4" />
-                    </button>
+                    </GlassButton>
                 </div>
             </MarketingSection>
         </div>

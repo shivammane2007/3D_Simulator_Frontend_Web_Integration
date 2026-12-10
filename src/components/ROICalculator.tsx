@@ -4,6 +4,7 @@ import { useState, useMemo, useEffect } from "react";
 import { useTranslations } from "@/i18n/messages";
 import { TrendingUp, Users, BarChart3, DollarSign, Percent, ArrowRight } from "lucide-react";
 import { openDemoModal } from "@/lib/analytics";
+import { GlassButton } from "@/components/ui/GlassButton";
 
 // ─── Currency / market config ────────────────────────────────────────────────
 
@@ -434,13 +435,16 @@ export default function ROICalculator({ country = null, cohort = false, forceCur
                             </p>
                         </div>
 
-                        <button
+                        <GlassButton
                             type="button"
+                            variant="prominent"
+                            size="lg"
+                            fullWidth
                             onClick={() => openDemoModal("roi_calculator_cta")}
-                            className="w-full min-h-[48px] py-3.5 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white font-semibold rounded-full text-base flex items-center justify-center gap-2 transition-all font-body cursor-pointer shadow-sm"
+                            className="text-base font-body"
                         >
                             {t("roi.cta")} <ArrowRight className="w-4 h-4" />
-                        </button>
+                        </GlassButton>
                         <p className="text-center text-[13px] text-[var(--text-muted)] font-body">{t("roi.ctaNote")}</p>
                     </div>
                 </div>

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Monitor, Lock, ArrowRight } from 'lucide-react';
 import { routes } from '@/config/routes';
 import { useLanguage } from '@/context/LanguageContext';
+import { GlassButton } from '@/components/ui/GlassButton';
 
 export default function PrivacySection() {
   const { t } = useLanguage();
@@ -47,13 +48,12 @@ export default function PrivacySection() {
             </div>
 
             <div className="pt-2">
-              <Link
-                href={routes.trust}
-                className="min-h-[48px] px-7 py-3 rounded-full bg-[var(--action)] text-white hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-base font-semibold tracking-tight transition-all inline-flex items-center gap-2 shadow-sm"
-              >
-                <span>{t('Read Full Privacy Commitment')}</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+              <GlassButton asChild variant="prominent" size="lg" className="px-7 tracking-tight">
+                <Link href={routes.trust}>
+                  <span>{t('Read Full Privacy Commitment')}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </GlassButton>
             </div>
           </div>
 

@@ -8,6 +8,7 @@ import { routes } from '@/config/routes';
 import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '@/context/LanguageContext';
+import { GlassButton } from '@/components/ui/GlassButton';
 
 export default function FAQSection() {
   const { t } = useLanguage();
@@ -34,13 +35,12 @@ export default function FAQSection() {
               {t('Everything you need to know about our browser-native simulation technology, on-device data isolation, and clinic onboarding.')}
             </p>
             <div className="pt-2">
-              <Link
-                href={routes.faq}
-                className="min-h-[48px] px-7 py-3 rounded-full bg-[var(--surface)] text-[var(--brand-green)] border border-[var(--brand-green)]/40 hover:bg-[var(--surface-2)] hover:border-[var(--brand-green)] text-base font-semibold tracking-tight transition-all inline-flex items-center gap-2"
-              >
-                <span>{t('View All FAQs')}</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+              <GlassButton asChild variant="soft" size="lg" className="px-7 py-3 text-base tracking-tight">
+                <Link href={routes.faq}>
+                  <span>{t('View All FAQs')}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </GlassButton>
             </div>
           </div>
 

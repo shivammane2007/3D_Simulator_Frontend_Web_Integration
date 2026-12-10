@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { ArrowRight, Stethoscope, Heart } from 'lucide-react';
 import { routes } from '@/config/routes';
 import { useLanguage } from '@/context/LanguageContext';
+import { GlassButton } from '@/components/ui/GlassButton';
 
 export default function AudienceSplit() {
   const { t } = useLanguage();
@@ -34,13 +35,12 @@ export default function AudienceSplit() {
             </div>
 
             <div className="pt-4 flex items-center justify-between">
-              <Link
-                href={routes.surgeons}
-                className="min-h-[48px] px-7 py-3 rounded-full bg-[var(--action)] text-white text-base font-semibold tracking-tight hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] transition-all inline-flex items-center gap-2 shadow-sm"
-              >
-                <span>{t('Explore for Surgeons')}</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+              <GlassButton asChild variant="prominent" size="lg" className="px-7 tracking-tight">
+                <Link href={routes.surgeons}>
+                  <span>{t('Explore for Surgeons')}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </GlassButton>
             </div>
           </div>
 
@@ -66,13 +66,12 @@ export default function AudienceSplit() {
             </div>
 
             <div className="pt-4 flex items-center justify-between">
-              <Link
-                href={routes.patients}
-                className="min-h-[48px] px-7 py-3 rounded-full bg-[var(--surface)] text-[var(--brand-green)] border border-[var(--brand-green)]/40 hover:bg-[var(--surface-2)] hover:border-[var(--brand-green)] text-base font-semibold tracking-tight transition-all inline-flex items-center gap-2"
-              >
-                <span>{t('Explore for Patients')}</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+              <GlassButton asChild variant="soft" size="lg" className="px-7 tracking-tight">
+                <Link href={routes.patients}>
+                  <span>{t('Explore for Patients')}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </GlassButton>
             </div>
           </div>
         </div>

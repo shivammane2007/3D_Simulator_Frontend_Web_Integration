@@ -7,6 +7,7 @@ import { pricingPlans } from '@/data/pricing';
 import { routes } from '@/config/routes';
 import { cn } from '@/lib/utils';
 import { useLanguage } from '@/context/LanguageContext';
+import { GlassButton } from '@/components/ui/GlassButton';
 
 export default function PricingPreview() {
   const { t } = useLanguage();
@@ -29,27 +30,23 @@ export default function PricingPreview() {
 
           {/* Toggle Pills */}
           <div className="mt-8 inline-flex max-w-full flex-wrap justify-center items-center gap-1.5 p-1.5 rounded-full bg-[var(--surface)] border border-black/5 dark:border-white/10 shadow-level-1">
-            <button
+            <GlassButton
               type="button"
+              variant="surface"
+              size="sm"
+              active={billingCycle === 'monthly'}
               onClick={() => setBillingCycle('monthly')}
-              className={cn(
-                'min-h-[44px] px-5 py-2 text-sm font-medium rounded-full transition-all cursor-pointer inline-flex items-center justify-center',
-                billingCycle === 'monthly'
-                  ? 'bg-[var(--brand-green)] text-[var(--on-brand-green)]'
-                  : 'text-[var(--text-muted)] hover:text-[var(--text)]'
-              )}
+              className="px-5 font-medium"
             >
               {t('Monthly billing')}
-            </button>
-            <button
+            </GlassButton>
+            <GlassButton
               type="button"
+              variant="surface"
+              size="sm"
+              active={billingCycle === 'annual'}
               onClick={() => setBillingCycle('annual')}
-              className={cn(
-                'min-h-[44px] px-5 py-2 text-sm font-medium rounded-full transition-all flex items-center justify-center gap-1.5 cursor-pointer',
-                billingCycle === 'annual'
-                  ? 'bg-[var(--brand-green)] text-[var(--on-brand-green)]'
-                  : 'text-[var(--text-muted)] hover:text-[var(--text)]'
-              )}
+              className="px-5 font-medium gap-1.5"
             >
               <span>{t('Annual billing')}</span>
               <span className={cn(
@@ -58,7 +55,7 @@ export default function PricingPreview() {
               )}>
                 {t('Save 20%')}
               </span>
-            </button>
+            </GlassButton>
           </div>
         </div>
 
@@ -75,13 +72,12 @@ export default function PricingPreview() {
               {t('First preview free. Unlock 24 hours of unlimited adjustments and comparisons on any procedure with a single credit.')}
             </p>
           </div>
-          <Link
-            href="/day-pass"
-            className="shrink-0 min-h-[48px] px-7 py-3 rounded-full bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-base font-semibold tracking-tight inline-flex items-center gap-2 shadow-sm transition-colors"
-          >
-            <span>{t('Get credits')}</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
+          <GlassButton asChild variant="prominent" size="lg" className="shrink-0 px-7 tracking-tight">
+            <Link href="/day-pass">
+              <span>{t('Get credits')}</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </GlassButton>
         </div>
 
         {/* Pricing Cards Grid — One Uniform Card Style, No Floating Pill */}
@@ -148,18 +144,18 @@ export default function PricingPreview() {
                   </ul>
                 </div>
 
-                <Link
-                  href={plan.ctaHref}
-                  className={cn(
-                    'w-full min-h-[48px] py-3 px-6 rounded-full text-base font-semibold tracking-tight text-center transition-all inline-flex items-center justify-center gap-2',
-                    plan.highlight
-                      ? 'bg-[var(--action)] text-white hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] shadow-sm'
-                      : 'bg-[var(--surface)] text-[var(--brand-green)] border border-[var(--brand-green)]/40 hover:bg-[var(--surface-2)] hover:border-[var(--brand-green)]'
-                  )}
+                <GlassButton
+                  asChild
+                  variant={plan.highlight ? 'prominent' : 'soft'}
+                  size="lg"
+                  fullWidth
+                  className="px-6 tracking-tight text-center"
                 >
-                  <span>{t(plan.ctaText)}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
+                  <Link href={plan.ctaHref}>
+                    <span>{t(plan.ctaText)}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </GlassButton>
               </div>
             );
           })}

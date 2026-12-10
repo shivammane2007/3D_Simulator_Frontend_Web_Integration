@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { ArrowRight, Sparkles, ShieldCheck } from 'lucide-react';
 import { routes } from '@/config/routes';
 import { useLanguage } from '@/context/LanguageContext';
+import { GlassButton } from '@/components/ui/GlassButton';
 
 export default function FinalCTA() {
   const { t } = useLanguage();
@@ -27,20 +28,28 @@ export default function FinalCTA() {
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
-              <Link
-                href={routes.simulate}
-                className="min-h-[52px] px-8 py-3.5 bg-white text-[var(--brand-panel-btn-text)] hover:bg-[var(--brand-panel-btn-hover-bg)] hover:text-[var(--brand-panel-btn-hover-text)] text-base font-semibold rounded-full shadow-sm transition-all inline-flex items-center gap-2"
+              <GlassButton
+                asChild
+                variant="panelPrimary"
+                size="lg"
+                className="min-h-[52px] px-8 py-3.5 text-base font-semibold"
               >
-                <span>{t('Try Your Face')}</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+                <Link href={routes.simulate}>
+                  <span>{t('Try Your Face')}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </GlassButton>
 
-              <Link
-                href={routes.consultation}
-                className="min-h-[52px] px-8 py-3.5 bg-transparent text-white border border-white/40 hover:bg-white/10 text-base font-medium rounded-full transition-all inline-flex items-center gap-2"
+              <GlassButton
+                asChild
+                variant="panelOutline"
+                size="lg"
+                className="min-h-[52px] px-8 py-3.5 text-base font-medium"
               >
-                <span>{t('Book Practice Demo')}</span>
-              </Link>
+                <Link href={routes.consultation}>
+                  <span>{t('Book Practice Demo')}</span>
+                </Link>
+              </GlassButton>
             </div>
 
             <div className="pt-8 flex flex-wrap items-center justify-center gap-6 text-[13px] text-white/80">

@@ -7,6 +7,7 @@ import { footerNav } from '@/data/navigation';
 import { routes } from '@/config/routes';
 import { siteConfig } from '@/config/site';
 import { useLanguage } from '@/context/LanguageContext';
+import { GlassButton } from '@/components/ui/GlassButton';
 
 function InstagramIcon({ className }: { className?: string }) {
   return (
@@ -164,24 +165,26 @@ export default function Footer() {
 
             {/* Social Icons */}
             <div className="flex items-center gap-2 pl-1">
-              <a
-                href={siteConfig.social.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors"
-                aria-label="Instagram"
-              >
-                <InstagramIcon className="w-4 h-4" />
-              </a>
-              <a
-                href={siteConfig.social.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors"
-                aria-label="LinkedIn"
-              >
-                <LinkedinIcon className="w-4 h-4" />
-              </a>
+              <GlassButton asChild variant="panelOutline" size="icon" className="w-11 h-11">
+                <a
+                  href={siteConfig.social.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram"
+                >
+                  <InstagramIcon className="w-4 h-4" />
+                </a>
+              </GlassButton>
+              <GlassButton asChild variant="panelOutline" size="icon" className="w-11 h-11">
+                <a
+                  href={siteConfig.social.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                >
+                  <LinkedinIcon className="w-4 h-4" />
+                </a>
+              </GlassButton>
             </div>
           </div>
         </div>

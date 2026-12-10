@@ -9,6 +9,7 @@ import PageHero from "@/components/marketing/PageHero";
 import MarketingSection from "@/components/marketing/MarketingSection";
 import ClinicalDisclaimer from "@/components/ClinicalDisclaimer";
 import { useTranslations } from "@/i18n/messages";
+import { GlassButton } from "@/components/ui/GlassButton";
 
 const CATEGORY_COLORS: Record<ProcedureCategoryKey, { pill: string; border: string }> = {
     surgical: {
@@ -160,14 +161,16 @@ export default function SimulateHub({ procedures }: { procedures?: HubProcedure[
             <div className="bg-warm border-b border-black/5 dark:border-white/10 px-4 sm:px-6 md:px-10 py-3 mb-4">
                 <div className="max-w-7xl mx-auto relative flex items-center">
                     {canScrollLeft && (
-                        <button
+                        <GlassButton
                             type="button"
+                            variant="surface"
+                            size="icon"
                             onClick={() => scrollChipsBy(-240)}
                             aria-label="Scroll categories left"
-                            className="hidden sm:inline-flex items-center justify-center shrink-0 w-11 h-11 min-w-[44px] min-h-[44px] mr-1 rounded-full bg-[var(--surface)] border border-[var(--disabled-bg)] dark:border-white/15 text-[var(--text)] hover:border-[var(--brand-green)] hover:text-[var(--brand-green)] shadow-xs transition-colors cursor-pointer z-10"
+                            className="hidden sm:inline-flex shrink-0 w-11 h-11 mr-1 z-10"
                         >
                             <ChevronLeft className="w-4 h-4" />
-                        </button>
+                        </GlassButton>
                     )}
 
                     <div
@@ -178,55 +181,61 @@ export default function SimulateHub({ procedures }: { procedures?: HubProcedure[
                         aria-label="Filter procedures by category"
                     >
                         <div className="flex w-max min-w-full items-center justify-center gap-2">
-                            <button
+                            <GlassButton
                                 type="button"
+                                variant="surface"
+                                size="sm"
+                                active={activeCategory === "all"}
                                 onClick={(e) => {
                                     setActiveCategory("all");
                                     e.currentTarget.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
                                 }}
                                 aria-label={`Filter by ${t("all") || "All"}${activeCategory === "all" ? " (active)" : ""}`}
                                 aria-pressed={activeCategory === "all"}
-                                className={`shrink-0 whitespace-nowrap min-h-[44px] px-4 py-2 inline-flex items-center rounded-full text-sm font-semibold transition-all font-body cursor-pointer ${activeCategory === "all"
-                                    ? "bg-[var(--brand-green)] text-[var(--on-brand-green)] shadow-xs"
-                                    : "bg-[var(--surface)] border border-[var(--disabled-bg)] dark:border-white/10 text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--brand-green)]/50"
-                                    }`}
+                                className={`shrink-0 whitespace-nowrap px-4 text-sm font-semibold font-body ${
+                                    activeCategory !== "all" ? "text-[var(--text-muted)] hover:text-[var(--text)]" : ""
+                                }`}
                             >
                                 {t("all") || "All"}
                                 <span className="ml-1.5 text-[13px] opacity-80">({searched.length})</span>
-                            </button>
+                            </GlassButton>
                             {VISIBLE_CATEGORIES.map((cat) => (
-                                <button
+                                <GlassButton
                                     type="button"
                                     key={cat.key}
+                                    variant="surface"
+                                    size="sm"
+                                    active={activeCategory === cat.key}
                                     onClick={(e) => {
                                         setActiveCategory(cat.key);
                                         e.currentTarget.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
                                     }}
                                     aria-label={`Filter by ${tCats(cat.key) || cat.label}${activeCategory === cat.key ? " (active)" : ""}`}
                                     aria-pressed={activeCategory === cat.key}
-                                    className={`shrink-0 whitespace-nowrap min-h-[44px] px-4 py-2 inline-flex items-center rounded-full text-sm font-semibold transition-all font-body cursor-pointer ${activeCategory === cat.key
-                                        ? "bg-[var(--brand-green)] text-[var(--on-brand-green)] shadow-xs"
-                                        : "bg-[var(--surface)] border border-[var(--disabled-bg)] dark:border-white/10 text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--brand-green)]/50"
-                                        }`}
+                                    className={`shrink-0 whitespace-nowrap px-4 text-sm font-semibold font-body ${
+                                        activeCategory !== cat.key ? "text-[var(--text-muted)] hover:text-[var(--text)]" : ""
+                                    }`}
                                 >
                                     <span className="mr-1.5">{cat.icon}</span> {tCats(cat.key) || cat.label}
                                     <span className="ml-1.5 text-[13px] opacity-80">
                                         ({searched.filter((p) => p.category === cat.key).length})
                                     </span>
-                                </button>
+                                </GlassButton>
                             ))}
                         </div>
                     </div>
 
                     {canScrollRight && (
-                        <button
+                        <GlassButton
                             type="button"
+                            variant="surface"
+                            size="icon"
                             onClick={() => scrollChipsBy(240)}
                             aria-label="Scroll categories right"
-                            className="hidden sm:inline-flex items-center justify-center shrink-0 w-11 h-11 min-w-[44px] min-h-[44px] ml-1 rounded-full bg-[var(--surface)] border border-[var(--disabled-bg)] dark:border-white/15 text-[var(--text)] hover:border-[var(--brand-green)] hover:text-[var(--brand-green)] shadow-xs transition-colors cursor-pointer z-10"
+                            className="hidden sm:inline-flex shrink-0 w-11 h-11 ml-1 z-10"
                         >
                             <ChevronRight className="w-4 h-4" />
-                        </button>
+                        </GlassButton>
                     )}
                 </div>
             </div>

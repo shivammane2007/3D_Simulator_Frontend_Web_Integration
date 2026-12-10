@@ -25,6 +25,7 @@ import PageHero from "@/components/marketing/PageHero";
 import MarketingSection from "@/components/marketing/MarketingSection";
 import SectionHeading from "@/components/marketing/SectionHeading";
 import MarketingCard from "@/components/marketing/MarketingCard";
+import { GlassButton } from "@/components/ui/GlassButton";
 
 // ---------------------------------------------------------------------------
 // Animation helpers
@@ -82,19 +83,20 @@ export default function ForSurgeonsGuidePage() {
             {/* Hero CTAs */}
             <MarketingSection variant="warm" className="!pt-0 !pb-12">
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                    <Link
-                        href="/login"
-                        className="min-h-[48px] px-8 py-3.5 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-base font-semibold rounded-full transition-all inline-flex items-center justify-center gap-2 font-body shadow-sm"
-                    >
-                        {t("hero.cta.trial")} <ArrowRight className="w-4 h-4" />
-                    </Link>
-                    <button
+                    <GlassButton asChild variant="prominent" size="lg" className="px-8 font-body">
+                        <Link href="/login">
+                            {t("hero.cta.trial")} <ArrowRight className="w-4 h-4" />
+                        </Link>
+                    </GlassButton>
+                    <GlassButton
                         type="button"
+                        variant="soft"
+                        size="lg"
                         onClick={() => openDemoModal("guide_hero")}
-                        className="min-h-[48px] px-8 py-3.5 bg-[var(--surface)] border border-[var(--brand-green)]/35 hover:border-[var(--brand-green)] hover:bg-[var(--surface-2)] text-[var(--brand-green)] text-base font-semibold rounded-full transition-all inline-flex items-center justify-center font-body cursor-pointer"
+                        className="px-8 font-body"
                     >
                         {t("hero.cta.walkthrough")}
-                    </button>
+                    </GlassButton>
                 </div>
                 <p className="text-[13px] text-[var(--text-muted)] mt-4 text-center font-body">
                     {t("hero.cta.sub")}
@@ -312,19 +314,20 @@ export default function ForSurgeonsGuidePage() {
                         </p>
 
                         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                            <Link
-                                href="/login"
-                                className="min-h-[48px] px-8 py-3.5 bg-white text-[var(--brand-panel-btn-text)] hover:bg-[var(--brand-panel-btn-hover-bg)] hover:text-[var(--brand-panel-btn-hover-text)] text-base font-semibold rounded-full transition-all flex items-center justify-center gap-2 font-body shadow-sm"
-                            >
-                                {t("cta.trial")} <ArrowRight className="w-4 h-4" />
-                            </Link>
-                            <button
+                            <GlassButton asChild variant="panelPrimary" size="lg" className="px-8 font-body">
+                                <Link href="/login">
+                                    {t("cta.trial")} <ArrowRight className="w-4 h-4" />
+                                </Link>
+                            </GlassButton>
+                            <GlassButton
                                 type="button"
+                                variant="panelOutline"
+                                size="lg"
                                 onClick={() => openDemoModal("guide_final_cta")}
-                                className="min-h-[48px] px-8 py-3.5 border border-white/30 hover:border-white/50 text-white text-base font-semibold rounded-full transition-all hover:bg-white/10 font-body cursor-pointer"
+                                className="px-8 font-body"
                             >
                                 {t("cta.walkthrough")}
-                            </button>
+                            </GlassButton>
                         </div>
 
                         <p className="text-[13px] text-white/80 mt-6 font-body">

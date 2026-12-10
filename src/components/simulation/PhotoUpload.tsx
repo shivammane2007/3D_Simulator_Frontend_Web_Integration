@@ -4,6 +4,7 @@ import { useState, useRef } from 'react';
 import Link from 'next/link';
 import { Upload, Camera, RefreshCw } from 'lucide-react';
 import { routes } from '@/config/routes';
+import { GlassButton } from '@/components/ui/GlassButton';
 
 interface PhotoUploadProps {
   onImageLoaded: (img: HTMLImageElement, src: string) => void;
@@ -143,18 +144,20 @@ export default function PhotoUpload({
           Photos processed in your browser. Nothing uploaded.
         </p>
 
-        <button
+        <GlassButton
           type="button"
+          variant="prominent"
+          size="md"
           disabled={!consentChecked || isProcessing}
           onClick={(e) => {
             e.stopPropagation();
             cameraInputRef.current?.click();
           }}
-          className="inline-flex items-center gap-2 px-7 py-3 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white text-xs font-semibold rounded-full transition-all shadow-sm disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer font-sans"
+          className="px-7 py-3 text-xs font-semibold font-sans"
         >
           <Camera className="w-4 h-4" />
           <span>Take Photo</span>
-        </button>
+        </GlassButton>
       </div>
     </div>
   );

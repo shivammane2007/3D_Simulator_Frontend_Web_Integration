@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ShieldCheck, Mail, FlaskConical, AlertTriangle, Eye } from 'lucide-react';
 import { routes } from '@/config/routes';
 import AdverseEventForm from '@/components/clinical-safety/AdverseEventForm';
+import { GlassButton } from '@/components/ui/GlassButton';
 
 export const metadata: Metadata = {
   title: 'Clinical Safety & Ethics',
@@ -190,13 +191,12 @@ export default function ClinicalSafetyPage() {
                 If a simulation appears to mislead, if a published gallery photo violates consent, or if a surgeon listing makes claims you believe are unsupported &mdash; please tell us:
               </p>
               <div>
-                <a
-                  href="mailto:safety@faceifylabs.com"
-                  className="min-h-[48px] inline-flex items-center gap-2.5 px-6 py-3 bg-[var(--surface)] border border-[var(--brand-green)]/35 rounded-full text-[var(--brand-green)] font-semibold text-base hover:bg-[var(--surface-2)] transition-colors shadow-xs"
-                >
-                  <Mail className="w-4 h-4 text-[var(--brand-green)]" />
-                  <span>safety@faceifylabs.com</span>
-                </a>
+                <GlassButton asChild variant="soft" size="lg" className="px-6 py-3 text-base gap-2.5">
+                  <a href="mailto:safety@faceifylabs.com">
+                    <Mail className="w-4 h-4 text-[var(--brand-green)]" />
+                    <span>safety@faceifylabs.com</span>
+                  </a>
+                </GlassButton>
               </div>
               <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed pt-1">
                 We aim to acknowledge within one business day and to act (correction, takedown, or escalation) within five.

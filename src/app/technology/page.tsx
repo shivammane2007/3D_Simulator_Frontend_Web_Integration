@@ -3,6 +3,7 @@
 import { useState, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { GlassButton } from '@/components/ui/GlassButton';
 import { motion } from 'framer-motion';
 import {
   ScanFace,
@@ -141,19 +142,17 @@ export default function TechnologyPage() {
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
-            <Link
-              href={routes.consultation}
-              className="inline-flex items-center gap-2 px-8 py-3.5 bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white font-bold rounded-full transition-all text-sm shadow-sm"
-            >
-              <span>Schedule a Demo</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link
-              href={routes.simulate}
-              className="inline-flex items-center gap-2 px-8 py-3.5 bg-[var(--surface)] border border-[var(--brand-green)]/30 hover:border-[var(--brand-green)] text-[var(--brand-green)] font-bold rounded-full hover:bg-[var(--surface-2)] transition-all text-sm shadow-sm"
-            >
-              <span>Try the Simulator</span>
-            </Link>
+            <GlassButton asChild variant="prominent" size="lg" className="px-8 text-sm font-bold">
+              <Link href={routes.consultation}>
+                <span>Schedule a Demo</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </GlassButton>
+            <GlassButton asChild variant="soft" size="lg" className="px-8 text-sm font-bold">
+              <Link href={routes.simulate}>
+                <span>Try the Simulator</span>
+              </Link>
+            </GlassButton>
           </div>
         </div>
       </section>
@@ -590,19 +589,17 @@ export default function TechnologyPage() {
                 Schedule a live demo with our clinical team and see how Faceify Labs integrates into your practice workflow.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-3">
-                <Link
-                  href={routes.consultation}
-                  className="min-h-[48px] inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-white text-[var(--brand-panel-btn-text)] hover:bg-[var(--brand-panel-btn-hover-bg)] hover:text-[var(--brand-panel-btn-hover-text)] text-base font-semibold rounded-full transition-all shadow-sm"
-                >
-                  <span>Schedule a Demo</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-                <Link
-                  href={routes.simulate}
-                  className="min-h-[48px] inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-white/10 hover:bg-white/20 text-white border border-white/25 text-base font-semibold rounded-full transition-all"
-                >
-                  <span>Try the Simulator</span>
-                </Link>
+                <GlassButton asChild variant="panelPrimary" size="lg" className="px-8 text-base">
+                  <Link href={routes.consultation}>
+                    <span>Schedule a Demo</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </GlassButton>
+                <GlassButton asChild variant="panelOutline" size="lg" className="px-8 text-base">
+                  <Link href={routes.simulate}>
+                    <span>Try the Simulator</span>
+                  </Link>
+                </GlassButton>
               </div>
             </div>
           </div>

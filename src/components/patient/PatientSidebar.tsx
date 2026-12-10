@@ -26,6 +26,7 @@ import {
   type UserSession,
 } from '@/lib/auth-client';
 import { cn } from '@/lib/utils';
+import { GlassButton } from '@/components/ui/GlassButton';
 
 export interface PortalNavItem {
   label: string;
@@ -183,15 +184,17 @@ export function PatientSidebarContent({
           </Link>
 
           {onToggleCollapse && (
-            <button
+            <GlassButton
               type="button"
+              variant="surface"
+              size="icon"
               onClick={onToggleCollapse}
               aria-label={collapsed ? 'Expand sidebar menu' : 'Collapse sidebar menu'}
               title={collapsed ? 'Expand sidebar menu' : 'Collapse sidebar menu'}
-              className="portal-raised grid size-9 shrink-0 place-items-center rounded-full text-[var(--text)] transition-transform active:scale-95 cursor-pointer"
+              className="size-11 shrink-0"
             >
               <Menu className="w-4 h-4" />
-            </button>
+            </GlassButton>
           )}
         </div>
       )}
@@ -228,18 +231,24 @@ export function PatientSidebarContent({
       </Link>
 
       {/* Primary Action Pill CTA (Violet) */}
-      <Link
-        href={routes.simulate}
-        onClick={onNavigate}
-        title="Try a Simulation"
+      <GlassButton
+        asChild
+        variant="prominent"
+        size="sm"
         className={cn(
-          'mt-3 flex min-h-[44px] h-11 shrink-0 items-center gap-2.5 rounded-full bg-[var(--action)] hover:bg-[var(--action-hover)] active:bg-[var(--action-pressed)] text-white px-4 text-sm font-semibold whitespace-nowrap transition-colors shadow-sm overflow-hidden',
+          'mt-3 w-full shrink-0 justify-start gap-2.5 overflow-hidden px-4 whitespace-nowrap',
           collapsed && 'justify-center px-0'
         )}
       >
-        <Plus className="w-4 h-4 shrink-0" />
-        {!collapsed && <span>Try a Simulation</span>}
-      </Link>
+        <Link
+          href={routes.simulate}
+          onClick={onNavigate}
+          title="Try a Simulation"
+        >
+          <Plus className="w-4 h-4 shrink-0" />
+          {!collapsed && <span>Try a Simulation</span>}
+        </Link>
+      </GlassButton>
 
       {/* Navigation List */}
       <div className="-mx-2 mt-3 min-h-0 flex-1 overflow-y-auto px-2 pt-0.5 pb-3 scrollbar-hide">
@@ -349,15 +358,17 @@ export function PatientSidebarContent({
             </div>
           )}
 
-          <button
+          <GlassButton
             type="button"
+            variant="ghost"
+            size="icon"
             onClick={handleSignOut}
             aria-label="Sign out"
             title="Sign out"
-            className="min-w-[40px] min-h-[40px] grid place-items-center rounded-full text-[var(--text-muted)] hover:text-[var(--action-link)] hover:bg-[var(--surface-2)] transition-colors cursor-pointer shrink-0"
+            className="text-[var(--text-muted)] hover:text-[var(--action-link)] shrink-0"
           >
             <LogOut className="w-4 h-4" />
-          </button>
+          </GlassButton>
         </div>
       </div>
     </div>
