@@ -56,8 +56,8 @@ export default async function SimulateProcedurePage({ params }: SimulateProcedur
   ) || procedures[0];
 
   return (
-    <div className="bg-[var(--background)] min-h-screen text-[var(--text)] pt-6 pb-20">
-      <Container>
+    <div className="bg-[var(--background)] min-h-screen text-[var(--text)] pt-6 sm:pt-8 pb-20">
+      <Container className="container-master">
         {/* Breadcrumb Header */}
         <div className="mb-6">
           <GlassBreadcrumb className="mb-4">

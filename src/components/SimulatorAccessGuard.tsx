@@ -1,12 +1,17 @@
 "use client";
 
-import { useEffect, useState, useRef, createContext, useContext } from "react";
+import {
+  useEffect,
+  useState,
+  useRef,
+  useSyncExternalStore,
+  createContext,
+  useContext,
+} from "react";
 import { createPortal } from "react-dom";
 import { useRouter, usePathname } from "next/navigation";
-import Link from "next/link";
-import { Sparkles, Ticket, ArrowRight, Loader2, Shield, CheckCircle2, AlertCircle } from "lucide-react";
+import { Sparkles, Ticket, ArrowRight, Loader2, Shield, CheckCircle2 } from "lucide-react";
 import { getStoredUser, signOutClient } from "@/lib/auth-client";
-import { useTranslations } from "@/i18n/messages";
 import { GlassButton } from "@/components/ui/GlassButton";
 
 const SimulatorAccessContext = createContext<boolean>(false);
@@ -21,107 +26,104 @@ const CREDIT_TIERS = [
   { qty: 5, title: "5 credits", subtitle: "Best for full consultation prep", price: "₹9,995" },
 ];
 
+const emptySubscribe = () => () => {};
+
+function subscribeAuth(callback: () => void) {
+  if (typeof window === "undefined") return () => {};
+  window.addEventListener("storage", callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+  };
+}
+
+function readStoredEmail(): string {
+  if (typeof window === "undefined") return "demo@faceifylabs.com";
+  try {
+    const stored = getStoredUser();
+    if (stored?.email && !stored.email.toLowerCase().includes("shivammane2007")) {
+      return stored.email;
+    }
+  } catch {
+    /* ignore */
+  }
+  return "demo@faceifylabs.com";
+}
+
 export default function SimulatorAccessGuard({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const router = useRouter();
   const pathname = usePathname();
-  const t = useTranslations("Access");
 
-  // The simulate hub (/simulate) is public; individual procedure simulators are strictly gated.
-  const isHubPage = pathname === "/simulate";
-  const procedureSlug = pathname.split("/").filter(Boolean).pop() || "rhinoplasty";
+  // The simulate hub (/simulate) is public; procedure simulators always start with the preview gate on every visit/route.
+  if (pathname === "/simulate") {
+    return <>{children}</>;
+  }
 
-  const [mounted, setMounted] = useState(false);
+  return <ProcedurePreviewGate key={pathname}>{children}</ProcedurePreviewGate>;
+}
+
+function ProcedurePreviewGate({ children }: { children: React.ReactNode }) {
+  const router = useRouter();
+
+  const isClient = useSyncExternalStore(emptySubscribe, () => true, () => false);
+  const userEmail = useSyncExternalStore(
+    subscribeAuth,
+    readStoredEmail,
+    () => "demo@faceifylabs.com"
+  );
+
+  // Per-visit gate state: always starts locked so the paywall card is shown every time until Get credits / Apply is clicked
   const [isUnlocked, setIsUnlocked] = useState<boolean>(false);
-  const [isChecking, setIsChecking] = useState<boolean>(true);
-  const [userEmail, setUserEmail] = useState<string>("demo@faceifylabs.com");
-
-  // Paywall state
   const [selectedQty, setSelectedQty] = useState<number>(1);
-  const [creditBalance, setCreditBalance] = useState<number>(0);
   const [isProcessing, setIsProcessing] = useState<boolean>(false);
-  const [actionNotice, setActionNotice] = useState<string | null>(null);
   const [showVoucherInput, setShowVoucherInput] = useState<boolean>(false);
   const [voucherCode, setVoucherCode] = useState<string>("");
   const [voucherSuccess, setVoucherSuccess] = useState<string | null>(null);
   const [voucherError, setVoucherError] = useState<string | null>(null);
 
   const gateRef = useRef<HTMLDivElement>(null);
+  const unlockTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    setMounted(true);
+    return () => {
+      if (unlockTimerRef.current) clearTimeout(unlockTimerRef.current);
+    };
+  }, []);
 
-    if (isHubPage) {
-      setIsUnlocked(true);
-      setIsChecking(false);
-      return;
-    }
-
-    try {
-      // 1. Check user session
-      const stored = getStoredUser();
-      if (stored && stored.email && !stored.email.toLowerCase().includes("shivammane2007")) {
-        setUserEmail(stored.email);
-      }
-
-      // 2. Strict restriction: wipe any stored unlock keys so no account can enter
-      localStorage.removeItem("fl_unlocked_simulators");
-      sessionStorage.removeItem("fl_unlocked_simulators");
-
-      // 3. Stored credit balance
-      const storedCredits = localStorage.getItem("fl_credits_balance");
-      const credits = storedCredits ? parseInt(storedCredits, 10) : 0;
-      setCreditBalance(isNaN(credits) ? 0 : credits);
-
-      // 4. Force locked: under no circumstance allow entry to the procedure simulator
-      setIsUnlocked(false);
-    } catch {
-      setIsUnlocked(false);
-    } finally {
-      setIsChecking(false);
-    }
-  }, [isHubPage, pathname, procedureSlug]);
-
-  // Handle buying credits: access is restricted for all accounts
+  // Frontend preview unlock: clicking Get credits immediately reveals the simulator page for this visit
   const handleBuyAndUnlock = () => {
     setIsProcessing(true);
-    setActionNotice(null);
+    if (unlockTimerRef.current) clearTimeout(unlockTimerRef.current);
 
-    setTimeout(() => {
+    unlockTimerRef.current = setTimeout(() => {
       setIsProcessing(false);
-      setActionNotice("Access restricted: This procedure simulator is currently in private clinic preview. Direct online access is closed.");
-    }, 600);
+      setIsUnlocked(true);
+    }, 300);
   };
 
-  // Handle redeeming credit: access is restricted for all accounts
-  const handleRedeemCredit = () => {
-    setIsProcessing(true);
-    setActionNotice(null);
-
-    setTimeout(() => {
-      setIsProcessing(false);
-      setActionNotice("Access restricted: Simulator access is currently invitation-only for verified partner clinics.");
-    }, 600);
-  };
-
-  // Handle voucher redemption: access is restricted for all accounts
+  // Frontend voucher redemption: unlock the current procedure simulator when a code is entered
   const handleRedeemVoucher = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!voucherCode.trim()) {
+    const trimmed = voucherCode.trim();
+    if (!trimmed) {
       setVoucherError("Please enter a voucher code");
       return;
     }
 
     setIsProcessing(true);
     setVoucherError(null);
+    setVoucherSuccess("Code accepted! Unlocking simulator...");
+    if (unlockTimerRef.current) clearTimeout(unlockTimerRef.current);
 
-    setTimeout(() => {
+    unlockTimerRef.current = setTimeout(() => {
       setIsProcessing(false);
-      setVoucherError("Invalid code or access restricted for direct preview.");
-    }, 600);
+      setVoucherSuccess(null);
+      setShowVoucherInput(false);
+      setVoucherCode("");
+      setIsUnlocked(true);
+    }, 350);
   };
 
   const handleSignOut = () => {
@@ -131,7 +133,7 @@ export default function SimulatorAccessGuard({
 
   // Prevent background page double-scroll while paywall dialog is active
   useEffect(() => {
-    if (isHubPage || isChecking || isUnlocked) return;
+    if (!isClient || isUnlocked) return;
     const prevHtmlOverflow = document.documentElement.style.overflow;
     const prevBodyOverflow = document.body.style.overflow;
     document.documentElement.style.overflow = "hidden";
@@ -140,23 +142,7 @@ export default function SimulatorAccessGuard({
       document.documentElement.style.overflow = prevHtmlOverflow;
       document.body.style.overflow = prevBodyOverflow;
     };
-  }, [isHubPage, isChecking, isUnlocked]);
-
-  // Hub page renders directly without any gate
-  if (isHubPage) {
-    return <>{children}</>;
-  }
-
-  if (isChecking) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-[var(--background)]">
-        <div className="flex flex-col items-center gap-3">
-          <Loader2 className="w-6 h-6 text-[var(--brand-green)] animate-spin" />
-          <p className="text-[var(--text-muted)] text-[15px]">Loading simulator...</p>
-        </div>
-      </div>
-    );
-  }
+  }, [isClient, isUnlocked]);
 
   // If simulator is NOT unlocked, show the scrollable Paywall Card
   if (!isUnlocked) {
@@ -239,60 +225,28 @@ export default function SimulatorAccessGuard({
               </div>
             </div>
 
-            {/* Action Notice when access is attempted */}
-            {actionNotice && (
-              <div className="mb-3 p-3 rounded-min bg-[var(--surface-2)] border border-[var(--brand-green)]/30 text-[var(--text)] text-[14px] font-medium text-left flex items-start gap-2.5 animate-in fade-in">
-                <AlertCircle className="w-4 h-4 text-[var(--brand-green)] shrink-0 mt-0.5" />
-                <span>{actionNotice}</span>
-              </div>
-            )}
-
-            {/* Primary Action Button (Get credits / Use credit) */}
-            {creditBalance > 0 ? (
-              <GlassButton
-                type="button"
-                variant="prominent"
-                size="lg"
-                fullWidth
-                disabled={isProcessing}
-                onClick={handleRedeemCredit}
-                className="text-base"
-              >
-                {isProcessing ? (
-                  <>
-                    <Loader2 className="w-4 h-4 animate-spin text-white" />
-                    <span>Checking authorization...</span>
-                  </>
-                ) : (
-                  <>
-                    <span>Use 1 credit ({creditBalance} available)</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </>
-                )}
-              </GlassButton>
-            ) : (
-              <GlassButton
-                type="button"
-                variant="prominent"
-                size="lg"
-                fullWidth
-                disabled={isProcessing}
-                onClick={handleBuyAndUnlock}
-                className="text-base"
-              >
-                {isProcessing ? (
-                  <>
-                    <Loader2 className="w-4 h-4 animate-spin text-white" />
-                    <span>Checking authorization...</span>
-                  </>
-                ) : (
-                  <>
-                    <span>Get credits</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </>
-                )}
-              </GlassButton>
-            )}
+            {/* Primary Action Button (Get credits) */}
+            <GlassButton
+              type="button"
+              variant="prominent"
+              size="lg"
+              fullWidth
+              disabled={isProcessing}
+              onClick={handleBuyAndUnlock}
+              className="text-base"
+            >
+              {isProcessing ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin text-white" />
+                  <span>Unlocking simulator...</span>
+                </>
+              ) : (
+                <>
+                  <span>Get credits</span>
+                  <ArrowRight className="w-4 h-4" />
+                </>
+              )}
+            </GlassButton>
 
             {/* Voucher Input OR Secondary Action Row */}
             {showVoucherInput ? (
@@ -394,7 +348,7 @@ export default function SimulatorAccessGuard({
             {children}
           </div>
         </SimulatorAccessContext.Provider>
-        {mounted && typeof document !== "undefined" && createPortal(overlay, document.body)}
+        {isClient && typeof document !== "undefined" && createPortal(overlay, document.body)}
       </div>
     );
   }
