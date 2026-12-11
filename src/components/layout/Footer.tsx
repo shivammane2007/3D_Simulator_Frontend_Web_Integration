@@ -52,7 +52,7 @@ export default function Footer() {
         <Image
           src="/logo-dark.svg"
           alt={siteConfig.name}
-          width={160}
+          width={81}
           height={36}
           className="h-9 w-auto object-contain"
         />
