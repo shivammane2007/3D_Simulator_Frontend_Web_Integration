@@ -104,7 +104,7 @@ function TestimonialCard({
 }) {
     return (
         <motion.div
-            className="bg-[var(--surface)] border border-black/10 dark:border-white/10 rounded-card p-6 flex flex-col hover:border-[var(--brand-green)]/40 transition-colors min-w-[300px] sm:min-w-0 shadow-level-1"
+            className="h-full bg-[var(--surface)] border border-black/10 dark:border-white/10 rounded-card p-6 flex flex-col hover:border-[var(--brand-green)]/40 transition-colors min-w-[300px] sm:min-w-0 shadow-level-1"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -116,7 +116,7 @@ function TestimonialCard({
                 &ldquo;{t.quote}&rdquo;
             </p>
 
-            <div className="border-t border-black/10 dark:border-white/10 pt-4 flex items-center gap-3">
+            <div className="border-t border-black/10 dark:border-white/10 pt-4 min-h-[76px] flex items-center gap-3">
                 <Avatar initials={t.initials} index={index} />
                 <div className="min-w-0 flex-1">
                     <p className="text-sm font-semibold text-[var(--text)] truncate">
@@ -231,10 +231,10 @@ export default function SurgeonTestimonials({
                 {/* Desktop grid / Mobile horizontal scroll */}
                 <div
                     ref={scrollRef}
-                    className="flex gap-6 overflow-x-auto snap-x snap-mandatory scrollbar-hide md:grid md:grid-cols-2 lg:grid-cols-4 md:overflow-visible max-w-6xl mx-auto pb-2"
+                    className="flex items-stretch gap-6 overflow-x-auto snap-x snap-mandatory scrollbar-hide md:grid md:grid-cols-2 lg:grid-cols-4 md:auto-rows-fr md:overflow-visible max-w-6xl mx-auto pb-2"
                 >
                     {TESTIMONIALS.map((t, i) => (
-                        <div key={t.name} className="snap-center shrink-0 w-[85vw] sm:w-[340px] md:w-auto">
+                        <div key={t.name} className="snap-center shrink-0 w-[85vw] sm:w-[340px] md:w-auto h-full">
                             <TestimonialCard t={t} index={i} />
                         </div>
                     ))}

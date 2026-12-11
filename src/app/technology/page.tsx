@@ -173,12 +173,12 @@ export default function TechnologyPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-stretch">
             {/* Interactive Image Slider */}
-            <div className="relative">
+            <div className="relative flex flex-col">
               <div
                 ref={containerRef}
-                className="relative w-full aspect-square max-w-md mx-auto rounded-card overflow-hidden shadow-level-2 border-4 border-[var(--surface-2)] cursor-ew-resize select-none bg-black/5"
+                className="relative w-full aspect-square lg:aspect-auto lg:h-full max-w-md lg:max-w-none mx-auto rounded-card overflow-hidden shadow-level-2 border-4 border-[var(--surface-2)] cursor-ew-resize select-none bg-black/5"
                 onMouseMove={handleMouseMove}
                 onTouchMove={handleTouchMove}
               >
@@ -187,7 +187,7 @@ export default function TechnologyPage() {
                   src="/wireframe_face.png"
                   alt="468-Point Neural Face Mesh"
                   fill
-                  sizes="(max-width: 768px) 100vw, 448px"
+                  sizes="(max-width: 1023px) 100vw, 560px"
                   className="object-cover"
                   priority
                   draggable={false}
@@ -202,7 +202,7 @@ export default function TechnologyPage() {
                     src="/realistic_face.png"
                     alt="Clinical Reality Face"
                     fill
-                    sizes="(max-width: 768px) 100vw, 448px"
+                    sizes="(max-width: 1023px) 100vw, 560px"
                     className="object-cover object-left"
                     priority
                     draggable={false}
@@ -224,7 +224,7 @@ export default function TechnologyPage() {
                 </div>
               </div>
 
-              <p className="text-center text-xs text-[var(--text-muted)] mt-4 italic">
+              <p className="text-center text-xs text-[var(--text-muted)] mt-4 italic lg:mt-3 lg:absolute lg:top-full lg:inset-x-0">
                 Drag slider to compare Neural Mesh vs. Clinical Reality
               </p>
             </div>

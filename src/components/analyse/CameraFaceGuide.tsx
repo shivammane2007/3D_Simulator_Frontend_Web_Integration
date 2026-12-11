@@ -19,12 +19,12 @@
  * the explicitly captured one.
  */
 
-import { useState, useRef, useCallback, useEffect } from "react";
+import { useState, useRef, useCallback, useEffect, useId } from "react";
 import { Camera, X, RotateCcw } from "lucide-react";
 import { GlassButton } from "@/components/ui/GlassButton";
 
 interface CameraFaceGuideProps {
-  onCapture: (img: HTMLImageElement, src: string) => void;
+  onCapture: (src: string, img: HTMLImageElement) => void;
   onClose: () => void;
   /** Whether the face guide should use the wider acne framing (default true). */
   variant?: "acne" | "portrait";
@@ -35,6 +35,8 @@ export default function CameraFaceGuide({
   onClose,
   variant = "acne",
 }: CameraFaceGuideProps) {
+  const rawMaskId = useId();
+  const maskId = `face-guide-mask-${rawMaskId.replace(/:/g, "")}`;
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
@@ -45,11 +47,22 @@ export default function CameraFaceGuide({
   const [capturing, setCapturing] = useState(false);
 
   useEffect(() => {
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [onClose]);
+
+  useEffect(() => {
     let cancelled = false;
 
     async function init() {
-      setError(null);
-      setReady(false);
       if (streamRef.current) {
         streamRef.current.getTracks().forEach((t) => t.stop());
       }
@@ -70,10 +83,14 @@ export default function CameraFaceGuide({
         if (videoRef.current) {
           videoRef.current.srcObject = s;
           await videoRef.current.play();
-          if (!cancelled) setReady(true);
+          if (!cancelled) {
+            setError(null);
+            setReady(true);
+          }
         }
       } catch {
         if (!cancelled) {
+          setReady(false);
           setError(
             "Camera access was denied or unavailable. Please use the upload option instead."
           );
@@ -87,11 +104,14 @@ export default function CameraFaceGuide({
       cancelled = true;
       if (streamRef.current) {
         streamRef.current.getTracks().forEach((t) => t.stop());
+        streamRef.current = null;
       }
     };
   }, [facingMode]);
 
   const handleFlip = useCallback(() => {
+    setError(null);
+    setReady(false);
     setFacingMode((prev) => (prev === "user" ? "environment" : "user"));
   }, []);
 
@@ -102,8 +122,8 @@ export default function CameraFaceGuide({
 
     setCapturing(true);
     // Set canvas to match video dimensions
-    canvas.width = video.videoWidth;
-    canvas.height = video.videoHeight;
+    canvas.width = video.videoWidth || 1280;
+    canvas.height = video.videoHeight || 720;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
@@ -119,7 +139,7 @@ export default function CameraFaceGuide({
     img.crossOrigin = "anonymous";
     img.onload = () => {
       setCapturing(false);
-      onCapture(img, dataUrl);
+      onCapture(dataUrl, img);
     };
     img.onerror = () => {
       setCapturing(false);
@@ -129,32 +149,33 @@ export default function CameraFaceGuide({
   }, [ready, facingMode, onCapture]);
 
   return (
-    <div className="fixed inset-0 z-50 bg-black flex flex-col" role="dialog" aria-label="Camera capture with face guide">
+    <div
+      className="fixed inset-0 z-[120] h-dvh bg-black flex flex-col select-none"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Camera capture with face guide"
+    >
       {/* Header */}
-      <div className="flex items-center justify-between px-4 py-3 bg-black/90">
-        <GlassButton
+      <div className="flex items-center justify-between px-4 sm:px-6 pt-[max(0.5rem,env(safe-area-inset-top))] pb-2 bg-black">
+        <button
           type="button"
-          variant="panelOutline"
-          size="icon"
           onClick={onClose}
-          className="-ml-2 text-white/85 hover:text-white"
+          className="min-w-[44px] min-h-[44px] -ml-2 inline-flex items-center justify-center rounded-full text-white/85 hover:text-white hover:bg-white/10 active:scale-95 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
           aria-label="Close camera"
         >
           <X className="w-6 h-6" />
-        </GlassButton>
-        <p className="text-xs text-white/60 font-medium">
+        </button>
+        <p className="text-xs sm:text-[13px] text-white/75 font-medium tracking-tight text-center">
           Position your face within the guide
         </p>
-        <GlassButton
+        <button
           type="button"
-          variant="panelOutline"
-          size="icon"
           onClick={handleFlip}
-          className="-mr-2 text-white/85 hover:text-white"
+          className="min-w-[44px] min-h-[44px] -mr-2 inline-flex items-center justify-center rounded-full text-white/85 hover:text-white hover:bg-white/10 active:scale-95 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
           aria-label="Flip camera"
         >
           <RotateCcw className="w-5 h-5" />
-        </GlassButton>
+        </button>
       </div>
 
       {/* Camera view */}
@@ -164,7 +185,7 @@ export default function CameraFaceGuide({
             <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center">
               <Camera className="w-6 h-6 text-white/40" />
             </div>
-            <p className="text-sm text-white/60 text-center">{error}</p>
+            <p className="text-sm text-white/70 text-center max-w-sm">{error}</p>
             <GlassButton
               type="button"
               variant="panelOutline"
@@ -185,6 +206,11 @@ export default function CameraFaceGuide({
               className="absolute inset-0 w-full h-full object-cover"
               style={facingMode === "user" ? { transform: "scaleX(-1)" } : undefined}
             />
+            {!ready && (
+              <div className="absolute inset-0 flex items-center justify-center bg-black/40 pointer-events-none">
+                <div className="w-7 h-7 border-2 border-white/80 border-t-transparent rounded-full animate-spin" />
+              </div>
+            )}
             {/* Face guide overlay */}
             <svg
               className="absolute inset-0 w-full h-full pointer-events-none"
@@ -193,44 +219,51 @@ export default function CameraFaceGuide({
             >
               {/* Dimmed background outside the guide */}
               <defs>
-                <mask id="faceGuideMask">
+                <mask id={maskId}>
                   <rect x="0" y="0" width="100" height="100" fill="white" />
                   <ellipse cx="50" cy={variant === "acne" ? "48" : "48"} rx="28" ry="36" fill="black" />
                 </mask>
               </defs>
               <rect
-                x="0" y="0" width="100" height="100"
+                x="0"
+                y="0"
+                width="100"
+                height="100"
                 fill="rgba(0,0,0,0.45)"
-                mask="url(#faceGuideMask)"
+                mask={`url(#${maskId})`}
               />
               {/* Guide oval */}
               <ellipse
-                cx="50" cy={variant === "acne" ? "48" : "48"}
-                rx="28" ry="36"
+                cx="50"
+                cy={variant === "acne" ? "48" : "48"}
+                rx="28"
+                ry="36"
                 fill="none"
                 stroke="white"
-                strokeWidth="0.3"
+                strokeWidth="0.32"
                 strokeDasharray="2,1.5"
-                opacity="0.7"
+                opacity="0.78"
               />
               {/* Corner markers */}
               {[
-                { x: 22, y: 12 }, { x: 78, y: 12 },
-                { x: 22, y: 84 }, { x: 78, y: 84 },
+                { x: 22, y: 12, dx: 3, dy: 3 },
+                { x: 78, y: 12, dx: -3, dy: 3 },
+                { x: 22, y: 84, dx: 3, dy: -3 },
+                { x: 78, y: 84, dx: -3, dy: -3 },
               ].map((p, i) => (
                 <g key={i} stroke="white" strokeWidth="0.4" opacity="0.6">
-                  <line x1={p.x} y1={p.y} x2={p.x + 3} y2={p.y} />
-                  <line x1={p.x} y1={p.y} x2={p.x} y2={p.y + 3} />
+                  <line x1={p.x} y1={p.y} x2={p.x + p.dx} y2={p.y} />
+                  <line x1={p.x} y1={p.y} x2={p.x} y2={p.y + p.dy} />
                 </g>
               ))}
               {/* Center crosshair (subtle) */}
-              <line x1="48" y1="48" x2="52" y2="48" stroke="white" strokeWidth="0.15" opacity="0.3" />
-              <line x1="50" y1="46" x2="50" y2="50" stroke="white" strokeWidth="0.15" opacity="0.3" />
+              <line x1="48" y1="48" x2="52" y2="48" stroke="white" strokeWidth="0.18" opacity="0.45" />
+              <line x1="50" y1="46" x2="50" y2="50" stroke="white" strokeWidth="0.18" opacity="0.45" />
             </svg>
             {/* Guidance text */}
             {ready && (
-              <div className="absolute bottom-6 left-0 right-0 text-center">
-                <p className="text-white/50 text-[11px]">
+              <div className="absolute bottom-4 left-0 right-0 px-4 text-center pointer-events-none">
+                <p className="text-white/75 text-[11px] sm:text-xs font-medium drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]">
                   Face should fill the oval · natural light · no filters
                 </p>
               </div>
@@ -242,19 +275,19 @@ export default function CameraFaceGuide({
       </div>
 
       {/* Capture button */}
-      {ready && !error && (
-        <div className="flex items-center justify-center py-6 bg-black">
+      {!error && (
+        <div className="flex items-center justify-center py-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] bg-black">
           <button
             type="button"
             onClick={handleCapture}
-            disabled={capturing}
-            className="w-18 h-18 rounded-full border-4 border-white relative flex items-center justify-center transition-transform hover:scale-105 active:scale-95 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/50"
+            disabled={!ready || capturing}
+            className="w-[70px] h-[70px] rounded-full border-[3.5px] border-white relative flex items-center justify-center transition-transform hover:scale-105 active:scale-95 disabled:opacity-40 cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/50"
             aria-label="Capture photo"
           >
-            <div className="w-14 h-14 rounded-full bg-white" />
+            <div className="w-[54px] h-[54px] rounded-full bg-white" />
             {capturing && (
               <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                <div className="w-5 h-5 border-2 border-[var(--brand-green)] border-t-transparent rounded-full animate-spin" />
               </div>
             )}
           </button>

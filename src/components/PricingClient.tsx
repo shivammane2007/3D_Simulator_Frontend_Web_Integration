@@ -297,8 +297,8 @@ export default function PricingClient({
 
             {/* Surgeon Pricing Cards — Unified Card Style */}
             <MarketingSection variant="white" className="!pt-6 !pb-12" noFade>
-                <div className="max-w-3xl mx-auto grid md:grid-cols-2 gap-6 items-start">
-                    <div data-testid="pricing-card-annual" className="rounded-card bg-[var(--brand-tint-subtle)] border-2 border-[var(--brand-green)] text-[var(--text)] p-7 shadow-md">
+                <div className="max-w-3xl mx-auto grid md:grid-cols-2 gap-6 items-stretch">
+                    <div data-testid="pricing-card-annual" className="flex flex-col h-full rounded-card bg-[var(--brand-tint-subtle)] border-2 border-[var(--brand-green)] text-[var(--text)] p-7 shadow-md">
                         {!isCohortFull && <p data-testid="founding-partner-badge" className="text-[13px] font-semibold text-[var(--brand-green)] mb-3">{t("foundingPartner.badgeLabel")}</p>}
                         <Sparkles className="w-8 h-8 text-[var(--brand-green)] mb-4" />
                         <h3 className="text-2xl font-medium font-headline text-[var(--text)] mb-2">{tb("annualSeatName")}</h3>
@@ -308,24 +308,28 @@ export default function PricingClient({
                         </p>
                         <p className="text-[13px] text-[var(--text-muted)] mb-4">{t("seat.priceNotice")}</p>
                         <p className="text-base text-[var(--text-muted)] mb-6">{tb("annualSeatProcedures")}</p>
-                        <GlassButton asChild variant="prominent" size="lg" fullWidth className="px-6">
-                            <Link href="/surgeon/settings#billing">
-                                {t("seat.viewPlan")} <ArrowRight className="w-4 h-4" />
-                            </Link>
-                        </GlassButton>
+                        <div className="mt-auto pt-2">
+                            <GlassButton asChild variant="prominent" size="lg" fullWidth className="px-6">
+                                <Link href="/surgeon/settings#billing">
+                                    {t("seat.viewPlan")} <ArrowRight className="w-4 h-4" />
+                                </Link>
+                            </GlassButton>
+                        </div>
                     </div>
-                    <div data-testid="pricing-card-clinic-setup" className="rounded-card bg-[var(--surface)] border border-black/10 dark:border-white/10 p-7 shadow-sm">
+                    <div data-testid="pricing-card-clinic-setup" className="flex flex-col h-full rounded-card bg-[var(--surface)] border border-black/10 dark:border-white/10 p-7 shadow-sm">
                         <Building2 className="w-8 h-8 text-[var(--brand-green)] mb-4" />
                         <h3 className="text-2xl font-medium font-headline text-[var(--text)] mb-2">{t("seat.clinicTitle")}</h3>
                         <p className="text-base text-[var(--text-muted)] mb-6 leading-relaxed">{t("seat.clinicDescription")}</p>
-                        <GlassButton asChild variant="prominent" size="lg" fullWidth className="px-6">
-                            <Link href="/clinic/onboard">
-                                {t("seat.setupClinic")} <ArrowRight className="w-4 h-4" />
-                            </Link>
-                        </GlassButton>
-                        <GlassButton asChild variant="soft" size="lg" fullWidth className="mt-3 px-6 text-center">
-                            <a href="mailto:partners@faceifylabs.com">{t("seat.contactSales")}</a>
-                        </GlassButton>
+                        <div className="mt-auto pt-2 space-y-3">
+                            <GlassButton asChild variant="prominent" size="lg" fullWidth className="px-6">
+                                <Link href="/clinic/onboard">
+                                    {t("seat.setupClinic")} <ArrowRight className="w-4 h-4" />
+                                </Link>
+                            </GlassButton>
+                            <GlassButton asChild variant="soft" size="lg" fullWidth className="px-6 text-center">
+                                <a href="mailto:partners@faceifylabs.com">{t("seat.contactSales")}</a>
+                            </GlassButton>
+                        </div>
                     </div>
                 </div>
 
@@ -362,7 +366,7 @@ export default function PricingClient({
                     />
                     <div
                         data-testid="add-ons-section"
-                        className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"
+                        className="grid sm:grid-cols-2 lg:grid-cols-3 auto-rows-fr gap-5"
                     >
                         {addOnMeta.map((addon, index) => {
                             const Icon = addon.icon;
@@ -376,14 +380,14 @@ export default function PricingClient({
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true }}
                                     transition={{ delay: index * 0.06, duration: 0.35 }}
-                                    className="bg-[var(--surface)] border border-black/10 dark:border-white/10 rounded-card p-6 hover:shadow-md transition-shadow"
+                                    className="flex flex-col h-full bg-[var(--surface)] border border-black/10 dark:border-white/10 rounded-card p-6 hover:shadow-md transition-shadow"
                                 >
-                                    <div className="w-10 h-10 rounded-min bg-[var(--surface-2)] flex items-center justify-center mb-3">
+                                    <div className="w-10 h-10 rounded-min bg-[var(--surface-2)] flex items-center justify-center mb-3 shrink-0">
                                         <Icon className="w-4.5 h-4.5 text-[var(--brand-green)]" />
                                     </div>
                                     <h4 className="text-base font-semibold text-[var(--text)] font-body mb-1.5">{name}</h4>
-                                    <p className="text-base text-[var(--text-muted)] font-body leading-relaxed mb-3">{description}</p>
-                                    <p className="text-[13px] text-[var(--text-muted)] font-body italic">{t("addOns.availabilityLabel")}: {inventory}</p>
+                                    <p className="text-base text-[var(--text-muted)] font-body leading-relaxed mb-3 flex-1">{description}</p>
+                                    <p className="mt-auto text-[13px] text-[var(--text-muted)] font-body italic">{t("addOns.availabilityLabel")}: {inventory}</p>
                                 </motion.div>
                             );
                         })}

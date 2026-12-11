@@ -13,6 +13,7 @@ interface PhotoUploadProps {
   isProcessing?: boolean;
   hint?: string;
   variant?: 'dark' | 'light';
+  size?: 'default' | 'lg';
 }
 
 export default function PhotoUpload({
@@ -20,8 +21,9 @@ export default function PhotoUpload({
   onError,
   maxSizeMB = 10,
   isProcessing = false,
-  variant = 'light',
+  size = 'default',
 }: PhotoUploadProps) {
+  const isLarge = size === 'lg';
   const [consentChecked, setConsentChecked] = useState(true);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const cameraInputRef = useRef<HTMLInputElement>(null);
@@ -64,16 +66,22 @@ export default function PhotoUpload({
   };
 
   return (
-    <div className="w-full max-w-xl mx-auto">
+    <div className={`w-full mx-auto ${isLarge ? 'max-w-3xl' : 'max-w-xl'}`}>
       {/* DPDP Act 2023 Consent Checkbox */}
-      <label className="flex items-start gap-3 cursor-pointer select-none mb-6 text-left">
+      <label className="flex items-start gap-3.5 cursor-pointer select-none mb-6 text-left">
         <input
           type="checkbox"
           checked={consentChecked}
           onChange={(e) => setConsentChecked(e.target.checked)}
-          className="mt-1 h-4 w-4 rounded-min border-black/20 dark:border-white/25 accent-[var(--brand-green)] shrink-0 cursor-pointer"
+          className={`mt-1 rounded-min border-black/20 dark:border-white/25 accent-[var(--brand-green)] shrink-0 cursor-pointer ${
+            isLarge ? 'h-5 w-5' : 'h-4 w-4'
+          }`}
         />
-        <span className="text-[var(--text-muted)] text-xs leading-relaxed font-normal font-sans">
+        <span
+          className={`text-[var(--text-muted)] leading-relaxed font-normal font-sans ${
+            isLarge ? 'text-sm sm:text-[15px]' : 'text-xs'
+          }`}
+        >
           I consent to Faceify processing my facial photograph as sensitive personal data under the{' '}
           <Link
             href={routes.privacy || '/privacy'}
@@ -93,7 +101,9 @@ export default function PhotoUpload({
         onClick={() => consentChecked && !isProcessing && fileInputRef.current?.click()}
         onDrop={handleDrop}
         onDragOver={(e) => e.preventDefault()}
-        className={`relative w-full border-2 border-dashed rounded-panel p-8 sm:p-12 text-center transition-all bg-[var(--surface)] shadow-sm overflow-hidden ${
+        className={`relative w-full border-2 border-dashed rounded-panel text-center transition-all bg-[var(--surface)] shadow-sm overflow-hidden ${
+          isLarge ? 'p-10 sm:p-14' : 'p-8 sm:p-12'
+        } ${
           !consentChecked || isProcessing
             ? 'opacity-60 cursor-not-allowed border-black/10 dark:border-white/10'
             : 'cursor-pointer border-[var(--disabled-bg)] dark:border-white/15 hover:border-[var(--brand-green)] hover:bg-[var(--surface-2)]'
@@ -127,35 +137,57 @@ export default function PhotoUpload({
           onChange={handleFileInput}
         />
 
-        <div className="w-14 h-14 mx-auto mb-4 rounded-min bg-[var(--surface-2)] flex items-center justify-center text-[var(--brand-green)]">
-          <Upload className="w-6 h-6" />
+        <div
+          className={`mx-auto mb-5 rounded-min bg-[var(--surface-2)] flex items-center justify-center text-[var(--brand-green)] ${
+            isLarge ? 'w-16 h-16' : 'w-14 h-14'
+          }`}
+        >
+          <Upload className={isLarge ? 'w-7 h-7' : 'w-6 h-6'} />
         </div>
 
-        <p className="text-base font-bold text-[var(--text)] mb-1 font-sans">
+        <p
+          className={`font-bold text-[var(--text)] mb-2 font-sans ${
+            isLarge ? 'text-xl sm:text-2xl' : 'text-base'
+          }`}
+        >
           Upload your photo
         </p>
-        <p className="text-xs text-[var(--text-muted)] mb-1 font-sans">
+        <p
+          className={`text-[var(--text-muted)] mb-1 font-sans ${
+            isLarge ? 'text-sm sm:text-[15px]' : 'text-xs'
+          }`}
+        >
           .JPG, .PNG, or WebP; max {maxSizeMB} MB
         </p>
-        <p className="text-xs text-[var(--text-muted)] mb-2 font-sans">
+        <p
+          className={`text-[var(--text-muted)] mb-2.5 font-sans ${
+            isLarge ? 'text-sm sm:text-[15px]' : 'text-xs'
+          }`}
+        >
           Min 400x400px, front-facing, good lighting
         </p>
-        <p className="text-xs text-[var(--brand-green)] font-medium mb-6 font-sans">
+        <p
+          className={`text-[var(--brand-green)] font-medium mb-7 font-sans ${
+            isLarge ? 'text-sm sm:text-[15px]' : 'text-xs'
+          }`}
+        >
           Photos processed in your browser. Nothing uploaded.
         </p>
 
         <GlassButton
           type="button"
           variant="prominent"
-          size="md"
+          size={isLarge ? 'lg' : 'md'}
           disabled={!consentChecked || isProcessing}
           onClick={(e) => {
             e.stopPropagation();
             cameraInputRef.current?.click();
           }}
-          className="px-7 py-3 text-xs font-semibold font-sans"
+          className={`font-semibold font-sans ${
+            isLarge ? 'px-8 text-[15px] sm:text-base' : 'px-7 py-3 text-xs'
+          }`}
         >
-          <Camera className="w-4 h-4" />
+          <Camera className={isLarge ? 'w-5 h-5' : 'w-4 h-4'} />
           <span>Take Photo</span>
         </GlassButton>
       </div>

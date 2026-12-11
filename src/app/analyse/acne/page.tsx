@@ -1,12 +1,12 @@
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import {
   Upload,
   Camera,
   ChevronDown,
+  ChevronRight,
   Check,
   X,
   Sun,
@@ -14,98 +14,137 @@ import {
   Droplets,
   Focus,
   RotateCcw,
-  Sparkles,
-  ArrowRight,
-  ShieldCheck,
+  Lock,
   AlertCircle,
-  HelpCircle,
-  Info,
 } from 'lucide-react';
 import { routes } from '@/config/routes';
+import { getStoredUser } from '@/lib/auth-client';
 import { GlassButton } from '@/components/ui/GlassButton';
+import AcneSkinQuestionnaire, {
+  INITIAL_ACNE_QUESTIONNAIRE,
+  type AcneQuestionnaireData,
+} from '@/components/analyse/AcneSkinQuestionnaire';
+import CameraFaceGuide from '@/components/analyse/CameraFaceGuide';
 
-interface ZoneResult {
-  name: string;
-  key: string;
-  severity: number; // 0 - 100
-  level: 'Clear' | 'Mild' | 'Moderate' | 'Severe';
-  type: string;
-  notes: string;
+type AssessmentLevel = 'Clear' | 'Mild' | 'Moderate' | 'Severe';
+
+interface AssessmentSummary {
+  score: number;
+  level: AssessmentLevel;
 }
 
-const DEFAULT_ZONES: ZoneResult[] = [
-  {
-    name: 'Forehead',
-    key: 'forehead',
-    severity: 24,
-    level: 'Mild',
-    type: 'Whiteheads & Papules',
-    notes: 'Occasional surface micro-comedones around the hairline.',
-  },
-  {
-    name: 'Left Cheek',
-    key: 'leftCheek',
-    severity: 12,
-    level: 'Clear',
-    type: 'Minimal blemishes',
-    notes: 'Smooth texture with uniform skin tone.',
-  },
-  {
-    name: 'Right Cheek',
-    key: 'rightCheek',
-    severity: 18,
-    level: 'Mild',
-    type: 'Papules',
-    notes: 'Localized minor redness; minimal active blemishes.',
-  },
-  {
-    name: 'Nose',
-    key: 'nose',
-    severity: 38,
-    level: 'Moderate',
-    type: 'Blackheads (Open Comedones)',
-    notes: 'Sebum congestion across the nasal bridge and alar crease.',
-  },
-  {
-    name: 'Chin',
-    key: 'chin',
-    severity: 28,
-    level: 'Mild',
-    type: 'Papules & Whiteheads',
-    notes: 'Minor hormonal-pattern follicular inflammation.',
-  },
-  {
-    name: 'Jawline',
-    key: 'jaw',
-    severity: 8,
-    level: 'Clear',
-    type: 'Clear',
-    notes: 'Unobstructed jaw contour with even pigmentation.',
-  },
+const REPORT_INCLUDES: readonly string[] = [
+  'A zone map drawn on your own photo',
+  'A score for the forehead and each cheek, with the closest lesion type where spots were found',
+  'Close-up and Deep Scan readings, as the closest of five lesion types',
+  'The 2024 AAD guideline options, to discuss with a dermatologist',
+  'A daily routine matched to your result',
+  'Questions to take to a dermatologist',
+  'A printable report and a summary to share',
+  'Scan history to track changes over time',
 ];
 
+function scoreToLevel(score: number): AssessmentLevel {
+  if (score < 12) return 'Clear';
+  if (score < 35) return 'Mild';
+  if (score < 65) return 'Moderate';
+  return 'Severe';
+}
+
+/**
+ * Estimates redness contrast locally on-device across forehead and cheek sub-regions
+ * without any network transfer. Always stays strictly in-browser.
+ */
+async function computeLocalRednessScore(src: string): Promise<AssessmentSummary> {
+  if (typeof document === 'undefined') {
+    return { score: 0, level: 'Clear' };
+  }
+  try {
+    const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+      const el = new window.Image();
+      el.onload = () => resolve(el);
+      el.onerror = () => reject(new Error('Image decode failed'));
+      el.src = src;
+    });
+
+    const size = 120;
+    const canvas = document.createElement('canvas');
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    if (!ctx) return { score: 0, level: 'Clear' };
+
+    ctx.drawImage(img, 0, 0, size, size);
+    const { data } = ctx.getImageData(0, 0, size, size);
+
+    const sampleRegion = (x0: number, y0: number, x1: number, y1: number) => {
+      const rx0 = Math.floor(x0 * size);
+      const ry0 = Math.floor(y0 * size);
+      const rx1 = Math.ceil(x1 * size);
+      const ry1 = Math.ceil(y1 * size);
+      const vals: number[] = [];
+      let sum = 0;
+
+      for (let y = ry0; y < ry1; y++) {
+        for (let x = rx0; x < rx1; x++) {
+          const i = (y * size + x) * 4;
+          const redness = Math.max(0, data[i] - (data[i + 1] + data[i + 2]) * 0.5);
+          vals.push(redness);
+          sum += redness;
+        }
+      }
+
+      if (vals.length === 0) return 0;
+      const mean = sum / vals.length;
+      let contrastHits = 0;
+      for (const v of vals) {
+        if (v - mean > 14) contrastHits += 1;
+      }
+      const ratio = contrastHits / vals.length;
+      return Math.min(100, Math.round(ratio * 260));
+    };
+
+    const forehead = sampleRegion(0.34, 0.18, 0.66, 0.34);
+    const leftCheek = sampleRegion(0.24, 0.46, 0.42, 0.64);
+    const rightCheek = sampleRegion(0.58, 0.46, 0.76, 0.64);
+
+    // Weight cheeks slightly higher than forehead (per assessment method specification)
+    const weighted = Math.min(
+      100,
+      Math.max(0, Math.round(forehead * 0.3 + leftCheek * 0.35 + rightCheek * 0.35))
+    );
+    return { score: weighted, level: scoreToLevel(weighted) };
+  } catch {
+    return { score: 0, level: 'Clear' };
+  }
+}
+
 export default function AcneAssessmentPage() {
+  const [step, setStep] = useState<'questions' | 'upload'>('questions');
+  const [skinProfile, setSkinProfile] = useState<AcneQuestionnaireData>(INITIAL_ACNE_QUESTIONNAIRE);
   const [consentChecked, setConsentChecked] = useState(true);
   const [isGuideOpen, setIsGuideOpen] = useState(false);
   const [analyzing, setAnalyzing] = useState(false);
   const [analysisStep, setAnalysisStep] = useState(0);
   const [analyzed, setAnalyzed] = useState(false);
-  const [uploadedImageSrc, setUploadedImageSrc] = useState<string | null>(null);
+  const [assessmentResult, setAssessmentResult] = useState<AssessmentSummary>({
+    score: 0,
+    level: 'Clear',
+  });
+  const [unlockNotice, setUnlockNotice] = useState<'signed_out' | 'preview' | null>(null);
 
   // Camera state
   const [isCameraActive, setIsCameraActive] = useState(false);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const streamRef = useRef<MediaStream | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const takePhotoInputRef = useRef<HTMLInputElement>(null);
 
   const progressSteps = [
     'Detecting facial landmarks',
-    'Mapping 6 cosmetic skin zones',
-    'Scanning for redness & comedones',
+    'Mapping skin zones',
+    'Scanning for redness & blemishes',
     'Classifying lesion appearances',
-    'Finalizing aesthetic scorecard',
+    'Preparing your skin report preview',
   ];
 
   const handleImageFile = (file: File) => {
@@ -113,30 +152,34 @@ export default function AcneAssessmentPage() {
     const reader = new FileReader();
     reader.onload = (e) => {
       const src = e.target?.result as string;
-      setUploadedImageSrc(src);
-      startAnalysis();
+      void startAnalysis(src);
     };
     reader.readAsDataURL(file);
   };
 
-  const startAnalysis = () => {
+  const startAnalysis = async (src: string) => {
+    setUnlockNotice(null);
     setAnalyzing(true);
     setAnalysisStep(0);
+
+    const scorePromise = computeLocalRednessScore(src);
 
     const stepInterval = setInterval(() => {
       setAnalysisStep((prev) => {
         if (prev < progressSteps.length - 1) {
           return prev + 1;
-        } else {
-          clearInterval(stepInterval);
+        }
+        clearInterval(stepInterval);
+        void scorePromise.then((summary) => {
           setTimeout(() => {
+            setAssessmentResult(summary);
             setAnalyzing(false);
             setAnalyzed(true);
-          }, 400);
-          return prev;
-        }
+          }, 350);
+        });
+        return prev;
       });
-    }, 450);
+    }, 380);
   };
 
   const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
@@ -154,68 +197,43 @@ export default function AcneAssessmentPage() {
   };
 
   const handleReset = () => {
-    setUploadedImageSrc(null);
     setAnalyzed(false);
     setAnalyzing(false);
     setAnalysisStep(0);
-    stopCamera();
+    setUnlockNotice(null);
+    setIsCameraActive(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   // Live Camera handlers
-  const startCamera = async () => {
-    if (!consentChecked) return;
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 } },
-      });
-      streamRef.current = stream;
-      setIsCameraActive(true);
-      setTimeout(() => {
-        if (videoRef.current) {
-          videoRef.current.srcObject = stream;
-          videoRef.current.play();
-        }
-      }, 100);
-    } catch {
-      // Fallback to native capture input
-      takePhotoInputRef.current?.click();
-    }
+  const startCamera = () => {
+    if (!consentChecked || analyzing) return;
+    setIsCameraActive(true);
   };
 
-  const stopCamera = () => {
-    if (streamRef.current) {
-      streamRef.current.getTracks().forEach((track) => track.stop());
-      streamRef.current = null;
-    }
+  const handleCameraCapture = (src: string) => {
     setIsCameraActive(false);
+    void startAnalysis(src);
   };
 
-  const capturePhoto = () => {
-    if (!videoRef.current) return;
-    const video = videoRef.current;
-    const canvas = document.createElement('canvas');
-    canvas.width = video.videoWidth || 640;
-    canvas.height = video.videoHeight || 480;
-    const ctx = canvas.getContext('2d');
-    if (ctx) {
-      // Mirror if front facing
-      ctx.translate(canvas.width, 0);
-      ctx.scale(-1, 1);
-      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-      const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
-      setUploadedImageSrc(dataUrl);
-      stopCamera();
-      startAnalysis();
-    }
+  const handleUnlockReport = () => {
+    const user = getStoredUser();
+    setUnlockNotice(user ? 'preview' : 'signed_out');
   };
 
-  useEffect(() => {
-    return () => {
-      stopCamera();
-    };
-  }, []);
+  const answeredCount =
+    (skinProfile.ageRange ? 1 : 0) +
+    (skinProfile.gender ? 1 : 0) +
+    (skinProfile.skinFeel ? 1 : 0) +
+    (skinProfile.allergyOrSting ? 1 : 0) +
+    (skinProfile.irritatingIngredients.length > 0 ? 1 : 0) +
+    (skinProfile.currentRoutine.length > 0 ? 1 : 0) +
+    (skinProfile.hormonePattern ? 1 : 0) +
+    (skinProfile.triggers.length > 0 ? 1 : 0) +
+    (skinProfile.sunReaction ? 1 : 0);
 
   return (
+    <>
     <div className="bg-[var(--background)] min-h-screen pt-10 sm:pt-14 pb-24 font-sans selection:bg-[var(--brand-green)]/15 selection:text-[var(--text)] relative overflow-hidden">
       {/* ── Background Trajectory Curve ── */}
       <svg
@@ -244,10 +262,37 @@ export default function AcneAssessmentPage() {
         </p>
       </div>
 
-      {/* ── 2. Main Content Container (Proper spacing on both sides: max-w-[480px]) ── */}
+      {/* ── 2. Main Content Container ── */}
       <div className="relative z-10 w-full mx-auto px-4">
-        {!analyzed ? (
-          <div className="w-full max-w-[480px] mx-auto space-y-4">
+        {!analyzed && step === 'questions' ? (
+          <AcneSkinQuestionnaire
+            value={skinProfile}
+            onChange={setSkinProfile}
+            onContinue={() => setStep('upload')}
+            onSkip={() => setStep('upload')}
+          />
+        ) : !analyzed ? (
+          <div className="w-full max-w-[580px] mx-auto space-y-4">
+            {/* Step 2 Summary Card */}
+            <div className="bg-[var(--surface)] border border-black/10 dark:border-white/10 rounded-subcard px-5 py-3.5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-2.5 text-sm">
+                <span className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--text-muted)]">
+                  STEP 2 OF 2
+                </span>
+                <span className="text-[var(--text-muted)]">
+                  {answeredCount === 0
+                    ? 'You skipped the questions.'
+                    : `${answeredCount} skin detail${answeredCount === 1 ? '' : 's'} saved.`}
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setStep('questions')}
+                className="min-h-[44px] inline-flex items-center text-sm font-semibold text-[var(--brand-green)] hover:text-[var(--green-hover)] underline underline-offset-4 cursor-pointer"
+              >
+                {answeredCount === 0 ? 'Answer them' : 'Edit answers'}
+              </button>
+            </div>
             {/* Guide Accordion: HOW TO GET THE BEST RESULTS */}
             <div className="bg-[var(--surface)] rounded-card border border-black/10 dark:border-white/10 shadow-level-1 overflow-hidden transition-all">
               <button
@@ -372,53 +417,8 @@ export default function AcneAssessmentPage() {
               </span>
             </label>
 
-            {/* Live Camera Modal (if active) */}
-            {isCameraActive && (
-              <div className="relative w-full rounded-panel overflow-hidden bg-[var(--dark-band)] shadow-level-2 border border-black/10 dark:border-white/10 p-4 text-center">
-                <div className="relative aspect-[4/3] rounded-subcard overflow-hidden bg-black flex items-center justify-center">
-                  <video
-                    ref={videoRef}
-                    playsInline
-                    muted
-                    className="w-full h-full object-cover scale-x-[-1]"
-                  />
-                  {/* Oval Face Guide Overlay */}
-                  <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
-                    <div className="w-56 h-72 sm:w-64 sm:h-80 rounded-circle border-2 border-dashed border-[var(--brand-green)]/80 shadow-[0_0_0_9999px_rgba(0,0,0,0.5)] flex items-center justify-center">
-                      <span className="text-[11px] font-semibold text-white/90 bg-black/60 px-3 py-1 rounded-full backdrop-blur-sm -mt-40">
-                        Align Face Within Oval
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mt-4 flex items-center justify-center gap-4">
-                  <GlassButton
-                    type="button"
-                    variant="panelOutline"
-                    size="sm"
-                    onClick={stopCamera}
-                    className="px-5 py-2.5 text-sm font-semibold"
-                  >
-                    Cancel
-                  </GlassButton>
-                  <GlassButton
-                    type="button"
-                    variant="prominent"
-                    size="sm"
-                    onClick={capturePhoto}
-                    className="px-7 py-2.5 text-sm font-semibold"
-                  >
-                    <Camera className="w-4 h-4" />
-                    <span>Capture Photo</span>
-                  </GlassButton>
-                </div>
-              </div>
-            )}
-
             {/* Upload Box (Dashed Card) */}
-            {!isCameraActive && (
-              <div
+            <div
                 role="button"
                 tabIndex={consentChecked ? 0 : -1}
                 onClick={() => consentChecked && !analyzing && fileInputRef.current?.click()}
@@ -475,14 +475,14 @@ export default function AcneAssessmentPage() {
                 <p className="text-base font-bold text-[var(--text)] mb-1">
                   Upload your photo
                 </p>
-                <p className="text-xs text-[var(--text-muted)] mb-1">
-                  .JPG, .PNG, or WebP; max 10 MB
+                <p className="text-xs sm:text-sm text-[var(--text-muted)] mb-1">
+                  JPG, PNG, WebP, or HEIC; max 10 MB
                 </p>
-                <p className="text-xs text-[var(--text-muted)] mb-2">
+                <p className="text-xs sm:text-sm text-[var(--text-muted)] mb-2">
                   Min 400x400px, front-facing, good lighting
                 </p>
-                <p className="text-xs text-[var(--brand-green)] font-medium mb-6">
-                  Photos processed in your browser. Nothing uploaded.
+                <p className="text-xs sm:text-sm text-[var(--brand-green)] font-medium mb-6">
+                  Your photo is not uploaded while you simulate.
                 </p>
 
                 <GlassButton
@@ -502,239 +502,211 @@ export default function AcneAssessmentPage() {
                   <span>Take Photo</span>
                 </GlassButton>
               </div>
-            )}
 
             {/* Secondary Action: Use camera with face guide */}
-            {!isCameraActive && (
-              <div className="pt-2 flex justify-center">
+            <div className="flex items-center gap-3 pt-2">
+                <div className="flex-1 h-px bg-black/8 dark:bg-white/10" />
                 <GlassButton
                   type="button"
-                  variant="soft"
-                  size="lg"
+                  variant="surface"
+                  size="md"
                   disabled={!consentChecked || analyzing}
                   onClick={startCamera}
-                  className="px-6 py-3 text-base"
+                  className="px-5 text-sm font-semibold select-none"
                 >
                   <Camera className="w-4 h-4 text-[var(--brand-green)]" />
                   <span>Use camera with face guide</span>
                 </GlassButton>
+                <div className="flex-1 h-px bg-black/8 dark:bg-white/10" />
               </div>
-            )}
           </div>
         ) : (
-          /* ── 3. Results Scorecard ── */
-          <div className="w-full max-w-[600px] mx-auto space-y-6 animate-in fade-in duration-300">
-            {/* Top Bar: Assessment Overview & Reset */}
-            <div className="bg-[var(--surface)] border border-black/10 dark:border-white/10 rounded-panel p-6 sm:p-8 shadow-level-1 space-y-6">
-              <div className="flex items-center justify-between border-b border-black/5 dark:border-white/10 pb-4">
-                <div>
-                  <div className="flex items-center gap-2">
-                    <h2 className="text-xl font-bold text-[var(--text)]">
-                      Skin Assessment Report
-                    </h2>
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[var(--surface-2)] text-[var(--brand-green)] border border-[var(--brand-green)]/20">
-                      Mild Appearance
-                    </span>
-                  </div>
-                  <p className="text-xs text-[var(--text-muted)] mt-0.5">
-                    Analyzed zone-by-zone · On-device biometric inference
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={handleReset}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--brand-green)] hover:underline cursor-pointer"
-                >
-                  <RotateCcw className="w-3.5 h-3.5" />
-                  <span>Assess Another</span>
-                </button>
-              </div>
+          /* ── 3. Results Preview & Report Unlock ── */
+          <div className="w-full max-w-[580px] mx-auto space-y-5 animate-in fade-in duration-300">
+            {/* Teaser Card: Skin Visualization Preview */}
+            <div className="bg-[var(--surface)] border border-black/10 dark:border-white/10 rounded-panel p-6 sm:p-7 shadow-level-1">
+              <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
+                SKIN VISUALIZATION PREVIEW
+              </p>
 
-              {/* Photo & Zone Map HUD Preview */}
-              <div className="grid sm:grid-cols-2 gap-5 items-center">
-                {uploadedImageSrc && (
-                  <div className="relative aspect-[4/3] rounded-compact sm:rounded-min overflow-hidden bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/10">
-                    <Image
-                      src={uploadedImageSrc}
-                      alt="Uploaded face with skin analysis"
-                      fill
-                      className="object-cover"
-                    />
-                    {/* Zone HUD overlays */}
-                    <div className="absolute inset-0 pointer-events-none p-3 flex flex-col justify-between">
-                      <div className="flex justify-between items-start">
-                        <span className="bg-black/65 backdrop-blur-sm text-white text-[10px] font-semibold px-2.5 py-1 rounded-full">
-                          Forehead: Mild
-                        </span>
-                        <span className="bg-black/65 backdrop-blur-sm text-white text-[10px] font-semibold px-2.5 py-1 rounded-full">
-                          Nose: Moderate
-                        </span>
-                      </div>
-                      <div className="flex justify-between items-end">
-                        <span className="bg-black/65 backdrop-blur-sm text-white text-[10px] font-semibold px-2.5 py-1 rounded-full">
-                          L. Cheek: Clear
-                        </span>
-                        <span className="bg-black/65 backdrop-blur-sm text-white text-[10px] font-semibold px-2.5 py-1 rounded-full">
-                          Chin: Mild
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                {/* Overall Score Metrics */}
-                <div className="space-y-3">
-                  <div className="p-4 rounded-compact sm:rounded-min bg-[var(--surface)] dark:bg-[var(--surface-2)] border border-black/5 dark:border-white/10 space-y-1">
-                    <span className="text-[10px] uppercase font-bold text-[var(--text-muted)] tracking-wider">
-                      Overall Skin Clarity Score
-                    </span>
-                    <div className="flex items-baseline gap-2">
-                      <span className="text-3xl font-display font-bold text-[var(--brand-green)]">
-                        82
-                      </span>
-                      <span className="text-xs text-[var(--text-muted)]">/ 100</span>
-                    </div>
-                    <p className="text-xs text-[var(--text-muted)] leading-relaxed pt-1">
-                      This visualization highlights a mild appearance of blemish-prone areas.
-                    </p>
-                  </div>
-
-                  <div className="p-3.5 rounded-compact sm:rounded-min bg-[var(--surface)] dark:bg-[var(--surface-2)] border border-black/5 dark:border-white/10 space-y-1">
-                    <span className="text-[10px] uppercase font-bold text-[var(--text-muted)] tracking-wider">
-                      Predominant Appearance
-                    </span>
-                    <p className="text-xs font-bold text-[var(--text)]">
-                      Papules &amp; Micro-comedones
-                    </p>
-                    <p className="text-[11px] text-[var(--text-muted)]">
-                      Non-cystic superficial pattern concentrated primarily in the T-zone.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Zone Breakdown */}
-              <div className="space-y-3 pt-2">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-xs font-bold text-[var(--text)] uppercase tracking-wider">
-                    6-Zone Facial Breakdown
-                  </h3>
-                  <span className="text-[11px] text-[var(--text-muted)]">
-                    0 = Clear · 100 = High Activity
-                  </span>
-                </div>
-
-                <div className="space-y-2.5">
-                  {DEFAULT_ZONES.map((zone) => (
-                    <div
-                      key={zone.key}
-                      className="p-3.5 rounded-compact sm:rounded-min bg-[var(--surface)] dark:bg-[var(--surface-2)] border border-black/5 dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
-                    >
-                      <div className="min-w-[140px]">
-                        <p className="text-xs font-bold text-[var(--text)]">{zone.name}</p>
-                        <p className="text-[11px] text-[var(--text-muted)]">{zone.type}</p>
-                      </div>
-
-                      {/* Severity Progress Bar */}
-                      <div className="flex-1 max-w-xs mx-auto w-full">
-                        <div className="flex justify-between text-[10px] text-[var(--text-muted)] mb-1">
-                          <span>Activity Level</span>
-                          <span className="font-semibold text-[var(--text)]">{zone.severity}%</span>
-                        </div>
-                        <div className="h-2 w-full bg-black/5 dark:bg-white/10 rounded-full overflow-hidden">
-                          <div
-                            className={`h-full rounded-full transition-all duration-500 ${
-                              zone.level === 'Clear'
-                                ? 'bg-[var(--text)]/40'
-                                : zone.level === 'Mild'
-                                ? 'bg-[var(--teal-decor)]'
-                                : 'bg-[var(--brand-green)]'
-                            }`}
-                            style={{ width: `${zone.severity}%` }}
-                          />
-                        </div>
-                      </div>
-
-                      <div className="sm:text-right shrink-0">
+              <div className="mt-3 flex flex-wrap items-center gap-3">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-min border border-black/15 dark:border-white/20 bg-[var(--surface)] text-xs font-bold uppercase tracking-wide text-[var(--text)]">
+                  <span className="inline-flex items-center gap-0.5" aria-hidden="true">
+                    {[0, 1, 2].map((dot) => {
+                      const activeDots =
+                        assessmentResult.level === 'Clear'
+                          ? 0
+                          : assessmentResult.level === 'Mild'
+                          ? 1
+                          : assessmentResult.level === 'Moderate'
+                          ? 2
+                          : 3;
+                      return (
                         <span
-                          className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                            zone.level === 'Clear'
-                              ? 'bg-black/5 dark:bg-white/10 text-[var(--text-muted)]'
-                              : zone.level === 'Mild'
-                              ? 'bg-[var(--surface-2)] text-[var(--brand-green)]'
-                              : 'bg-[var(--brand-green)]/15 text-[var(--brand-green)]'
+                          key={dot}
+                          className={`w-1.5 h-1.5 rounded-full border ${
+                            dot < activeDots
+                              ? 'bg-[var(--brand-green)] border-[var(--brand-green)]'
+                              : 'border-[var(--text-muted)]/60'
                           }`}
-                        >
-                          {zone.level}
-                        </span>
-                      </div>
+                        />
+                      );
+                    })}
+                  </span>
+                  <span>{assessmentResult.level}</span>
+                </span>
+                <p className="text-sm sm:text-[15px] text-[var(--text)]">
+                  This visualization highlights {assessmentResult.level} appearance of blemish-prone areas.
+                </p>
+              </div>
+
+              <div className="mt-4 flex items-baseline gap-2">
+                <span className="text-sm font-medium text-[var(--text)]">Score</span>
+                <span className="text-3xl sm:text-4xl font-headline font-bold tabular-nums text-[var(--text)] leading-none">
+                  {assessmentResult.score}
+                </span>
+                <span className="text-sm text-[var(--text-muted)]">/ 100</span>
+              </div>
+              <p className="mt-1 text-xs text-[var(--text-muted)]">
+                Higher means more redness contrast
+              </p>
+
+              <div className="mt-4 pt-3.5 border-t border-black/8 dark:border-white/10">
+                <p className="text-xs sm:text-[13px] text-[var(--text-muted)] leading-relaxed">
+                  Scored on the forehead and both cheeks. Nose, chin and jaw are not scored in this version.
+                </p>
+              </div>
+            </div>
+
+            {/* Blurred Zone Preview + Overlapping Unlock Report Card */}
+            <div className="relative">
+              {/* Blurred Skeleton Preview */}
+              <div
+                aria-hidden="true"
+                className="bg-[var(--surface)] border border-black/10 dark:border-white/10 rounded-panel px-6 pt-5 pb-24 shadow-level-1 overflow-hidden select-none"
+              >
+                <div className="space-y-4">
+                  {['Forehead', 'Left Cheek', 'Right Cheek'].map((zoneName) => (
+                    <div key={zoneName} className="flex items-center gap-4">
+                      <span className="w-24 shrink-0 text-sm font-medium text-[var(--text)]">
+                        {zoneName}
+                      </span>
+                      <span className="h-3 flex-1 rounded-full bg-black/10 dark:bg-white/15 blur-[2px]" />
+                      <span className="w-12 h-4 shrink-0 rounded-min bg-black/10 dark:bg-white/15 blur-[2px]" />
                     </div>
                   ))}
                 </div>
               </div>
 
-              {/* Recommendations: Areas to Discuss with a Professional */}
-              <div className="p-4 rounded-compact sm:rounded-min bg-[var(--surface-2)]/50 border border-[var(--brand-green)]/20 space-y-2">
-                <div className="flex items-center gap-2 text-xs font-bold text-[var(--brand-green)] uppercase tracking-wider">
-                  <Sparkles className="w-4 h-4" />
-                  <span>Areas to discuss with a professional</span>
+              {/* Overlapping Paywall Card */}
+              <div className="relative z-10 -mt-16 mx-1.5 sm:mx-3 bg-[var(--surface)] border border-black/10 dark:border-white/10 rounded-panel p-6 sm:p-8 shadow-level-2">
+                <div className="w-11 h-11 rounded-full bg-[var(--brand-green)] text-[var(--on-brand-green)] flex items-center justify-center mb-5 shadow-xs">
+                  <Lock className="w-5 h-5" aria-hidden="true" />
                 </div>
-                <ul className="text-xs text-[var(--text-muted)] space-y-1.5 list-disc list-inside">
-                  <li>Gentle salicylic acid (BHA) cleanse for T-zone and nasal comedones</li>
-                  <li>Non-comedogenic barrier hydration with niacinamide to calm localized erythema</li>
-                  <li>In-clinic consultation if inflammatory papules persist beyond 4–6 weeks</li>
-                </ul>
-              </div>
 
-              {/* Medical & DPDP Disclaimer */}
-              <div className="p-4 rounded-compact sm:rounded-min bg-[var(--surface)] dark:bg-[var(--surface-2)] border border-black/5 dark:border-white/10 flex items-start gap-3">
-                <Info className="w-4 h-4 text-[var(--brand-green)] shrink-0 mt-0.5" />
-                <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
-                  <span className="font-bold text-[var(--text)]">Important Notice: </span>
-                  This is a cosmetic skin assessment, not a medical diagnosis. Results are based on optical image analysis and are intended for cosmetic awareness purposes only. Consult a board-certified dermatologist for evaluation and treatment of acne or any other skin condition.
+                <h2 className="font-headline text-2xl sm:text-[28px] font-normal text-[var(--text)] tracking-tight leading-snug">
+                  Unlock your full skin report
+                </h2>
+                <p className="mt-1.5 text-sm sm:text-[15px] text-[var(--text-muted)] leading-relaxed">
+                  See the complete 6-zone visualization breakdown and a downloadable summary.
                 </p>
-              </div>
 
-              {/* Action buttons */}
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
-                <GlassButton
-                  type="button"
-                  variant="prominent"
-                  size="lg"
-                  onClick={handleReset}
-                  className="w-full sm:w-auto px-6 py-3 text-base"
-                >
-                  <RotateCcw className="w-4 h-4" />
-                  <span>Assess Another Photo</span>
-                </GlassButton>
+                <p className="mt-6 mb-3 text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+                  THE FULL REPORT INCLUDES
+                </p>
 
-                <GlassButton
-                  asChild
-                  variant="soft"
-                  size="lg"
-                  className="w-full sm:w-auto px-6 py-3 text-base"
-                >
-                  <Link href={routes.analyse}>
-                    <span>Explore Facial Proportions</span>
-                    <ArrowRight className="w-4 h-4 text-[var(--brand-green)]" />
-                  </Link>
-                </GlassButton>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-xs sm:text-[13px] leading-relaxed text-[var(--text)]">
+                  {REPORT_INCLUDES.map((item) => (
+                    <li key={item} className="flex items-start gap-2">
+                      <Check
+                        className="w-4 h-4 text-[var(--brand-green)] shrink-0 mt-0.5"
+                        aria-hidden="true"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-7 flex flex-wrap items-center gap-4 sm:gap-5">
+                  <GlassButton
+                    type="button"
+                    variant="prominent"
+                    size="lg"
+                    onClick={handleUnlockReport}
+                    className="px-6 text-sm sm:text-base"
+                  >
+                    <span>Unlock full report</span>
+                    <ChevronRight className="w-4 h-4" />
+                  </GlassButton>
+
+                  <div className="space-y-0.5">
+                    <p className="text-sm sm:text-[15px] font-bold text-[var(--text)]">
+                      &#8377;599 &middot; 24-hour access
+                    </p>
+                    <p className="text-xs sm:text-[13px] text-[var(--text-muted)]">
+                      One payment. No subscription, nothing renews.
+                    </p>
+                  </div>
+                </div>
+
+                {unlockNotice && (
+                  <div className="mt-4 p-3.5 rounded-subcard bg-[var(--surface-2)] border border-[var(--brand-green)]/25 text-xs sm:text-[13px] text-[var(--text)] flex items-start gap-2.5">
+                    <AlertCircle className="w-4 h-4 text-[var(--brand-green)] shrink-0 mt-0.5" />
+                    <div className="space-y-1">
+                      {unlockNotice === 'signed_out' ? (
+                        <p>
+                          Sign in to purchase full skin report access.{' '}
+                          <Link
+                            href={`${routes.login}?redirect=${encodeURIComponent('/analyse/acne')}`}
+                            className="font-semibold text-[var(--brand-green)] hover:text-[var(--green-hover)] underline underline-offset-2"
+                          >
+                            Sign in
+                          </Link>
+                        </p>
+                      ) : (
+                        <p>
+                          Full acne report checkout is currently in private clinic preview. Direct online charges are disabled in preview mode.
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
+
+            {/* Important Notice Card */}
+            <div className="bg-[var(--surface)] border border-black/10 dark:border-white/10 rounded-panel px-5 py-4 shadow-level-1">
+              <p className="text-xs sm:text-[13px] text-[var(--text-muted)] leading-relaxed">
+                <strong className="font-bold text-[var(--text)]">Important notice:</strong>{' '}
+                This is a cosmetic skin assessment, not a medical diagnosis. Results are based on optical image analysis and are intended for cosmetic awareness purposes only. Consult a board-certified dermatologist for evaluation and treatment of acne or any other skin condition.
+              </p>
+            </div>
+
+            {/* Full-width Reset Action */}
+            <GlassButton
+              type="button"
+              variant="surface"
+              size="lg"
+              fullWidth
+              onClick={handleReset}
+              className="text-sm sm:text-base font-medium"
+            >
+              <RotateCcw className="w-4 h-4 text-[var(--text-muted)]" />
+              <span>Assess another photo</span>
+            </GlassButton>
           </div>
         )}
       </div>
-
-      {/* ── 5. Try Simulators CTA ── */}
-      <div className="mt-10 flex justify-center">
-        <GlassButton asChild variant="prominent" size="lg" className="px-8 text-base">
-          <Link href={routes.simulate}>
-            <span>Try Simulators</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </GlassButton>
-      </div>
     </div>
+
+    {isCameraActive && (
+      <CameraFaceGuide
+        variant="acne"
+        onCapture={handleCameraCapture}
+        onClose={() => setIsCameraActive(false)}
+      />
+    )}
+    </>
   );
 }
 

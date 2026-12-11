@@ -311,15 +311,15 @@ export function FaceAnalyser() {
   ];
 
   return (
-    <div className="max-w-2xl mx-auto px-4 pb-20">
+    <div className="max-w-4xl mx-auto px-4 pb-16">
       {/* Header */}
-      <div className="text-center pt-10 pb-8">
-        <HudLabel className="mb-4 justify-center">{t('eyebrow')}</HudLabel>
-        <h1 className="font-headline font-normal text-4xl text-[var(--text)] mb-3">
+      <div className="text-center pt-10 pb-10">
+        <HudLabel className="mb-4 justify-center !text-[13px]">{t('eyebrow')}</HudLabel>
+        <h1 className="font-headline font-normal text-4xl sm:text-5xl md:text-[3.5rem] leading-[1.08] tracking-tight text-[var(--text)] mb-4">
           {t('titleLead')}{' '}
           <em className="italic font-normal text-[var(--brand-green)]">{t('titleEmphasis')}</em>
         </h1>
-        <p className="text-[var(--text-muted)] max-w-md mx-auto text-base leading-relaxed">
+        <p className="text-[var(--text-muted)] max-w-2xl mx-auto text-base sm:text-lg leading-relaxed">
           {t('subtitle')}
         </p>
       </div>
@@ -328,7 +328,7 @@ export function FaceAnalyser() {
       {step === 'upload' && (
         <div>
           {error && (
-            <div className="mb-4 p-4 bg-red-50 border border-red-200 rounded-subcard text-red-700 text-sm">
+            <div className="mb-5 p-4 bg-red-50 border border-red-200 rounded-subcard text-red-700 text-sm sm:text-base max-w-3xl mx-auto">
               {error}
             </div>
           )}
@@ -340,6 +340,7 @@ export function FaceAnalyser() {
             isProcessing={isProcessing}
             maxSizeMB={10}
             variant="light"
+            size="lg"
           />
         </div>
       )}

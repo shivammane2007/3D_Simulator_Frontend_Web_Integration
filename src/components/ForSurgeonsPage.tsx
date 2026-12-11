@@ -206,10 +206,14 @@ export default function ForSurgeonsPage() {
             {/* The Solution */}
             <MarketingSection variant="white">
                 <SectionHeading label={t("solution.label")} title={t("solution.title")} />
-                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-5xl mx-auto">
+                <div className="grid sm:grid-cols-2 lg:grid-cols-3 auto-rows-fr gap-5 max-w-5xl mx-auto">
                     {solutionPoints.map((s, i) => (
-                        <MarketingReveal key={s.title} delay={Math.min(i * 0.04, 0.16)}>
-                            <MarketingCard hover>
+                        <MarketingReveal
+                            key={s.title}
+                            delay={Math.min(i * 0.04, 0.16)}
+                            className="h-full [&>div]:h-full"
+                        >
+                            <MarketingCard hover className="h-full flex flex-col">
                                 <div className="w-11 h-11 rounded-min bg-[var(--brand-green)]/10 flex items-center justify-center mb-4">
                                     <s.icon className="w-5 h-5 text-[var(--brand-green)]" />
                                 </div>
@@ -224,10 +228,14 @@ export default function ForSurgeonsPage() {
             {/* ROI Metrics */}
             <MarketingSection variant="cream">
                 <SectionHeading label={t("roi.label")} title={t("roi.title")} />
-                <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 max-w-5xl mx-auto">
+                <div className="grid sm:grid-cols-2 lg:grid-cols-4 auto-rows-fr gap-5 max-w-5xl mx-auto">
                     {roiMetrics.map((m, i) => (
-                        <MarketingReveal key={m.label} delay={Math.min(i * 0.04, 0.16)}>
-                            <MarketingCard variant="white">
+                        <MarketingReveal
+                            key={m.label}
+                            delay={Math.min(i * 0.04, 0.16)}
+                            className="h-full [&>div]:h-full"
+                        >
+                            <MarketingCard variant="white" className="h-full flex flex-col">
                                 <p className="text-5xl font-headline tabular-nums text-[var(--brand-green)] mb-2">{m.value}</p>
                                 <p className="text-base font-semibold text-[var(--text)] mb-1 font-body">{m.label}</p>
                                 <p className="text-[13px] text-[var(--text-muted)] font-body">{m.sub}</p>
@@ -283,7 +291,7 @@ export default function ForSurgeonsPage() {
                                 </GlassButton>
                             </div>
                         </div>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 auto-rows-fr gap-4">
                             {([0, 1, 2, 3] as const).map((i) => {
                                 const key = String(i) as "0" | "1" | "2" | "3";
                                 const icons = [Star, Share2, TrendingUp, Users];
@@ -292,7 +300,7 @@ export default function ForSurgeonsPage() {
                                     <MarketingReveal
                                         key={key}
                                         delay={Math.min(i * 0.04, 0.16)}
-                                        className="bg-[var(--surface)] border border-mist dark:border-white/10 rounded-control p-5"
+                                        className="h-full bg-[var(--surface)] border border-mist dark:border-white/10 rounded-control p-5"
                                     >
                                         <div className="w-9 h-9 rounded-min bg-[var(--brand-green)]/10 flex items-center justify-center mb-3">
                                             <Icon className="w-4 h-4 text-[var(--brand-green)]" />
@@ -368,10 +376,10 @@ export default function ForSurgeonsPage() {
             {/* How It Works */}
             <MarketingSection variant="warm">
                 <SectionHeading label={t("howItWorks.label")} title={t("howItWorks.title")} />
-                <div className="grid lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                <div className="grid lg:grid-cols-3 auto-rows-fr gap-6 lg:gap-8 max-w-5xl mx-auto">
                     {steps.map((s, i) => (
-                        <MarketingReveal key={s.num} className="relative" delay={Math.min(i * 0.04, 0.16)}>
-                            <MarketingCard hover>
+                        <MarketingReveal key={s.num} className="relative h-full [&>div]:h-full" delay={Math.min(i * 0.04, 0.16)}>
+                            <MarketingCard hover className="h-full flex flex-col">
                                 <span className="text-[13px] font-body font-semibold text-[var(--brand-green)] tracking-widest uppercase mb-4 block">
                                     {t("howItWorks.stepPrefix")} {s.num}
                                 </span>
@@ -383,8 +391,8 @@ export default function ForSurgeonsPage() {
                             </MarketingCard>
 
                             {i < steps.length - 1 && (
-                                <div className="hidden md:flex absolute top-1/2 -right-4 z-10 w-8 items-center justify-center -translate-y-1/2">
-                                    <ArrowRight className="w-5 h-5 text-[var(--brand-green)]" />
+                                <div className="hidden lg:flex absolute top-1/2 left-full z-10 w-8 items-center justify-center -translate-y-1/2 pointer-events-none">
+                                    <ArrowRight className="w-4 h-4 text-[var(--brand-green)]" />
                                 </div>
                             )}
                         </MarketingReveal>
