@@ -27,13 +27,15 @@ export default function GlassLaptopSection() {
           open={open}
           className="w-full max-w-5xl lg:max-w-4xl"
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            alt=""
-            className="size-full object-cover"
-            decoding="async"
-            loading="eager"
-            src="/app.png"
+          <video
+            src="/hero-transformation.mp4"
+            className="block size-full object-cover bg-black"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            aria-hidden="true"
           />
         </GlassLaptop>
 
