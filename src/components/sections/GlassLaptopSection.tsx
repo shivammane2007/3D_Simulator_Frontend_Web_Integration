@@ -12,7 +12,7 @@ const FINISH_OPTIONS: { value: GlassLaptopFinish; label: string }[] = [
 
 export default function GlassLaptopSection() {
   const [finish, setFinish] = useState<GlassLaptopFinish>('black');
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(false);
 
   return (
     <section

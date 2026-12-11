@@ -1,0 +1,1021 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
+import type * as THREE from 'three';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ArrowRight } from 'lucide-react';
+import { routes } from '@/config/routes';
+
+gsap.registerPlugin(ScrollTrigger);
+
+const MODEL_URL = '/models/female_head.glb';
+
+// Measured world-space coordinates after orientation & normalized scaling
+const NOSE_ANCHOR_COORDS = { x: 0, y: 0.072, z: 0.641 };
+const LIPS_ANCHOR_COORDS = { x: 0, y: -0.11, z: 0.523 };
+const EYE_ANCHOR_COORDS = { x: 0.19, y: 0.278, z: 0.495 };
+
+export default function AnatomyModelSection() {
+  const triggerRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const canvasHostRef = useRef<HTMLDivElement>(null);
+
+  const noseDotRef = useRef<HTMLDivElement>(null);
+  const noseCardRef = useRef<HTMLDivElement>(null);
+  const noseLineRef = useRef<SVGLineElement>(null);
+
+  const lipDotRef = useRef<HTMLDivElement>(null);
+  const lipCardRef = useRef<HTMLDivElement>(null);
+  const lipLineRef = useRef<SVGLineElement>(null);
+
+  const eyeDotRef = useRef<HTMLDivElement>(null);
+  const eyeCardRef = useRef<HTMLDivElement>(null);
+  const eyeLineRef = useRef<SVGLineElement>(null);
+
+  const [shouldLoad, setShouldLoad] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(false);
+  const [loadProgress, setLoadProgress] = useState(0);
+  const [loadError, setLoadError] = useState<string | null>(null);
+
+  const inViewportRef = useRef(true);
+
+  // Shared mutable GSAP rig (mutated at 60fps with zero React state churn)
+  const rigRef = useRef({
+    azimuth: 0.2,
+    polar: 1.44,
+    radius: 3.7,
+    targetX: 0,
+    targetY: -0.02,
+    targetZ: 0.06,
+    noseStrength: 0,
+    lipStrength: 0,
+    eyeStrength: 0,
+  });
+
+  // Pre-load 3D model early during idle time and wake WebGL render loop well before entry
+  // using a ref (no React re-render mid-scroll) so approaching the section never stutters
+  useEffect(() => {
+    const el = triggerRef.current;
+
+    const triggerLoad = () => setShouldLoad(true);
+    type IdleWindow = Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    const win = window as IdleWindow;
+    let idleHandle: number | null = null;
+    let timerId: number | null = null;
+
+    if (typeof win.requestIdleCallback === 'function') {
+      idleHandle = win.requestIdleCallback(triggerLoad, { timeout: 120 });
+    } else {
+      timerId = globalThis.setTimeout(triggerLoad, 60) as unknown as number;
+    }
+
+    const cancelScheduledLoad = () => {
+      if (idleHandle !== null && typeof win.cancelIdleCallback === 'function') {
+        win.cancelIdleCallback(idleHandle);
+      }
+      if (timerId !== null) globalThis.clearTimeout(timerId);
+    };
+
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      inViewportRef.current = true;
+      return cancelScheduledLoad;
+    }
+
+    const viewObserver = new IntersectionObserver(
+      (entries) => {
+        inViewportRef.current = Boolean(entries[0]?.isIntersecting);
+      },
+      { rootMargin: '1400px 0px', threshold: 0 }
+    );
+    viewObserver.observe(el);
+
+    return () => {
+      cancelScheduledLoad();
+      viewObserver.disconnect();
+    };
+  }, []);
+
+  // GSAP ScrollTrigger choreography driven over a native CSS sticky stage (zero pin-swap flashes)
+  useEffect(() => {
+    const triggerEl = triggerRef.current;
+    if (!triggerEl) return;
+
+    const mm = gsap.matchMedia();
+
+    mm.add('(prefers-reduced-motion: reduce)', () => {
+      rigRef.current = {
+        azimuth: 0.18,
+        polar: 1.44,
+        radius: 3.7,
+        targetX: 0,
+        targetY: -0.02,
+        targetZ: 0.06,
+        noseStrength: 0,
+        lipStrength: 0,
+        eyeStrength: 0,
+      };
+    });
+
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const rig = rigRef.current;
+
+      const tl = gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: {
+          trigger: triggerEl,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: true,
+        },
+      });
+
+      // Stage 0 -> Overview gentle drift
+      tl.to(rig, {
+        azimuth: 0.32,
+        duration: 1.1,
+        ease: 'power1.out',
+      }, 0);
+
+      // Stage 1 -> Zoom cleanly onto Nose for Rhinoplasty
+      tl.to(rig, {
+        azimuth: 0.45,
+        polar: 1.46,
+        radius: 1.54,
+        targetX: 0,
+        targetY: 0.075,
+        targetZ: 0.50,
+        duration: 2.1,
+        ease: 'power2.inOut',
+      }, 0.9);
+
+      tl.to(rig, {
+        noseStrength: 1,
+        duration: 0.8,
+        ease: 'power2.out',
+      }, 2.4);
+
+      tl.to(rig, {
+        azimuth: 0.54,
+        duration: 1.35,
+        ease: 'sine.inOut',
+      }, 3.0);
+
+      tl.to(rig, {
+        noseStrength: 0,
+        duration: 0.6,
+        ease: 'power2.in',
+      }, 4.15);
+
+      // Stage 2 -> Sweep down & across onto Lips for Lip Lift
+      tl.to(rig, {
+        azimuth: -0.34,
+        polar: 1.51,
+        radius: 1.48,
+        targetX: 0,
+        targetY: -0.11,
+        targetZ: 0.44,
+        duration: 2.0,
+        ease: 'power2.inOut',
+      }, 4.45);
+
+      tl.to(rig, {
+        lipStrength: 1,
+        duration: 0.8,
+        ease: 'power2.out',
+      }, 5.85);
+
+      tl.to(rig, {
+        azimuth: -0.44,
+        duration: 1.3,
+        ease: 'sine.inOut',
+      }, 6.45);
+
+      tl.to(rig, {
+        lipStrength: 0,
+        duration: 0.6,
+        ease: 'power2.in',
+      }, 7.55);
+
+      // Stage 3 -> Glide up onto Eye & Upper Eyelid for Blepharoplasty
+      tl.to(rig, {
+        azimuth: 0.32,
+        polar: 1.38,
+        radius: 1.44,
+        targetX: 0.12,
+        targetY: 0.272,
+        targetZ: 0.46,
+        duration: 2.0,
+        ease: 'power2.inOut',
+      }, 7.85);
+
+      tl.to(rig, {
+        eyeStrength: 1,
+        duration: 0.8,
+        ease: 'power2.out',
+      }, 9.25);
+
+      tl.to(rig, {
+        azimuth: 0.42,
+        duration: 1.3,
+        ease: 'sine.inOut',
+      }, 9.85);
+
+      tl.to(rig, {
+        eyeStrength: 0,
+        duration: 0.6,
+        ease: 'power2.in',
+      }, 10.95);
+
+      // Stage 4 -> Smooth pull-back to centered bust before releasing into Laptop section
+      tl.to(rig, {
+        azimuth: 0,
+        polar: 1.44,
+        radius: 3.7,
+        targetX: 0,
+        targetY: -0.02,
+        targetZ: 0.06,
+        duration: 1.65,
+        ease: 'power2.inOut',
+      }, 11.15);
+
+      return () => {
+        tl.scrollTrigger?.kill();
+        tl.kill();
+      };
+    });
+
+    return () => {
+      mm.revert();
+    };
+  }, []);
+
+  // Three.js scene initialization & GLB setup
+  useEffect(() => {
+    if (!shouldLoad) return;
+    const host = canvasHostRef.current;
+    if (!host) return;
+
+    let cancelled = false;
+    let resizeObserver: ResizeObserver | null = null;
+    let themeObserver: MutationObserver | null = null;
+    let cleanupViewer: (() => void) | null = null;
+
+    async function initThree() {
+      if (!host) return;
+
+      const [THREE, { GLTFLoader }] = await Promise.all([
+        import('three'),
+        import('three/examples/jsm/loaders/GLTFLoader.js'),
+      ]);
+
+      if (cancelled) return;
+
+      let renderer: THREE.WebGLRenderer;
+      try {
+        renderer = new THREE.WebGLRenderer({
+          antialias: true,
+          alpha: true,
+          powerPreference: 'high-performance',
+        });
+      } catch {
+        setLoadError('WebGL is unavailable in this browser.');
+        return;
+      }
+
+      let width = host.clientWidth || window.innerWidth;
+      let height = host.clientHeight || window.innerHeight;
+
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+      renderer.setSize(width, height);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.06;
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+      renderer.domElement.style.width = '100%';
+      renderer.domElement.style.height = '100%';
+      renderer.domElement.style.display = 'block';
+      host.innerHTML = '';
+      host.appendChild(renderer.domElement);
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(32, width / height, 0.05, 50);
+
+      // Balanced studio lighting + dedicated rim lights for Light (#FAF7F2) and Dark (#0E1412) separation
+      const isDarkInit = document.documentElement.classList.contains('dark');
+
+      const hemiLight = new THREE.HemisphereLight(
+        isDarkInit ? 0xf5ece2 : 0xfff8ee,
+        isDarkInit ? 0x2d3d37 : 0xd6c8b8,
+        isDarkInit ? 1.18 : 1.25
+      );
+      scene.add(hemiLight);
+
+      const keyLight = new THREE.DirectionalLight(0xfff5e8, isDarkInit ? 1.75 : 1.85);
+      keyLight.position.set(2.4, 3.2, 4.0);
+      scene.add(keyLight);
+
+      const fillLight = new THREE.DirectionalLight(0xf3ede2, isDarkInit ? 0.82 : 0.88);
+      fillLight.position.set(-3.2, 0.8, 2.2);
+      scene.add(fillLight);
+
+      const rimLightWarm = new THREE.DirectionalLight(0xffead6, isDarkInit ? 1.25 : 0.6);
+      rimLightWarm.position.set(0.4, 2.4, -3.5);
+      scene.add(rimLightWarm);
+
+      const rimLightSage = new THREE.DirectionalLight(0x8ec2b2, isDarkInit ? 0.55 : 0.18);
+      rimLightSage.position.set(-2.8, 1.4, -3.2);
+      scene.add(rimLightSage);
+
+      // 4 shared PBR materials reused across all 18 meshes (minimal WebGL draw state changes)
+      const skinMaterial = new THREE.MeshStandardMaterial({
+        color: isDarkInit ? 0xe4b49a : 0xdfaf94,
+        roughness: 0.52,
+        metalness: 0.02,
+        vertexColors: true,
+        side: THREE.DoubleSide,
+      });
+
+      const hairMaterial = new THREE.MeshStandardMaterial({
+        color: isDarkInit ? 0x6a432c : 0x583724,
+        roughness: isDarkInit ? 0.48 : 0.5,
+        metalness: 0.06,
+        side: THREE.DoubleSide,
+      });
+
+      const eyebrowMaterial = new THREE.MeshStandardMaterial({
+        color: isDarkInit ? 0x201b19 : 0x1a1615,
+        roughness: 0.72,
+        metalness: 0.02,
+        side: THREE.DoubleSide,
+      });
+
+      const eyeMaterial = new THREE.MeshStandardMaterial({
+        color: isDarkInit ? 0xe4dfd8 : 0xf0ebe3,
+        roughness: 0.13,
+        metalness: 0.03,
+        vertexColors: true,
+        side: THREE.DoubleSide,
+      });
+
+      const applyTheme = (isDark: boolean) => {
+        skinMaterial.color.setHex(isDark ? 0xe4b49a : 0xdfaf94);
+        hairMaterial.color.setHex(isDark ? 0x6a432c : 0x583724);
+        hairMaterial.roughness = isDark ? 0.48 : 0.5;
+        eyebrowMaterial.color.setHex(isDark ? 0x201b19 : 0x1a1615);
+        eyeMaterial.color.setHex(isDark ? 0xe4dfd8 : 0xf0ebe3);
+
+        hemiLight.color.setHex(isDark ? 0xf5ece2 : 0xfff8ee);
+        hemiLight.groundColor.setHex(isDark ? 0x2d3d37 : 0xd6c8b8);
+        hemiLight.intensity = isDark ? 1.18 : 1.25;
+        keyLight.intensity = isDark ? 1.75 : 1.85;
+        fillLight.intensity = isDark ? 0.82 : 0.88;
+        rimLightWarm.intensity = isDark ? 1.25 : 0.6;
+        rimLightSage.intensity = isDark ? 0.55 : 0.18;
+      };
+
+      const loader = new GLTFLoader();
+      let loadedRoot: THREE.Object3D | null = null;
+      let modelReady = false;
+
+      const nextFrame = () =>
+        new Promise<void>((resolve) => {
+          window.requestAnimationFrame(() => resolve());
+        });
+
+      const smoothRig = { ...rigRef.current };
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const pointerTarget = { x: 0, y: 0 };
+      const pointerCurrent = { x: 0, y: 0 };
+
+      const targetVec = new THREE.Vector3();
+      const noseAnchor = new THREE.Vector3(
+        NOSE_ANCHOR_COORDS.x,
+        NOSE_ANCHOR_COORDS.y,
+        NOSE_ANCHOR_COORDS.z
+      );
+      const lipAnchor = new THREE.Vector3(
+        LIPS_ANCHOR_COORDS.x,
+        LIPS_ANCHOR_COORDS.y,
+        LIPS_ANCHOR_COORDS.z
+      );
+      const eyeAnchor = new THREE.Vector3(
+        EYE_ANCHOR_COORDS.x,
+        EYE_ANCHOR_COORDS.y,
+        EYE_ANCHOR_COORDS.z
+      );
+      const proj = new THREE.Vector3();
+
+      const updateProjectedFeature = (
+        anchor: THREE.Vector3,
+        strength: number,
+        side: 'right' | 'left',
+        dotEl: HTMLDivElement | null,
+        cardEl: HTMLDivElement | null,
+        lineEl: SVGLineElement | null
+      ) => {
+        if (!dotEl || !cardEl) return;
+
+        if (strength <= 0.01) {
+          dotEl.style.opacity = '0';
+          dotEl.style.visibility = 'hidden';
+          cardEl.style.opacity = '0';
+          cardEl.style.visibility = 'hidden';
+          cardEl.style.pointerEvents = 'none';
+          if (lineEl) lineEl.style.opacity = '0';
+          return;
+        }
+
+        proj.copy(anchor).project(camera);
+        const ax = (proj.x * 0.5 + 0.5) * width;
+        const ay = (-proj.y * 0.5 + 0.5) * height;
+
+        dotEl.style.visibility = 'visible';
+        dotEl.style.opacity = String(strength);
+        dotEl.style.transform = `translate3d(${ax}px, ${ay}px, 0) translate(-50%, -50%) scale(${0.75 + strength * 0.25})`;
+
+        cardEl.style.visibility = 'visible';
+        cardEl.style.opacity = String(strength);
+        cardEl.style.pointerEvents = strength > 0.45 ? 'auto' : 'none';
+
+        if (width >= 768) {
+          const cardW = 288;
+          const cardX =
+            side === 'right'
+              ? Math.min(width - cardW - 24, Math.max(24, ax + 112))
+              : Math.max(24, Math.min(width - cardW - 24, ax - cardW - 112));
+          const cardY = Math.max(98, Math.min(height - 190, ay - 52));
+          const shiftY = (1 - strength) * 14;
+
+          cardEl.style.left = '0px';
+          cardEl.style.top = '0px';
+          cardEl.style.bottom = 'auto';
+          cardEl.style.right = 'auto';
+          cardEl.style.transform = `translate3d(${cardX}px, ${cardY + shiftY}px, 0)`;
+
+          if (lineEl) {
+            const lineEndX = side === 'right' ? cardX : cardX + cardW;
+            const lineEndY = cardY + shiftY + 42;
+            lineEl.setAttribute('x1', ax.toFixed(1));
+            lineEl.setAttribute('y1', ay.toFixed(1));
+            lineEl.setAttribute('x2', lineEndX.toFixed(1));
+            lineEl.setAttribute('y2', lineEndY.toFixed(1));
+            lineEl.style.opacity = String(strength * 0.85);
+          }
+        } else {
+          // On phones, anchor the glass callout cleanly along the lower safe viewport
+          const shiftY = (1 - strength) * 18;
+          cardEl.style.left = '16px';
+          cardEl.style.right = '16px';
+          cardEl.style.top = 'auto';
+          cardEl.style.bottom = '58px';
+          cardEl.style.transform = `translate3d(0, ${shiftY}px, 0)`;
+          if (lineEl) lineEl.style.opacity = '0';
+        }
+      };
+
+      const renderScene = (dtMs: number) => {
+        const dt = Math.min(0.05, Math.max(0.001, (dtMs || 16.67) / 1000));
+        const damp = prefersReducedMotion || dtMs === 0 ? 1 : 1 - Math.exp(-18 * dt);
+        const rig = rigRef.current;
+
+        smoothRig.azimuth += (rig.azimuth - smoothRig.azimuth) * damp;
+        smoothRig.polar += (rig.polar - smoothRig.polar) * damp;
+        smoothRig.radius += (rig.radius - smoothRig.radius) * damp;
+        smoothRig.targetX += (rig.targetX - smoothRig.targetX) * damp;
+        smoothRig.targetY += (rig.targetY - smoothRig.targetY) * damp;
+        smoothRig.targetZ += (rig.targetZ - smoothRig.targetZ) * damp;
+        smoothRig.noseStrength += (rig.noseStrength - smoothRig.noseStrength) * damp;
+        smoothRig.lipStrength += (rig.lipStrength - smoothRig.lipStrength) * damp;
+        smoothRig.eyeStrength += (rig.eyeStrength - smoothRig.eyeStrength) * damp;
+
+        if (!prefersReducedMotion) {
+          const pDamp = dtMs === 0 ? 1 : 1 - Math.exp(-6 * dt);
+          pointerCurrent.x += (pointerTarget.x - pointerCurrent.x) * pDamp;
+          pointerCurrent.y += (pointerTarget.y - pointerCurrent.y) * pDamp;
+        }
+
+        const aspect = width / (height || 1);
+        const portraitZoomPad =
+          aspect < 0.85 ? Math.min(1.56, 0.92 / Math.max(aspect, 0.52)) : 1;
+
+        const effRadius = smoothRig.radius * portraitZoomPad;
+        const effAz = smoothRig.azimuth + pointerCurrent.x;
+        const effPolar = Math.max(1.05, Math.min(1.9, smoothRig.polar + pointerCurrent.y));
+
+        targetVec.set(smoothRig.targetX, smoothRig.targetY, smoothRig.targetZ);
+        const sinPhi = Math.sin(effPolar);
+        camera.position.set(
+          targetVec.x + effRadius * sinPhi * Math.sin(effAz),
+          targetVec.y + effRadius * Math.cos(effPolar),
+          targetVec.z + effRadius * sinPhi * Math.cos(effAz)
+        );
+        camera.lookAt(targetVec);
+        camera.updateMatrixWorld();
+
+        renderer.render(scene, camera);
+
+        updateProjectedFeature(
+          noseAnchor,
+          smoothRig.noseStrength,
+          'right',
+          noseDotRef.current,
+          noseCardRef.current,
+          noseLineRef.current
+        );
+        updateProjectedFeature(
+          lipAnchor,
+          smoothRig.lipStrength,
+          'left',
+          lipDotRef.current,
+          lipCardRef.current,
+          lipLineRef.current
+        );
+        updateProjectedFeature(
+          eyeAnchor,
+          smoothRig.eyeStrength,
+          'right',
+          eyeDotRef.current,
+          eyeCardRef.current,
+          eyeLineRef.current
+        );
+      };
+
+      const processLoadedModel = async (root: THREE.Object3D) => {
+        loadedRoot = root;
+
+        // Slice 1: Orient face toward +Z world, then center & normalize to targetHeight = 2.05
+        root.rotation.y = -Math.PI / 2;
+        root.updateMatrixWorld(true);
+
+        const box = new THREE.Box3().setFromObject(root);
+        const size = new THREE.Vector3();
+        box.getSize(size);
+        const scale = 2.05 / (Math.max(size.x, size.y, size.z) || 1);
+        root.scale.multiplyScalar(scale);
+        root.updateMatrixWorld(true);
+
+        const scaledBox = new THREE.Box3().setFromObject(root);
+        const scaledCenter = new THREE.Vector3();
+        scaledBox.getCenter(scaledCenter);
+
+        root.position.set(-scaledCenter.x, -scaledCenter.y - 0.04, -scaledCenter.z);
+        root.updateMatrixWorld(true);
+
+        const meshes: THREE.Mesh[] = [];
+        root.traverse((child) => {
+          if ((child as THREE.Mesh).isMesh) meshes.push(child as THREE.Mesh);
+        });
+
+        await nextFrame();
+        if (cancelled) return;
+
+        const vTmp = new THREE.Vector3();
+        const smoothstep = (edge0: number, edge1: number, x: number) => {
+          const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+          return t * t * (3 - 2 * t);
+        };
+
+        // Slice 2: Assign hair/brow materials immediately & color high-density skin mesh
+        for (const mesh of meshes) {
+          const geom = mesh.geometry;
+          if (!geom) continue;
+          if (!geom.attributes.normal) geom.computeVertexNormals();
+          const posAttr = geom.attributes.position;
+          const vCount = posAttr ? posAttr.count : 0;
+
+          if (vCount > 30000) {
+            mesh.material = skinMaterial;
+            if (posAttr) {
+              const colors = new Float32Array(vCount * 3);
+              mesh.updateMatrixWorld(true);
+
+              for (let i = 0; i < vCount; i++) {
+                vTmp.fromBufferAttribute(posAttr, i).applyMatrix4(mesh.matrixWorld);
+                const vx = vTmp.x;
+                const vy = vTmp.y;
+                const vz = vTmp.z;
+
+                let r = 1.0;
+                let g = 1.0;
+                let b = 1.0;
+
+                if (vy > 0.68 && vz < 0.48) {
+                  const yBlend = smoothstep(0.68, 0.80, vy);
+                  const zBlend = smoothstep(0.48, 0.34, vz);
+                  const scalp = yBlend * zBlend;
+                  r = r * (1 - scalp) + 0.28 * scalp;
+                  g = g * (1 - scalp) + 0.17 * scalp;
+                  b = b * (1 - scalp) + 0.12 * scalp;
+                }
+
+                if (vz > 0.48 && Math.abs(vx) < 0.135 && vy > -0.155 && vy < -0.065) {
+                  const xW = 1 - smoothstep(0.06, 0.135, Math.abs(vx));
+                  const yCenter = -0.112;
+                  const yW = 1 - smoothstep(0.015, 0.048, Math.abs(vy - yCenter));
+                  const lipMix = xW * yW * 0.22;
+                  r = r * (1 - lipMix) + 0.90 * lipMix;
+                  g = g * (1 - lipMix) + 0.66 * lipMix;
+                  b = b * (1 - lipMix) + 0.64 * lipMix;
+                }
+
+                colors[i * 3] = r;
+                colors[i * 3 + 1] = g;
+                colors[i * 3 + 2] = b;
+              }
+
+              geom.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+            }
+          } else if (vCount >= 18000) {
+            mesh.material = eyebrowMaterial;
+          } else if (vCount < 12000) {
+            mesh.material = hairMaterial;
+          }
+        }
+
+        await nextFrame();
+        if (cancelled) return;
+
+        // Slice 3: Reshape & color eyeball cornea dome + irises without choking scroll frame
+        for (const mesh of meshes) {
+          const geom = mesh.geometry;
+          if (!geom) continue;
+          const posAttr = geom.attributes.position;
+          const vCount = posAttr ? posAttr.count : 0;
+
+          if (vCount >= 12000 && vCount < 18000) {
+            mesh.material = eyeMaterial;
+
+            if (posAttr) {
+              const colors = new Float32Array(vCount * 3);
+              mesh.updateMatrixWorld(true);
+              const invMatrixWorld = mesh.matrixWorld.clone().invert();
+              let reshapedCornea = false;
+
+              for (let i = 0; i < vCount; i++) {
+                vTmp.fromBufferAttribute(posAttr, i).applyMatrix4(mesh.matrixWorld);
+                const vx = vTmp.x;
+                const vy = vTmp.y;
+                const vz = vTmp.z;
+
+                const cx = vx >= 0 ? 0.19 : -0.19;
+                const cy = 0.266;
+                const dx = vx - cx;
+                const dy = vy - cy;
+                const dist = Math.hypot(dx, dy);
+
+                let vzFinal = vz;
+                if (vz > 0.36 && dist < 0.060) {
+                  const tDome = 1 - smoothstep(0.032, 0.060, dist);
+                  const radialSq = Math.min(1, (dist / 0.038) * (dist / 0.038));
+                  const domeZ = 0.500 + 0.004 * (1 - radialSq);
+                  const liftedZ = vz * (1 - tDome) + Math.max(vz, domeZ) * tDome;
+                  if (Math.abs(liftedZ - vz) > 1e-5) {
+                    vzFinal = liftedZ;
+                    vTmp.set(vx, vy, vzFinal).applyMatrix4(invMatrixWorld);
+                    posAttr.setXYZ(i, vTmp.x, vTmp.y, vTmp.z);
+                    reshapedCornea = true;
+                  }
+                }
+
+                let r = 0.98;
+                let g = 0.97;
+                let b = 0.95;
+
+                if (vzFinal > 0.36) {
+                  const scleraEdge = smoothstep(0.049, 0.056, dist);
+                  if (scleraEdge < 1) {
+                    const irisRadial = smoothstep(0.022, 0.038, dist);
+                    const limbus = smoothstep(0.043, 0.051, dist);
+
+                    let ir = 0.145 * (1 - irisRadial) + 0.082 * irisRadial;
+                    let ig = 0.068 * (1 - irisRadial) + 0.038 * irisRadial;
+                    let ib = 0.030 * (1 - irisRadial) + 0.017 * irisRadial;
+
+                    ir = ir * (1 - limbus) + 0.022 * limbus;
+                    ig = ig * (1 - limbus) + 0.012 * limbus;
+                    ib = ib * (1 - limbus) + 0.008 * limbus;
+
+                    const pupilMix = 1 - smoothstep(0.018, 0.024, dist);
+                    ir = ir * (1 - pupilMix) + 0.006 * pupilMix;
+                    ig = ig * (1 - pupilMix) + 0.005 * pupilMix;
+                    ib = ib * (1 - pupilMix) + 0.005 * pupilMix;
+
+                    r = ir * (1 - scleraEdge) + r * scleraEdge;
+                    g = ig * (1 - scleraEdge) + g * scleraEdge;
+                    b = ib * (1 - scleraEdge) + b * scleraEdge;
+                  }
+
+                  const lidShadow = 1 - 0.30 * smoothstep(0.278, 0.320, vy);
+                  r *= lidShadow;
+                  g *= lidShadow;
+                  b *= lidShadow;
+                }
+
+                colors[i * 3] = r;
+                colors[i * 3 + 1] = g;
+                colors[i * 3 + 2] = b;
+              }
+
+              if (reshapedCornea) {
+                posAttr.needsUpdate = true;
+                geom.computeVertexNormals();
+              }
+
+              geom.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+            }
+          }
+        }
+
+        await nextFrame();
+        if (cancelled) return;
+
+        // Slice 4: Compile shaders cleanly before uploading first GPU frame
+        scene.add(root);
+        Object.assign(smoothRig, rigRef.current);
+        const aspectInit = width / (height || 1);
+        const padInit =
+          aspectInit < 0.85 ? Math.min(1.56, 0.92 / Math.max(aspectInit, 0.52)) : 1;
+        const sin0 = Math.sin(smoothRig.polar);
+        targetVec.set(smoothRig.targetX, smoothRig.targetY, smoothRig.targetZ);
+        camera.position.set(
+          targetVec.x + smoothRig.radius * padInit * sin0 * Math.sin(smoothRig.azimuth),
+          targetVec.y + smoothRig.radius * padInit * Math.cos(smoothRig.polar),
+          targetVec.z + smoothRig.radius * padInit * sin0 * Math.cos(smoothRig.azimuth)
+        );
+        camera.lookAt(targetVec);
+        camera.updateMatrixWorld();
+        renderer.compile(scene, camera);
+
+        await nextFrame();
+        if (cancelled) return;
+
+        // Slice 5: Warm-render initial frame to GPU buffer, wait one frame, then fade canvas in
+        modelReady = true;
+        renderScene(0);
+
+        await nextFrame();
+        if (cancelled) return;
+
+        setLoadProgress(100);
+        setIsLoaded(true);
+      };
+
+      loader.load(
+        MODEL_URL,
+        (gltf) => {
+          if (cancelled) return;
+          void processLoadedModel(gltf.scene);
+        },
+        (xhr) => {
+          if (cancelled || !xhr.total) return;
+          setLoadProgress(Math.min(99, Math.round((xhr.loaded / xhr.total) * 100)));
+        },
+        () => {
+          if (!cancelled) {
+            setLoadError('Unable to display 3D facial anatomy model.');
+          }
+        }
+      );
+
+      // Gentle pointer parallax on desktop hover (does not hijack scroll or click targets)
+      const onPointerMove = (e: PointerEvent) => {
+        if (e.pointerType !== 'mouse' || prefersReducedMotion) return;
+        pointerTarget.x = (e.clientX / (window.innerWidth || 1) - 0.5) * 0.14;
+        pointerTarget.y = (e.clientY / (window.innerHeight || 1) - 0.5) * 0.08;
+      };
+      window.addEventListener('pointermove', onPointerMove, { passive: true });
+
+      resizeObserver = new ResizeObserver((entries) => {
+        const rect = entries[0]?.contentRect;
+        if (!rect || rect.width <= 0 || rect.height <= 0) return;
+        if (Math.abs(rect.width - width) < 1 && Math.abs(rect.height - height) < 1) return;
+        width = rect.width;
+        height = rect.height;
+        camera.aspect = width / height;
+        camera.updateProjectionMatrix();
+        renderer.setSize(width, height, false);
+        if (modelReady) renderScene(0);
+      });
+      resizeObserver.observe(host);
+
+      themeObserver = new MutationObserver(() => {
+        applyTheme(document.documentElement.classList.contains('dark'));
+      });
+      themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class'],
+      });
+
+      const renderLoop = (_time: number, deltaTime: number) => {
+        if (cancelled || !modelReady || !inViewportRef.current || document.hidden) return;
+        renderScene(deltaTime);
+      };
+
+      // Sync WebGL render cleanly on the same gsap.ticker frame that updates Lenis & ScrollTrigger
+      gsap.ticker.add(renderLoop);
+
+      cleanupViewer = () => {
+        gsap.ticker.remove(renderLoop);
+        window.removeEventListener('pointermove', onPointerMove);
+        resizeObserver?.disconnect();
+        themeObserver?.disconnect();
+        skinMaterial.dispose();
+        hairMaterial.dispose();
+        eyebrowMaterial.dispose();
+        eyeMaterial.dispose();
+        if (loadedRoot) {
+          loadedRoot.traverse((child) => {
+            if ((child as THREE.Mesh).isMesh) {
+              (child as THREE.Mesh).geometry?.dispose();
+            }
+          });
+        }
+        renderer.dispose();
+        if (renderer.domElement.parentNode === host) {
+          host.removeChild(renderer.domElement);
+        }
+      };
+    }
+
+    void initThree();
+
+    return () => {
+      cancelled = true;
+      cleanupViewer?.();
+    };
+  }, [shouldLoad]);
+
+  return (
+    <div
+      ref={triggerRef}
+      className="relative w-full h-[calc(100svh+2200px)] md:h-[calc(100svh+3100px)] motion-reduce:h-auto bg-[var(--background)]"
+    >
+      <section
+        ref={stageRef}
+        aria-label="Interactive 3D anatomical tour"
+        className="sticky top-0 motion-reduce:relative w-full h-[100svh] min-h-[560px] bg-[var(--background)] overflow-hidden"
+      >
+        {/* Full-Stage Three.js Mount */}
+        <div
+          ref={canvasHostRef}
+          className={`absolute inset-0 w-full h-full pointer-events-none transition-opacity duration-300 ${
+            isLoaded ? 'opacity-100' : 'opacity-0'
+          }`}
+        />
+
+        {/* Desktop Architectural Leader Lines */}
+        <svg
+          aria-hidden="true"
+          className="hidden md:block pointer-events-none absolute inset-0 w-full h-full z-10"
+        >
+          <line
+            ref={noseLineRef}
+            stroke="var(--teal-decor)"
+            strokeWidth="1.25"
+            strokeDasharray="4 4"
+            style={{ opacity: 0 }}
+          />
+          <line
+            ref={lipLineRef}
+            stroke="var(--teal-decor)"
+            strokeWidth="1.25"
+            strokeDasharray="4 4"
+            style={{ opacity: 0 }}
+          />
+          <line
+            ref={eyeLineRef}
+            stroke="var(--teal-decor)"
+            strokeWidth="1.25"
+            strokeDasharray="4 4"
+            style={{ opacity: 0 }}
+          />
+        </svg>
+
+        {/* 3D Anchor Dot: Nose Tip */}
+        <div
+          ref={noseDotRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 left-0 z-20 w-6 h-6 rounded-full border-2 border-[var(--teal-decor)] bg-[var(--surface)]/30 backdrop-blur-[2px] flex items-center justify-center"
+          style={{ opacity: 0 }}
+        >
+          <span className="w-2 h-2 rounded-full bg-[var(--brand-green)]" />
+        </div>
+
+        {/* Floating Callout Card: Rhinoplasty (Nose) */}
+        <div
+          ref={noseCardRef}
+          className="absolute z-30 md:w-[288px] rounded-card bg-[var(--surface)]/92 dark:bg-[#151D1B]/92 backdrop-blur-md border border-black/10 dark:border-white/15 p-4 sm:p-5 shadow-level-2"
+          style={{ opacity: 0, pointerEvents: 'none' }}
+        >
+          <span className="text-[13px] font-bold uppercase tracking-wider text-[var(--brand-green)] block">
+            Nose · 3D Target
+          </span>
+          <h3 className="mt-1 font-headline text-xl sm:text-2xl font-normal text-[var(--text)] leading-tight">
+            Rhinoplasty
+          </h3>
+          <p className="mt-1.5 text-sm text-[var(--text-muted)] leading-snug">
+            Dorsal bridge contour, nasal tip projection &amp; alar balance.
+          </p>
+          <Link
+            href={routes.simulateProcedure('rhinoplasty')}
+            className="mt-2.5 min-h-[44px] inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--action-link)] hover:underline underline-offset-4"
+          >
+            <span>Try Rhinoplasty</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </Link>
+        </div>
+
+        {/* 3D Anchor Dot: Upper Lip / Philtrum */}
+        <div
+          ref={lipDotRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 left-0 z-20 w-6 h-6 rounded-full border-2 border-[var(--teal-decor)] bg-[var(--surface)]/30 backdrop-blur-[2px] flex items-center justify-center"
+          style={{ opacity: 0 }}
+        >
+          <span className="w-2 h-2 rounded-full bg-[var(--brand-green)]" />
+        </div>
+
+        {/* Floating Callout Card: Lip Lift (Lips) */}
+        <div
+          ref={lipCardRef}
+          className="absolute z-30 md:w-[288px] rounded-card bg-[var(--surface)]/92 dark:bg-[#151D1B]/92 backdrop-blur-md border border-black/10 dark:border-white/15 p-4 sm:p-5 shadow-level-2"
+          style={{ opacity: 0, pointerEvents: 'none' }}
+        >
+          <span className="text-[13px] font-bold uppercase tracking-wider text-[var(--brand-green)] block">
+            Lips · 3D Target
+          </span>
+          <h3 className="mt-1 font-headline text-xl sm:text-2xl font-normal text-[var(--text)] leading-tight">
+            Lip Lift
+          </h3>
+          <p className="mt-1.5 text-sm text-[var(--text-muted)] leading-snug">
+            Philtrum proportion, Cupid&apos;s bow lift &amp; upper vermilion show.
+          </p>
+          <Link
+            href={routes.simulateProcedure('lip-lift')}
+            className="mt-2.5 min-h-[44px] inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--action-link)] hover:underline underline-offset-4"
+          >
+            <span>Try Lip Lift</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </Link>
+        </div>
+
+        {/* 3D Anchor Dot: Eye & Upper Eyelid */}
+        <div
+          ref={eyeDotRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 left-0 z-20 w-6 h-6 rounded-full border-2 border-[var(--teal-decor)] bg-[var(--surface)]/30 backdrop-blur-[2px] flex items-center justify-center"
+          style={{ opacity: 0 }}
+        >
+          <span className="w-2 h-2 rounded-full bg-[var(--brand-green)]" />
+        </div>
+
+        {/* Floating Callout Card: Blepharoplasty (Eye) */}
+        <div
+          ref={eyeCardRef}
+          className="absolute z-30 md:w-[288px] rounded-card bg-[var(--surface)]/92 dark:bg-[#151D1B]/92 backdrop-blur-md border border-black/10 dark:border-white/15 p-4 sm:p-5 shadow-level-2"
+          style={{ opacity: 0, pointerEvents: 'none' }}
+        >
+          <span className="text-[13px] font-bold uppercase tracking-wider text-[var(--brand-green)] block">
+            Eye · 3D Target
+          </span>
+          <h3 className="mt-1 font-headline text-xl sm:text-2xl font-normal text-[var(--text)] leading-tight">
+            Blepharoplasty
+          </h3>
+          <p className="mt-1.5 text-sm text-[var(--text-muted)] leading-snug">
+            Upper eyelid crease definition, lid fold &amp; periocular symmetry.
+          </p>
+          <Link
+            href={routes.simulateProcedure('blepharoplasty')}
+            className="mt-2.5 min-h-[44px] inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--action-link)] hover:underline underline-offset-4"
+          >
+            <span>Try Blepharoplasty</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </Link>
+        </div>
+
+        {/* Loading / Fallback Indicator */}
+        {!isLoaded && !loadError && (
+          <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 px-6">
+            <div className="w-10 h-10 rounded-full border-2 border-[var(--surface-2)] border-t-[var(--brand-green)] animate-spin" />
+            <p className="text-sm font-medium text-[var(--text-muted)]">
+              {loadProgress > 0
+                ? `Loading 3D model (${loadProgress}%)...`
+                : 'Loading 3D model...'}
+            </p>
+          </div>
+        )}
+
+        {loadError && (
+          <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center px-6 text-center">
+            <p className="text-sm font-medium text-[var(--text-muted)]">{loadError}</p>
+          </div>
+        )}
+      </section>
+    </div>
+  );
+}

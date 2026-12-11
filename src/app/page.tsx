@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import { siteConfig } from '@/config/site';
 import { faqs } from '@/data/faq';
 import HeroSection from '@/components/sections/HeroSection';
+import AnatomyModelSection from '@/components/sections/AnatomyModelSection';
 import GlassLaptopSection from '@/components/sections/GlassLaptopSection';
 import StickyCardsSection from '@/components/sections/StickyCardsSection';
 import AudienceSplit from '@/components/sections/AudienceSplit';
@@ -70,6 +71,7 @@ export default function HomePage() {
       />
       <div className="flex flex-col w-full">
         <HeroSection />
+        <AnatomyModelSection />
         <GlassLaptopSection />
         <StickyCardsSection />
         <AudienceSplit />
