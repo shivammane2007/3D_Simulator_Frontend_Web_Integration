@@ -1,5 +1,6 @@
 "use client";
 
+import { useSyncExternalStore } from "react";
 import { type VariantProps } from "class-variance-authority";
 import {
   ThemeTogglerButton,
@@ -18,6 +19,16 @@ import { useTheme } from "next-themes";
 import { cn } from "@/lib/utils";
 import { GlassButtonLayers } from "@/components/ui/GlassLayers";
 
+const subscribeNoop = () => () => {};
+
+function useMounted() {
+  return useSyncExternalStore(
+    subscribeNoop,
+    () => true,
+    () => false
+  );
+}
+
 export default function ThemeToggleButton({
   variant = "outline",
   size = "default",
@@ -30,9 +41,10 @@ export default function ThemeToggleButton({
   className?: string;
 }) {
   const { theme, resolvedTheme, setTheme } = useTheme();
+  const mounted = useMounted();
   const withSystem = system === true || system === "true";
-  const currentTheme = (theme ?? "light") as ThemeSelection;
-  const resolved = (resolvedTheme ?? "light") as Resolved;
+  const currentTheme = (mounted && theme ? theme : "light") as ThemeSelection;
+  const resolved = (mounted && resolvedTheme ? resolvedTheme : "light") as Resolved;
 
   const iconNode = (
     <ThemeTogglerButtonIcon

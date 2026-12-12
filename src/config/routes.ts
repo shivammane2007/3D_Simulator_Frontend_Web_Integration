@@ -73,6 +73,7 @@ export const routes = {
 
   // Analyse
   analyse: '/analyse',
+  acneAnalyser: '/acne-analyser',
   acneAnalyse: '/analyse/acne',
 } as const;
 

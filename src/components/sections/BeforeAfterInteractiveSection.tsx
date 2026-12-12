@@ -61,7 +61,7 @@ export default function BeforeAfterInteractiveSection() {
   const activeProcedure = PROCEDURES.find((p) => p.id === activeTab) || PROCEDURES[0];
 
   return (
-    <section className="py-20 md:py-28 bg-[var(--surface-2)] border-y border-[var(--teal-decor)]/35 relative overflow-hidden">
+    <section className="py-20 md:py-28 bg-[var(--background)] border-t border-black/5 dark:border-white/10 relative overflow-hidden">
       <div className="container-master">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* Left Column: Interactive Image Slider */}
