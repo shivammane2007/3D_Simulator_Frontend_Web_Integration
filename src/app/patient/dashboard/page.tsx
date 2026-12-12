@@ -217,8 +217,8 @@ export default function PatientDashboardPage() {
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
         {/* Left: Interactive Glass Sculpture Vitrine */}
         <div className="portal-glass-clear relative flex min-h-[345px] flex-col justify-between overflow-hidden rounded-card p-5 sm:p-6">
-          <div className="relative z-10 flex items-center justify-between gap-3">
-            <span className="inline-flex items-center gap-2 rounded-full border border-black/8 dark:border-white/15 bg-[var(--surface)]/80 backdrop-blur-md px-3.5 py-1.5 text-[12px] font-semibold text-[var(--brand-green)]">
+          <div className="pointer-events-none relative z-10 flex items-center justify-between gap-3">
+            <span className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-black/8 dark:border-white/15 bg-[var(--surface)]/80 backdrop-blur-md px-3.5 py-1.5 text-[12px] font-semibold text-[var(--brand-green)]">
               <Sparkles className="w-3.5 h-3.5 shrink-0" />
               <span>Ready to simulate? Upload a photo and preview your results.</span>
             </span>
@@ -226,12 +226,12 @@ export default function PatientDashboardPage() {
 
           <PortalSculpture className="!absolute top-2 left-1/2 size-[268px] -translate-x-1/2 sm:size-[292px]" />
 
-          <div className="relative z-10 mt-auto flex flex-wrap items-end justify-between gap-3 pt-44">
+          <div className="pointer-events-none relative z-10 mt-auto flex flex-wrap items-end justify-between gap-3 pt-44">
             <GlassButton
               asChild
               variant="surface"
               size="md"
-              className="min-h-[48px] gap-3 pl-5 pr-2 text-sm whitespace-nowrap"
+              className="pointer-events-auto min-h-[48px] gap-3 pl-5 pr-2 text-sm whitespace-nowrap"
             >
               <Link href={routes.simulate}>
                 <span>Try a Simulation</span>
@@ -246,7 +246,7 @@ export default function PatientDashboardPage() {
 
             <Link
               href="/day-pass"
-              className="flex min-h-[60px] items-center gap-3 rounded-subcard bg-[var(--brand-panel)] hover:bg-[var(--green-hover)] text-white px-3.5 py-2 shadow-sm transition-all hover:-translate-y-0.5"
+              className="pointer-events-auto flex min-h-[60px] items-center gap-3 rounded-subcard bg-[var(--brand-panel)] hover:bg-[var(--green-hover)] text-white px-3.5 py-2 shadow-sm transition-all hover:-translate-y-0.5"
             >
               <span className="max-[420px]:hidden">
                 <PortalRingMeter
