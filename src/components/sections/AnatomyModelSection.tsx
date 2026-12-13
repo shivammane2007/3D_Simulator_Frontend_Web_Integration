@@ -17,6 +17,611 @@ const NOSE_ANCHOR_COORDS = { x: 0, y: 0.072, z: 0.641 };
 const LIPS_ANCHOR_COORDS = { x: 0, y: -0.11, z: 0.523 };
 const EYE_ANCHOR_COORDS = { x: 0.19, y: 0.278, z: 0.495 };
 
+type GLContext = WebGLRenderingContext | WebGL2RenderingContext;
+
+interface SharedWebGLCache {
+  canvas: HTMLCanvasElement;
+  renderer: THREE.WebGLRenderer;
+  gl: GLContext;
+  antialias: boolean;
+  contextLost: boolean;
+  onLost?: () => void;
+  onRestored?: () => void;
+}
+
+// Reuse a single WebGL context across StrictMode remounts & SPA route returns so Chrome
+// never accumulates orphan contexts on the origin and blocks WebGL creation.
+let sharedWebGLCache: SharedWebGLCache | null = null;
+
+function acquireWebGLContext(
+  canvas: HTMLCanvasElement
+): { gl: GLContext; antialias: boolean } | null {
+  const suppressError = (e: Event) => {
+    e.preventDefault();
+  };
+  canvas.addEventListener('webglcontextcreationerror', suppressError);
+
+  try {
+    const candidates: Array<{ type: 'webgl2' | 'webgl'; antialias: boolean }> = [
+      { type: 'webgl2', antialias: true },
+      { type: 'webgl2', antialias: false },
+      { type: 'webgl', antialias: true },
+      { type: 'webgl', antialias: false },
+    ];
+
+    for (const candidate of candidates) {
+      const attrs: WebGLContextAttributes = {
+        alpha: true,
+        antialias: candidate.antialias,
+        powerPreference: 'default',
+        depth: true,
+        stencil: false,
+        preserveDrawingBuffer: false,
+        failIfMajorPerformanceCaveat: false,
+      };
+      try {
+        const ctx = canvas.getContext(candidate.type, attrs) as GLContext | null;
+        if (ctx && !ctx.isContextLost()) {
+          return {
+            gl: ctx,
+            antialias: ctx.getContextAttributes()?.antialias ?? candidate.antialias,
+          };
+        }
+      } catch {
+        // Continue trying lighter WebGL configurations
+      }
+    }
+    return null;
+  } finally {
+    canvas.removeEventListener('webglcontextcreationerror', suppressError);
+  }
+}
+
+const IS_LITTLE_ENDIAN =
+  typeof Uint32Array !== 'undefined'
+    ? new Uint8Array(new Uint32Array([0x01020304]).buffer)[0] === 0x04
+    : true;
+
+function srgbChannelToLinear(c: number): number {
+  return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+}
+
+function linearChannelToSrgb(c: number): number {
+  const clamped = c <= 0 ? 0 : c >= 1 ? 1 : c;
+  return clamped <= 0.0031308
+    ? clamped * 12.92
+    : 1.055 * Math.pow(clamped, 1 / 2.4) - 0.055;
+}
+
+function hexToLinearRgb(hex: number): [number, number, number] {
+  return [
+    srgbChannelToLinear(((hex >> 16) & 255) / 255),
+    srgbChannelToLinear(((hex >> 8) & 255) / 255),
+    srgbChannelToLinear((hex & 255) / 255),
+  ];
+}
+
+function acesFilmicTonemap(rIn: number, gIn: number, bIn: number): [number, number, number] {
+  const scale = 1.06 / 0.6;
+  const r = rIn * scale;
+  const g = gIn * scale;
+  const b = bIn * scale;
+
+  const ir = 0.59719 * r + 0.35458 * g + 0.04823 * b;
+  const ig = 0.07600 * r + 0.90834 * g + 0.01566 * b;
+  const ib = 0.02840 * r + 0.13383 * g + 0.83777 * b;
+
+  const fit = (v: number) => (v * (v + 0.0245786) - 0.000090537) / (v * (0.983729 * v + 0.432951) + 0.238081);
+  const fr = fit(ir);
+  const fg = fit(ig);
+  const fb = fit(ib);
+
+  const or = Math.max(0, Math.min(1, 1.60475 * fr - 0.53108 * fg - 0.07367 * fb));
+  const og = Math.max(0, Math.min(1, -0.10208 * fr + 1.10813 * fg - 0.00605 * fb));
+  const ob = Math.max(0, Math.min(1, -0.00327 * fr - 0.07276 * fg + 1.07602 * fb));
+
+  return [
+    Math.min(255, Math.max(0, Math.round(linearChannelToSrgb(or) * 255))),
+    Math.min(255, Math.max(0, Math.round(linearChannelToSrgb(og) * 255))),
+    Math.min(255, Math.max(0, Math.round(linearChannelToSrgb(ob) * 255))),
+  ];
+}
+
+interface SoftwareMesh {
+  worldPositions: Float32Array;
+  indices: Uint32Array;
+  colorsLight: Uint32Array;
+  colorsDark: Uint32Array;
+  doubleSide: boolean;
+  vertexCount: number;
+  triangleCount: number;
+}
+
+interface SoftwareSceneData {
+  meshes: SoftwareMesh[];
+  maxVertices: number;
+}
+
+const STUDIO_LIGHT_DIRECTIONS = (() => {
+  const norm = (x: number, y: number, z: number): [number, number, number] => {
+    const len = Math.hypot(x, y, z) || 1;
+    return [x / len, y / len, z / len];
+  };
+  return {
+    key: norm(2.4, 3.2, 4.0),
+    fill: norm(-3.2, 0.8, 2.2),
+    rimWarm: norm(0.4, 2.4, -3.5),
+    rimSage: norm(-2.8, 1.4, -3.2),
+    halfKey: (() => {
+      const k = norm(2.4, 3.2, 4.0);
+      const v = norm(0, 0.14, 1);
+      return norm(k[0] + v[0], k[1] + v[1], k[2] + v[2]);
+    })(),
+  };
+})();
+
+function evaluateStudioThemeColors(
+  normals: Float32Array,
+  vertexColors: Float32Array | null,
+  vertexCount: number,
+  baseHex: number,
+  roughness: number,
+  metalness: number,
+  doubleSide: boolean,
+  isDark: boolean
+): Uint32Array {
+  const packed = new Uint32Array(vertexCount);
+  const [matR, matG, matB] = hexToLinearRgb(baseHex);
+
+  const [skyR, skyG, skyB] = hexToLinearRgb(isDark ? 0xf5ece2 : 0xfff8ee);
+  const [grdR, grdG, grdB] = hexToLinearRgb(isDark ? 0x2d3d37 : 0xd6c8b8);
+  const hemiInt = isDark ? 1.18 : 1.25;
+
+  const [keyR, keyG, keyB] = hexToLinearRgb(0xfff5e8);
+  const keyInt = isDark ? 1.75 : 1.85;
+  const [fillR, fillG, fillB] = hexToLinearRgb(0xf3ede2);
+  const fillInt = isDark ? 0.82 : 0.88;
+  const [rimWR, rimWG, rimWB] = hexToLinearRgb(0xffead6);
+  const rimWInt = isDark ? 1.25 : 0.6;
+  const [rimSR, rimSG, rimSB] = hexToLinearRgb(0x8ec2b2);
+  const rimSInt = isDark ? 0.55 : 0.18;
+
+  const { key, fill, rimWarm, rimSage, halfKey } = STUDIO_LIGHT_DIRECTIONS;
+  const invPi = 1 / Math.PI;
+  const diffuseWeight = (1 - metalness) * invPi;
+  const specPow = roughness < 0.25 ? 48 : roughness < 0.55 ? 16 : 8;
+  const specAmp = roughness < 0.25 ? 0.28 : roughness < 0.55 ? 0.05 : 0.015;
+
+  for (let i = 0; i < vertexCount; i++) {
+    const i3 = i * 3;
+    const nx = normals[i3];
+    const ny = normals[i3 + 1];
+    const nz = normals[i3 + 2];
+
+    const vcR = vertexColors ? vertexColors[i3] : 1;
+    const vcG = vertexColors ? vertexColors[i3 + 1] : 1;
+    const vcB = vertexColors ? vertexColors[i3 + 2] : 1;
+
+    const albR = matR * vcR;
+    const albG = matG * vcG;
+    const albB = matB * vcB;
+
+    const hemiW = 0.5 * ny + 0.5;
+    const hemiR = (grdR * (1 - hemiW) + skyR * hemiW) * hemiInt;
+    const hemiG = (grdG * (1 - hemiW) + skyG * hemiW) * hemiInt;
+    const hemiB = (grdB * (1 - hemiW) + skyB * hemiW) * hemiInt;
+
+    const rawK = nx * key[0] + ny * key[1] + nz * key[2];
+    const dK = doubleSide && rawK < 0 ? -rawK * 0.28 : Math.max(0, rawK);
+    const rawF = nx * fill[0] + ny * fill[1] + nz * fill[2];
+    const dF = doubleSide && rawF < 0 ? -rawF * 0.28 : Math.max(0, rawF);
+    const dRW = Math.max(0, nx * rimWarm[0] + ny * rimWarm[1] + nz * rimWarm[2]);
+    const dRS = Math.max(0, nx * rimSage[0] + ny * rimSage[1] + nz * rimSage[2]);
+
+    const irrR = hemiR + keyR * (dK * keyInt) + fillR * (dF * fillInt) + rimWR * (dRW * rimWInt) + rimSR * (dRS * rimSInt);
+    const irrG = hemiG + keyG * (dK * keyInt) + fillG * (dF * fillInt) + rimWG * (dRW * rimWInt) + rimSG * (dRS * rimSInt);
+    const irrB = hemiB + keyB * (dK * keyInt) + fillB * (dF * fillInt) + rimWB * (dRW * rimWInt) + rimSB * (dRS * rimSInt);
+
+    const ndh = Math.max(0, nx * halfKey[0] + ny * halfKey[1] + nz * halfKey[2]);
+    const spec = specAmp * Math.pow(ndh, specPow);
+
+    const linR = albR * diffuseWeight * irrR + keyR * spec;
+    const linG = albG * diffuseWeight * irrG + keyG * spec;
+    const linB = albB * diffuseWeight * irrB + keyB * spec;
+
+    const [sr, sg, sb] = acesFilmicTonemap(linR, linG, linB);
+    packed[i] = sr | (sg << 8) | (sb << 16);
+  }
+
+  return packed;
+}
+
+function buildSoftwareSceneData(
+  root: THREE.Object3D,
+  THREE: typeof import('three')
+): SoftwareSceneData {
+  const meshes: SoftwareMesh[] = [];
+  let maxVertices = 0;
+  const tmpVec = new THREE.Vector3();
+  const normalMat = new THREE.Matrix3();
+
+  root.updateMatrixWorld(true);
+
+  root.traverse((child) => {
+    const mesh = child as THREE.Mesh;
+    if (!mesh.isMesh || !mesh.geometry) return;
+
+    const geom = mesh.geometry;
+    const posAttr = geom.attributes.position;
+    if (!posAttr || posAttr.count === 0) return;
+
+    const vCount = posAttr.count;
+    if (!geom.attributes.normal) geom.computeVertexNormals();
+    const normAttr = geom.attributes.normal;
+    const colorAttr = geom.attributes.color;
+
+    mesh.updateMatrixWorld(true);
+    normalMat.getNormalMatrix(mesh.matrixWorld);
+
+    const worldPositions = new Float32Array(vCount * 3);
+    const worldNormals = new Float32Array(vCount * 3);
+    const vertexColors = colorAttr ? new Float32Array(vCount * 3) : null;
+
+    for (let i = 0; i < vCount; i++) {
+      const i3 = i * 3;
+      tmpVec.fromBufferAttribute(posAttr, i).applyMatrix4(mesh.matrixWorld);
+      worldPositions[i3] = tmpVec.x;
+      worldPositions[i3 + 1] = tmpVec.y;
+      worldPositions[i3 + 2] = tmpVec.z;
+
+      tmpVec.fromBufferAttribute(normAttr, i).applyMatrix3(normalMat).normalize();
+      worldNormals[i3] = tmpVec.x;
+      worldNormals[i3 + 1] = tmpVec.y;
+      worldNormals[i3 + 2] = tmpVec.z;
+
+      if (vertexColors && colorAttr) {
+        vertexColors[i3] = colorAttr.getX(i);
+        vertexColors[i3 + 1] = colorAttr.getY(i);
+        vertexColors[i3 + 2] = colorAttr.getZ(i);
+      }
+    }
+
+    let indices: Uint32Array;
+    if (geom.index) {
+      const raw = geom.index.array;
+      indices = new Uint32Array(raw.length);
+      for (let i = 0; i < raw.length; i++) indices[i] = raw[i];
+    } else {
+      indices = new Uint32Array(vCount);
+      for (let i = 0; i < vCount; i++) indices[i] = i;
+    }
+
+    const mat = mesh.material as THREE.MeshStandardMaterial | undefined;
+    const isHair = vCount < 12000;
+    const isEye = vCount >= 12000 && vCount < 18000;
+    const isBrow = vCount >= 18000 && vCount <= 30000;
+
+    const lightHex = isHair ? 0x583724 : isEye ? 0xf0ebe3 : isBrow ? 0x1a1615 : 0xdfaf94;
+    const darkHex = isHair ? 0x6a432c : isEye ? 0xe4dfd8 : isBrow ? 0x201b19 : 0xe4b49a;
+    const metalness = mat?.metalness ?? (isHair ? 0.06 : isEye ? 0.03 : 0.02);
+    const doubleSide = isHair || isBrow;
+
+    const colorsLight = evaluateStudioThemeColors(
+      worldNormals,
+      vertexColors,
+      vCount,
+      lightHex,
+      isHair ? 0.5 : isEye ? 0.13 : isBrow ? 0.72 : 0.52,
+      metalness,
+      doubleSide,
+      false
+    );
+    const colorsDark = evaluateStudioThemeColors(
+      worldNormals,
+      vertexColors,
+      vCount,
+      darkHex,
+      isHair ? 0.48 : isEye ? 0.13 : isBrow ? 0.72 : 0.52,
+      metalness,
+      doubleSide,
+      true
+    );
+
+    if (vCount > maxVertices) maxVertices = vCount;
+    meshes.push({
+      worldPositions,
+      indices,
+      colorsLight,
+      colorsDark,
+      doubleSide,
+      vertexCount: vCount,
+      triangleCount: Math.floor(indices.length / 3),
+    });
+  });
+
+  return { meshes, maxVertices };
+}
+
+class SoftwareHeadRasterizer {
+  private offscreen: HTMLCanvasElement;
+  private offCtx: CanvasRenderingContext2D;
+  private bufW = 0;
+  private bufH = 0;
+  private imageData: ImageData | null = null;
+  private pixelBytes: Uint8ClampedArray | null = null;
+  private pixel32: Uint32Array | null = null;
+  private depthBuffer: Float32Array | null = null;
+  private projX: Float32Array = new Float32Array(0);
+  private projY: Float32Array = new Float32Array(0);
+  private projZ: Float32Array = new Float32Array(0);
+  private projValid: Uint8Array = new Uint8Array(0);
+  private lastKey = '';
+
+  constructor() {
+    this.offscreen = document.createElement('canvas');
+    const ctx = this.offscreen.getContext('2d');
+    if (!ctx) {
+      throw new Error('2D context unavailable');
+    }
+    this.offCtx = ctx;
+  }
+
+  public invalidate() {
+    this.lastKey = '';
+  }
+
+  private ensureBuffers(targetW: number, targetH: number, maxVertices: number) {
+    if (this.bufW !== targetW || this.bufH !== targetH || !this.imageData) {
+      this.bufW = targetW;
+      this.bufH = targetH;
+      this.offscreen.width = targetW;
+      this.offscreen.height = targetH;
+      this.imageData = this.offCtx.createImageData(targetW, targetH);
+      this.pixelBytes = this.imageData.data;
+      this.pixel32 = new Uint32Array(this.imageData.data.buffer);
+      this.depthBuffer = new Float32Array(targetW * targetH);
+    }
+
+    if (this.projX.length < maxVertices) {
+      this.projX = new Float32Array(maxVertices);
+      this.projY = new Float32Array(maxVertices);
+      this.projZ = new Float32Array(maxVertices);
+      this.projValid = new Uint8Array(maxVertices);
+    }
+  }
+
+  private writePixel(
+    idx: number,
+    z: number,
+    r: number,
+    g: number,
+    b: number,
+    zBuf: Float32Array,
+    p32: Uint32Array,
+    pBytes: Uint8ClampedArray
+  ) {
+    if (z >= zBuf[idx]) return;
+    zBuf[idx] = z;
+    if (IS_LITTLE_ENDIAN) {
+      p32[idx] = (255 << 24) | (b << 16) | (g << 8) | r;
+    } else {
+      const o = idx * 4;
+      pBytes[o] = r;
+      pBytes[o + 1] = g;
+      pBytes[o + 2] = b;
+      pBytes[o + 3] = 255;
+    }
+  }
+
+  public render(
+    sceneData: SoftwareSceneData,
+    camera: THREE.PerspectiveCamera,
+    viewProjMatrix: THREE.Matrix4,
+    cssWidth: number,
+    cssHeight: number,
+    isDark: boolean,
+    displayCanvas: HTMLCanvasElement,
+    displayCtx: CanvasRenderingContext2D
+  ) {
+    if (cssWidth <= 0 || cssHeight <= 0) return;
+
+    viewProjMatrix.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+    const m = viewProjMatrix.elements;
+
+    const area = cssWidth * cssHeight;
+    const scale = Math.min(0.62, Math.sqrt(185000 / Math.max(1, area)));
+    const targetW = Math.max(180, Math.round(cssWidth * scale));
+    const targetH = Math.max(180, Math.round(cssHeight * scale));
+
+    const key = `${targetW}x${targetH}|${isDark ? 1 : 0}|${m[0].toFixed(4)},${m[2].toFixed(4)},${m[5].toFixed(4)},${m[8].toFixed(4)},${m[10].toFixed(4)},${m[12].toFixed(4)},${m[13].toFixed(4)},${m[14].toFixed(4)}`;
+    if (key === this.lastKey) return;
+    this.lastKey = key;
+
+    this.ensureBuffers(targetW, targetH, sceneData.maxVertices);
+
+    const zBuf = this.depthBuffer!;
+    const p32 = this.pixel32!;
+    const pBytes = this.pixelBytes!;
+    const px = this.projX;
+    const py = this.projY;
+    const pz = this.projZ;
+    const pValid = this.projValid;
+
+    zBuf.fill(2.0);
+    p32.fill(0);
+
+    const m0 = m[0], m1 = m[1], m2 = m[2], m3 = m[3];
+    const m4 = m[4], m5 = m[5], m6 = m[6], m7 = m[7];
+    const m8 = m[8], m9 = m[9], m10 = m[10], m11 = m[11];
+    const m12 = m[12], m13 = m[13], m14 = m[14], m15 = m[15];
+    const halfW = targetW * 0.5;
+    const halfH = targetH * 0.5;
+
+    for (let mi = 0; mi < sceneData.meshes.length; mi++) {
+      const mesh = sceneData.meshes[mi];
+      const pos = mesh.worldPositions;
+      const vCount = mesh.vertexCount;
+      const colors = isDark ? mesh.colorsDark : mesh.colorsLight;
+      const allowBack = mesh.doubleSide;
+
+      for (let i = 0; i < vCount; i++) {
+        const i3 = i * 3;
+        const x = pos[i3];
+        const y = pos[i3 + 1];
+        const z = pos[i3 + 2];
+        const cw = m3 * x + m7 * y + m11 * z + m15;
+        if (cw <= 0.05) {
+          pValid[i] = 0;
+          continue;
+        }
+        const invW = 1 / cw;
+        const ndcX = (m0 * x + m4 * y + m8 * z + m12) * invW;
+        const ndcY = (m1 * x + m5 * y + m9 * z + m13) * invW;
+        const ndcZ = (m2 * x + m6 * y + m10 * z + m14) * invW;
+        px[i] = (ndcX + 1) * halfW;
+        py[i] = (1 - ndcY) * halfH;
+        pz[i] = ndcZ;
+        pValid[i] = 1;
+      }
+
+      const indices = mesh.indices;
+      const triCount = mesh.triangleCount;
+
+      for (let ti = 0; ti < triCount; ti++) {
+        const i3 = ti * 3;
+        const i0 = indices[i3];
+        const i1 = indices[i3 + 1];
+        const i2 = indices[i3 + 2];
+        if (!pValid[i0] || !pValid[i1] || !pValid[i2]) continue;
+
+        const x0 = px[i0], y0 = py[i0], z0 = pz[i0];
+        const x1 = px[i1], y1 = py[i1], z1 = pz[i1];
+        const x2 = px[i2], y2 = py[i2], z2 = pz[i2];
+
+        const minX = Math.max(0, Math.floor(Math.min(x0, x1, x2)));
+        const maxX = Math.min(targetW - 1, Math.floor(Math.max(x0, x1, x2)));
+        if (maxX < minX) continue;
+        const minY = Math.max(0, Math.floor(Math.min(y0, y1, y2)));
+        const maxY = Math.min(targetH - 1, Math.floor(Math.max(y0, y1, y2)));
+        if (maxY < minY) continue;
+
+        let det = (x1 - x0) * (y2 - y0) - (y1 - y0) * (x2 - x0);
+        if (!allowBack && det >= 0) continue;
+
+        const c0 = colors[i0];
+        const c1 = colors[i1];
+        const c2 = colors[i2];
+
+        if (minX === maxX && minY === maxY) {
+          const sz = (z0 + z1 + z2) * 0.3333333;
+          if (sz >= -1 && sz <= 1) {
+            const idx = minY * targetW + minX;
+            if (sz < zBuf[idx]) {
+              const r = (((c0 & 255) + (c1 & 255) + (c2 & 255)) * 0.3333333) | 0;
+              const g = ((((c0 >> 8) & 255) + ((c1 >> 8) & 255) + ((c2 >> 8) & 255)) * 0.3333333) | 0;
+              const b = ((((c0 >> 16) & 255) + ((c1 >> 16) & 255) + ((c2 >> 16) & 255)) * 0.3333333) | 0;
+              this.writePixel(idx, sz, r, g, b, zBuf, p32, pBytes);
+            }
+          }
+          continue;
+        }
+
+        if (Math.abs(det) < 1e-4) continue;
+
+        const ax = x0, ay = y0, az = z0, ac = c0;
+        let bx = x1, by = y1, bz = z1, bc = c1;
+        let cx = x2, cy = y2, cz = z2, cc = c2;
+        if (det > 0) {
+          det = -det;
+          bx = x2; by = y2; bz = z2; bc = c2;
+          cx = x1; cy = y1; cz = z1; cc = c1;
+        }
+
+        const invDet = 1 / det;
+        const eps = -0.002;
+        const w0dx = -(cy - by) * invDet;
+        const w0dy = (cx - bx) * invDet;
+        const w1dx = -(ay - cy) * invDet;
+        const w1dy = (ax - cx) * invDet;
+
+        const r0 = ac & 255, g0 = (ac >> 8) & 255, b0 = (ac >> 16) & 255;
+        const r1 = bc & 255, g1 = (bc >> 8) & 255, b1 = (bc >> 16) & 255;
+        const r2 = cc & 255, g2 = (cc >> 8) & 255, b2 = (cc >> 16) & 255;
+
+        const startX = minX + 0.5;
+        const startY = minY + 0.5;
+        let rowW0 = ((cx - bx) * (startY - by) - (cy - by) * (startX - bx)) * invDet;
+        let rowW1 = ((ax - cx) * (startY - cy) - (ay - cy) * (startX - cx)) * invDet;
+        let painted = false;
+
+        for (let pyIdx = minY; pyIdx <= maxY; pyIdx++, rowW0 += w0dy, rowW1 += w1dy) {
+          let w0 = rowW0;
+          let w1 = rowW1;
+          const rowOffset = pyIdx * targetW;
+          for (let pxIdx = minX; pxIdx <= maxX; pxIdx++, w0 += w0dx, w1 += w1dx) {
+            const w2 = 1 - w0 - w1;
+            if (w0 < eps || w1 < eps || w2 < eps) continue;
+
+            const z = w0 * az + w1 * bz + w2 * cz;
+            const idx = rowOffset + pxIdx;
+            if (z < -1 || z > 1 || z >= zBuf[idx]) continue;
+
+            const cw0 = w0 < 0 ? 0 : w0 > 1 ? 1 : w0;
+            const cw1 = w1 < 0 ? 0 : w1 > 1 ? 1 : w1;
+            const cw2 = Math.max(0, 1 - cw0 - cw1);
+
+            const rr = Math.min(255, Math.max(0, (r0 * cw0 + r1 * cw1 + r2 * cw2) | 0));
+            const gg = Math.min(255, Math.max(0, (g0 * cw0 + g1 * cw1 + g2 * cw2) | 0));
+            const bb = Math.min(255, Math.max(0, (b0 * cw0 + b1 * cw1 + b2 * cw2) | 0));
+            zBuf[idx] = z;
+            if (IS_LITTLE_ENDIAN) {
+              p32[idx] = (255 << 24) | (bb << 16) | (gg << 8) | rr;
+            } else {
+              const o = idx * 4;
+              pBytes[o] = rr;
+              pBytes[o + 1] = gg;
+              pBytes[o + 2] = bb;
+              pBytes[o + 3] = 255;
+            }
+            painted = true;
+          }
+        }
+
+        if (!painted && maxX - minX <= 1 && maxY - minY <= 1) {
+          const sx = Math.min(targetW - 1, Math.max(0, ((x0 + x1 + x2) * 0.3333333) | 0));
+          const sy = Math.min(targetH - 1, Math.max(0, ((y0 + y1 + y2) * 0.3333333) | 0));
+          const sz = (z0 + z1 + z2) * 0.3333333;
+          if (sz >= -1 && sz <= 1) {
+            const r = (((c0 & 255) + (c1 & 255) + (c2 & 255)) * 0.3333333) | 0;
+            const g = ((((c0 >> 8) & 255) + ((c1 >> 8) & 255) + ((c2 >> 8) & 255)) * 0.3333333) | 0;
+            const b = ((((c0 >> 16) & 255) + ((c1 >> 16) & 255) + ((c2 >> 16) & 255)) * 0.3333333) | 0;
+            this.writePixel(sy * targetW + sx, sz, r, g, b, zBuf, p32, pBytes);
+          }
+        }
+      }
+    }
+
+    this.offCtx.putImageData(this.imageData!, 0, 0);
+    displayCtx.clearRect(0, 0, displayCanvas.width, displayCanvas.height);
+    displayCtx.imageSmoothingEnabled = true;
+    displayCtx.imageSmoothingQuality = 'high';
+    displayCtx.drawImage(this.offscreen, 0, 0, displayCanvas.width, displayCanvas.height);
+  }
+
+  public dispose() {
+    this.offscreen.width = 0;
+    this.offscreen.height = 0;
+    this.imageData = null;
+    this.pixelBytes = null;
+    this.pixel32 = null;
+    this.depthBuffer = null;
+    this.projX = new Float32Array(0);
+    this.projY = new Float32Array(0);
+    this.projZ = new Float32Array(0);
+    this.projValid = new Uint8Array(0);
+  }
+}
+
 export default function AnatomyModelSection() {
   const triggerRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -275,38 +880,131 @@ export default function AnatomyModelSection() {
 
       if (cancelled) return;
 
-      let renderer: THREE.WebGLRenderer;
-      try {
-        renderer = new THREE.WebGLRenderer({
-          antialias: true,
-          alpha: true,
-          powerPreference: 'high-performance',
+      const nextFrame = () =>
+        new Promise<void>((resolve) => {
+          window.requestAnimationFrame(() => resolve());
         });
-      } catch {
-        setLoadError('WebGL is unavailable in this browser.');
-        return;
-      }
+
+      const getTargetDpr = (w: number, h: number) => {
+        const dpr = window.devicePixelRatio || 1;
+        return w * h > 1_200_000 ? Math.min(dpr, 1.25) : Math.min(dpr, 1.5);
+      };
 
       let width = host.clientWidth || window.innerWidth;
       let height = host.clientHeight || window.innerHeight;
 
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-      renderer.setSize(width, height);
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.06;
-      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      type RenderMode = 'webgl' | 'software';
+      let renderMode: RenderMode = 'webgl';
+      let contextLost = false;
+      let isDarkCurrent = document.documentElement.classList.contains('dark');
 
-      renderer.domElement.style.width = '100%';
-      renderer.domElement.style.height = '100%';
-      renderer.domElement.style.display = 'block';
-      host.innerHTML = '';
-      host.appendChild(renderer.domElement);
+      let renderer: THREE.WebGLRenderer | null = null;
+      let activeCache: SharedWebGLCache | null = null;
+      let softCanvas: HTMLCanvasElement | null = null;
+      let softCtx: CanvasRenderingContext2D | null = null;
+      let softRasterizer: SoftwareHeadRasterizer | null = null;
+      let softSceneData: SoftwareSceneData | null = null;
+      const viewProjMatrix = new THREE.Matrix4();
+      let restoreTimeoutId: number | null = null;
+
+      // Attempt reuse first so StrictMode / route returns never leak WebGL slots in Chrome
+      if (sharedWebGLCache && !sharedWebGLCache.gl.isContextLost()) {
+        activeCache = sharedWebGLCache;
+        renderer = sharedWebGLCache.renderer;
+      } else {
+        sharedWebGLCache = null;
+        let probeCanvas = document.createElement('canvas');
+        let acquired = acquireWebGLContext(probeCanvas);
+        if (!acquired) {
+          await nextFrame();
+          if (cancelled) return;
+          probeCanvas = document.createElement('canvas');
+          acquired = acquireWebGLContext(probeCanvas);
+        }
+
+        if (acquired) {
+          try {
+            const created = new THREE.WebGLRenderer({
+              canvas: probeCanvas,
+              context: acquired.gl,
+              antialias: acquired.antialias,
+              alpha: true,
+              powerPreference: 'default',
+            });
+            const cacheEntry: SharedWebGLCache = {
+              canvas: probeCanvas,
+              renderer: created,
+              gl: acquired.gl,
+              antialias: acquired.antialias,
+              contextLost: false,
+            };
+            probeCanvas.addEventListener('webglcontextlost', (e) => {
+              e.preventDefault();
+              cacheEntry.contextLost = true;
+              cacheEntry.onLost?.();
+            });
+            probeCanvas.addEventListener('webglcontextrestored', () => {
+              cacheEntry.contextLost = false;
+              cacheEntry.onRestored?.();
+            });
+            sharedWebGLCache = cacheEntry;
+            activeCache = cacheEntry;
+            renderer = created;
+          } catch {
+            renderer = null;
+          }
+        }
+      }
+
+      const mountSoftwareCanvas = () => {
+        if (!host) return false;
+        if (!softRasterizer) {
+          softRasterizer = new SoftwareHeadRasterizer();
+        }
+        if (!softCanvas) {
+          softCanvas = document.createElement('canvas');
+          softCanvas.style.width = '100%';
+          softCanvas.style.height = '100%';
+          softCanvas.style.display = 'block';
+          softCtx = softCanvas.getContext('2d');
+        }
+        if (!softCtx) return false;
+        const dpr = getTargetDpr(width, height);
+        const bw = Math.max(1, Math.round(width * dpr));
+        const bh = Math.max(1, Math.round(height * dpr));
+        if (softCanvas.width !== bw || softCanvas.height !== bh) {
+          softCanvas.width = bw;
+          softCanvas.height = bh;
+        }
+        host.innerHTML = '';
+        host.appendChild(softCanvas);
+        renderMode = 'software';
+        softRasterizer.invalidate();
+        return true;
+      };
+
+      if (renderer && activeCache) {
+        renderer.setPixelRatio(getTargetDpr(width, height));
+        renderer.setSize(width, height);
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.06;
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+        renderer.domElement.style.width = '100%';
+        renderer.domElement.style.height = '100%';
+        renderer.domElement.style.display = 'block';
+        host.innerHTML = '';
+        host.appendChild(renderer.domElement);
+      } else if (!mountSoftwareCanvas()) {
+        setLoadError('3D viewer is unavailable in this browser.');
+        return;
+      }
 
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(32, width / height, 0.05, 50);
 
       // Balanced studio lighting + dedicated rim lights for Light (#FAF7F2) and Dark (#0E1412) separation
-      const isDarkInit = document.documentElement.classList.contains('dark');
+      const isDarkInit = isDarkCurrent;
 
       const hemiLight = new THREE.HemisphereLight(
         isDarkInit ? 0xf5ece2 : 0xfff8ee,
@@ -363,6 +1061,7 @@ export default function AnatomyModelSection() {
       });
 
       const applyTheme = (isDark: boolean) => {
+        isDarkCurrent = isDark;
         skinMaterial.color.setHex(isDark ? 0xe4b49a : 0xdfaf94);
         hairMaterial.color.setHex(isDark ? 0x6a432c : 0x583724);
         hairMaterial.roughness = isDark ? 0.48 : 0.5;
@@ -376,16 +1075,16 @@ export default function AnatomyModelSection() {
         fillLight.intensity = isDark ? 0.82 : 0.88;
         rimLightWarm.intensity = isDark ? 1.25 : 0.6;
         rimLightSage.intensity = isDark ? 0.55 : 0.18;
+
+        if (renderMode === 'software') {
+          softRasterizer?.invalidate();
+          if (modelReady) renderScene(0);
+        }
       };
 
       const loader = new GLTFLoader();
       let loadedRoot: THREE.Object3D | null = null;
       let modelReady = false;
-
-      const nextFrame = () =>
-        new Promise<void>((resolve) => {
-          window.requestAnimationFrame(() => resolve());
-        });
 
       const smoothRig = { ...rigRef.current };
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -517,7 +1216,20 @@ export default function AnatomyModelSection() {
         camera.lookAt(targetVec);
         camera.updateMatrixWorld();
 
-        renderer.render(scene, camera);
+        if (renderMode === 'webgl' && renderer && !contextLost) {
+          renderer.render(scene, camera);
+        } else if (renderMode === 'software' && softSceneData && softRasterizer && softCanvas && softCtx) {
+          softRasterizer.render(
+            softSceneData,
+            camera,
+            viewProjMatrix,
+            width,
+            height,
+            isDarkCurrent,
+            softCanvas,
+            softCtx
+          );
+        }
 
         updateProjectedFeature(
           noseAnchor,
@@ -734,7 +1446,7 @@ export default function AnatomyModelSection() {
         await nextFrame();
         if (cancelled) return;
 
-        // Slice 4: Compile shaders cleanly before uploading first GPU frame
+        // Slice 4: Compile shaders cleanly before uploading first frame (or bake 2D software scene)
         scene.add(root);
         Object.assign(smoothRig, rigRef.current);
         const aspectInit = width / (height || 1);
@@ -749,12 +1461,17 @@ export default function AnatomyModelSection() {
         );
         camera.lookAt(targetVec);
         camera.updateMatrixWorld();
-        renderer.compile(scene, camera);
+
+        if (renderMode === 'webgl' && renderer && !contextLost) {
+          renderer.compile(scene, camera);
+        } else {
+          if (!softSceneData) softSceneData = buildSoftwareSceneData(root, THREE);
+        }
 
         await nextFrame();
         if (cancelled) return;
 
-        // Slice 5: Warm-render initial frame to GPU buffer, wait one frame, then fade canvas in
+        // Slice 5: Warm-render initial frame, wait one frame, then fade canvas in
         modelReady = true;
         renderScene(0);
 
@@ -764,6 +1481,48 @@ export default function AnatomyModelSection() {
         setLoadProgress(100);
         setIsLoaded(true);
       };
+
+      const switchToSoftwareFallback = () => {
+        if (cancelled || renderMode === 'software') return;
+        if (!mountSoftwareCanvas()) return;
+        if (loadedRoot && !softSceneData) {
+          softSceneData = buildSoftwareSceneData(loadedRoot, THREE);
+        }
+        if (modelReady) renderScene(0);
+      };
+
+      if (activeCache) {
+        activeCache.onLost = () => {
+          if (cancelled) return;
+          contextLost = true;
+          if (restoreTimeoutId !== null) window.clearTimeout(restoreTimeoutId);
+          restoreTimeoutId = window.setTimeout(() => {
+            restoreTimeoutId = null;
+            if (!cancelled && contextLost) {
+              switchToSoftwareFallback();
+            }
+          }, 1200);
+        };
+        activeCache.onRestored = () => {
+          if (cancelled || !renderer) return;
+          if (restoreTimeoutId !== null) {
+            window.clearTimeout(restoreTimeoutId);
+            restoreTimeoutId = null;
+          }
+          contextLost = false;
+          renderMode = 'webgl';
+          if (renderer.domElement.parentNode !== host) {
+            host.innerHTML = '';
+            host.appendChild(renderer.domElement);
+          }
+          renderer.setPixelRatio(getTargetDpr(width, height));
+          renderer.setSize(width, height, false);
+          if (modelReady) {
+            renderer.compile(scene, camera);
+            renderScene(0);
+          }
+        };
+      }
 
       loader.load(
         MODEL_URL,
@@ -798,7 +1557,16 @@ export default function AnatomyModelSection() {
         height = rect.height;
         camera.aspect = width / height;
         camera.updateProjectionMatrix();
-        renderer.setSize(width, height, false);
+
+        const dpr = getTargetDpr(width, height);
+        if (renderMode === 'webgl' && renderer) {
+          renderer.setPixelRatio(dpr);
+          renderer.setSize(width, height, false);
+        } else if (softCanvas) {
+          softCanvas.width = Math.max(1, Math.round(width * dpr));
+          softCanvas.height = Math.max(1, Math.round(height * dpr));
+          softRasterizer?.invalidate();
+        }
         if (modelReady) renderScene(0);
       });
       resizeObserver.observe(host);
@@ -816,29 +1584,57 @@ export default function AnatomyModelSection() {
         renderScene(deltaTime);
       };
 
-      // Sync WebGL render cleanly on the same gsap.ticker frame that updates Lenis & ScrollTrigger
+      // Sync render cleanly on the same gsap.ticker frame that updates Lenis & ScrollTrigger
       gsap.ticker.add(renderLoop);
 
       cleanupViewer = () => {
+        if (restoreTimeoutId !== null) {
+          window.clearTimeout(restoreTimeoutId);
+          restoreTimeoutId = null;
+        }
         gsap.ticker.remove(renderLoop);
         window.removeEventListener('pointermove', onPointerMove);
         resizeObserver?.disconnect();
         themeObserver?.disconnect();
+
+        if (activeCache) {
+          activeCache.onLost = undefined;
+          activeCache.onRestored = undefined;
+        }
+
         skinMaterial.dispose();
         hairMaterial.dispose();
         eyebrowMaterial.dispose();
         eyeMaterial.dispose();
+
         if (loadedRoot) {
+          scene.remove(loadedRoot);
           loadedRoot.traverse((child) => {
             if ((child as THREE.Mesh).isMesh) {
               (child as THREE.Mesh).geometry?.dispose();
             }
           });
         }
-        renderer.dispose();
-        if (renderer.domElement.parentNode === host) {
-          host.removeChild(renderer.domElement);
+        scene.clear();
+
+        if (renderer) {
+          renderer.renderLists.dispose();
+          if (contextLost || activeCache?.gl.isContextLost()) {
+            renderer.dispose();
+            if (sharedWebGLCache === activeCache) {
+              sharedWebGLCache = null;
+            }
+          }
+          if (renderer.domElement.parentNode === host) {
+            host.removeChild(renderer.domElement);
+          }
         }
+
+        if (softCanvas && softCanvas.parentNode === host) {
+          host.removeChild(softCanvas);
+        }
+        softRasterizer?.dispose();
+        softSceneData = null;
       };
     }
 
@@ -863,9 +1659,8 @@ export default function AnatomyModelSection() {
         {/* Full-Stage Three.js Mount */}
         <div
           ref={canvasHostRef}
-          className={`absolute inset-0 w-full h-full pointer-events-none transition-opacity duration-300 ${
-            isLoaded ? 'opacity-100' : 'opacity-0'
-          }`}
+          className={`absolute inset-0 w-full h-full pointer-events-none transition-opacity duration-300 ${isLoaded ? 'opacity-100' : 'opacity-0'
+            }`}
         />
 
         {/* Desktop Architectural Leader Lines */}
