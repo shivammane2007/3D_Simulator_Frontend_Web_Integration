@@ -29,10 +29,21 @@ export default function Navigation() {
   const [user, setUser] = useState<UserSession | null>(null);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const pathname = usePathname();
+  const [prevPathname, setPrevPathname] = useState(pathname);
+  if (prevPathname !== pathname) {
+    setPrevPathname(pathname);
+    setMobileOpen(false);
+    setMobileSectionOpen(null);
+    setActiveDropdown(null);
+    setLangOpen(false);
+    setUserMenuOpen(false);
+  }
   const navContainerRef = useRef<HTMLDivElement>(null);
   const langContainerRef = useRef<HTMLDivElement>(null);
   const userMenuRef = useRef<HTMLDivElement>(null);
   const lastScrollY = useRef(0);
+  const scrolledRef = useRef(false);
+  const visibleRef = useRef(true);
 
   // Sync authentication state across tabs & events
   useEffect(() => {
@@ -45,42 +56,52 @@ export default function Navigation() {
   }, []);
 
   useEffect(() => {
-    const handleScroll = () => {
+    let rafId = 0;
+
+    const updateNavOnScroll = () => {
+      rafId = 0;
       const currentScrollY = window.scrollY;
-      setScrolled(currentScrollY > 16);
+      const nextScrolled = currentScrollY > 16;
+      if (nextScrolled !== scrolledRef.current) {
+        scrolledRef.current = nextScrolled;
+        setScrolled(nextScrolled);
+      }
 
       if (currentScrollY <= 20) {
-        setVisible(true);
+        if (!visibleRef.current) {
+          visibleRef.current = true;
+          setVisible(true);
+        }
       } else if (currentScrollY > lastScrollY.current && currentScrollY - lastScrollY.current > 5) {
-        // Scrolling down -> hide navbar
-        setVisible(false);
+        if (visibleRef.current) {
+          visibleRef.current = false;
+          setVisible(false);
+          setActiveDropdown(null);
+          setLangOpen(false);
+          setUserMenuOpen(false);
+        }
       } else if (currentScrollY < lastScrollY.current && lastScrollY.current - currentScrollY > 5) {
-        // Scrolling up -> show navbar
-        setVisible(true);
+        if (!visibleRef.current) {
+          visibleRef.current = true;
+          setVisible(true);
+        }
       }
 
       lastScrollY.current = currentScrollY;
     };
 
+    const handleScroll = () => {
+      if (rafId === 0) {
+        rafId = window.requestAnimationFrame(updateNavOnScroll);
+      }
+    };
+
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (rafId !== 0) window.cancelAnimationFrame(rafId);
+    };
   }, []);
-
-  useEffect(() => {
-    if (!visible) {
-      setActiveDropdown(null);
-      setLangOpen(false);
-      setUserMenuOpen(false);
-    }
-  }, [visible]);
-
-  useEffect(() => {
-    setMobileOpen(false);
-    setMobileSectionOpen(null);
-    setActiveDropdown(null);
-    setLangOpen(false);
-    setUserMenuOpen(false);
-  }, [pathname]);
 
   useEffect(() => {
     if (mobileOpen) {

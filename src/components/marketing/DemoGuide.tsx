@@ -130,14 +130,19 @@ export default function DemoGuide({ defaultTab = "patient" }: DemoGuideProps) {
                       muted
                       loop
                       playsInline
-                      preload="none"
+                      preload="metadata"
+                      disablePictureInPicture
+                      controlsList="nodownload noplaybackrate"
                       className="w-full h-full rounded-subcard object-cover"
                       aria-label={tab === "patient" ? t("patientHeading") : t("surgeonHeading")}
+                      onCanPlay={() =>
+                        setVideoLoaded((prev) => (prev[tab] ? prev : { ...prev, [tab]: true }))
+                      }
                       onLoadedData={() =>
-                        setVideoLoaded((prev) => ({ ...prev, [tab]: true }))
+                        setVideoLoaded((prev) => (prev[tab] ? prev : { ...prev, [tab]: true }))
                       }
                       onError={() =>
-                        setVideoLoaded((prev) => ({ ...prev, [tab]: true }))
+                        setVideoLoaded((prev) => (prev[tab] ? prev : { ...prev, [tab]: true }))
                       }
                     >
                       <source src={`/demos/faceifylabs-${tab}-guide.webm`} type="video/webm" />

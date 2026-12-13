@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { GlassLaptop, type GlassLaptopFinish } from '@/components/glassyui/glass-laptop';
 import { GlassButton } from '@/components/ui/GlassButton';
 import { cn } from '@/lib/utils';
@@ -13,9 +13,46 @@ const FINISH_OPTIONS: { value: GlassLaptopFinish; label: string }[] = [
 export default function GlassLaptopSection() {
   const [finish, setFinish] = useState<GlassLaptopFinish>('black');
   const [open, setOpen] = useState(false);
+  const [inView, setInView] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setInView(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        setInView(Boolean(entries[0]?.isIntersecting));
+      },
+      { rootMargin: '250px 0px', threshold: 0.01 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const syncPlayback = () => {
+      const video = videoRef.current;
+      if (!video) return;
+      if (open && inView && !document.hidden) {
+        void video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    };
+
+    syncPlayback();
+    document.addEventListener('visibilitychange', syncPlayback);
+    return () => document.removeEventListener('visibilitychange', syncPlayback);
+  }, [open, inView]);
 
   return (
     <section
+      ref={sectionRef}
       aria-label="Product showcase"
       className="relative w-full overflow-x-clip bg-[var(--background)] pt-2 pb-16 sm:pt-4 sm:pb-20 md:pt-6 md:pb-24"
       style={{ contain: 'layout style' }}
@@ -28,13 +65,16 @@ export default function GlassLaptopSection() {
           className="w-full max-w-5xl lg:max-w-4xl"
         >
           <video
-            src="/hero-transformation.mp4"
+            ref={videoRef}
+            src="/new_video.mp4"
             className="block size-full object-cover bg-black"
             autoPlay
             muted
             loop
             playsInline
-            preload="auto"
+            preload={inView ? 'auto' : 'metadata'}
+            disablePictureInPicture
+            controlsList="nodownload noplaybackrate"
             aria-hidden="true"
           />
         </GlassLaptop>
