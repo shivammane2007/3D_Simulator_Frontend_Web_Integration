@@ -162,8 +162,8 @@ function ScrollDots({
                     key={i}
                     className={`h-1.5 rounded-full transition-all duration-300 ${
                         i === active
-                            ? "w-6 bg-sage"
-                            : "w-1.5 bg-slate-700"
+                            ? "w-6 bg-[var(--brand-green)]"
+                            : "w-1.5 bg-black/20 dark:bg-white/25"
                     }`}
                 />
             ))}
